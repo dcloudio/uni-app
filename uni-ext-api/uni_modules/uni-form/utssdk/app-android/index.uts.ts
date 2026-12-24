@@ -3222,6 +3222,7 @@ export class NativeTextareaView implements UniAndroidKeyboardClient {
 		if (activity == null) return
 
 		this.editText = new UniAndroidTextareaEditText(activity)
+		this.editText!.setIncludeFontPadding(false)
 		this.defaultSelectionColor = this.editText!.getHighlightColor()
 		this.editText!.setBackgroundColor(Color.TRANSPARENT)
 		this.cursorDrawable = createAndroidCursorDrawable(this.editText!, Color.parseColor(this.defaultCursorColor))
@@ -3716,21 +3717,17 @@ export class NativeTextareaView implements UniAndroidKeyboardClient {
 	}
 
 	updateFontSize(value: string | null) {
-		if (this.editText == null || value == null || value == '') return
-		if (this.fontSizeStyleValue == value) return
+		if (this.editText == null) return
+		const fontSize = value == null || value == '' ? '16px' : value
+		if (this.fontSizeStyleValue == fontSize) return
 		try {
-			let size: number = 16
-			if (value.endsWith('px')) {
-				size = parseFloat(value.substring(0, value.length - 2))
-			} else {
-				size = parseFloat(value)
-			}
+			const size = parseFloat(fontSize)
 			if (isNaN(size)) {
 				console.error('Invalid font size value: ' + value)
 				return
 			}
 			const nativeSize = convertAndroidLogicalToNativePx(size, this.resolveNativeWindowHeight(), this.getKeyboardLogicalWindowHeight())
-			this.fontSizeStyleValue = value
+			this.fontSizeStyleValue = fontSize
 			this.editText!.setTextSize(TypedValue.COMPLEX_UNIT_PX, nativeSize.toFloat())
 			this.applyLineHeight()
 			this.refreshTextareaHeightForTextLayoutChange()
@@ -3754,22 +3751,12 @@ export class NativeTextareaView implements UniAndroidKeyboardClient {
 	}
 
 	updateLineHeight(value: string | null) {
-		if (this.lineHeightStyleValue == value) return
-		this.lineHeightStyleValue = value
-		if (value == null || value == '') {
-			this.lineHeight = 0
-		} else {
-			const parsedValue = parseFloat(value)
-			if (isNaN(parsedValue)) {
-				return
-			}
-			if (value.endsWith('em')) {
-				const fontSize = this.editText?.getTextSize() ?? 16
-				this.lineHeight = parsedValue * fontSize
-			} else {
-				this.lineHeight = convertAndroidLogicalToNativePx(parsedValue, this.resolveNativeWindowHeight(), this.getKeyboardLogicalWindowHeight())
-			}
-		}
+		const style = value == null || value == '' || value == 'normal' ? null : value
+		if (this.lineHeightStyleValue == style) return
+		const lineHeight = style == null ? 0 : parseFloat(style)
+		if (!Number.isFinite(lineHeight)) return
+		this.lineHeightStyleValue = style
+		this.lineHeight = lineHeight
 		this.applyLineHeight()
 		this.refreshTextareaHeightForTextLayoutChange()
 	}
@@ -3844,6 +3831,7 @@ export class NativeTextareaView implements UniAndroidKeyboardClient {
 		try {
 			const typeface = resolveAndroidTypeface(this.fontFamilyStyleValue, this.fontWeightStyleValue, this.fontStyleStyleValue)
 			this.editText!.setTypeface(typeface)
+			this.applyLineHeight()
 			this.refreshTextareaHeightForTextLayoutChange()
 		} catch (e: Exception) {
 			console.error('Invalid font style: ' + this.fontFamilyStyleValue)
@@ -4004,14 +3992,21 @@ export class NativeTextareaView implements UniAndroidKeyboardClient {
 	}
 
 	private applyLineHeight() {
-		if (this.editText == null) return
-		if (this.lineHeight <= 0) {
-			this.editText!.setLineSpacing(0.0.toFloat(), 1.0.toFloat())
-			return
+		const editText = this.editText
+		if (editText == null) return
+		const fontSize = editText.getTextSize()
+		const metrics = editText.getPaint().getFontMetricsInt()
+		const naturalHeight = metrics.descent - metrics.ascent
+		const style = this.lineHeightStyleValue
+		// 默认行高允许负间距，显式正行高以自然行高为下限。
+		let extraSpacing: number = fontSize - naturalHeight
+		if (style != null && this.lineHeight > 0) {
+			const targetHeight = style.endsWith('em')
+				? this.lineHeight * fontSize
+				: convertAndroidLogicalToNativePx(this.lineHeight, this.resolveNativeWindowHeight(), this.getKeyboardLogicalWindowHeight())
+			extraSpacing = Math.max(0, targetHeight - naturalHeight)
 		}
-		const fontSize = this.editText!.getTextSize()
-		const extraSpacing = Math.max(0, this.lineHeight - fontSize)
-		this.editText!.setLineSpacing(extraSpacing.toFloat(), 1.0.toFloat())
+		editText.setLineSpacing(extraSpacing.toFloat(), 1.0.toFloat())
 	}
 
 	private calculateContentHeight(): number {
