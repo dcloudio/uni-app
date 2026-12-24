@@ -4,6 +4,7 @@ import { createRequire } from 'module'
 import { execFileSync } from 'child_process'
 import jscc from 'rollup-plugin-jscc'
 import ts from 'typescript'
+import { compileFrameworkTsx, jsxRuntime } from './utils/frameworkTsx'
 
 // 真实 Vapor runtime 必须使用配套 shared，避免误加载工作区 VDOM 版本。
 jest.mock('@vue/shared', () =>
@@ -228,31 +229,9 @@ describe('Web Vapor Map 原生宿主', () => {
     const nodeRequire = createRequire(
       path.join(root, 'packages/uni-h5/package.json')
     )
-    const jsxDir = path.dirname(nodeRequire.resolve('vue-jsx'))
-    const compiler = nodeRequire.resolve('@vue-jsx/compiler', {
-      paths: [jsxDir],
-    })
-    const runtime = path.join(
-      path.dirname(
-        nodeRequire.resolve('@vue-jsx/runtime', { paths: [jsxDir] })
-      ),
-      'vapor.js'
-    )
-    const jsx = evaluate(fs.readFileSync(runtime, 'utf8'), { vue })
+    const jsx = evaluate(fs.readFileSync(jsxRuntime, 'utf8'), { vue })
     const compile = async (file: string) =>
-      execFileSync(
-        process.execPath,
-        [
-          '-e',
-          `
-      const fs = require('fs'); const compiler = require(${JSON.stringify(
-        compiler
-      )});
-      process.stdout.write(compiler.transform(fs.readFileSync(0, 'utf8'), {filename: 'map.tsx', vapor: true}).code)
-    `,
-        ],
-        { input: await preprocess(directory + file), encoding: 'utf8' }
-      )
+      compileFrameworkTsx('map', true, await preprocess(directory + file))
     const dependencies = {
       vue,
       '@vue/shared': shared,
@@ -537,6 +516,35 @@ describe('Web Vapor Map 原生宿主', () => {
       expect(instances).toHaveLength(0)
     }
   )
+
+  test('动态添加控件时，地图的 class、style 和其他属性只透传到地图根节点', async () => {
+    const visible = vue.ref(false)
+    const className = vue.ref('map')
+    const control = {
+      iconPath: '/control.png',
+      position: { left: 5, top: 180 },
+    }
+    const { element } = mount({
+      class: () => className.value,
+      style: () => ({ height: '300px' }),
+      rotate: () => 30,
+      controls: () => (visible.value ? [control] : []),
+    })
+    ready(sdk)
+    visible.value = true
+    await vue.nextTick()
+    const wrapper = element.querySelector('.uni-map-control')
+    expect(element.className).toBe('map')
+    expect(element.style.height).toBe('300px')
+    expect(element.getAttribute('rotate')).toBe('30')
+    expect(wrapper.className).toBe('uni-map-control')
+    expect(wrapper.style.height).toBe('')
+    expect(wrapper.hasAttribute('rotate')).toBe(false)
+    className.value = 'map-active'
+    await vue.nextTick()
+    expect(element.className).toBe('map-active')
+    expect(wrapper.className).toBe('uni-map-control')
+  })
 
   test('真实 Circle 和 Control 使用相同 SDK 上下文，更新和移除不重建地图', async () => {
     const circleList = vue.ref([{ latitude: 30, longitude: 120, radius: 100 }]),

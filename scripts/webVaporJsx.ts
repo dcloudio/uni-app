@@ -1,9 +1,37 @@
-import { parseSync, types as t, traverse } from '@babel/core'
+import { type NodePath, parseSync, types as t, traverse } from '@babel/core'
 import generate from '@babel/generator'
+
+// vue-jsx 3.3.0-rc.2 和 rc.8 会将 DOM 内 .map() 回调或 && 右侧的组件误标为单根。
+// 例如 MapControl 已由 setNodes 插入地图内部，却仍会收到 Map 的 class、style 等属性。
+// TODO: 升级 vue-jsx 后，检查未经本转换的 createComponent 第四个参数（isSingleRoot）。
+// 若这些子节点已省略该参数或传入 false，可删除此函数及下方改写 args[3] 的分支，
+// 并用 frameworkBuild.spec.ts 和 vaporMap.spec.ts 验证单根透传和控件属性隔离。
+function isSetNodesChild(path: NodePath): boolean {
+  const fn = path.findParent((p) => p.isFunction() || p.isCallExpression())
+  if (!fn?.isFunction() || !fn.parentPath.isCallExpression()) return false
+  const call = fn.parentPath
+  const callee = call.get('callee')
+  if (callee.referencesImport('/vue-jsx/vapor', 'setNodes')) {
+    return fn.key !== 0
+  }
+  // 只穿过立即执行函数、列表和分支的渲染回调，避免跨过插槽或独立组件的边界。
+  if (
+    fn.key === 'callee' ||
+    (fn.key === 0 &&
+      callee.isMemberExpression({ computed: false }) &&
+      callee.get('property').isIdentifier({ name: 'map' })) ||
+    (fn.key === 1 &&
+      (callee.referencesImport('vue', 'createKeyedFragment') ||
+        callee.referencesImport('vue', 'createIf')))
+  ) {
+    return isSetNodesChild(call)
+  }
+  return false
+}
 
 // fixed by uts：仅在 uni-h5 内部 Web Vapor 客户端构建时适配 vue-jsx 3.3.0-rc.2。
 // Vue rc.20 改了 createIf 参数，并将组件监听函数默认视为直接回调。
-// 升级 vue-jsx 后，若条件分支和监听均已按新协议生成，可删除此转换和 Vite 插件入口。
+// createIf、监听器和单根标记的兼容逻辑可独立移除，全部移除后再删除 Vite 插件入口。
 export function transformWebVaporJsx(code: string) {
   if (!code.includes('createIf as ') && !code.includes('/vue-jsx/vapor')) {
     return code
@@ -91,6 +119,13 @@ export function transformWebVaporJsx(code: string) {
         if (multi) path.node.arguments.push(t.numericLiteral(multi))
         changed = true
       } else if (callee.referencesImport('/vue-jsx/vapor', 'createComponent')) {
+        if (
+          t.isBooleanLiteral(args[3], { value: true }) &&
+          isSetNodesChild(path)
+        ) {
+          args[3] = t.booleanLiteral(false)
+          changed = true
+        }
         if (t.isObjectExpression(args[1])) {
           markListeners(args[1], () =>
             path.scope
