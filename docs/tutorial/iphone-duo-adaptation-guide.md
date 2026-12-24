@@ -204,7 +204,7 @@ const activeIndex = ref(0)
 
 ### 获取窗口、安全区和系统保留区域
 
-页面首次完成布局时调用 `uni.getWindowInfo()`。折叠、展开、旋转或系统区域变化触发页面 `onResize` 时，再读取一次窗口信息。`iosOcclusion` 和 iOS 上的 `cutoutArea`、`division` 从 uni-app x App iOS 蒸汽模式 5.41 起支持，要求 iOS 27.1 或以上。
+页面首次完成布局时调用 `uni.getWindowInfo()`。折叠、展开、旋转或系统区域变化触发页面 `onResize` 时，再读取一次窗口信息。`iosOcclusion` 以及 iOS 上的 `cutoutArea`、`division` 从 uni-app x App iOS 蒸汽模式 5.41 起支持，要求 iOS 27.1 或以上。`screenCornerMetrics` 从 App iOS 蒸汽模式 5.41 起支持，支持的 iOS 系统版本以基座能力为准，iOS 26 起可提供。Android 和 HarmonyOS 不返回 `iosOcclusion`、`screenCornerMetrics` 时属于正常情况。
 
 | 字段 | 用法 |
 | --- | --- |
@@ -212,10 +212,10 @@ const activeIndex = ref(0)
 | `safeAreaInsets` | iOS 返回的顶、右、底、左四边安全区距离，用于设置正文的基础内边距。 |
 | `navigationBarHeight` | 导航栏在顶部安全区之外增加的高度，单位为逻辑 `px`。 |
 | `foldState` | 设备的折叠状态。iPhone Duo 在 iOS 27.1 及以上版本的 App iOS 蒸汽模式下可返回 `folded`（折叠）、`partiallyFolded`（半折叠）或 `unfolded`（展开）。其他设备、非蒸汽模式或无法获取状态时均返回 `unknown`。 |
-| `iosOcclusion` | 单个系统保留区对象，包含矩形四边、`alignedWidth` 和 `alignedHeight`。无保留区时为 `null`。 |
+| `iosOcclusion` | iOS 的单个系统保留区对象，包含矩形四边、`alignedWidth` 和 `alignedHeight`。无保留区时为 `null`，Android 和 HarmonyOS 不返回此属性。 |
 | `cutoutArea` | 系统单独提供且可识别为摄像头挖孔的矩形数组。没有可识别的独立挖孔矩形时为 `[]`。 |
 | `division` | 分隔矩形数组，供业务按折痕或铰链的位置划分内容。 |
-| `screenCornerMetrics` | 屏幕四角的圆角数据，用于给靠近角落的控件做局部避让。 |
+| `screenCornerMetrics` | iOS 屏幕四角的圆角数据，用于给靠近角落的控件做局部避让。iOS 无法提供数据时为 `null`，Android 和 HarmonyOS 不返回此属性。 |
 
 **`safeAreaInsets` 的含义沿用原规范。** iOS 将系统栏从顶部移到侧边时，相应侧边的安全区会增加，顶部安全区可能减小。比如同一台 Duo 展开横屏，顶部横排时 `top` 为 `82px`、`right` 为 `0px`，右侧竖排时 `top` 为 `0px`、`right` 为 `84px`。请读取当前值作为正文边距，页面自绘的导航栏和 TabBar 占位按实际布局另行计算。
 
