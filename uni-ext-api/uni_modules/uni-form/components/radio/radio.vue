@@ -431,7 +431,7 @@
   .uni-radio-icon {
     font-size: 16px;
     font-family: uni-icon;
-    color: #ffffff;
+    color: var(--uni-text-on-primary);
   }
 
   /* #ifdef WEB */
