@@ -28,22 +28,22 @@
 </template>
 
 <script setup lang="ts">
-	/**
-	 * 选项卡项
-	 * @description 选项卡项组件
-	 * @uniPlatform {
-	 *   "app": {
-	 *     "android": {"unixVaporVer": "5.21"},
-	 *     "ios": {"unixVaporVer": "5.11"},
-	 *     "harmony": {"unixVaporVer": "5.07"}
-	 *   },
-	 *   "mp": {
-	 *     "weixin": {"unixVer": "5.07"},
-	 *     "alipay": {"unixVer": "5.31"}
-	 *   },
-	 *   "web": {"unixVer": "5.07"}
-	 * }
-	 */
+  /**
+   * 选项卡项
+   * @description 选项卡项组件
+   * @uniPlatform {
+   *   "app": {
+   *     "android": {"unixVaporVer": "5.21"},
+   *     "ios": {"unixVaporVer": "5.11"},
+   *     "harmony": {"unixVaporVer": "5.07"}
+   *   },
+   *   "mp": {
+   *     "weixin": {"unixVer": "5.07"},
+   *     "alipay": {"unixVer": "5.31"}
+   *   },
+   *   "web": {"unixVer": "5.07"}
+   * }
+   */
 defineOptions({
 		externalClasses: ['badge-class']
 })
@@ -198,7 +198,7 @@ function onKeydown(event : KeyboardEvent) : void {
 }
 
 .uni-tab-list-item-badge-text {
-	background-color: var(--uni-system-red-light, #fa5151);
+	background-color: var(--uni-badge-bg, #fa5151);
 	min-width: 14px;
 	height: 14px;
 	line-height: 14px;
@@ -210,7 +210,7 @@ function onKeydown(event : KeyboardEvent) : void {
 }
 
 .uni-tab-list-item-badge-dot {
-	background-color: var(--uni-system-red-light, #fa5151);
+	background-color: var(--uni-badge-bg, #fa5151);
 	width: 8px;
 	height: 8px;
 	border-radius: 4px;

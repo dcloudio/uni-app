@@ -1,6 +1,7 @@
 const platformInfo = process.env.uniTestPlatformInfo.toLocaleLowerCase()
 const isMP = platformInfo.startsWith('mp')
 const isAndroid = platformInfo.startsWith('android')
+const isWeb = platformInfo.startsWith('web')
 const isVapor = process.env.UNI_APP_X_DOM2 === "true"
 
 describe('component-native-scroll-view-props', () => {
@@ -74,6 +75,11 @@ describe('component-native-scroll-view-props', () => {
 				await setPageData({ scrollTop: 0 })
 				upperCount = await waitCount('data.scrollToUpperCount', upperCount)
 				expect(upperCount).toBeGreaterThanOrEqual(i)
+
+				// Web 端同一方向的边界事件间隔必须大于 200 ms
+				if (isWeb && i < 3) {
+					await page.waitFor(250)
+				}
 			}
 
 			// 滚动到中间位置（未到达底部），不应触发新的 scrolltolower

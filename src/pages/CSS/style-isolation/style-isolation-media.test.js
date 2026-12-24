@@ -16,21 +16,21 @@ const backgroundColors = {
 	'#ce93d8': ['#ce93d8', 'rgb(206,147,216)', 'rgba(206,147,216,1)']
 }
 
-async function readTargetBackground(page, componentId, targetId) {
+async function readTargetBackground(page, componentClass, targetClass) {
 	// 小程序通过组件节点查询内部元素，避免跨组件选择器边界。
-	const scope = isMp ? await page.$('#' + componentId) : page
+	const scope = isMp ? await page.$('.' + componentClass) : page
 	if (scope == null) return ''
-	const element = await scope.$('#' + targetId)
+	const element = await scope.$('.' + targetClass)
 	return element == null ? '' : await element.style('background-color')
 }
 
-async function expectTargetBackground(page, componentId, targetId, expectedColor) {
+async function expectTargetBackground(page, componentClass, targetClass, expectedColor) {
 	const accepted = backgroundColors[expectedColor]
 	const deadline = Date.now() + 5000
 	let actual = ''
 	// 页面根节点出现时，子组件或媒体查询样式可能尚未就绪。
 	do {
-		actual = normalizeColor(await readTargetBackground(page, componentId, targetId))
+		actual = normalizeColor(await readTargetBackground(page, componentClass, targetClass))
 		if (accepted.includes(actual)) return
 		await page.waitFor(100)
 	} while (Date.now() < deadline)
@@ -42,7 +42,7 @@ describe('style-isolation-media', () => {
 
 	beforeAll(async () => {
 		page = await program.reLaunch(PAGE_PATH)
-		await page.waitFor('#media-page-ready', 5000)
+		await page.waitFor('.media-page-ready', 5000)
 	})
 
 	it('组件内部媒体查询生效，内部元素显示蓝色背景', async () => {

@@ -197,7 +197,7 @@ defineExpose({
 </script>
 
 <style>
-	@import '../../../common/uni-ui-common.css';
+  @import '../../../common/uni-ui-common.css';
 .demo-links {
 	flex-direction: row;
 	flex-wrap: wrap;
@@ -243,6 +243,9 @@ defineExpose({
 	flex-direction: row;
 	flex-wrap: wrap;
 	margin-top: 8px;
+	/* #ifdef WEB */
+	overflow: visible;
+	/* #endif */
 }
 
 .action-button {

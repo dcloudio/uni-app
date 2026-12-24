@@ -4786,24 +4786,15 @@ export type GetWindowInfoResult = {
    */
   division: Array<UniRect>,
   /**
-   * 当前屏幕四个圆角的几何信息，系统无法提供时为 null。
+   * iOS 当前屏幕四个圆角的几何信息，系统无法提供时为 null。Android 和 HarmonyOS 不返回此属性。
    *
    * @uniPlatform
    * {
    *   "app": {
-   *     "android": {
-   *       "uniVer": "x",
-   *       "unixVer": "x"
-   *     },
    *     "ios": {
    *       "uniVer": "x",
    *       "unixVer": "x",
    *       "unixVaporVer": "5.41"
-   *     },
-   *     "harmony": {
-   *       "uniVer": "x",
-   *       "unixVer": "x",
-   *       "unixVaporVer": "x"
    *     }
    *   }
    * }

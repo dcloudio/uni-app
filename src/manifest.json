@@ -14,7 +14,7 @@
 	"uniStatistics": {
 		"enable": true,
 		"type": "public",
-		"debug": true,
+		"debug": false,
 		"version": "2",
 		"reportInterval": "10"
 	},

@@ -19,8 +19,8 @@
 		</uni-sidebar>
 		<!-- 右侧列表为独立滚动容器：点击分类用 scroll-into-view 滚动，滚动同步高亮、触底加载 -->
 		<list-view id="food-list" ref="listViewRef" class="food-list" :scroll-top="data.scrollTop" :scroll-into-view="data.scrollTarget" @scroll="onListScroll" @scrolltolower="onScrollToLower">
-			<!-- 小程序（默认 WebView）没有原生分段吸顶能力，用 CSS position: sticky 实现推出式吸顶（见 .group__header 样式） -->
-			<!-- #ifdef MP -->
+			<!-- 小程序 5.41 以下版本没有原生分段吸顶能力，用 CSS position: sticky 实现推出式吸顶（见 .group__header 样式） -->
+			<!-- #ifdef MP && uniVersion <5.41 -->
 			<view v-for="(group, index) in groups" :key="group.name" :id="sectionId(index)" class="section">
 				<view :id="'food-list-header-' + index" class="group__header">
 					<text class="group__header-text">{{ group.name }}</text>
@@ -40,8 +40,8 @@
 				<text class="list-footer__text">{{ data.loading ? '加载中...' : '没有更多了' }}</text>
 			</view>
 			<!-- #endif -->
-			<!-- 其他平台（App / Web）：list-view + sticky-section 原生分段吸顶 -->
-			<!-- #ifndef MP -->
+			<!-- 其他平台（App / Web）及小程序 5.41+：list-view + sticky-section 原生分段吸顶 -->
+			<!-- #ifdef !MP || uniVersion >=5.41 -->
 			<sticky-section v-for="(group, index) in groups" :key="group.name" :id="sectionId(index)">
 				<sticky-header :id="'food-list-header-' + index">
 					<view class="group__header">
@@ -412,13 +412,15 @@
 		}
 		for (let i = measuredCount; i < total; i++) {
 			const index = i
-			uni.createSelectorQuery().select('#food-list-header-' + index).boundingClientRect().select('#food-list').boundingClientRect().exec((res) => {
+			uni.createSelectorQuery().select('#food-list-header-' + index).boundingClientRect().select('#food-list').boundingClientRect().select('#food-list').scrollOffset().exec((res) => {
 				pending--
-				if (res.length > 1 && res[0] != null && res[1] != null) {
+				if (res.length > 2 && res[0] != null && res[1] != null && res[2] != null) {
 					const headerRect = res[0] as NodeInfo
 					const listRect = res[1] as NodeInfo
-					if (headerRect.top != null && listRect.top != null) {
-						const offset = (headerRect.top as number) - (listRect.top as number) + lastScrollTop
+					const scrollInfo = res[2] as NodeInfo
+					if (headerRect.top != null && listRect.top != null && scrollInfo.scrollTop != null) {
+						// 使用查询时的实时滚动位置，避免滚动事件回调滞后导致新吸顶头坐标被低估
+						const offset = (headerRect.top as number) - (listRect.top as number) + (scrollInfo.scrollTop as number)
 						while (headerOffsets.length <= index) {
 							headerOffsets.push(999999999)
 						}
@@ -467,7 +469,7 @@
 </script>
 
 <style>
-	@import '../../../common/uni-ui-common.css';
+  @import '../../../common/uni-ui-common.css';
 	page{
 		padding: 0px 0px var(--uni-safe-area-inset-bottom) 0px;
 	}
@@ -501,11 +503,11 @@
 		font-size: 12px;
 	}
 
-	/* #ifdef MP */
-	/* 小程序（默认 WebView）没有原生分段吸顶能力，右侧列表为独立滚动容器（list-view），
-		 吸顶改用 CSS position: sticky 实现推出式吸顶。
-		 uni-app x 给所有 view 默认加了 overflow: hidden，会破坏 position: sticky，
-		 因此把吸顶标题的所有祖先容器改为 overflow: visible */
+	/* #ifdef MP && uniVersion <5.41 */
+	/* 小程序 5.41 以下版本没有原生分段吸顶能力，右侧列表为独立滚动容器（list-view），
+	   吸顶改用 CSS position: sticky 实现推出式吸顶。
+	   uni-app x 给所有 view 默认加了 overflow: hidden，会破坏 position: sticky，
+	   因此把吸顶标题的所有祖先容器改为 overflow: visible */
 	.page {
 		overflow: visible;
 	}
@@ -539,7 +541,7 @@
 	}
 	/* #endif */
 
-	/* #ifndef MP */
+	/* #ifdef !MP || uniVersion >=5.41 */
 	.body {
 		flex: 1;
 		flex-direction: row;

@@ -7,65 +7,65 @@
 				<text class="description">App 按页面内容区域计算，Web 按浏览器布局视口计算，小程序按宿主提供的显示区域计算。</text>
 			</view>
 
-			<view id="group-orientation" class="group">
+			<view v-if="showGroup('orientation')" class="group group-orientation">
 				<text class="section-title">视口方向</text>
 				<view class="condition">
 					<text class="label">纵向 · 高 ≥ 宽</text>
-					<text id="portrait" class="status matched portrait">条件满足</text>
-					<text id="portrait-unmatched" class="status unmatched portrait-unmatched">条件不满足</text>
+					<text class="status matched portrait">条件满足</text>
+					<text class="status unmatched portrait-unmatched">条件不满足</text>
 				</view>
 				<view class="condition">
 					<text class="label">横向 · 宽 &gt; 高</text>
-					<text id="landscape" class="status matched landscape">条件满足</text>
-					<text id="landscape-unmatched" class="status unmatched landscape-unmatched">条件不满足</text>
+					<text class="status matched landscape">条件满足</text>
+					<text class="status unmatched landscape-unmatched">条件不满足</text>
 				</view>
 				<view class="condition">
 					<text class="label">方向特征存在</text>
-					<text id="orientation-boolean" class="status matched orientation-boolean">条件满足</text>
-					<text id="orientation-boolean-unmatched" class="status unmatched orientation-boolean-unmatched">条件不满足</text>
+					<text class="status matched orientation-boolean">条件满足</text>
+					<text class="status unmatched orientation-boolean-unmatched">条件不满足</text>
 				</view>
 				<view class="condition">
 					<text class="label">非纵向</text>
-					<text id="not-portrait" class="status matched not-portrait">条件满足</text>
-					<text id="not-portrait-unmatched" class="status unmatched not-portrait-unmatched">条件不满足</text>
+					<text class="status matched not-portrait">条件满足</text>
+					<text class="status unmatched not-portrait-unmatched">条件不满足</text>
 				</view>
 				<view class="condition">
 					<text class="label">横向且宽 ≥ 600px</text>
-					<text id="landscape-width" class="status matched landscape-width">条件满足</text>
-					<text id="landscape-width-unmatched" class="status unmatched landscape-width-unmatched">条件不满足</text>
+					<text class="status matched landscape-width">条件满足</text>
+					<text class="status unmatched landscape-width-unmatched">条件不满足</text>
 				</view>
 			</view>
 
-			<view id="group-aspect-ratio" class="group">
+			<view v-if="showGroup('aspect-ratio')" class="group group-aspect-ratio">
 				<text class="section-title">视口宽高比</text>
 				<view class="condition">
 					<text class="label">宽高比 = 1/1</text>
-					<text id="aspect-ratio" class="status matched aspect-ratio">条件满足</text>
-					<text id="aspect-ratio-unmatched" class="status unmatched aspect-ratio-unmatched">条件不满足</text>
+					<text class="status matched aspect-ratio">条件满足</text>
+					<text class="status unmatched aspect-ratio-unmatched">条件不满足</text>
 				</view>
 				<view class="condition">
 					<text class="label">宽高比 ≥ 1/1</text>
-					<text id="min-aspect-ratio" class="status matched min-aspect-ratio">条件满足</text>
-					<text id="min-aspect-ratio-unmatched" class="status unmatched min-aspect-ratio-unmatched">条件不满足</text>
+					<text class="status matched min-aspect-ratio">条件满足</text>
+					<text class="status unmatched min-aspect-ratio-unmatched">条件不满足</text>
 				</view>
 				<view class="condition">
 					<text class="label">宽高比 ≤ 1/1</text>
-					<text id="max-aspect-ratio" class="status matched max-aspect-ratio">条件满足</text>
-					<text id="max-aspect-ratio-unmatched" class="status unmatched max-aspect-ratio-unmatched">条件不满足</text>
+					<text class="status matched max-aspect-ratio">条件满足</text>
+					<text class="status unmatched max-aspect-ratio-unmatched">条件不满足</text>
 				</view>
 				<view class="condition">
 					<text class="label">1/1 &lt; 宽高比 ≤ 16/9</text>
-					<text id="range-aspect-ratio" class="status matched range-aspect-ratio">条件满足</text>
-					<text id="range-aspect-ratio-unmatched" class="status unmatched range-aspect-ratio-unmatched">条件不满足</text>
+					<text class="status matched range-aspect-ratio">条件满足</text>
+					<text class="status unmatched range-aspect-ratio-unmatched">条件不满足</text>
 				</view>
 				<view class="condition">
 					<text class="label">宽高比特征存在</text>
-					<text id="aspect-ratio-boolean" class="status matched aspect-ratio-boolean">条件满足</text>
-					<text id="aspect-ratio-boolean-unmatched" class="status unmatched aspect-ratio-boolean-unmatched">条件不满足</text>
+					<text class="status matched aspect-ratio-boolean">条件满足</text>
+					<text class="status unmatched aspect-ratio-boolean-unmatched">条件不满足</text>
 				</view>
 			</view>
 
-			<view id="group-layout" class="group">
+			<view v-if="showGroup('layout')" class="group group-layout">
 				<text class="section-title">宽屏布局 · 宽 ≥ 600px 时并排</text>
 				<view class="columns">
 					<view class="card"><text class="card-title">区域 A</text></view>
@@ -73,80 +73,85 @@
 				</view>
 			</view>
 
-			<view id="group-width" class="group">
+			<view v-if="showGroup('width')" class="group group-width">
 				<text class="section-title">宽度条件</text>
 				<view class="condition">
 					<text class="label">宽度 ≥ 600px</text>
-					<text id="min-width" class="status matched min-width">条件满足</text>
-					<text id="min-width-unmatched" class="status unmatched min-width-unmatched">条件不满足</text>
+					<text class="status matched min-width">条件满足</text>
+					<text class="status unmatched min-width-unmatched">条件不满足</text>
 				</view>
 				<view class="condition">
 					<text class="label">宽度 ≤ 600px</text>
-					<text id="max-width" class="status matched max-width">条件满足</text>
-					<text id="max-width-unmatched" class="status unmatched max-width-unmatched">条件不满足</text>
+					<text class="status matched max-width">条件满足</text>
+					<text class="status unmatched max-width-unmatched">条件不满足</text>
 				</view>
 				<view class="condition">
 					<text class="label">600px ≤ 宽度 &lt; 1000px</text>
-					<text id="range-width" class="status matched range-width">条件满足</text>
-					<text id="range-width-unmatched" class="status unmatched range-width-unmatched">条件不满足</text>
+					<text class="status matched range-width">条件满足</text>
+					<text class="status unmatched range-width-unmatched">条件不满足</text>
 				</view>
 			</view>
 
-			<view id="group-height" class="group">
+			<view v-if="showGroup('height')" class="group group-height">
 				<text class="section-title">高度条件</text>
 				<view class="condition">
 					<text class="label">高度 ≥ 500px</text>
-					<text id="min-height" class="status matched min-height">条件满足</text>
-					<text id="min-height-unmatched" class="status unmatched min-height-unmatched">条件不满足</text>
+					<text class="status matched min-height">条件满足</text>
+					<text class="status unmatched min-height-unmatched">条件不满足</text>
 				</view>
 				<view class="condition">
 					<text class="label">高度 ≤ 500px</text>
-					<text id="max-height" class="status matched max-height">条件满足</text>
-					<text id="max-height-unmatched" class="status unmatched max-height-unmatched">条件不满足</text>
+					<text class="status matched max-height">条件满足</text>
+					<text class="status unmatched max-height-unmatched">条件不满足</text>
 				</view>
 				<view class="condition">
 					<text class="label">500px ≤ 高度 ≤ 1000px</text>
-					<text id="range-height-wide" class="status matched range-height-wide">条件满足</text>
-					<text id="range-height-wide-unmatched" class="status unmatched range-height-wide-unmatched">条件不满足</text>
+					<text class="status matched range-height-wide">条件满足</text>
+					<text class="status unmatched range-height-wide-unmatched">条件不满足</text>
+				</view>
+				<view v-if="activeGroup" class="condition">
+					<text class="label">500px ≤ 高度 ≤ 800px</text>
+					<text class="status matched range-height">条件满足</text>
+					<text class="status unmatched range-height-unmatched">条件不满足</text>
 				</view>
 			</view>
 
-			<view id="group-combination" class="group">
+			<view v-if="showGroup('combination')" class="group group-combination">
 				<text class="section-title">组合条件 · 单位 px</text>
 				<view class="condition">
 					<text class="label">宽和高均大于 0</text>
-					<text id="boolean" class="status matched boolean">条件满足</text>
-					<text id="boolean-unmatched" class="status unmatched boolean-unmatched">条件不满足</text>
+					<text class="status matched boolean">条件满足</text>
+					<text class="status unmatched boolean-unmatched">条件不满足</text>
 				</view>
 				<view class="condition">
 					<text class="label">宽 ≥ 600 且高 ≥ 500</text>
-					<text id="and" class="status matched and">条件满足</text>
-					<text id="and-unmatched" class="status unmatched and-unmatched">条件不满足</text>
+					<text class="status matched and">条件满足</text>
+					<text class="status unmatched and-unmatched">条件不满足</text>
 				</view>
 				<view class="condition">
 					<text class="label">宽 ≥ 600 或高 ≥ 500</text>
-					<text id="or" class="status matched or">条件满足</text>
-					<text id="or-unmatched" class="status unmatched or-unmatched">条件不满足</text>
+					<text class="status matched or">条件满足</text>
+					<text class="status unmatched or-unmatched">条件不满足</text>
 				</view>
 				<view class="condition">
 					<text class="label">宽 ≥ 600 且 (高 ≥ 500 或 ≤ 400)</text>
-					<text id="nested" class="status matched nested">条件满足</text>
-					<text id="nested-unmatched" class="status unmatched nested-unmatched">条件不满足</text>
+					<text class="status matched nested">条件满足</text>
+					<text class="status unmatched nested-unmatched">条件不满足</text>
 				</view>
 				<view class="condition">
 					<text class="label">非 (宽 ≥ 600)</text>
-					<text id="not" class="status matched not">条件满足</text>
-					<text id="not-unmatched" class="status unmatched not-unmatched">条件不满足</text>
+					<text class="status matched not">条件满足</text>
+					<text class="status unmatched not-unmatched">条件不满足</text>
 				</view>
 			</view>
 
 			<!-- 同一设备的页面内容高度和浏览器视口高度可能跨过 800px，单独验证此边界。 -->
-			<view class="group">
+			<view v-if="!activeGroup" class="group">
 				<text class="section-title">视口高度边界</text>
 				<view class="condition">
 					<text class="label">500px ≤ 高度 ≤ 800px</text>
-					<text id="range-height" class="status matched range-height">条件满足</text>
-					<text id="range-height-unmatched" class="status unmatched range-height-unmatched">条件不满足</text>
+					<text class="status matched range-height">条件满足</text>
+					<text class="status unmatched range-height-unmatched">条件不满足</text>
 				</view>
 			</view>
 		</view>
@@ -158,6 +163,19 @@
 
 	const viewportWidth = ref(0)
 	const viewportHeight = ref(0)
+	const activeGroup = ref('')
+
+	onLoad((options : OnLoadOptions) => {
+		activeGroup.value = options.group ?? ''
+	})
+
+	function showGroup(name : string) {
+		return !activeGroup.value || activeGroup.value == name
+	}
+
+	function setMediaGroup(name : string) {
+		activeGroup.value = name
+	}
 
 	function updateViewport() {
 		const viewport = getMediaViewport()
@@ -175,7 +193,7 @@
 		scrollTop.value = value
 	}
 
-	defineExpose({ setScrollTop, getMediaViewport })
+	defineExpose({ setScrollTop, setMediaGroup, getMediaViewport })
 </script>
 
 <style>

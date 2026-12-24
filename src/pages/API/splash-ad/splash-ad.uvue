@@ -2,7 +2,7 @@
 	<view>
 		<page-head title="开屏广告"></page-head>
 		<view class="uni-padding-wrap">
-			<text class="uni-title">调用前需联系商务申请权限。开关控制下次冷启动时是否允许展示开屏广告。</text>
+			<text class="uni-title">开关控制应用是否允许展示开屏广告。</text>
 			<text selectable>SDK 读取值：{{ status }}</text>
 			<!-- #ifdef APP-ANDROID -->
 			<text class="uni-title">Android 读取本地缓存，未获取到缓存时默认返回 disable=false。</text>

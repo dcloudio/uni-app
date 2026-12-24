@@ -71,22 +71,22 @@
 </template>
 
 <script setup lang="ts">
-	/**
-	 * 可拖拽单元格组件
-	 * @description 可拖拽单元格组件
-	 * @uniPlatform {
-	 *   "app": {
-	 *     "android": {"unixVaporVer": "5.21"},
-	 *     "ios": {"unixVaporVer": "5.11"},
-	 *     "harmony": {"unixVaporVer": "5.07"}
-	 *   },
-	 *   "mp": {
-	 *     "weixin": {"unixVer": "5.07"},
-	 *     "alipay": {"unixVer": "5.31"}
-	 *   },
-	 *   "web": {"unixVer": "5.07"}
-	 * }
-	 */
+  /**
+   * 可拖拽单元格组件
+   * @description 可拖拽单元格组件
+   * @uniPlatform {
+   *   "app": {
+   *     "android": {"unixVaporVer": "5.21"},
+   *     "ios": {"unixVaporVer": "5.11"},
+   *     "harmony": {"unixVaporVer": "5.07"}
+   *   },
+   *   "mp": {
+   *     "weixin": {"unixVer": "5.07"},
+   *     "alipay": {"unixVer": "5.31"}
+   *   },
+   *   "web": {"unixVer": "5.07"}
+   * }
+   */
 	// #ifdef WEB
 	type DragInputEvent = PointerEvent
 	// #endif
@@ -1197,7 +1197,7 @@
 		bottom: 0;
 		height: 56px;
 		border-radius: 0px;
-		background-color: var(--uni-red-del, #cf5148);
+		background-color: var(--uni-danger-bg, #cf5148);
 		display: flex;
 		flex-direction: row;
 		align-items: center;

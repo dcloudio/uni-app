@@ -135,7 +135,7 @@ function createFailError(response: GyResponse): UniVerifyManagerSourceError {
   let metadata: OPERATOR_METADATA | null = null
   if (data.metadata) {
     try {
-      metadata = JSON.parse(data.metadata as string) as OPERATOR_METADATA
+      metadata = globalThis.JSON.parse(data.metadata as string) as OPERATOR_METADATA
     } catch (error) {
       metadata = null
     }
@@ -412,7 +412,7 @@ class UniVerifyManagerImpl implements UniVerifyManager {
       gyAppId: this.GYAppId,
       isPreLogin: this.isPreLoginValid()
     };
-    uniVerifyLogin(options, JSON.parse<UTSJSONObject>(JSON.stringify(info))!);
+    uniVerifyLogin(options, globalThis.JSON.parse(JSON.stringify(info))! as UTSJSONObject);
     // #endif
 
     // #ifndef UNI-APP-X

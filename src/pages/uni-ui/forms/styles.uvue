@@ -110,7 +110,7 @@ function clearTopForm() {
 </script>
 
 <style>
-	@import '../../../common/uni-ui-common.css';
+  @import '../../../common/uni-ui-common.css';
 .property-row {
 	min-height: 30px;
 	padding: 5px 0;
@@ -177,6 +177,9 @@ function clearTopForm() {
 	flex-direction: row;
 	flex-wrap: wrap;
 	margin-top: 12px;
+	/* #ifdef WEB */
+	overflow: visible;
+	/* #endif */
 }
 
 .action-button {

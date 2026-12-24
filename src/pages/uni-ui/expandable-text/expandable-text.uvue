@@ -62,16 +62,16 @@ const data = reactive<Data>({
 	dynamicWidth2: 100
 })
 const triggerEvent = (expanded: boolean) => {
-		console.log('触发change事件，当前展开状态：', expanded)
+	  console.log('触发change事件，当前展开状态：', expanded)
 }
 const changeArticleText = () => {
-	data.articleText = "uni-app x 蒸汽模式。"
+  data.articleText = "uni-app x 蒸汽模式。"
 }
 const changeDynamicStyle = () => {
-	data.dynamicStyle = "width: 100px"
+  data.dynamicStyle = "width: 100px"
 }
 const changeDynamicWidth = () => {
-	data.dynamicWidth2 = 180
+  data.dynamicWidth2 = 180
 }
 const resetChange = () => {
 	data.dynamicStyle = ""
@@ -103,42 +103,45 @@ defineExpose({
 </script>
 
 <style>
-	@import '../../../common/uni-ui-common.css';
+  @import '../../../common/uni-ui-common.css';
 .button-row {
-	flex-direction: row;
-	flex-wrap: wrap;
+  flex-direction: row;
+  flex-wrap: wrap;
+  /* #ifdef WEB */
+  overflow: visible;
+  /* #endif */
 }
 
 .demo-button {
-	margin: 0px 8px 8px 0px;
-	font-size: 14px;
+  margin: 0px 8px 8px 0px;
+  font-size: 14px;
 }
 
 /* 外部控制正文样式 */
 .custom-text {
-	font-size: 15px;
-	color: var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
-	line-height: 2em;
+  font-size: 15px;
+  color: var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
+  line-height: 2em;
 }
 
 /* 外部控制展开/收起按钮样式 */
 .custom-trigger {
-	color: #ff5500;
-	font-size: 14px;
+  color: #ff5500;
+  font-size: 14px;
 }
 
 .custom-trigger-bold {
-	color: var(--uni-primary-color, #007aff);
-	font-weight: bold;
+  color: var(--uni-primary-color, #007aff);
+  font-weight: bold;
 }
 
 @media (prefers-color-scheme: dark) {
-	.custom-text {
-		color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6));
-	}
+  .custom-text {
+    color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6));
+  }
 
-	.custom-trigger-bold {
-		color: var(--uni-primary-color, #409cff);
-	}
+  .custom-trigger-bold {
+    color: var(--uni-primary-color, #409cff);
+  }
 }
 </style>

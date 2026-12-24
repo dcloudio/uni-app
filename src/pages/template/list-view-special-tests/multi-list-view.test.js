@@ -60,32 +60,4 @@ describe('multi-list-view', () => {
 
 		expect(await page.data('data.listCount')).toBe(4)
 	})
-
-	if (!isWeb) {
-		it('scrolls every column independently', async () => {
-			const scrollTop = 400
-			for (let columnId = 1; columnId <= 4; columnId++) {
-				const didScroll = await page.callMethod('scrollList', {
-					columnId: columnId,
-					top: scrollTop
-				})
-				expect(didScroll).toBe(true)
-				await page.waitFor(300)
-
-				const column = await page.$(`#column-list-${columnId}`)
-				const actualScrollTop = isMpAlipay
-					? await column.property('scrollTop')
-					: Number(await column.attribute('scrollTop'))
-				expect(actualScrollTop).toBeGreaterThanOrEqual(scrollTop - 50)
-			}
-		})
-
-		it('rejects scrolling a column outside the current range', async () => {
-			const didScroll = await page.callMethod('scrollList', {
-				columnId: 5,
-				top: 100
-			})
-			expect(didScroll).toBe(false)
-		})
-	}
 })

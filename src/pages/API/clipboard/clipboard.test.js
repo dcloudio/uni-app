@@ -2,11 +2,15 @@ const platformInfo = process.env.uniTestPlatformInfo.toLocaleLowerCase()
 const isAndroid = platformInfo.startsWith('android')
 const isIOS = platformInfo.startsWith('ios')
 const isWeb = platformInfo.startsWith('web')
+/**
+ * chrome会弹框要求用户允许
+ */
+const isChrome = platformInfo.includes('chrome')
 
 let page;
 describe('web-clipboard', () => {
-	if (!(isAndroid || isIOS || isWeb)) {
-		it('app', async () => {
+	if (!(isAndroid || isIOS || isWeb) || isChrome) {
+		it('skip', async () => {
 			expect(1).toBe(1)
 		})
 		return

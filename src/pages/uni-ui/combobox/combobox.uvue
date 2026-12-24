@@ -204,7 +204,7 @@
 </script>
 
 <style>
-	@import '../../../common/uni-ui-common.css';
+  @import '../../../common/uni-ui-common.css';
 	.custom-input {
 		flex: 1;
 		width: 100%;
@@ -267,6 +267,9 @@
 		flex-direction: row;
 		flex-wrap: wrap;
 		margin-bottom: 8px;
+		/* #ifdef WEB */
+		overflow: visible;
+		/* #endif */
 	}
 
 	.demo-btn {

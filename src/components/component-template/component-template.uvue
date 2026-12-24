@@ -124,7 +124,7 @@
 		margin-bottom: 8px;
 		margin-top: 8px;
 		border-radius: var(--uni-field-border-radius);
-		background-color: var(--uni-card-group-bg);
+		background-color: var(--uni-card-bg);
 	}
 
 	.component-template-field {

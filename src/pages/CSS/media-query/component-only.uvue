@@ -8,9 +8,9 @@
 			<button class="toggle panel" size="mini" @click="setComponentVisible(!componentVisible)">
 				{{ componentVisible ? '移除组件' : '添加组件' }}
 			</button>
-			<view id="group-result" class="group panel">
+			<view class="group panel group-result">
 				<text class="section-title">组件媒体查询</text>
-				<media-query-component v-if="componentVisible" id="media-query-component" />
+				<media-query-component v-if="componentVisible" class="media-query-component" />
 				<view v-else class="condition">
 					<text class="label">组件已移除</text>
 				</view>

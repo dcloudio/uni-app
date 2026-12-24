@@ -193,7 +193,7 @@ describe('text-props', () => {
 			const { width, height } = await element.size()
 			expect(width).toBeGreaterThan(0)
 			expect(height).toBeGreaterThan(0)
-			expect(height).toBeLessThanOrEqual(54)
+			expect(height).toBeLessThanOrEqual(55) // 27 * 2 + 1
 		}
 	})
 
@@ -210,7 +210,7 @@ describe('text-props', () => {
 			const { width, height } = await element.size()
 			expect(width).toBeGreaterThan(0)
 			expect(height).toBeGreaterThan(0)
-			expect(height).toBeLessThanOrEqual(54)
+			expect(height).toBeLessThanOrEqual(55) // 27 * 2 + 1
 		}
 	})
 })

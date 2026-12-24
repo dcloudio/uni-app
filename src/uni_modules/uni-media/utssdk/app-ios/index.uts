@@ -179,8 +179,33 @@ export const saveImageToPhotosAlbum : SaveImageToPhotosAlbum = function (options
 	requestAlbumPermission("addOnly", function (status : number) {
 		if (status == 1) {
 			try {
+				var savePath = path
+				if (url!.pathExtension.length == 0) {
+					let imageData : Data | null = null
+					const readUrl = new URL(fileURLWithPath = path)
+					imageData = UTSiOS.try(Data(contentsOf = readUrl))
+					const image = imageData == null ? null : new UIImage(data = imageData!)
+					if (image == null) {
+						throw new Error("image data is invalid")
+					}
+					const imageFormat = getImageFormat(imageData!)
+					var normalizedData = imageData
+					var normalizedFormat = imageFormat
+					if (imageFormat == "unknown") {
+						normalizedData = image!.jpegData(compressionQuality = 1.0)
+						normalizedFormat = "JPEG"
+					}
+					if (normalizedData == null) {
+						throw new Error("failed to encode image data")
+					}
+					savePath = saveImage(normalizedData!, normalizedFormat)
+					if (savePath.length == 0) {
+						throw new Error("failed to create image cache file")
+					}
+				}
+				const saveUrl = new URL(fileURLWithPath = savePath)
 				UTSiOS.try(PHPhotoLibrary.shared().performChangesAndWait(() : void => {
-					PHAssetCreationRequest.creationRequestForAssetFromImage(atFileURL = url!)
+					PHAssetCreationRequest.creationRequestForAssetFromImage(atFileURL = saveUrl)
 				}))
 				let success : SaveImageToPhotosAlbumSuccess = {
 					"path": path

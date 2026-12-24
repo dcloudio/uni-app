@@ -1,11 +1,20 @@
 <template>
 	<scroll-view class="page" :scroll-top="scrollTop" :show-scrollbar="false">
-		<pointer-hover-component id="pointer-hover-component" />
+		<pointer-hover-component class="pointer-hover-component" :group="activeGroup" />
 	</scroll-view>
 </template>
 
 <script setup lang="ts">
 	import PointerHoverComponent from './pointer-hover-component.uvue'
+
+	const activeGroup = ref('')
+	onLoad((options : OnLoadOptions) => {
+		activeGroup.value = options.group ?? ''
+	})
+
+	function setMediaGroup(name : string) {
+		activeGroup.value = name
+	}
 
 	const scrollTop = ref(0)
 
@@ -14,7 +23,7 @@
 		scrollTop.value = value
 	}
 
-	defineExpose({ setScrollTop })
+	defineExpose({ setScrollTop, setMediaGroup })
 </script>
 
 <style>

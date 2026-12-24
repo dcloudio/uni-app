@@ -4,8 +4,8 @@
 	<view class="display-toolbar">
 		<text class="display-toolbar-title">查看图标实现</text>
 		<view class="display-mode">
-			<text class="display-mode-text">{{ checked ? '实现' : '名称' }}</text>
-			<switch :checked="checked" @change="change" />
+			<text class="display-mode-text">{{ data.checked ? '实现' : '名称' }}</text>
+			<switch :checked="data.checked" @change="change" />
 		</view>
 	</view>
 
@@ -26,12 +26,12 @@
 				<uni-icons
 					:type="item.font_class"
 					class="icon-glyph"
-					:class="{ 'icon-glyph-active': activeIndex == groupIndex * 1000 + index }"
+					:class="{ 'icon-glyph-active': data.activeIndex == groupIndex * 1000 + index }"
 				/>
 				<text
 					class="icon-label"
-					:class="{ 'icon-label-active': activeIndex == groupIndex * 1000 + index }"
-				>{{ checked ? implementationText(item) : item.font_class }}</text>
+					:class="{ 'icon-label-active': data.activeIndex == groupIndex * 1000 + index }"
+				>{{ data.checked ? implementationText(item) : item.font_class }}</text>
 			</view>
 		</view>
 	</view>
@@ -70,11 +70,13 @@
 		}
 	] as IconGroup[]
 
-	const activeIndex = ref(-1)
-	const checked = ref(false)
+	const data = reactive({
+		activeIndex: -1,
+		checked: false
+	})
 
 	const change = (event : UniSwitchChangeEvent) => {
-		checked.value = event.detail.value
+		data.checked = event.detail.value
 	}
 
 	const implementationText = (item : iconType) : string => {
@@ -84,14 +86,14 @@
 	}
 
 	const switchActive = (index : number, item : iconType) => {
-		activeIndex.value = index
+		data.activeIndex = index
 		uni.setClipboardData({
-			data: checked.value ? implementationText(item) : item.font_class,
+			data: data.checked ? implementationText(item) : item.font_class,
 			showToast: false,
 			success: () => {
 				uni.showToast({
 					icon: 'none',
-					title: (checked.value ? '实现信息' : '图标名称') + '复制成功'
+					title: (data.checked ? '实现信息' : '图标名称') + '复制成功'
 				})
 			}
 		})
@@ -108,13 +110,12 @@
 	// #endif
 
 	defineExpose({
-		activeIndex,
-		checked
+		data
 	})
 </script>
 
 <style>
-	@import '../../../common/uni-ui-common.css';
+  @import '../../../common/uni-ui-common.css';
 .display-toolbar {
 		flex-wrap: wrap;
 		margin-top: 10px;

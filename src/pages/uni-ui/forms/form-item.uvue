@@ -233,7 +233,7 @@
 </script>
 
 <style>
-	@import '../../../common/uni-ui-common.css';
+  @import '../../../common/uni-ui-common.css';
 	.sample-row {
 		flex-direction: row;
 		align-items: center;
@@ -324,6 +324,9 @@
 		flex-direction: row;
 		flex-wrap: wrap;
 		margin-top: 12px;
+		/* #ifdef WEB */
+		overflow: visible;
+		/* #endif */
 	}
 
 	.action-button {
@@ -345,7 +348,7 @@
 		padding-left: 12px;
 		padding-right: 12px;
 		padding-bottom: 8px;
-		background-color: var(--uni-page-include-card-group-bg, #f2f2f7);
+		background-color: var(--uni-page-bg-grouped, #f2f2f7);
 	}
 
 	.card-heading {
@@ -375,7 +378,7 @@
 	}
 
 	.demo-card-color {
-		background-color: var(--uni-card-group-bg, #ffffff);
+		background-color: var(--uni-card-bg, #ffffff);
 	}
 
 	.card-label {
@@ -427,8 +430,8 @@
 	.arrow-custom { border-right-color: var(--uni-primary-color, #409cff); }
 	.action-button { background-color: var(--uni-primary-color, #409cff); }
 	.action-button.secondary-button { background-color: var(--uni-button-fill, #343434); }
-	.card-block { background-color: var(--uni-page-include-card-group-bg, #191919); }
-	.demo-card-color { background-color: var(--uni-card-group-bg, #222222); }
+	.card-block { background-color: var(--uni-page-bg-grouped, #191919); }
+	.demo-card-color { background-color: var(--uni-card-bg, #222222); }
 	.card-line { border-bottom-color: var(--uni-separator, #38383b); }
 }
 

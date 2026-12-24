@@ -82,10 +82,8 @@ describe('component-native-scroll-view', () => {
 
 	if(!isMP){
 		it('Event scrollend-滚动结束时触发',async()=>{
-			if(isHarmony) {
-				// 鸿蒙scrollEnd触发比较慢
-				await page.waitFor(500)
-			}
+			// 鸿蒙 scrollend 触发比较慢
+			await page.waitFor(isHarmony ? 500 : 100)
 			const endDetail = await page.data('data.scrollEndDetailTest')
 			expect(endDetail).not.toBeNull()
 			expect(await page.data('data.isScrollendTest')).toBe('scrollend:Success')

@@ -10,14 +10,14 @@
 		</view>
 		<scroll-view id="mr-outer" class="outer" type="nested" direction="vertical" :scroll-with-animation="false"
 			:show-scrollbar="true" @scroll="onOuterScroll">
-			<nested-scroll-header>
+			<view>
 				<view class="header-box">
 					<view id="mr-top-target" class="layer-tag"><text>外层内容（header，随外层滚动）</text></view>
 					<text class="hint">滑动时外层先滚，随后内层滚；头部与内层元素分别被观察，滚出可视区时应为隐藏。</text>
 					<view id="mr-target-h" class="target-h"><text>头部被观察元素</text></view>
 				</view>
-			</nested-scroll-header>
-			<nested-scroll-body>
+			</view>
+			<view style="height: 100%;">
 				<view class="body-wrap">
 					<list-view id="mr-inner" class="inner" direction="vertical" associative-container="nested-scroll-view"
 						:scroll-top="innerScrollTop" :show-scrollbar="true" @scroll="onInnerScroll">
@@ -36,7 +36,7 @@
 						</list-item>
 					</list-view>
 				</view>
-			</nested-scroll-body>
+			</view>
 		</scroll-view>
 	</view>
 </template>

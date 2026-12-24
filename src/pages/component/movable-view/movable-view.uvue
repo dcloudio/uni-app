@@ -215,7 +215,7 @@
 </template>
 
 <style>
-	page { background-color: var(--uni-page-include-card-group-bg); }
+	page { background-color: var(--uni-page-bg-grouped); }
 	.page { flex: 1; height: 100%; }
 	.workspace { flex: 1; min-height: 0; }
 	.preview-pane { padding: 12px 16px; background-color: var(--list-background-color); border-bottom: 1px solid var(--border-color); }

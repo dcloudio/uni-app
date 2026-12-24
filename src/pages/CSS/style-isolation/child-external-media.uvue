@@ -1,6 +1,6 @@
 <template>
 	<view class="media-host">
-		<view :id="props.targetId" class="media-root" :class="props.mediaClass">
+		<view class="media-root" :class="props.targetClass + ' ' + props.mediaClass">
 			<text class="media-text">{{ props.label }}</text>
 		</view>
 	</view>
@@ -8,7 +8,7 @@
 
 <script setup lang="ts">
 	type Props = {
-		targetId: string;
+		targetClass: string;
 		label: string;
 		mediaClass?: string.ClassString;
 	}

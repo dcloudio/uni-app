@@ -130,140 +130,140 @@
 
 <script setup lang="ts">
 type Data = {
-	listCount1: number
-	refreshing1: boolean
-	pullingDistance1: number
-	listCount2: number
-	refreshing2: boolean
-	pullingDistance2: number
-	listCount3: number
-	refreshing3: boolean
-	pullingDistance3: number
-	listCount4: number
-	refreshing4: boolean
-	pullingDistance4: number
+  listCount1: number
+  refreshing1: boolean
+  pullingDistance1: number
+  listCount2: number
+  refreshing2: boolean
+  pullingDistance2: number
+  listCount3: number
+  refreshing3: boolean
+  pullingDistance3: number
+  listCount4: number
+  refreshing4: boolean
+  pullingDistance4: number
 }
 
 const data = reactive<Data>({
-	listCount1: 3,
-	refreshing1: false,
-	pullingDistance1: 0,
-	listCount2: 3,
-	refreshing2: false,
-	pullingDistance2: 0,
-	listCount3: 3,
-	refreshing3: false,
-	pullingDistance3: 0,
-	listCount4: 3,
-	refreshing4: false,
-	pullingDistance4: 0
+  listCount1: 3,
+  refreshing1: false,
+  pullingDistance1: 0,
+  listCount2: 3,
+  refreshing2: false,
+  pullingDistance2: 0,
+  listCount3: 3,
+  refreshing3: false,
+  pullingDistance3: 0,
+  listCount4: 3,
+  refreshing4: false,
+  pullingDistance4: 0
 })
 
 function onRefresherpulling1(e: RefresherEvent) {
-	data.pullingDistance1 = e.detail.dy
+  data.pullingDistance1 = e.detail.dy
 }
 
 function onRefresherrefresh1() {
-	data.refreshing1 = true
-	console.log('列表1 触发刷新')
-	setTimeout(() => {
-		data.listCount1 += 5
-		data.refreshing1 = false
-		console.log('列表1 刷新完成')
-	}, 1500)
+  data.refreshing1 = true
+  console.log('列表1 触发刷新')
+  setTimeout(() => {
+    data.listCount1 += 5
+    data.refreshing1 = false
+    console.log('列表1 刷新完成')
+  }, 1500)
 }
 
 function onRefresherrestore1() {
-	data.pullingDistance1 = 0
+  data.pullingDistance1 = 0
 }
 
 function onRefresherabort1() {
-	data.pullingDistance1 = 0
+  data.pullingDistance1 = 0
 }
 
 function onRefresherpulling2(e: RefresherEvent) {
-	data.pullingDistance2 = e.detail.dy
+  data.pullingDistance2 = e.detail.dy
 }
 
 function onRefresherrefresh2() {
-	data.refreshing2 = true
-	console.log('列表2 触发刷新')
-	setTimeout(() => {
-		data.listCount2 += 5
-		data.refreshing2 = false
-		console.log('列表2 刷新完成')
-	}, 1500)
+  data.refreshing2 = true
+  console.log('列表2 触发刷新')
+  setTimeout(() => {
+    data.listCount2 += 5
+    data.refreshing2 = false
+    console.log('列表2 刷新完成')
+  }, 1500)
 }
 
 function onRefresherrestore2() {
-	data.pullingDistance2 = 0
+  data.pullingDistance2 = 0
 }
 
 function onRefresherabort2() {
-	data.pullingDistance2 = 0
+  data.pullingDistance2 = 0
 }
 
 function onRefresherpulling3(e: RefresherEvent) {
-	data.pullingDistance3 = e.detail.dy
+  data.pullingDistance3 = e.detail.dy
 }
 
 function onRefresherrefresh3() {
-	data.refreshing3 = true
-	console.log('列表3 触发刷新')
-	setTimeout(() => {
-		data.listCount3 += 5
-		data.refreshing3 = false
-		console.log('列表3 刷新完成')
-	}, 1500)
+  data.refreshing3 = true
+  console.log('列表3 触发刷新')
+  setTimeout(() => {
+    data.listCount3 += 5
+    data.refreshing3 = false
+    console.log('列表3 刷新完成')
+  }, 1500)
 }
 
 function onRefresherrestore3() {
-	data.pullingDistance3 = 0
+  data.pullingDistance3 = 0
 }
 
 function onRefresherabort3() {
-	data.pullingDistance3 = 0
+  data.pullingDistance3 = 0
 }
 
 function onRefresherpulling4(e: RefresherEvent) {
-	data.pullingDistance4 = e.detail.dy
+  data.pullingDistance4 = e.detail.dy
 }
 
 function onRefresherrefresh4() {
-	data.refreshing4 = true
-	console.log('列表4 触发刷新')
-	setTimeout(() => {
-		data.listCount4 += 5
-		data.refreshing4 = false
-		console.log('列表4 刷新完成')
-	}, 1500)
+  data.refreshing4 = true
+  console.log('列表4 触发刷新')
+  setTimeout(() => {
+    data.listCount4 += 5
+    data.refreshing4 = false
+    console.log('列表4 刷新完成')
+  }, 1500)
 }
 
 function onRefresherrestore4() {
-	data.pullingDistance4 = 0
+  data.pullingDistance4 = 0
 }
 
 function onRefresherabort4() {
-	data.pullingDistance4 = 0
+  data.pullingDistance4 = 0
 }
 
 defineExpose({
-	data
+  data
 })
 </script>
 
 <style>
-	@import '../../../common/uni-ui-common.css';
+  @import '../../../common/uni-ui-common.css';
 .refresh-surface {
 	flex: 1;
-	background-color: var(--uni-card-group-bg, #f2f2f7);
+  background-color: var(--uni-card-bg, #f2f2f7);
 }
 
 .content-item {
-	margin: 5px 10px;
+  margin: 5px 10px;
 }
 .text {
-	font-size: 14px;
+  font-size: 14px;
 }
 
 .custom-loading{
@@ -282,16 +282,16 @@ defineExpose({
 }
 
 @media (prefers-color-scheme: dark) {
-	.refresh-surface {
-		background-color: var(--uni-secondary-bg, #222222);
-	}
+  .refresh-surface {
+    background-color: var(--uni-secondary-bg, #222222);
+  }
 
-	.custom-loading{
-		border-color: var(--uni-primary-color, #409cff);
-	}
+  .custom-loading{
+    border-color: var(--uni-primary-color, #409cff);
+  }
 
-	.custom-text {
-		color: var(--uni-primary-color, #409cff);
-	}
+  .custom-text {
+    color: var(--uni-primary-color, #409cff);
+  }
 }
 </style>

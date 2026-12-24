@@ -9,7 +9,7 @@
 /* 页面定制背景、全屏布局等规则仍在各页 import 之后覆盖。 */
 page {
 	padding: 8px;
-	/* background-color: var(--uni-page-include-card-group-bg); */
+	/* background-color: var(--uni-page-bg-grouped); */
 }
 
 .uni-info {

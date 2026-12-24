@@ -294,12 +294,15 @@ defineExpose({
 </script>
 
 <style>
-	@import '../../../common/uni-ui-common.css';
+  @import '../../../common/uni-ui-common.css';
 .button-row {
 		margin-top: 10px;
 		margin-bottom: 10px;
 		flex-direction: row;
 		flex-wrap: wrap;
+		/* #ifdef WEB */
+		overflow: visible;
+		/* #endif */
 	}
 
 	.small-button {

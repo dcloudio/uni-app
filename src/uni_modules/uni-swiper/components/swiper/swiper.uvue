@@ -1832,6 +1832,9 @@ onBeforeUnmount(() => {
 	background-color: rgba(0, 0, 0, 0.3);
 	border: 0.1px solid rgba(230, 230, 230, 0.3);
 	margin: 2px 4px;
+	/* #ifdef WEB */
+	cursor: pointer;
+	/* #endif */
 }
 
 .uni-swiper-indicator-item.active {

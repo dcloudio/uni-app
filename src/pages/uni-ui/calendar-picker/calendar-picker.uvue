@@ -360,11 +360,14 @@
 </script>
 
 <style>
-	@import '../../../common/uni-ui-common.css';
+  @import '../../../common/uni-ui-common.css';
 	.button-row {
 		flex-direction: row;
 		flex-wrap: wrap;
 		margin: 8px 0;
+		/* #ifdef WEB */
+		overflow: visible;
+		/* #endif */
 	}
 
 	.demo-btn {

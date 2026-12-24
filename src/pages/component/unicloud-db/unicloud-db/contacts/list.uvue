@@ -1,5 +1,5 @@
 <template>
-	<view class="flex-dir-column" style="flex: 1;">
+	<view class="flex-dir-column">
 		<unicloud-db ref="udbRef" class="udb" v-slot:default="{data, pagination, loading, hasMore, error}"
 			:collection="collection" :page-size="20" :getcount="true" loadtime="manual">
 			<view v-if="error!=null" class="error">{{error.errMsg}}</view>

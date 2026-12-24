@@ -33,12 +33,12 @@ uni-sidebar 是轻量受控组件，职责边界如下：
 ```
 
 2. 构造主页面
-- 主列表使用分段吸顶。非MP平台直接使用吸顶组件，MP平台条件编译通过`position: sticky`实现。
+- 主列表使用分段吸顶。全平台优先使用吸顶组件，小程序 5.41 以下版本条件编译通过 `position: sticky` 实现。
 - 监听主列表`list-view`的`@scroll`，判断当前滚动吸顶区域，调用uni-sidebar组件设置索引高亮。不使用相交观察器做滚动高亮，因为分段吸顶不适配相交场景
 
 3. 页面监听uni-sidebar组件的@select，调用主列表 `scroll-into-view` 滚动到相应位置。
 
-小程序下分段吸顶注意：
+小程序 5.41 以下版本分段吸顶注意：
 ```css
 /* uni-app x 给所有 view 默认加了 overflow: hidden，会破坏 position: sticky，
    因此必须把吸顶标题的所有祖先容器改为 overflow: visible */

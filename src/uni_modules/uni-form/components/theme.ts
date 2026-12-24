@@ -21,7 +21,7 @@ export const FORM_THEME_LIGHT : FormThemeTokens = {
 }
 
 export const FORM_THEME_DARK : FormThemeTokens = {
-	inputText: '#d1d1d1',
+	inputText: '#e5e5e5',
 	inputDisabledText: 'rgba(255, 255, 255, 0.40)'
 }
 

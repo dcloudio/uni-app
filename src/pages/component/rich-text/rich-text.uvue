@@ -43,7 +43,7 @@
 			</view>
 			<view class="text-box">
 				<view class="rich-text-preview">
-					<rich-text id="user-select-rich-text" class="uni-theme-text" style="height: 80px;" :user-select="data.userSelect" :nodes="data.text"></rich-text>
+					<rich-text id="user-select-rich-text" class="uni-theme-text" :user-select="data.userSelect" :nodes="data.text"></rich-text>
 				</view>
 			</view>
 			<!-- #ifdef APP || WEB -->
@@ -173,7 +173,7 @@
 
 	const changeText = () => {
 		if (data.text === "<span>hello uni-app x!</span><br/><span>uni-app x，终极跨平台方案</span>") {
-			data.text = "<h1>hello uni-app x!</h1><br/><h2>uni-app x，终极跨平台方案</h2>"
+			data.text = "<h1>hello uni-app x!</h1><br/><span>uni-app x，是下一代 uni-app，是一个基于vue、js/ts/uts、css和原生渲染的跨平台开发框架</span>"
 		} else {
 			data.text = "<span>hello uni-app x!</span><br/><span>uni-app x，终极跨平台方案</span>"
 		}

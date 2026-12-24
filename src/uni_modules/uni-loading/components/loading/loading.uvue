@@ -132,7 +132,7 @@ const appThemeChangeId = uni.onAppThemeChange((result: AppThemeChangeResult) => 
   effectiveTheme.value = result.appTheme
 })
 const defaultLoadingColor = computed<string>(() => {
-  return effectiveTheme.value == 'dark' ? '#D1D1D1FF' : '#000000FF'
+  return effectiveTheme.value == 'dark' ? '#E5E5E5FF' : '#000000FF'
 })
 onUnmounted(() => {
   uni.offAppThemeChange(appThemeChangeId)
@@ -390,7 +390,7 @@ onUnmounted(() => {
 @media (prefers-color-scheme: dark) {
   /* VDOM 不内置 --uni-text */
   .default {
-    color: #d1d1d1;
+    color: #e5e5e5;
   }
 }
 /* #endif */

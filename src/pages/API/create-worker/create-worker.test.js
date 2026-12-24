@@ -5,14 +5,7 @@ const isAndroid = platformInfo.startsWith('android')
 const isVapor = process.env.UNI_APP_X_DOM2 === 'true'
 
 describe('Api-createWorker', () => {
-	if (isMpAlipay) {
-		it('支付宝 Lyra 模拟器暂不支持 Worker', () => {
-			expect(1).toBe(1)
-		})
-		return
-	}
-
-	if(isIOS || (isAndroid && isVapor)) {
+	if (isIOS || (isAndroid && isVapor) || isMpAlipay) {
 		it('skip Api-createWorker', async () => {
 			expect(1).toBe(1)
 		})

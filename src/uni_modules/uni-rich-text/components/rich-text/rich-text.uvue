@@ -247,7 +247,7 @@
   })
   const color = computed<string>(() => {
     const value = style.get('color')?.toString() ?? ''
-    return value.length == 0 || value == 'auto' ? (effectiveTheme.value == 'dark' ? '#FFFFFF' : '#000000') : value
+    return value.length == 0 || value == 'auto' ? (effectiveTheme.value == 'dark' ? '#E5E5E5' : '#000000') : value
   })
 
   const isSelectable = computed<boolean>(() => {
