@@ -7,7 +7,7 @@
   * [模块摇树和配置](manifest-modules.md)
   * [安卓App配置](manifest-android.md)
   * [iOS App配置](manifest-ios.md)
-	* [鸿蒙模块配置](manifest-harmony.md)
+	* [鸿蒙App配置](manifest-harmony.md)
 * [AndroidManifest.xml](app-nativeresource-android.md)
 * [Info.plist](app-nativeresource-ios.md)
 * [uni.css](uni-css.md)
