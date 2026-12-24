@@ -797,7 +797,7 @@
   }
 
   .uni-button-type-primary_text {
-    color: #ffffff;
+    color: var(--uni-text-on-primary);
   }
 
   .uni-button-type-warn_text {
