@@ -124,16 +124,15 @@ function setUniElementRef(
   if (tagType === SetUniElementIdTagType.BuiltInComponent) {
     const existTemplateRef = $templateUniElementRefs.find((t) => t.r === ref)
     if (!existTemplateRef) {
-      // 仅父组件重渲染时，子组件不会再次回填根元素。排除父组件自行查询创建的元素。
-      const cached = ins.$uniElements.get(id)?.element
       $templateUniElementRefs.push({
         i: id,
         r: ref,
         k: opts.k,
         f: opts.f,
-        v: cached && cached.$vm !== ins.proxy ? (cached as any) : null,
+        v: null,
       })
     }
+    // 不需要处理后续逻辑，交给BuiltInRootElement处理
     return
   }
   const uniElement = findUniElement(id, ins) as any
