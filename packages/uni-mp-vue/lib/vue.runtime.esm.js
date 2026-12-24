@@ -5060,13 +5060,19 @@ const getFunctionalFallthrough = (attrs) => {
   }
   return res;
 };
+const retainedRefNodeNames = [
+  "UNI-LOADING-ELEMENT",
+  "LOADING",
+  "UNI-CLOUD-DB-ELEMENT",
+  "UNICLOUD-DB"
+];
 function clearTemplateRefs(templateRefs) {
   if (!templateRefs) {
     return [];
   }
   return templateRefs.filter((templateRef) => {
     const v = templateRef.v;
-    if (v && typeof v === "object" && ["UNI-LOADING-ELEMENT", "UNI-CLOUD-DB-ELEMENT"].includes(v.nodeName)) {
+    if (v && typeof v === "object" && retainedRefNodeNames.includes(v.nodeName)) {
       return true;
     }
     return false;
