@@ -26111,6 +26111,16 @@ class UniMapElement extends UniViewElement {
 const uniTagName$1 = {
   value: "MAP"
 };
+function renderOverlays(component, source, {
+  getKey,
+  trigger
+} = {}) {
+  return createFor(source, (item) => createComponent$1(component, {
+    $: trigger ? [() => item.value, {
+      trigger: () => trigger
+    }] : [() => item.value]
+  }), getKey, 2);
+}
 const __syscom_0 = /* @__PURE__ */ defineBuiltInComponent({
   name: "Map",
   props: mapProps,
@@ -26134,37 +26144,14 @@ const __syscom_0 = /* @__PURE__ */ defineBuiltInComponent({
       const _n0 = child(_n3);
       const _n1 = next(_n0, true);
       const _n2 = next(_n1);
-      setNodes(_n1, () => createFor(() => props2.markers, (_itemRef) => {
-        const _n22 = createComponent(MapMarker, {
-          $: [() => _itemRef.value]
-        }, null, false);
-        return _n22;
-      }, (item) => item.id, 3), () => props2.polyline.map((item) => (() => {
-        const _n02 = createComponent(MapPolyline, {
-          $: [() => item]
-        }, null, false);
-        return _n02;
-      })()), () => props2.circles.map((item) => (() => {
-        const _n02 = createComponent(MapCircle, {
-          $: [() => item]
-        }, null, false);
-        return _n02;
-      })()), () => props2.controls.map((item) => (() => {
-        const _n02 = createComponent(MapControl, {
-          $: [() => item, {
-            trigger: () => trigger
-          }]
-        }, null, false);
-        return _n02;
-      })()), () => props2.showLocation && (() => {
+      setNodes(_n1, () => renderOverlays(MapMarker, () => props2.markers, {
+        getKey: (item) => item.id
+      }), () => renderOverlays(MapPolyline, () => props2.polyline), () => renderOverlays(MapCircle, () => props2.circles), () => renderOverlays(MapControl, () => props2.controls, {
+        trigger
+      }), () => props2.showLocation && (() => {
         const _n02 = createComponent(MapLocation, null, null, false);
         return _n02;
-      })(), () => props2.polygons.map((item) => (() => {
-        const _n02 = createComponent(MapPolygon, {
-          $: [() => item]
-        }, null, false);
-        return _n02;
-      })()));
+      })(), () => renderOverlays(MapPolygon, () => props2.polygons));
       const _x2 = txt(_n2);
       setNodes(_x2, () => slots.default && slots.default());
       renderEffect(() => {

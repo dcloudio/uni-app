@@ -15,9 +15,19 @@ jest.mock('@vue/shared', () =>
 
 const root = path.resolve(__dirname, '../../..')
 const components = 'packages/uni-components/src/'
-async function preprocess(file: string, vapor = true, node = false) {
+async function preprocess(
+  file: string,
+  vapor = true,
+  node = false,
+  ssr = false
+) {
   const plugin = jscc({
-    values: { _X_: 1, _X_VAPOR_: +vapor, _NODE_JS_: +node },
+    values: {
+      _X_: 1,
+      _X_VAPOR_: +vapor,
+      _NODE_JS_: +node,
+      _X_VAPOR_SSR_: +ssr,
+    },
   })
   return (await (plugin.load as any).call({}, path.join(root, file)))
     .code as string
@@ -598,6 +608,93 @@ describe('Web Vapor Map 原生宿主', () => {
     expect(circles[circles.length - 1].setMap).toHaveBeenCalledWith(null)
   })
 
+  test('无 key 的覆盖物按位置复用，控件点击读取新数据，清空时保留地图容器', async () => {
+    const rows = vue.ref(
+      [1, 2, 3].map((id) => ({
+        id,
+        position: { left: id, top: id },
+        iconPath: `/${id}.png`,
+        clickable: true,
+        latitude: id,
+        longitude: id,
+        radius: id,
+        points: [],
+        width: id,
+        zIndex: id,
+      }))
+    )
+    const tap = jest.fn()
+    const lines: Polyline[] = []
+    const polygons: Polygon[] = []
+    class Polyline {
+      setMap = jest.fn()
+      constructor(public options: any) {
+        lines.push(this)
+      }
+    }
+    class Polygon {
+      setMap = jest.fn()
+      setOptions = jest.fn()
+      constructor() {
+        polygons.push(this)
+      }
+    }
+    const source = () => rows.value
+    const { element } = mount({
+      circles: source,
+      polyline: source,
+      polygons: source,
+      controls: source,
+      onControltap: tap,
+    })
+    ready({ ...sdk, Polyline, Polygon })
+    const container = element.firstElementChild
+    const icons = () => element.querySelectorAll('.uni-map-control-icon')
+    const original = icons()
+    rows.value.splice(1, 1)
+    await vue.nextTick()
+    expect(icons()).toHaveLength(2)
+    expect(icons()[0]).toBe(original[0])
+    expect(icons()[1]).toBe(original[1])
+    expect(icons()[1].getAttribute('src')).toBe('/3.png')
+    icons()[1].click()
+    expect(tap.mock.calls[0][0].detail.controlId).toBe(3)
+    // 圆和折线的 watch 会重绘发生变化的项，未变化的首项应保持原样。
+    for (const overlays of [circles, lines]) {
+      expect(overlays).toHaveLength(4)
+      expect(overlays[0].setMap).not.toHaveBeenCalled()
+      expect(overlays[1].setMap).toHaveBeenCalledWith(null)
+      expect(overlays[2].setMap).toHaveBeenCalledWith(null)
+      expect(overlays[3].setMap).not.toHaveBeenCalled()
+    }
+    expect(circles[3].options.radius).toBe(3)
+    expect(lines[3].options.strokeWeight).toBe(3)
+    expect(polygons).toHaveLength(3)
+    expect(polygons[1].setOptions).toHaveBeenCalledWith(
+      expect.objectContaining({ zIndex: 3 })
+    )
+    expect(polygons[2].setMap).toHaveBeenCalledWith(null)
+    rows.value = []
+    await vue.nextTick()
+    expect(icons()).toHaveLength(0)
+    expect(element.firstElementChild).toBe(container)
+    expect(element.children).toHaveLength(2)
+    for (const overlay of [...circles, ...lines, ...polygons]) {
+      expect(overlay.setMap).toHaveBeenCalledWith(null)
+    }
+  })
+
+  test('专用 SSR 构建保留 JSX 列表，不依赖客户端的 createFor', async () => {
+    const source = await preprocess(
+      directory + 'index-vapor.tsx',
+      true,
+      true,
+      true
+    )
+    expect(source).not.toContain('createFor')
+    expect(source.match(/props\.\w+\.map\(/g)).toHaveLength(5)
+  })
+
   test('markers 按 id 复用 MapMarker，只卸载被移除的项', async () => {
     const markerList = vue.ref(
       [1, 2, 3, 4, 5].map((id) => ({
@@ -607,20 +704,35 @@ describe('Web Vapor Map 原生宿主', () => {
         iconPath: `/marker-${id}.png`,
       }))
     )
-    mount({ markers: () => markerList.value })
+    const tap = jest.fn()
+    mount({ markers: () => markerList.value, onMarkertap: tap })
     ready(sdk)
     expect(markers).toHaveLength(5)
+
+    // 页面重复添加时会用相同 id 的新对象替换整个数组。
+    markerList.value = markerList.value.map((item) => ({
+      ...item,
+      latitude: 31,
+    }))
+    await vue.nextTick()
+    expect(markers).toHaveLength(5)
+    markers[4].events.click()
+    expect(tap.mock.calls[0][0].detail).toMatchObject({
+      markerId: 5,
+      latitude: 31,
+    })
 
     markerList.value = markerList.value.filter((item) => item.id !== 4)
     await vue.nextTick()
 
     expect(markers).toHaveLength(5)
-    expect(
-      markers.filter((marker) => marker.setMap.mock.calls.length)
-    ).toHaveLength(1)
-    expect(
-      markers.filter((marker) => marker.setMap.mock.calls.length)[0].setMap
-    ).toHaveBeenCalledWith(null)
+    expect(markers.map((marker) => marker.setMap.mock.calls)).toEqual([
+      [],
+      [],
+      [],
+      [[null]],
+      [],
+    ])
   })
 
   test('非 Vapor 保留旧 Custom Element、属性读取与 SDK 初始化路径', async () => {

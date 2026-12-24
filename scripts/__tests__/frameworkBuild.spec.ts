@@ -266,7 +266,7 @@ describe('框架构建可复现性', () => {
   })
 })
 
-function compileWebVaporJsx(source: string) {
+function compileWebVaporJsx(source: string, imports = '') {
   const code = execFileSync(
     process.execPath,
     [
@@ -276,24 +276,58 @@ function compileWebVaporJsx(source: string) {
       const compiler = require(require.resolve('@vue-jsx/compiler', { paths: [dir] }))
       process.stdout.write(compiler.transform(process.argv[1], { filename: 'case.tsx', vapor: true }).code)
       `,
-      'const node = ' + source,
+      imports + 'const node = ' + source,
     ],
     { cwd: path.resolve(__dirname, '../../packages/uni-h5'), encoding: 'utf8' }
   )
   return transformWebVaporJsx(code)
 }
 
+test.each([
+  '<div>{items.map(item => <Child key={item.id} />)}</div>',
+  '<div>{title}{items.map(item => <Child {...item} />)}</div>',
+  '<div>{items.map(item => <Child v-if={item.visible} key={item.id} />)}</div>',
+  '<div>{ok && items?.map(item => <span>{item.name}</span>)}</div>',
+  '<div>{items.map(renderItem).filter(Boolean)}</div>',
+  '<div>{(() => { return items.map(renderItem) })()}</div>',
+  '<div>{[header, ...items.map(renderItem)]}</div>',
+  '<div>{ok ? items.map(renderItem) : null}</div>',
+  '<>{items.map(item => <><Child /><Other /></>)}</>',
+])('Web Vapor JSX 列表要求手写 createFor：%s', (source) => {
+  expect(() => compileWebVaporJsx(source)).toThrow(
+    /(?:setNodes|createNodes).*items.*map.*手写 createFor/
+  )
+})
+
+test('Web Vapor JSX 放行普通数据映射、文本和手写 createFor', () => {
+  const output = compileWebVaporJsx(
+    `<div>
+    {items.map(item => item.name).join(',')}
+    {ok && <Child data={items.map(toData)} onClick={() => items.map(save)} />}
+    {renderList(() => items.map(toData), item => <Row {...item.value} />)}
+  </div>`,
+    "import { createFor as renderList } from 'vue';"
+  )
+  expect(output).toContain('renderList(() => items.map(toData)')
+  expect(output).toContain('() => item.value')
+  expect(output).toMatch(/_createComponent\(Row,[^;]+null, false\)/)
+  expect(() =>
+    transformWebVaporJsx(`
+    import { setNodes as insert } from '/vue-jsx/vapor'
+    function render(insert) { insert(anchor, () => items.map(renderItem)) }
+  `)
+  ).not.toThrow()
+})
+
 test('Web Vapor JSX 只取消 DOM 动态子节点的单根标记，保留 v-once 和独立渲染函数的根', () => {
   const output = compileWebVaporJsx(`<div>
-    {items.map(item => <Child v-if={item.visible} key={item.id} />)}
+    {ok && <Child v-if={visible} key={id} />}
     {ok && <Once v-once />}
     {ok && <Container render={() => <RenderRoot />}>{ok && <SlotRoot />}</Container>}
   </div>`)
   expect(output).toContain('_createComponent(Child, null, null, false)')
-  expect(output).toContain('_createFor(() => items')
-  expect(output).toContain('_itemRef =>')
-  expect(output).toContain('item => item.id')
-  expect(output).not.toContain('_createKeyedFragment(')
+  expect(output).toContain('_createKeyedFragment(')
+  expect(output).toContain('_createIf(() => visible')
   expect(output).toContain('_createComponent(Once, null, null, false, true)')
   expect(output).toContain('_createComponent(RenderRoot, null, null, true)')
   expect(output).toContain('_createComponent(SlotRoot, null, null, true)')
