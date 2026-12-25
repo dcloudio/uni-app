@@ -10090,6 +10090,7 @@ function getPickerPopupStyle(popover, windowWidth, windowHeight, contentHeight) 
     }
   };
 }
+const indicatorStyle = "height: 50px; background-color: transparent; border-top-width: 1px; border-bottom-width: 1px;";
 const _sfc_main$c = /* @__PURE__ */ defineComponent$2({
   __name: "picker",
   __ssrInlineRender: true,
@@ -10236,10 +10237,6 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent$2({
         default:
           return `${year}-${formatSingle(month)}-${formatSingle(day)}`;
       }
-    });
-    const indicatorStyle = computed(() => {
-      const color = theme.value == "dark" ? "rgba(255,255,255,0.05)" : "#F5F5F5";
-      return `height:50px;background:rgba(255,255,255,0);border-top:1px ${color} solid;border-bottom:1px ${color} solid;`;
     });
     const cancelText = computed(() => {
       return i18nHandle("cancel", "取消");
@@ -10669,7 +10666,7 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent$2({
         "uni-view": "",
         ref_key: "containerRef",
         ref: containerRef,
-        class: ["uni-picker__container", ["uni-picker-theme--" + unref(theme), { "uni-picker__container--desktop": unref(isDesktop) }]]
+        class: ["uni-picker__container", { "uni-picker__container--desktop": unref(isDesktop) }]
       }, _attrs))}><div uni-view class="${ssrRenderClass([{ "picker__ani-show": unref(show) }, "uni-picker__mask"])}"></div><div uni-view class="${ssrRenderClass([[unref(show) ? "picker__ani-box-show" : "", "inner-box--" + unref(theme), { "uni-picker__inner-box--desktop": unref(isDesktop) }], "uni-picker__inner-box"])}" style="${ssrRenderStyle(unref(popupStyle).content)}">`);
       if (unref(isSelect)) {
         _push(`<!--[0-->`);
@@ -10704,13 +10701,13 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent$2({
         }, _parent));
         _push(`<!--]-->`);
       } else {
-        _push(`<!--[1--><div uni-view class="${ssrRenderClass([["header-btn--" + unref(theme)], "uni-picker__header-btn"])}"><span uni-text class="${ssrRenderClass([["header-btn-cannel--" + unref(theme)], "uni-picker__header-btn-cancel"])}">${ssrInterpolate(unref(cancelText), true)}</span><span uni-text class="uni-picker__header-btn-ok">${ssrInterpolate(unref(confirmText), true)}</span></div><div uni-view class="uni-picker__view">`);
+        _push(`<!--[1--><div uni-view class="uni-picker__header-btn"><span uni-text class="uni-picker__header-btn-cancel">${ssrInterpolate(unref(cancelText), true)}</span><span uni-text class="uni-picker__header-btn-ok">${ssrInterpolate(unref(confirmText), true)}</span></div><div uni-view class="uni-picker__view">`);
         _push(ssrRenderComponent(_component_picker_view, {
           style: { "flex": "1" },
           onChange: handleChange,
           "mask-top-style": unref(maskTopStyle),
           "mask-bottom-style": unref(maskBottomStyle),
-          indicatorStyle: unref(indicatorStyle),
+          indicatorStyle,
           value: unref(value)
         }, {
           default: withCtx((_, _push2, _parent2, _scopeId, _slotAttrs) => {
@@ -10721,7 +10718,7 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent$2({
                     if (_push3) {
                       _push3(`<!--[-->`);
                       ssrRenderList(unref(range), (item, selectorIdx) => {
-                        _push3(`<span uni-text class="${ssrRenderClass([["view-item--" + unref(theme)], "uni-picker__view-item"])}" flatten${_scopeId2}>${ssrInterpolate(unref(rangeKey) ? item[unref(rangeKey)] : item, true)}</span>`);
+                        _push3(`<span uni-text class="uni-picker__view-item" flatten${_scopeId2}>${ssrInterpolate(unref(rangeKey) ? item[unref(rangeKey)] : item, true)}</span>`);
                       });
                       _push3(`<!--]-->`);
                     } else {
@@ -10730,9 +10727,9 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent$2({
                           return openBlock(), createBlock("span", {
                             key: selectorIdx,
                             "uni-text": "",
-                            class: ["uni-picker__view-item", ["view-item--" + unref(theme)]],
+                            class: "uni-picker__view-item",
                             flatten: ""
-                          }, toDisplayString(unref(rangeKey) ? item[unref(rangeKey)] : item), 3);
+                          }, toDisplayString(unref(rangeKey) ? item[unref(rangeKey)] : item), 1);
                         }), 128))
                       ];
                     }
@@ -10750,7 +10747,7 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent$2({
                       if (_push3) {
                         _push3(`<!--[-->`);
                         ssrRenderList(item, (column, colIdx) => {
-                          _push3(`<span uni-text class="${ssrRenderClass([["view-item--" + unref(theme)], "uni-picker__view-item"])}" flatten${_scopeId2}>${ssrInterpolate(unref(rangeKey) ? column[unref(rangeKey)] : column, true)}</span>`);
+                          _push3(`<span uni-text class="uni-picker__view-item" flatten${_scopeId2}>${ssrInterpolate(unref(rangeKey) ? column[unref(rangeKey)] : column, true)}</span>`);
                         });
                         _push3(`<!--]-->`);
                       } else {
@@ -10759,9 +10756,9 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent$2({
                             return openBlock(), createBlock("span", {
                               key: colIdx,
                               "uni-text": "",
-                              class: ["uni-picker__view-item", ["view-item--" + unref(theme)]],
+                              class: "uni-picker__view-item",
                               flatten: ""
-                            }, toDisplayString(unref(rangeKey) ? column[unref(rangeKey)] : column), 3);
+                            }, toDisplayString(unref(rangeKey) ? column[unref(rangeKey)] : column), 1);
                           }), 128))
                         ];
                       }
@@ -10780,7 +10777,7 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent$2({
                     if (_push3) {
                       _push3(`<!--[-->`);
                       ssrRenderList(unref(hours), (h2, hIdx) => {
-                        _push3(`<span uni-text class="${ssrRenderClass([["view-item--" + unref(theme)], "uni-picker__view-item"])}" flatten${_scopeId2}>${ssrInterpolate(h2, true)}</span>`);
+                        _push3(`<span uni-text class="uni-picker__view-item" flatten${_scopeId2}>${ssrInterpolate(h2, true)}</span>`);
                       });
                       _push3(`<!--]-->`);
                     } else {
@@ -10789,9 +10786,9 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent$2({
                           return openBlock(), createBlock("span", {
                             "uni-text": "",
                             key: h2,
-                            class: ["uni-picker__view-item", ["view-item--" + unref(theme)]],
+                            class: "uni-picker__view-item",
                             flatten: ""
-                          }, toDisplayString(h2), 3);
+                          }, toDisplayString(h2), 1);
                         }), 128))
                       ];
                     }
@@ -10803,7 +10800,7 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent$2({
                     if (_push3) {
                       _push3(`<!--[-->`);
                       ssrRenderList(unref(minutes), (m, mIdx) => {
-                        _push3(`<span uni-text class="${ssrRenderClass([["view-item--" + unref(theme)], "uni-picker__view-item"])}" flatten${_scopeId2}>${ssrInterpolate(m, true)}</span>`);
+                        _push3(`<span uni-text class="uni-picker__view-item" flatten${_scopeId2}>${ssrInterpolate(m, true)}</span>`);
                       });
                       _push3(`<!--]-->`);
                     } else {
@@ -10812,9 +10809,9 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent$2({
                           return openBlock(), createBlock("span", {
                             "uni-text": "",
                             key: m,
-                            class: ["uni-picker__view-item", ["view-item--" + unref(theme)]],
+                            class: "uni-picker__view-item",
                             flatten: ""
-                          }, toDisplayString(m), 3);
+                          }, toDisplayString(m), 1);
                         }), 128))
                       ];
                     }
@@ -10832,7 +10829,7 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent$2({
                     if (_push3) {
                       _push3(`<!--[-->`);
                       ssrRenderList(unref(years), (year) => {
-                        _push3(`<span uni-text class="${ssrRenderClass([["view-item--" + unref(theme)], "uni-picker__view-item"])}" flatten${_scopeId2}>${ssrInterpolate(year, true)}${ssrInterpolate(unref(yearText), true)}</span>`);
+                        _push3(`<span uni-text class="uni-picker__view-item" flatten${_scopeId2}>${ssrInterpolate(year, true)}${ssrInterpolate(unref(yearText), true)}</span>`);
                       });
                       _push3(`<!--]-->`);
                     } else {
@@ -10841,9 +10838,9 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent$2({
                           return openBlock(), createBlock("span", {
                             "uni-text": "",
                             key: year,
-                            class: ["uni-picker__view-item", ["view-item--" + unref(theme)]],
+                            class: "uni-picker__view-item",
                             flatten: ""
-                          }, toDisplayString(year) + toDisplayString(unref(yearText)), 3);
+                          }, toDisplayString(year) + toDisplayString(unref(yearText)), 1);
                         }), 128))
                       ];
                     }
@@ -10856,7 +10853,7 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent$2({
                       if (_push3) {
                         _push3(`<!--[-->`);
                         ssrRenderList(unref(monthsText), (month) => {
-                          _push3(`<span uni-text class="${ssrRenderClass([["view-item--" + unref(theme)], "uni-picker__view-item"])}" flatten${_scopeId2}>${ssrInterpolate(formatSingle(month), true)}${ssrInterpolate(unref(monthText), true)}</span>`);
+                          _push3(`<span uni-text class="uni-picker__view-item" flatten${_scopeId2}>${ssrInterpolate(formatSingle(month), true)}${ssrInterpolate(unref(monthText), true)}</span>`);
                         });
                         _push3(`<!--]-->`);
                       } else {
@@ -10865,9 +10862,9 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent$2({
                             return openBlock(), createBlock("span", {
                               "uni-text": "",
                               key: month,
-                              class: ["uni-picker__view-item", ["view-item--" + unref(theme)]],
+                              class: "uni-picker__view-item",
                               flatten: ""
-                            }, toDisplayString(formatSingle(month)) + toDisplayString(unref(monthText)), 3);
+                            }, toDisplayString(formatSingle(month)) + toDisplayString(unref(monthText)), 1);
                           }), 128))
                         ];
                       }
@@ -10883,7 +10880,7 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent$2({
                       if (_push3) {
                         _push3(`<!--[-->`);
                         ssrRenderList(unref(days), (day) => {
-                          _push3(`<span uni-text class="${ssrRenderClass([["view-item--" + unref(theme)], "uni-picker__view-item"])}" flatten${_scopeId2}>${ssrInterpolate(formatSingle(day), true)}${ssrInterpolate(unref(dayText), true)}</span>`);
+                          _push3(`<span uni-text class="uni-picker__view-item" flatten${_scopeId2}>${ssrInterpolate(formatSingle(day), true)}${ssrInterpolate(unref(dayText), true)}</span>`);
                         });
                         _push3(`<!--]-->`);
                       } else {
@@ -10892,9 +10889,9 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent$2({
                             return openBlock(), createBlock("span", {
                               "uni-text": "",
                               key: day,
-                              class: ["uni-picker__view-item", ["view-item--" + unref(theme)]],
+                              class: "uni-picker__view-item",
                               flatten: ""
-                            }, toDisplayString(formatSingle(day)) + toDisplayString(unref(dayText)), 3);
+                            }, toDisplayString(formatSingle(day)) + toDisplayString(unref(dayText)), 1);
                           }), 128))
                         ];
                       }
@@ -10916,9 +10913,9 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent$2({
                       return openBlock(), createBlock("span", {
                         key: selectorIdx,
                         "uni-text": "",
-                        class: ["uni-picker__view-item", ["view-item--" + unref(theme)]],
+                        class: "uni-picker__view-item",
                         flatten: ""
-                      }, toDisplayString(unref(rangeKey) ? item[unref(rangeKey)] : item), 3);
+                      }, toDisplayString(unref(rangeKey) ? item[unref(rangeKey)] : item), 1);
                     }), 128))
                   ]),
                   _: 1
@@ -10930,9 +10927,9 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent$2({
                         return openBlock(), createBlock("span", {
                           key: colIdx,
                           "uni-text": "",
-                          class: ["uni-picker__view-item", ["view-item--" + unref(theme)]],
+                          class: "uni-picker__view-item",
                           flatten: ""
-                        }, toDisplayString(unref(rangeKey) ? column[unref(rangeKey)] : column), 3);
+                        }, toDisplayString(unref(rangeKey) ? column[unref(rangeKey)] : column), 1);
                       }), 128))
                     ]),
                     _: 2
@@ -10945,9 +10942,9 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent$2({
                         return openBlock(), createBlock("span", {
                           "uni-text": "",
                           key: h2,
-                          class: ["uni-picker__view-item", ["view-item--" + unref(theme)]],
+                          class: "uni-picker__view-item",
                           flatten: ""
-                        }, toDisplayString(h2), 3);
+                        }, toDisplayString(h2), 1);
                       }), 128))
                     ]),
                     _: 1
@@ -10958,9 +10955,9 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent$2({
                         return openBlock(), createBlock("span", {
                           "uni-text": "",
                           key: m,
-                          class: ["uni-picker__view-item", ["view-item--" + unref(theme)]],
+                          class: "uni-picker__view-item",
                           flatten: ""
-                        }, toDisplayString(m), 3);
+                        }, toDisplayString(m), 1);
                       }), 128))
                     ]),
                     _: 1
@@ -10973,9 +10970,9 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent$2({
                         return openBlock(), createBlock("span", {
                           "uni-text": "",
                           key: year,
-                          class: ["uni-picker__view-item", ["view-item--" + unref(theme)]],
+                          class: "uni-picker__view-item",
                           flatten: ""
-                        }, toDisplayString(year) + toDisplayString(unref(yearText)), 3);
+                        }, toDisplayString(year) + toDisplayString(unref(yearText)), 1);
                       }), 128))
                     ]),
                     _: 1
@@ -10986,9 +10983,9 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent$2({
                         return openBlock(), createBlock("span", {
                           "uni-text": "",
                           key: month,
-                          class: ["uni-picker__view-item", ["view-item--" + unref(theme)]],
+                          class: "uni-picker__view-item",
                           flatten: ""
-                        }, toDisplayString(formatSingle(month)) + toDisplayString(unref(monthText)), 3);
+                        }, toDisplayString(formatSingle(month)) + toDisplayString(unref(monthText)), 1);
                       }), 128))
                     ]),
                     _: 1
@@ -10999,9 +10996,9 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent$2({
                         return openBlock(), createBlock("span", {
                           "uni-text": "",
                           key: day,
-                          class: ["uni-picker__view-item", ["view-item--" + unref(theme)]],
+                          class: "uni-picker__view-item",
                           flatten: ""
-                        }, toDisplayString(formatSingle(day)) + toDisplayString(unref(dayText)), 3);
+                        }, toDisplayString(formatSingle(day)) + toDisplayString(unref(dayText)), 1);
                       }), 128))
                     ]),
                     _: 1
@@ -11018,7 +11015,7 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent$2({
     };
   }
 });
-const _style_0 = "\n.uni-picker__container {\n		flex: 1;\n}\n.uni-picker__mask {\n		flex: 1;\n		background-color: var(--uni-sheet-overlay);\n		opacity: 0;\n		transition-property: opacity;\n		transition-duration: 0.3s;\n}\n.picker__ani-show {\n		opacity: 1;\n}\n.uni-picker__inner-box {\n		position: absolute;\n		bottom: 0;\n		left: 0;\n		right: 0;\n		height: 300px;\n		transform: translateY(100%);\n		transition-property: transform;\n		transition-duration: 0.2s;\n}\n.picker__ani-box-show {\n		transform: translateY(0%);\n}\n.uni-picker__header-btn {\n		flex-direction: row;\n		justify-content: space-between;\n		border-bottom: 1px #f7f7f7 solid;\n}\n.uni-picker__header-btn-cancel {\n		font-size: 14px;\n		padding: 15px;\n		background-color: transparent;\n}\n.uni-picker__header-btn-ok {\n		font-size: 14px;\n		padding: 15px;\n		color: var(--uni-primary-color);\n}\n.uni-picker__view {\n		position: relative;\n		flex: 1;\n}\n.uni-picker__view-item {\n		width: 100%;\n		text-align: center;\n		height: 50px;\n		line-height: 50px;\n}\n.inner-box--light {\n		background-color: #fff;\n}\n.header-btn-cannel--light {\n		color: #000;\n}\n.inner-box--dark {\n		background-color: #232323;\n}\n.header-btn-cannel--dark {\n		color: rgba(255, 255, 255, .8);\n}\n.view-item--dark {\n		color: rgba(255, 255, 255, .8);\n}\n.header-btn--dark {\n		border-color: rgba(255, 255, 255, .05);\n}\n.uni-picker__mask {\n		/* 建立滚动容器，通过 CSS 阻止遮罩上的滚动传递到背景页面。 */\n		overflow: auto;\n		overscroll-behavior: none;\n		touch-action: none;\n}\n.uni-picker__container--desktop .uni-picker__mask {\n		background-color: transparent;\n}\n.uni-picker__inner-box--desktop {\n		transform: none;\n		opacity: 0;\n		border-radius: 5px;\n		box-shadow: 0 0 20px 5px rgba(0, 0, 0, .3);\n		transition-property: opacity;\n}\n.uni-picker__inner-box--desktop.picker__ani-box-show {\n		transform: none;\n		opacity: 1;\n}\n.uni-picker__inner-box--desktop .uni-picker__header-btn {\n		flex-shrink: 0;\n}\n.uni-picker__inner-box--desktop .uni-picker__view {\n		min-height: 0;\n		overflow: hidden;\n		border-radius: 0 0 5px 5px;\n}\n.uni-picker__select {\n		height: 100%;\n		box-sizing: border-box;\n		padding: 6px 0;\n		border-radius: 5px;\n		overscroll-behavior: contain;\n}\n.uni-picker__select .uni-scroll-view {\n		overscroll-behavior: contain;\n}\n.uni-picker__select-item {\n		flex-shrink: 0;\n		height: 34px;\n		line-height: 34px;\n		padding: 0 10px;\n		text-align: center;\n		color: #555;\n		white-space: nowrap;\n		text-overflow: ellipsis;\n		overflow: hidden;\n		cursor: pointer;\n}\n.uni-picker__select-item:hover {\n		background-color: #f6f6f6;\n}\n.uni-picker-theme--dark .uni-picker__select-item {\n		color: rgba(255, 255, 255, .8);\n}\n.uni-picker-theme--dark .uni-picker__select-item:hover {\n		background-color: rgba(255, 255, 255, .1);\n}\n.uni-picker__select-item.uni-picker__select-item--selected {\n		color: var(--uni-primary-color);\n}\n\n";
+const _style_0 = "\n.uni-picker__container {\n		flex: 1;\n}\n.uni-picker__mask {\n		flex: 1;\n		background-color: var(--uni-sheet-overlay);\n		opacity: 0;\n		transition-property: opacity;\n		transition-duration: 0.3s;\n}\n.picker__ani-show {\n		opacity: 1;\n}\n.uni-picker__inner-box {\n		position: absolute;\n		bottom: 0;\n		left: 0;\n		right: 0;\n		height: 300px;\n		transform: translateY(100%);\n		transition-property: transform;\n		transition-duration: 0.2s;\n}\n.picker__ani-box-show {\n		transform: translateY(0%);\n}\n.uni-picker__header-btn {\n		flex-direction: row;\n		justify-content: space-between;\n		border-bottom: 1px solid var(--uni-separator);\n}\n.uni-picker__header-btn-cancel {\n		font-size: 14px;\n		padding: 15px;\n		background-color: transparent;\n}\n.uni-picker__header-btn-ok {\n		font-size: 14px;\n		padding: 15px;\n		color: var(--uni-primary-color);\n}\n.uni-picker__view {\n		position: relative;\n		flex: 1;\n}\n.uni-picker__view-item {\n		width: 100%;\n		text-align: center;\n		height: 50px;\n		line-height: 50px;\n}\n.inner-box--light {\n		background-color: #fff;\n}\n.inner-box--dark {\n		background-color: #232323;\n}\n.uni-picker__mask {\n		/* 建立滚动容器，通过 CSS 阻止遮罩上的滚动传递到背景页面。 */\n		overflow: auto;\n		overscroll-behavior: none;\n		touch-action: none;\n}\n.uni-picker__container--desktop .uni-picker__mask {\n		background-color: transparent;\n}\n.uni-picker__inner-box--desktop {\n		transform: none;\n		opacity: 0;\n		border-radius: var(--uni-dropdown-border-radius);\n		box-shadow: 0 0 20px 5px var(--uni-popover-shadow);\n		transition-property: opacity;\n}\n.uni-picker__inner-box--desktop.picker__ani-box-show {\n		transform: none;\n		opacity: 1;\n}\n.uni-picker__inner-box--desktop .uni-picker__header-btn {\n		flex-shrink: 0;\n}\n.uni-picker__inner-box--desktop .uni-picker__view {\n		min-height: 0;\n		overflow: hidden;\n		border-radius: 0 0 var(--uni-dropdown-border-radius) var(--uni-dropdown-border-radius);\n}\n.uni-picker__select {\n		height: 100%;\n		box-sizing: border-box;\n		padding: 6px 0;\n		border-radius: var(--uni-dropdown-border-radius);\n		overscroll-behavior: contain;\n}\n.uni-picker__select .uni-scroll-view {\n		overscroll-behavior: contain;\n}\n.uni-picker__select-item {\n		flex-shrink: 0;\n		height: 34px;\n		line-height: 34px;\n		padding: 0 10px;\n		text-align: center;\n		color: var(--uni-text);\n		white-space: nowrap;\n		text-overflow: ellipsis;\n		overflow: hidden;\n		cursor: pointer;\n}\n.uni-picker__select-item:hover {\n		background-color: var(--uni-hover-bg);\n}\n.uni-picker__select-item.uni-picker__select-item--selected {\n		color: var(--uni-primary-color);\n}\n\n";
 const _export_sfc = (sfc, props2) => {
   const target = sfc.__vccOpts || sfc;
   for (const [key, val] of props2) {
@@ -11235,7 +11232,7 @@ const _sfc_main$a = /* @__PURE__ */ defineComponent$2({
     const maskTopStyle = computed(() => (ctx == null ? void 0 : ctx.maskTopStyle()) ?? "");
     const maskBottomStyle = computed(() => (ctx == null ? void 0 : ctx.maskBottomStyle()) ?? "");
     const maskStyle = computed(() => (ctx == null ? void 0 : ctx.maskStyle()) ?? "");
-    const indicatorStyle = computed(() => (ctx == null ? void 0 : ctx.indicatorStyle()) ?? "");
+    const indicatorStyle2 = computed(() => (ctx == null ? void 0 : ctx.indicatorStyle()) ?? "");
     const selectedIndex = ref(0);
     const isScrolling = ref(false);
     const scrollViewRef = ref(null);
@@ -11340,7 +11337,7 @@ const _sfc_main$a = /* @__PURE__ */ defineComponent$2({
         }),
         _: 3
       }, _parent));
-      _push(`<div uni-view class="${ssrRenderClass([unref(maskClass), "uni-picker-view-mask uni-picker-view-mask-top"])}" style="${ssrRenderStyle([unref(maskStyle), unref(maskTopStyle)])}"></div><div uni-view class="${ssrRenderClass([unref(indicatorClass), "uni-picker-view-indicator"])}" style="${ssrRenderStyle(unref(indicatorStyle))}"></div><div uni-view class="${ssrRenderClass([unref(maskClass), "uni-picker-view-mask uni-picker-view-mask-bottom"])}" style="${ssrRenderStyle([unref(maskStyle), unref(maskBottomStyle)])}"></div></div>`);
+      _push(`<div uni-view class="${ssrRenderClass([unref(maskClass), "uni-picker-view-mask uni-picker-view-mask-top"])}" style="${ssrRenderStyle([unref(maskStyle), unref(maskTopStyle)])}"></div><div uni-view class="${ssrRenderClass([unref(indicatorClass), "uni-picker-view-indicator"])}" style="${ssrRenderStyle(unref(indicatorStyle2))}"></div><div uni-view class="${ssrRenderClass([unref(maskClass), "uni-picker-view-mask uni-picker-view-mask-bottom"])}" style="${ssrRenderStyle([unref(maskStyle), unref(maskBottomStyle)])}"></div></div>`);
     };
   }
 });

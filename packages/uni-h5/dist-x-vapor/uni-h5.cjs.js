@@ -9520,10 +9520,12 @@ function getPickerPopupStyle(popover, windowWidth, windowHeight, contentHeight) 
   };
 }
 const t0$c = Vue.template("<span uni-text data-v-212d40c7> ");
-const t1$7 = Vue.template("<div uni-view data-v-212d40c7><span uni-text data-v-212d40c7> </span><span uni-text data-v-212d40c7 class=uni-picker__header-btn-ok> ");
-const t2$1 = Vue.template("<div uni-view data-v-212d40c7 class=uni-picker__view>");
-const t3 = Vue.template("<div uni-view data-v-212d40c7><div uni-view data-v-212d40c7></div><div uni-view data-v-212d40c7>", 1);
+const t1$7 = Vue.template("<div uni-view data-v-212d40c7 class=uni-picker__header-btn><span uni-text data-v-212d40c7 class=uni-picker__header-btn-cancel> </span><span uni-text data-v-212d40c7 class=uni-picker__header-btn-ok> ");
+const t2$1 = Vue.template("<span uni-text data-v-212d40c7 class=uni-picker__view-item> ");
+const t3 = Vue.template("<div uni-view data-v-212d40c7 class=uni-picker__view>");
+const t4 = Vue.template("<div uni-view data-v-212d40c7><div uni-view data-v-212d40c7></div><div uni-view data-v-212d40c7>", 1);
 Vue.enableScopeId();
+const indicatorStyle = "height: 50px; background-color: transparent; border-top-width: 1px; border-bottom-width: 1px;";
 const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
   __name: "picker",
   setup(__props) {
@@ -9668,10 +9670,6 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
         default:
           return `${year}-${formatSingle(month)}-${formatSingle(day)}`;
       }
-    });
-    const indicatorStyle = Vue.computed(() => {
-      const color = theme.value == "dark" ? "rgba(255,255,255,0.05)" : "#F5F5F5";
-      return `height:50px;background:rgba(255,255,255,0);border-top:1px ${color} solid;border-bottom:1px ${color} solid;`;
     });
     const cancelText = Vue.computed(() => {
       return i18nHandle("cancel", "取消");
@@ -10104,23 +10102,22 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
     const _component_scroll_view = __syscom_0;
     const _component_picker_view_column = _sfc_main$a;
     const _component_picker_view = _sfc_main$b;
-    const n56 = t3();
+    const n56 = t4();
     const n0 = Vue.child(n56);
     const n55 = Vue.next(n0);
     Vue.on(n0, "click", close);
     Vue.renderEffect(() => {
-      const _theme = Vue.unref(theme);
       const _isDesktop = Vue.unref(isDesktop);
       const _show = Vue.unref(show);
-      Vue.setClass(n56, ["uni-picker__container", ["uni-picker-theme--" + _theme, { "uni-picker__container--desktop": _isDesktop }]]);
+      Vue.setClass(n56, _isDesktop ? "uni-picker__container uni-picker__container--desktop" : "uni-picker__container", false, true);
       Vue.setClass(n0, _show ? "uni-picker__mask picker__ani-show" : "uni-picker__mask", false, true);
-      Vue.setClass(n55, ["uni-picker__inner-box", [_show ? "picker__ani-box-show" : "", "inner-box--" + _theme, { "uni-picker__inner-box--desktop": _isDesktop }]]);
+      Vue.setClass(n55, ["uni-picker__inner-box", [_show ? "picker__ani-box-show" : "", "inner-box--" + Vue.unref(theme), { "uni-picker__inner-box--desktop": _isDesktop }]]);
       Vue.setStyle(n55, Vue.unref(popupStyle).content);
     });
     Vue.setInsertionState(n55);
     Vue.createIf(() => Vue.unref(isSelect) ? 0 : 1, (_i) => {
       if (_i === 0) {
-        const n6 = Vue.withComponentId("3e320992", () => Vue.createComponentWithFallback(_component_scroll_view, {
+        const n6 = Vue.withComponentId("3e320f62", () => Vue.createComponentWithFallback(_component_scroll_view, {
           class: "uni-picker__select",
           direction: "vertical",
           "show-scrollbar": true
@@ -10151,7 +10148,7 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
       const n10 = t1$7();
       const n8 = Vue.child(n10);
       const n9 = Vue.next(n8);
-      const n54 = t2$1();
+      const n54 = t3();
       const x8 = Vue.txt(n8);
       Vue.on(n8, "click", close);
       const x9 = Vue.txt(n9);
@@ -10159,34 +10156,30 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
       Vue.on(n10, "click", Vue.withModifiers(() => {
       }, ["stop"]));
       Vue.renderEffect(() => {
-        const _theme = Vue.unref(theme);
-        Vue.setClass(n10, ["uni-picker__header-btn", ["header-btn--" + _theme]]);
-        Vue.setClass(n8, ["uni-picker__header-btn-cancel", ["header-btn-cannel--" + _theme]]);
         Vue.setText(x8, Vue.normalizeUniText(Vue.toDisplayString(Vue.unref(cancelText))));
         Vue.setText(x9, Vue.normalizeUniText(Vue.toDisplayString(Vue.unref(confirmText))));
       });
       Vue.setInsertionState(n54);
-      Vue.withComponentId("3bf70f00", () => Vue.createComponentWithFallback(_component_picker_view, {
+      Vue.withComponentId("3bf70b3e", () => Vue.createComponentWithFallback(_component_picker_view, {
         style: { "flex": "1" },
         onChange: handleChange,
         "mask-top-style": () => Vue.unref(maskTopStyle),
         "mask-bottom-style": () => Vue.unref(maskBottomStyle),
-        indicatorStyle: () => Vue.unref(indicatorStyle),
+        indicatorStyle: () => indicatorStyle,
         value: () => Vue.unref(value)
       }, Vue.markNonStableSlot(() => {
         const n11 = Vue.createIf(
           () => Vue.unref(mode) == "selector",
           () => {
-            const n16 = Vue.withComponentId("3bf716bc", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
+            const n16 = Vue.withComponentId("3bf712fa", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
               const n13 = Vue.createFor(
                 () => Vue.unref(range),
                 (_for_item0, _for_key0) => {
-                  const n15 = t0$c();
+                  const n15 = t2$1();
                   const x15 = Vue.txt(n15);
                   Vue.renderEffect(() => {
                     const _rangeKey = Vue.unref(rangeKey);
                     const _item = _for_item0.value;
-                    Vue.setClass(n15, ["uni-picker__view-item", ["view-item--" + Vue.unref(theme)]]);
                     Vue.setText(x15, Vue.normalizeUniText(Vue.toDisplayString(_rangeKey ? _item[_rangeKey] : _item)));
                   });
                   return n15;
@@ -10208,16 +10201,15 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
             const n19 = Vue.createFor(
               () => Vue.unref(range),
               (_for_item0, _for_key0) => {
-                const n24 = Vue.withComponentId("3bf725c5-" + _for_key0.value, () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
+                const n24 = Vue.withComponentId("3bf721a5-" + _for_key0.value, () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
                   const n21 = Vue.createFor(
                     () => _for_item0.value,
                     (_for_item1, _for_key1) => {
-                      const n23 = t0$c();
+                      const n23 = t2$1();
                       const x23 = Vue.txt(n23);
                       Vue.renderEffect(() => {
                         const _rangeKey = Vue.unref(rangeKey);
                         const _column = _for_item1.value;
-                        Vue.setClass(n23, ["uni-picker__view-item", ["view-item--" + Vue.unref(theme)]]);
                         Vue.setText(x23, Vue.normalizeUniText(Vue.toDisplayString(_rangeKey ? _column[_rangeKey] : _column)));
                       });
                       return n23;
@@ -10240,16 +10232,13 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
           /* SLOT_ROOT */
         );
         const n25 = Vue.createIf(() => Vue.unref(mode) == "time", () => {
-          const n30 = Vue.withComponentId("3bf782ff", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
+          const n30 = Vue.withComponentId("3bf72d21", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
             const n27 = Vue.createFor(
               () => Vue.unref(hours),
               (_for_item0, _for_key0) => {
-                const n29 = t0$c();
+                const n29 = t2$1();
                 const x29 = Vue.txt(n29);
-                Vue.renderEffect(() => {
-                  Vue.setClass(n29, ["uni-picker__view-item", ["view-item--" + Vue.unref(theme)]]);
-                  Vue.setText(x29, Vue.normalizeUniText(Vue.toDisplayString(_for_item0.value)));
-                });
+                Vue.renderEffect(() => Vue.setText(x29, Vue.normalizeUniText(Vue.toDisplayString(_for_item0.value))));
                 return n29;
               },
               (h, hIdx) => h,
@@ -10258,16 +10247,13 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
             );
             return n27;
           })));
-          const n34 = Vue.withComponentId("3bf78a48", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
+          const n34 = Vue.withComponentId("3bf782e1", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
             const n31 = Vue.createFor(
               () => Vue.unref(minutes),
               (_for_item0, _for_key0) => {
-                const n33 = t0$c();
+                const n33 = t2$1();
                 const x33 = Vue.txt(n33);
-                Vue.renderEffect(() => {
-                  Vue.setClass(n33, ["uni-picker__view-item", ["view-item--" + Vue.unref(theme)]]);
-                  Vue.setText(x33, Vue.normalizeUniText(Vue.toDisplayString(_for_item0.value)));
-                });
+                Vue.renderEffect(() => Vue.setText(x33, Vue.normalizeUniText(Vue.toDisplayString(_for_item0.value))));
                 return n33;
               },
               (m, mIdx) => m,
@@ -10279,16 +10265,13 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
           return [n30, n34];
         }, 4, 0, 1);
         const n35 = Vue.createIf(() => Vue.unref(mode) == "date", () => {
-          const n40 = Vue.withComponentId("3bf7925d", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
+          const n40 = Vue.withComponentId("3bf78a83", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
             const n37 = Vue.createFor(
               () => Vue.unref(years),
               (_for_item0) => {
-                const n39 = t0$c();
+                const n39 = t2$1();
                 const x39 = Vue.txt(n39);
-                Vue.renderEffect(() => {
-                  Vue.setClass(n39, ["uni-picker__view-item", ["view-item--" + Vue.unref(theme)]]);
-                  Vue.setText(x39, Vue.normalizeUniText(Vue.toDisplayString(_for_item0.value) + Vue.toDisplayString(Vue.unref(yearText))));
-                });
+                Vue.renderEffect(() => Vue.setText(x39, Vue.normalizeUniText(Vue.toDisplayString(_for_item0.value) + Vue.toDisplayString(Vue.unref(yearText)))));
                 return n39;
               },
               (year) => year,
@@ -10298,16 +10281,13 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
             return n37;
           })));
           const n41 = Vue.createIf(() => Vue.unref(fields) != "year", () => {
-            const n46 = Vue.withComponentId("3bf799c9", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
+            const n46 = Vue.withComponentId("3bf791a6", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
               const n43 = Vue.createFor(
                 () => Vue.unref(monthsText),
                 (_for_item0) => {
-                  const n45 = t0$c();
+                  const n45 = t2$1();
                   const x45 = Vue.txt(n45);
-                  Vue.renderEffect(() => {
-                    Vue.setClass(n45, ["uni-picker__view-item", ["view-item--" + Vue.unref(theme)]]);
-                    Vue.setText(x45, Vue.normalizeUniText(Vue.toDisplayString(formatSingle(_for_item0.value)) + Vue.toDisplayString(Vue.unref(monthText))));
-                  });
+                  Vue.renderEffect(() => Vue.setText(x45, Vue.normalizeUniText(Vue.toDisplayString(formatSingle(_for_item0.value)) + Vue.toDisplayString(Vue.unref(monthText)))));
                   return n45;
                 },
                 (month) => month,
@@ -10319,16 +10299,13 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
             return n46;
           });
           const n47 = Vue.createIf(() => Vue.unref(fields) == "day", () => {
-            const n52 = Vue.withComponentId("3bf7f342", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
+            const n52 = Vue.withComponentId("3bf7994c", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
               const n49 = Vue.createFor(
                 () => Vue.unref(days),
                 (_for_item0) => {
-                  const n51 = t0$c();
+                  const n51 = t2$1();
                   const x51 = Vue.txt(n51);
-                  Vue.renderEffect(() => {
-                    Vue.setClass(n51, ["uni-picker__view-item", ["view-item--" + Vue.unref(theme)]]);
-                    Vue.setText(x51, Vue.normalizeUniText(Vue.toDisplayString(formatSingle(_for_item0.value)) + Vue.toDisplayString(Vue.unref(dayText))));
-                  });
+                  Vue.renderEffect(() => Vue.setText(x51, Vue.normalizeUniText(Vue.toDisplayString(formatSingle(_for_item0.value)) + Vue.toDisplayString(Vue.unref(dayText)))));
                   return n51;
                 },
                 (day) => day,
@@ -10349,7 +10326,7 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
     return n56;
   }
 });
-const _style_0 = "\n.uni-picker__container {\n		flex: 1;\n}\n.uni-picker__mask {\n		flex: 1;\n		background-color: var(--uni-sheet-overlay);\n		opacity: 0;\n		transition-property: opacity;\n		transition-duration: 0.3s;\n}\n.picker__ani-show {\n		opacity: 1;\n}\n.uni-picker__inner-box {\n		position: absolute;\n		bottom: 0;\n		left: 0;\n		right: 0;\n		height: 300px;\n		transform: translateY(100%);\n		transition-property: transform;\n		transition-duration: 0.2s;\n}\n.picker__ani-box-show {\n		transform: translateY(0%);\n}\n.uni-picker__header-btn {\n		flex-direction: row;\n		justify-content: space-between;\n		border-bottom: 1px #f7f7f7 solid;\n}\n.uni-picker__header-btn-cancel {\n		font-size: 14px;\n		padding: 15px;\n		background-color: transparent;\n}\n.uni-picker__header-btn-ok {\n		font-size: 14px;\n		padding: 15px;\n		color: var(--uni-primary-color);\n}\n.uni-picker__view {\n		position: relative;\n		flex: 1;\n}\n.uni-picker__view-item {\n		width: 100%;\n		text-align: center;\n		height: 50px;\n		line-height: 50px;\n}\n.inner-box--light {\n		background-color: #fff;\n}\n.header-btn-cannel--light {\n		color: #000;\n}\n.inner-box--dark {\n		background-color: #232323;\n}\n.header-btn-cannel--dark {\n		color: rgba(255, 255, 255, .8);\n}\n.view-item--dark {\n		color: rgba(255, 255, 255, .8);\n}\n.header-btn--dark {\n		border-color: rgba(255, 255, 255, .05);\n}\n.uni-picker__mask {\n		/* 建立滚动容器，通过 CSS 阻止遮罩上的滚动传递到背景页面。 */\n		overflow: auto;\n		overscroll-behavior: none;\n		touch-action: none;\n}\n.uni-picker__container--desktop .uni-picker__mask {\n		background-color: transparent;\n}\n.uni-picker__inner-box--desktop {\n		transform: none;\n		opacity: 0;\n		border-radius: 5px;\n		box-shadow: 0 0 20px 5px rgba(0, 0, 0, .3);\n		transition-property: opacity;\n}\n.uni-picker__inner-box--desktop.picker__ani-box-show {\n		transform: none;\n		opacity: 1;\n}\n.uni-picker__inner-box--desktop .uni-picker__header-btn {\n		flex-shrink: 0;\n}\n.uni-picker__inner-box--desktop .uni-picker__view {\n		min-height: 0;\n		overflow: hidden;\n		border-radius: 0 0 5px 5px;\n}\n.uni-picker__select {\n		height: 100%;\n		box-sizing: border-box;\n		padding: 6px 0;\n		border-radius: 5px;\n		overscroll-behavior: contain;\n}\n.uni-picker__select .uni-scroll-view {\n		overscroll-behavior: contain;\n}\n.uni-picker__select-item {\n		flex-shrink: 0;\n		height: 34px;\n		line-height: 34px;\n		padding: 0 10px;\n		text-align: center;\n		color: #555;\n		white-space: nowrap;\n		text-overflow: ellipsis;\n		overflow: hidden;\n		cursor: pointer;\n}\n.uni-picker__select-item:hover {\n		background-color: #f6f6f6;\n}\n.uni-picker-theme--dark .uni-picker__select-item {\n		color: rgba(255, 255, 255, .8);\n}\n.uni-picker-theme--dark .uni-picker__select-item:hover {\n		background-color: rgba(255, 255, 255, .1);\n}\n.uni-picker__select-item.uni-picker__select-item--selected {\n		color: var(--uni-primary-color);\n}\n\n";
+const _style_0 = "\n.uni-picker__container {\n		flex: 1;\n}\n.uni-picker__mask {\n		flex: 1;\n		background-color: var(--uni-sheet-overlay);\n		opacity: 0;\n		transition-property: opacity;\n		transition-duration: 0.3s;\n}\n.picker__ani-show {\n		opacity: 1;\n}\n.uni-picker__inner-box {\n		position: absolute;\n		bottom: 0;\n		left: 0;\n		right: 0;\n		height: 300px;\n		transform: translateY(100%);\n		transition-property: transform;\n		transition-duration: 0.2s;\n}\n.picker__ani-box-show {\n		transform: translateY(0%);\n}\n.uni-picker__header-btn {\n		flex-direction: row;\n		justify-content: space-between;\n		border-bottom: 1px solid var(--uni-separator);\n}\n.uni-picker__header-btn-cancel {\n		font-size: 14px;\n		padding: 15px;\n		background-color: transparent;\n}\n.uni-picker__header-btn-ok {\n		font-size: 14px;\n		padding: 15px;\n		color: var(--uni-primary-color);\n}\n.uni-picker__view {\n		position: relative;\n		flex: 1;\n}\n.uni-picker__view-item {\n		width: 100%;\n		text-align: center;\n		height: 50px;\n		line-height: 50px;\n}\n.inner-box--light {\n		background-color: #fff;\n}\n.inner-box--dark {\n		background-color: #232323;\n}\n.uni-picker__mask {\n		/* 建立滚动容器，通过 CSS 阻止遮罩上的滚动传递到背景页面。 */\n		overflow: auto;\n		overscroll-behavior: none;\n		touch-action: none;\n}\n.uni-picker__container--desktop .uni-picker__mask {\n		background-color: transparent;\n}\n.uni-picker__inner-box--desktop {\n		transform: none;\n		opacity: 0;\n		border-radius: var(--uni-dropdown-border-radius);\n		box-shadow: 0 0 20px 5px var(--uni-popover-shadow);\n		transition-property: opacity;\n}\n.uni-picker__inner-box--desktop.picker__ani-box-show {\n		transform: none;\n		opacity: 1;\n}\n.uni-picker__inner-box--desktop .uni-picker__header-btn {\n		flex-shrink: 0;\n}\n.uni-picker__inner-box--desktop .uni-picker__view {\n		min-height: 0;\n		overflow: hidden;\n		border-radius: 0 0 var(--uni-dropdown-border-radius) var(--uni-dropdown-border-radius);\n}\n.uni-picker__select {\n		height: 100%;\n		box-sizing: border-box;\n		padding: 6px 0;\n		border-radius: var(--uni-dropdown-border-radius);\n		overscroll-behavior: contain;\n}\n.uni-picker__select .uni-scroll-view {\n		overscroll-behavior: contain;\n}\n.uni-picker__select-item {\n		flex-shrink: 0;\n		height: 34px;\n		line-height: 34px;\n		padding: 0 10px;\n		text-align: center;\n		color: var(--uni-text);\n		white-space: nowrap;\n		text-overflow: ellipsis;\n		overflow: hidden;\n		cursor: pointer;\n}\n.uni-picker__select-item:hover {\n		background-color: var(--uni-hover-bg);\n}\n.uni-picker__select-item.uni-picker__select-item--selected {\n		color: var(--uni-primary-color);\n}\n\n";
 const _export_sfc = (sfc, props2) => {
   const target = sfc.__vccOpts || sfc;
   for (const [key, val] of props2) {
@@ -10535,7 +10512,7 @@ const _sfc_main$a = /* @__PURE__ */ Vue.defineVaporComponent({
     const maskTopStyle = Vue.computed(() => (ctx == null ? void 0 : ctx.maskTopStyle()) ?? "");
     const maskBottomStyle = Vue.computed(() => (ctx == null ? void 0 : ctx.maskBottomStyle()) ?? "");
     const maskStyle = Vue.computed(() => (ctx == null ? void 0 : ctx.maskStyle()) ?? "");
-    const indicatorStyle = Vue.computed(() => (ctx == null ? void 0 : ctx.indicatorStyle()) ?? "");
+    const indicatorStyle2 = Vue.computed(() => (ctx == null ? void 0 : ctx.indicatorStyle()) ?? "");
     const selectedIndex = Vue.ref(0);
     const isScrolling = Vue.ref(false);
     const scrollViewRef = Vue.ref(null);
@@ -10681,7 +10658,7 @@ const _sfc_main$a = /* @__PURE__ */ Vue.defineVaporComponent({
       Vue.setClass(n4, ["uni-picker-view-mask uni-picker-view-mask-top", _maskClass]);
       Vue.setStyle(n4, [_maskStyle, Vue.unref(maskTopStyle)]);
       Vue.setClass(n5, ["uni-picker-view-indicator", Vue.unref(indicatorClass)]);
-      Vue.setStyle(n5, Vue.unref(indicatorStyle));
+      Vue.setStyle(n5, Vue.unref(indicatorStyle2));
       Vue.setClass(n6, ["uni-picker-view-mask uni-picker-view-mask-bottom", _maskClass]);
       Vue.setStyle(n6, [_maskStyle, Vue.unref(maskBottomStyle)]);
     });

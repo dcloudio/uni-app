@@ -18338,10 +18338,12 @@ function getPickerPopupStyle(popover, windowWidth, windowHeight, contentHeight) 
   };
 }
 const t0$k = template("<span uni-text data-v-212d40c7> ");
-const t1$d = template("<div uni-view data-v-212d40c7><span uni-text data-v-212d40c7> </span><span uni-text data-v-212d40c7 class=uni-picker__header-btn-ok> ");
-const t2$6 = template("<div uni-view data-v-212d40c7 class=uni-picker__view>");
-const t3$3 = template("<div uni-view data-v-212d40c7><div uni-view data-v-212d40c7></div><div uni-view data-v-212d40c7>", 1);
+const t1$d = template("<div uni-view data-v-212d40c7 class=uni-picker__header-btn><span uni-text data-v-212d40c7 class=uni-picker__header-btn-cancel> </span><span uni-text data-v-212d40c7 class=uni-picker__header-btn-ok> ");
+const t2$6 = template("<span uni-text data-v-212d40c7 class=uni-picker__view-item> ");
+const t3$3 = template("<div uni-view data-v-212d40c7 class=uni-picker__view>");
+const t4$3 = template("<div uni-view data-v-212d40c7><div uni-view data-v-212d40c7></div><div uni-view data-v-212d40c7>", 1);
 enableScopeId();
+const indicatorStyle = "height: 50px; background-color: transparent; border-top-width: 1px; border-bottom-width: 1px;";
 const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
   __name: "picker",
   setup(__props) {
@@ -18486,10 +18488,6 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
         default:
           return `${year}-${formatSingle(month)}-${formatSingle(day)}`;
       }
-    });
-    const indicatorStyle = computed(() => {
-      const color = theme.value == "dark" ? "rgba(255,255,255,0.05)" : "#F5F5F5";
-      return `height:50px;background:rgba(255,255,255,0);border-top:1px ${color} solid;border-bottom:1px ${color} solid;`;
     });
     const cancelText = computed(() => {
       return i18nHandle("cancel", "取消");
@@ -18922,23 +18920,22 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
     const _component_scroll_view = __syscom_1;
     const _component_picker_view_column = _sfc_main$i;
     const _component_picker_view = _sfc_main$j;
-    const n56 = t3$3();
+    const n56 = t4$3();
     const n0 = child(n56);
     const n55 = next(n0);
     on$1(n0, "click", close);
     renderEffect(() => {
-      const _theme = unref(theme);
       const _isDesktop = unref(isDesktop);
       const _show = unref(show);
-      setClass(n56, ["uni-picker__container", ["uni-picker-theme--" + _theme, { "uni-picker__container--desktop": _isDesktop }]]);
+      setClass(n56, _isDesktop ? "uni-picker__container uni-picker__container--desktop" : "uni-picker__container", false, true);
       setClass(n0, _show ? "uni-picker__mask picker__ani-show" : "uni-picker__mask", false, true);
-      setClass(n55, ["uni-picker__inner-box", [_show ? "picker__ani-box-show" : "", "inner-box--" + _theme, { "uni-picker__inner-box--desktop": _isDesktop }]]);
+      setClass(n55, ["uni-picker__inner-box", [_show ? "picker__ani-box-show" : "", "inner-box--" + unref(theme), { "uni-picker__inner-box--desktop": _isDesktop }]]);
       setStyle(n55, unref(popupStyle).content);
     });
     setInsertionState(n55);
     createIf(() => unref(isSelect) ? 0 : 1, (_i) => {
       if (_i === 0) {
-        const n6 = withComponentId("3e320992", () => createComponentWithFallback(_component_scroll_view, {
+        const n6 = withComponentId("3e320f62", () => createComponentWithFallback(_component_scroll_view, {
           class: "uni-picker__select",
           direction: "vertical",
           "show-scrollbar": true
@@ -18969,7 +18966,7 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
       const n10 = t1$d();
       const n8 = child(n10);
       const n9 = next(n8);
-      const n54 = t2$6();
+      const n54 = t3$3();
       const x8 = txt(n8);
       on$1(n8, "click", close);
       const x9 = txt(n9);
@@ -18977,34 +18974,30 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
       on$1(n10, "click", withModifiers(() => {
       }, ["stop"]));
       renderEffect(() => {
-        const _theme = unref(theme);
-        setClass(n10, ["uni-picker__header-btn", ["header-btn--" + _theme]]);
-        setClass(n8, ["uni-picker__header-btn-cancel", ["header-btn-cannel--" + _theme]]);
         setText(x8, normalizeUniText(toDisplayString(unref(cancelText))));
         setText(x9, normalizeUniText(toDisplayString(unref(confirmText))));
       });
       setInsertionState(n54);
-      withComponentId("3bf70f00", () => createComponentWithFallback(_component_picker_view, {
+      withComponentId("3bf70b3e", () => createComponentWithFallback(_component_picker_view, {
         style: { "flex": "1" },
         onChange: handleChange,
         "mask-top-style": () => unref(maskTopStyle),
         "mask-bottom-style": () => unref(maskBottomStyle),
-        indicatorStyle: () => unref(indicatorStyle),
+        indicatorStyle: () => indicatorStyle,
         value: () => unref(value)
       }, markNonStableSlot(() => {
         const n11 = createIf(
           () => unref(mode) == "selector",
           () => {
-            const n16 = withComponentId("3bf716bc", () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
+            const n16 = withComponentId("3bf712fa", () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
               const n13 = createFor(
                 () => unref(range),
                 (_for_item0, _for_key0) => {
-                  const n15 = t0$k();
+                  const n15 = t2$6();
                   const x15 = txt(n15);
                   renderEffect(() => {
                     const _rangeKey = unref(rangeKey);
                     const _item = _for_item0.value;
-                    setClass(n15, ["uni-picker__view-item", ["view-item--" + unref(theme)]]);
                     setText(x15, normalizeUniText(toDisplayString(_rangeKey ? _item[_rangeKey] : _item)));
                   });
                   return n15;
@@ -19026,16 +19019,15 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
             const n19 = createFor(
               () => unref(range),
               (_for_item0, _for_key0) => {
-                const n24 = withComponentId("3bf725c5-" + _for_key0.value, () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
+                const n24 = withComponentId("3bf721a5-" + _for_key0.value, () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
                   const n21 = createFor(
                     () => _for_item0.value,
                     (_for_item1, _for_key1) => {
-                      const n23 = t0$k();
+                      const n23 = t2$6();
                       const x23 = txt(n23);
                       renderEffect(() => {
                         const _rangeKey = unref(rangeKey);
                         const _column = _for_item1.value;
-                        setClass(n23, ["uni-picker__view-item", ["view-item--" + unref(theme)]]);
                         setText(x23, normalizeUniText(toDisplayString(_rangeKey ? _column[_rangeKey] : _column)));
                       });
                       return n23;
@@ -19058,16 +19050,13 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
           /* SLOT_ROOT */
         );
         const n25 = createIf(() => unref(mode) == "time", () => {
-          const n30 = withComponentId("3bf782ff", () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
+          const n30 = withComponentId("3bf72d21", () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
             const n27 = createFor(
               () => unref(hours),
               (_for_item0, _for_key0) => {
-                const n29 = t0$k();
+                const n29 = t2$6();
                 const x29 = txt(n29);
-                renderEffect(() => {
-                  setClass(n29, ["uni-picker__view-item", ["view-item--" + unref(theme)]]);
-                  setText(x29, normalizeUniText(toDisplayString(_for_item0.value)));
-                });
+                renderEffect(() => setText(x29, normalizeUniText(toDisplayString(_for_item0.value))));
                 return n29;
               },
               (h, hIdx) => h,
@@ -19076,16 +19065,13 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
             );
             return n27;
           })));
-          const n34 = withComponentId("3bf78a48", () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
+          const n34 = withComponentId("3bf782e1", () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
             const n31 = createFor(
               () => unref(minutes),
               (_for_item0, _for_key0) => {
-                const n33 = t0$k();
+                const n33 = t2$6();
                 const x33 = txt(n33);
-                renderEffect(() => {
-                  setClass(n33, ["uni-picker__view-item", ["view-item--" + unref(theme)]]);
-                  setText(x33, normalizeUniText(toDisplayString(_for_item0.value)));
-                });
+                renderEffect(() => setText(x33, normalizeUniText(toDisplayString(_for_item0.value))));
                 return n33;
               },
               (m, mIdx) => m,
@@ -19097,16 +19083,13 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
           return [n30, n34];
         }, 4, 0, 1);
         const n35 = createIf(() => unref(mode) == "date", () => {
-          const n40 = withComponentId("3bf7925d", () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
+          const n40 = withComponentId("3bf78a83", () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
             const n37 = createFor(
               () => unref(years),
               (_for_item0) => {
-                const n39 = t0$k();
+                const n39 = t2$6();
                 const x39 = txt(n39);
-                renderEffect(() => {
-                  setClass(n39, ["uni-picker__view-item", ["view-item--" + unref(theme)]]);
-                  setText(x39, normalizeUniText(toDisplayString(_for_item0.value) + toDisplayString(unref(yearText))));
-                });
+                renderEffect(() => setText(x39, normalizeUniText(toDisplayString(_for_item0.value) + toDisplayString(unref(yearText)))));
                 return n39;
               },
               (year) => year,
@@ -19116,16 +19099,13 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
             return n37;
           })));
           const n41 = createIf(() => unref(fields) != "year", () => {
-            const n46 = withComponentId("3bf799c9", () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
+            const n46 = withComponentId("3bf791a6", () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
               const n43 = createFor(
                 () => unref(monthsText),
                 (_for_item0) => {
-                  const n45 = t0$k();
+                  const n45 = t2$6();
                   const x45 = txt(n45);
-                  renderEffect(() => {
-                    setClass(n45, ["uni-picker__view-item", ["view-item--" + unref(theme)]]);
-                    setText(x45, normalizeUniText(toDisplayString(formatSingle(_for_item0.value)) + toDisplayString(unref(monthText))));
-                  });
+                  renderEffect(() => setText(x45, normalizeUniText(toDisplayString(formatSingle(_for_item0.value)) + toDisplayString(unref(monthText)))));
                   return n45;
                 },
                 (month) => month,
@@ -19137,16 +19117,13 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
             return n46;
           });
           const n47 = createIf(() => unref(fields) == "day", () => {
-            const n52 = withComponentId("3bf7f342", () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
+            const n52 = withComponentId("3bf7994c", () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
               const n49 = createFor(
                 () => unref(days),
                 (_for_item0) => {
-                  const n51 = t0$k();
+                  const n51 = t2$6();
                   const x51 = txt(n51);
-                  renderEffect(() => {
-                    setClass(n51, ["uni-picker__view-item", ["view-item--" + unref(theme)]]);
-                    setText(x51, normalizeUniText(toDisplayString(formatSingle(_for_item0.value)) + toDisplayString(unref(dayText))));
-                  });
+                  renderEffect(() => setText(x51, normalizeUniText(toDisplayString(formatSingle(_for_item0.value)) + toDisplayString(unref(dayText)))));
                   return n51;
                 },
                 (day) => day,
@@ -19167,7 +19144,7 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
     return n56;
   }
 });
-const _style_0$8 = "\n.uni-picker__container {\n		flex: 1;\n}\n.uni-picker__mask {\n		flex: 1;\n		background-color: var(--uni-sheet-overlay);\n		opacity: 0;\n		transition-property: opacity;\n		transition-duration: 0.3s;\n}\n.picker__ani-show {\n		opacity: 1;\n}\n.uni-picker__inner-box {\n		position: absolute;\n		bottom: 0;\n		left: 0;\n		right: 0;\n		height: 300px;\n		transform: translateY(100%);\n		transition-property: transform;\n		transition-duration: 0.2s;\n}\n.picker__ani-box-show {\n		transform: translateY(0%);\n}\n.uni-picker__header-btn {\n		flex-direction: row;\n		justify-content: space-between;\n		border-bottom: 1px #f7f7f7 solid;\n}\n.uni-picker__header-btn-cancel {\n		font-size: 14px;\n		padding: 15px;\n		background-color: transparent;\n}\n.uni-picker__header-btn-ok {\n		font-size: 14px;\n		padding: 15px;\n		color: var(--uni-primary-color);\n}\n.uni-picker__view {\n		position: relative;\n		flex: 1;\n}\n.uni-picker__view-item {\n		width: 100%;\n		text-align: center;\n		height: 50px;\n		line-height: 50px;\n}\n.inner-box--light {\n		background-color: #fff;\n}\n.header-btn-cannel--light {\n		color: #000;\n}\n.inner-box--dark {\n		background-color: #232323;\n}\n.header-btn-cannel--dark {\n		color: rgba(255, 255, 255, .8);\n}\n.view-item--dark {\n		color: rgba(255, 255, 255, .8);\n}\n.header-btn--dark {\n		border-color: rgba(255, 255, 255, .05);\n}\n.uni-picker__mask {\n		/* 建立滚动容器，通过 CSS 阻止遮罩上的滚动传递到背景页面。 */\n		overflow: auto;\n		overscroll-behavior: none;\n		touch-action: none;\n}\n.uni-picker__container--desktop .uni-picker__mask {\n		background-color: transparent;\n}\n.uni-picker__inner-box--desktop {\n		transform: none;\n		opacity: 0;\n		border-radius: 5px;\n		box-shadow: 0 0 20px 5px rgba(0, 0, 0, .3);\n		transition-property: opacity;\n}\n.uni-picker__inner-box--desktop.picker__ani-box-show {\n		transform: none;\n		opacity: 1;\n}\n.uni-picker__inner-box--desktop .uni-picker__header-btn {\n		flex-shrink: 0;\n}\n.uni-picker__inner-box--desktop .uni-picker__view {\n		min-height: 0;\n		overflow: hidden;\n		border-radius: 0 0 5px 5px;\n}\n.uni-picker__select {\n		height: 100%;\n		box-sizing: border-box;\n		padding: 6px 0;\n		border-radius: 5px;\n		overscroll-behavior: contain;\n}\n.uni-picker__select .uni-scroll-view {\n		overscroll-behavior: contain;\n}\n.uni-picker__select-item {\n		flex-shrink: 0;\n		height: 34px;\n		line-height: 34px;\n		padding: 0 10px;\n		text-align: center;\n		color: #555;\n		white-space: nowrap;\n		text-overflow: ellipsis;\n		overflow: hidden;\n		cursor: pointer;\n}\n.uni-picker__select-item:hover {\n		background-color: #f6f6f6;\n}\n.uni-picker-theme--dark .uni-picker__select-item {\n		color: rgba(255, 255, 255, .8);\n}\n.uni-picker-theme--dark .uni-picker__select-item:hover {\n		background-color: rgba(255, 255, 255, .1);\n}\n.uni-picker__select-item.uni-picker__select-item--selected {\n		color: var(--uni-primary-color);\n}\n\n";
+const _style_0$8 = "\n.uni-picker__container {\n		flex: 1;\n}\n.uni-picker__mask {\n		flex: 1;\n		background-color: var(--uni-sheet-overlay);\n		opacity: 0;\n		transition-property: opacity;\n		transition-duration: 0.3s;\n}\n.picker__ani-show {\n		opacity: 1;\n}\n.uni-picker__inner-box {\n		position: absolute;\n		bottom: 0;\n		left: 0;\n		right: 0;\n		height: 300px;\n		transform: translateY(100%);\n		transition-property: transform;\n		transition-duration: 0.2s;\n}\n.picker__ani-box-show {\n		transform: translateY(0%);\n}\n.uni-picker__header-btn {\n		flex-direction: row;\n		justify-content: space-between;\n		border-bottom: 1px solid var(--uni-separator);\n}\n.uni-picker__header-btn-cancel {\n		font-size: 14px;\n		padding: 15px;\n		background-color: transparent;\n}\n.uni-picker__header-btn-ok {\n		font-size: 14px;\n		padding: 15px;\n		color: var(--uni-primary-color);\n}\n.uni-picker__view {\n		position: relative;\n		flex: 1;\n}\n.uni-picker__view-item {\n		width: 100%;\n		text-align: center;\n		height: 50px;\n		line-height: 50px;\n}\n.inner-box--light {\n		background-color: #fff;\n}\n.inner-box--dark {\n		background-color: #232323;\n}\n.uni-picker__mask {\n		/* 建立滚动容器，通过 CSS 阻止遮罩上的滚动传递到背景页面。 */\n		overflow: auto;\n		overscroll-behavior: none;\n		touch-action: none;\n}\n.uni-picker__container--desktop .uni-picker__mask {\n		background-color: transparent;\n}\n.uni-picker__inner-box--desktop {\n		transform: none;\n		opacity: 0;\n		border-radius: var(--uni-dropdown-border-radius);\n		box-shadow: 0 0 20px 5px var(--uni-popover-shadow);\n		transition-property: opacity;\n}\n.uni-picker__inner-box--desktop.picker__ani-box-show {\n		transform: none;\n		opacity: 1;\n}\n.uni-picker__inner-box--desktop .uni-picker__header-btn {\n		flex-shrink: 0;\n}\n.uni-picker__inner-box--desktop .uni-picker__view {\n		min-height: 0;\n		overflow: hidden;\n		border-radius: 0 0 var(--uni-dropdown-border-radius) var(--uni-dropdown-border-radius);\n}\n.uni-picker__select {\n		height: 100%;\n		box-sizing: border-box;\n		padding: 6px 0;\n		border-radius: var(--uni-dropdown-border-radius);\n		overscroll-behavior: contain;\n}\n.uni-picker__select .uni-scroll-view {\n		overscroll-behavior: contain;\n}\n.uni-picker__select-item {\n		flex-shrink: 0;\n		height: 34px;\n		line-height: 34px;\n		padding: 0 10px;\n		text-align: center;\n		color: var(--uni-text);\n		white-space: nowrap;\n		text-overflow: ellipsis;\n		overflow: hidden;\n		cursor: pointer;\n}\n.uni-picker__select-item:hover {\n		background-color: var(--uni-hover-bg);\n}\n.uni-picker__select-item.uni-picker__select-item--selected {\n		color: var(--uni-primary-color);\n}\n\n";
 const _export_sfc = (sfc, props2) => {
   const target = sfc.__vccOpts || sfc;
   for (const [key, val] of props2) {
@@ -19376,7 +19353,7 @@ const _sfc_main$i = /* @__PURE__ */ defineVaporComponent({
     const maskTopStyle = computed(() => (ctx == null ? void 0 : ctx.maskTopStyle()) ?? "");
     const maskBottomStyle = computed(() => (ctx == null ? void 0 : ctx.maskBottomStyle()) ?? "");
     const maskStyle = computed(() => (ctx == null ? void 0 : ctx.maskStyle()) ?? "");
-    const indicatorStyle = computed(() => (ctx == null ? void 0 : ctx.indicatorStyle()) ?? "");
+    const indicatorStyle2 = computed(() => (ctx == null ? void 0 : ctx.indicatorStyle()) ?? "");
     const selectedIndex = ref(0);
     const isScrolling = ref(false);
     const scrollViewRef = ref(null);
@@ -19539,7 +19516,7 @@ const _sfc_main$i = /* @__PURE__ */ defineVaporComponent({
       setClass(n4, ["uni-picker-view-mask uni-picker-view-mask-top", _maskClass]);
       setStyle(n4, [_maskStyle, unref(maskTopStyle)]);
       setClass(n5, ["uni-picker-view-indicator", unref(indicatorClass)]);
-      setStyle(n5, unref(indicatorStyle));
+      setStyle(n5, unref(indicatorStyle2));
       setClass(n6, ["uni-picker-view-mask uni-picker-view-mask-bottom", _maskClass]);
       setStyle(n6, [_maskStyle, unref(maskBottomStyle)]);
     });
