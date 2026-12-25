@@ -9560,9 +9560,6 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
     const monthRange = Vue.ref([]);
     const dayRange = Vue.ref([]);
     const timer = Vue.ref(0);
-    const theme = Vue.ref("light");
-    const maskTopStyle = Vue.ref("background-image: linear-gradient(to bottom, rgba(255,255,255,1), rgba(255, 255, 255, 0));");
-    const maskBottomStyle = Vue.ref("background-image: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255, 255, 255, 1));");
     const i18nText = {
       "en": {
         "cancel": "Cancel",
@@ -9671,6 +9668,13 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
           return `${year}-${formatSingle(month)}-${formatSingle(day)}`;
       }
     });
+    const panelColor = Vue.computed(() => {
+      if (isDesktop.value)
+        return "var(--uni-dropdown-bg)";
+      return "var(--uni-sheet-bg)";
+    });
+    const maskTopStyle = Vue.computed(() => `background-image: linear-gradient(to bottom, ${panelColor.value}, transparent);`);
+    const maskBottomStyle = Vue.computed(() => `background-image: linear-gradient(to bottom, transparent, ${panelColor.value});`);
     const cancelText = Vue.computed(() => {
       return i18nHandle("cancel", "取消");
     });
@@ -9696,15 +9700,6 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
       });
       return arr;
     });
-    const switchTheme = (themeValue) => {
-      if (themeValue == "light") {
-        maskTopStyle.value = "background-image: linear-gradient(to bottom, rgba(255,255,255,1), rgba(255, 255, 255, 0));";
-        maskBottomStyle.value = "background-image: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255, 255, 255, 1));";
-      } else {
-        maskTopStyle.value = "background-image: linear-gradient(to bottom, rgba(35, 35, 35, 1), rgba(35, 35, 35, 0));";
-        maskBottomStyle.value = "background-image: linear-gradient(to bottom, rgba(35, 35, 35, 0), rgba(35, 35, 35, 1));";
-      }
-    };
     const confirm = () => {
       if (closing)
         return;
@@ -9977,10 +9972,8 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
       }
       return defaultVal;
     };
-    const initLanguageAndTheme = () => {
-      const appBaseInfo = uni.getAppBaseInfo();
+    const initLanguage = () => {
       language.value = uni.getLocale();
-      theme.value = appBaseInfo.hostTheme == "dark" ? "dark" : "light";
     };
     onLoad((options) => {
       readyEventName.value = options["readyEventName"];
@@ -10075,12 +10068,7 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
       window.addEventListener("resize", scheduleLayout);
       document.addEventListener("scroll", handleScroll, true);
       uni.$emit(readyEventName.value);
-      initLanguageAndTheme();
-      switchTheme(theme.value);
-      uni.onHostThemeChange((res) => {
-        theme.value = res.hostTheme == "dark" ? "dark" : "light";
-        switchTheme(theme.value);
-      });
+      initLanguage();
     });
     onReady(() => {
       show.value = true;
@@ -10111,13 +10099,13 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
       const _show = Vue.unref(show);
       Vue.setClass(n56, _isDesktop ? "uni-picker__container uni-picker__container--desktop" : "uni-picker__container", false, true);
       Vue.setClass(n0, _show ? "uni-picker__mask picker__ani-show" : "uni-picker__mask", false, true);
-      Vue.setClass(n55, ["uni-picker__inner-box", [_show ? "picker__ani-box-show" : "", "inner-box--" + Vue.unref(theme), { "uni-picker__inner-box--desktop": _isDesktop }]]);
+      Vue.setClass(n55, ["uni-picker__inner-box", [_show ? "picker__ani-box-show" : "", { "uni-picker__inner-box--desktop": _isDesktop }]]);
       Vue.setStyle(n55, Vue.unref(popupStyle).content);
     });
     Vue.setInsertionState(n55);
     Vue.createIf(() => Vue.unref(isSelect) ? 0 : 1, (_i) => {
       if (_i === 0) {
-        const n6 = Vue.withComponentId("3e320f62", () => Vue.createComponentWithFallback(_component_scroll_view, {
+        const n6 = Vue.withComponentId("3e320fde", () => Vue.createComponentWithFallback(_component_scroll_view, {
           class: "uni-picker__select",
           direction: "vertical",
           "show-scrollbar": true
@@ -10160,7 +10148,7 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
         Vue.setText(x9, Vue.normalizeUniText(Vue.toDisplayString(Vue.unref(confirmText))));
       });
       Vue.setInsertionState(n54);
-      Vue.withComponentId("3bf70b3e", () => Vue.createComponentWithFallback(_component_picker_view, {
+      Vue.withComponentId("3bf70b00", () => Vue.createComponentWithFallback(_component_picker_view, {
         style: { "flex": "1" },
         onChange: handleChange,
         "mask-top-style": () => Vue.unref(maskTopStyle),
@@ -10171,7 +10159,7 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
         const n11 = Vue.createIf(
           () => Vue.unref(mode) == "selector",
           () => {
-            const n16 = Vue.withComponentId("3bf712fa", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
+            const n16 = Vue.withComponentId("3bf712bc", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
               const n13 = Vue.createFor(
                 () => Vue.unref(range),
                 (_for_item0, _for_key0) => {
@@ -10201,7 +10189,7 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
             const n19 = Vue.createFor(
               () => Vue.unref(range),
               (_for_item0, _for_key0) => {
-                const n24 = Vue.withComponentId("3bf721a5-" + _for_key0.value, () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
+                const n24 = Vue.withComponentId("3bf72167-" + _for_key0.value, () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
                   const n21 = Vue.createFor(
                     () => _for_item0.value,
                     (_for_item1, _for_key1) => {
@@ -10232,7 +10220,7 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
           /* SLOT_ROOT */
         );
         const n25 = Vue.createIf(() => Vue.unref(mode) == "time", () => {
-          const n30 = Vue.withComponentId("3bf72d21", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
+          const n30 = Vue.withComponentId("3bf72ce3", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
             const n27 = Vue.createFor(
               () => Vue.unref(hours),
               (_for_item0, _for_key0) => {
@@ -10247,7 +10235,7 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
             );
             return n27;
           })));
-          const n34 = Vue.withComponentId("3bf782e1", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
+          const n34 = Vue.withComponentId("3bf782a3", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
             const n31 = Vue.createFor(
               () => Vue.unref(minutes),
               (_for_item0, _for_key0) => {
@@ -10265,7 +10253,7 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
           return [n30, n34];
         }, 4, 0, 1);
         const n35 = Vue.createIf(() => Vue.unref(mode) == "date", () => {
-          const n40 = Vue.withComponentId("3bf78a83", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
+          const n40 = Vue.withComponentId("3bf78a45", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
             const n37 = Vue.createFor(
               () => Vue.unref(years),
               (_for_item0) => {
@@ -10281,7 +10269,7 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
             return n37;
           })));
           const n41 = Vue.createIf(() => Vue.unref(fields) != "year", () => {
-            const n46 = Vue.withComponentId("3bf791a6", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
+            const n46 = Vue.withComponentId("3bf78edd", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
               const n43 = Vue.createFor(
                 () => Vue.unref(monthsText),
                 (_for_item0) => {
@@ -10299,7 +10287,7 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
             return n46;
           });
           const n47 = Vue.createIf(() => Vue.unref(fields) == "day", () => {
-            const n52 = Vue.withComponentId("3bf7994c", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
+            const n52 = Vue.withComponentId("3bf7990e", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
               const n49 = Vue.createFor(
                 () => Vue.unref(days),
                 (_for_item0) => {
@@ -10326,7 +10314,7 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
     return n56;
   }
 });
-const _style_0 = "\n.uni-picker__container {\n		flex: 1;\n}\n.uni-picker__mask {\n		flex: 1;\n		background-color: var(--uni-sheet-overlay);\n		opacity: 0;\n		transition-property: opacity;\n		transition-duration: 0.3s;\n}\n.picker__ani-show {\n		opacity: 1;\n}\n.uni-picker__inner-box {\n		position: absolute;\n		bottom: 0;\n		left: 0;\n		right: 0;\n		height: 300px;\n		transform: translateY(100%);\n		transition-property: transform;\n		transition-duration: 0.2s;\n}\n.picker__ani-box-show {\n		transform: translateY(0%);\n}\n.uni-picker__header-btn {\n		flex-direction: row;\n		justify-content: space-between;\n		border-bottom: 1px solid var(--uni-separator);\n}\n.uni-picker__header-btn-cancel {\n		font-size: 14px;\n		padding: 15px;\n		background-color: transparent;\n}\n.uni-picker__header-btn-ok {\n		font-size: 14px;\n		padding: 15px;\n		color: var(--uni-primary-color);\n}\n.uni-picker__view {\n		position: relative;\n		flex: 1;\n}\n.uni-picker__view-item {\n		width: 100%;\n		text-align: center;\n		height: 50px;\n		line-height: 50px;\n}\n.inner-box--light {\n		background-color: #fff;\n}\n.inner-box--dark {\n		background-color: #232323;\n}\n.uni-picker__mask {\n		/* 建立滚动容器，通过 CSS 阻止遮罩上的滚动传递到背景页面。 */\n		overflow: auto;\n		overscroll-behavior: none;\n		touch-action: none;\n}\n.uni-picker__container--desktop .uni-picker__mask {\n		background-color: transparent;\n}\n.uni-picker__inner-box--desktop {\n		transform: none;\n		opacity: 0;\n		border-radius: var(--uni-dropdown-border-radius);\n		box-shadow: 0 0 20px 5px var(--uni-popover-shadow);\n		transition-property: opacity;\n}\n.uni-picker__inner-box--desktop.picker__ani-box-show {\n		transform: none;\n		opacity: 1;\n}\n.uni-picker__inner-box--desktop .uni-picker__header-btn {\n		flex-shrink: 0;\n}\n.uni-picker__inner-box--desktop .uni-picker__view {\n		min-height: 0;\n		overflow: hidden;\n		border-radius: 0 0 var(--uni-dropdown-border-radius) var(--uni-dropdown-border-radius);\n}\n.uni-picker__select {\n		height: 100%;\n		box-sizing: border-box;\n		padding: 6px 0;\n		border-radius: var(--uni-dropdown-border-radius);\n		overscroll-behavior: contain;\n}\n.uni-picker__select .uni-scroll-view {\n		overscroll-behavior: contain;\n}\n.uni-picker__select-item {\n		flex-shrink: 0;\n		height: 34px;\n		line-height: 34px;\n		padding: 0 10px;\n		text-align: center;\n		color: var(--uni-text);\n		white-space: nowrap;\n		text-overflow: ellipsis;\n		overflow: hidden;\n		cursor: pointer;\n}\n.uni-picker__select-item:hover {\n		background-color: var(--uni-hover-bg);\n}\n.uni-picker__select-item.uni-picker__select-item--selected {\n		color: var(--uni-primary-color);\n}\n\n";
+const _style_0 = "\n.uni-picker__container {\n		flex: 1;\n}\n.uni-picker__mask {\n		flex: 1;\n		background-color: var(--uni-sheet-overlay);\n		opacity: 0;\n		transition-property: opacity;\n		transition-duration: 0.3s;\n}\n.picker__ani-show {\n		opacity: 1;\n}\n.uni-picker__inner-box {\n		background-color: var(--uni-sheet-bg);\n		position: absolute;\n		bottom: 0;\n		left: 0;\n		right: 0;\n		height: 300px;\n		transform: translateY(100%);\n		transition-property: transform;\n		transition-duration: 0.2s;\n}\n.picker__ani-box-show {\n		transform: translateY(0%);\n}\n.uni-picker__header-btn {\n		flex-direction: row;\n		justify-content: space-between;\n		border-bottom: 1px solid var(--uni-separator);\n}\n.uni-picker__header-btn-cancel {\n		font-size: 14px;\n		padding: 15px;\n		background-color: transparent;\n}\n.uni-picker__header-btn-ok {\n		font-size: 14px;\n		padding: 15px;\n		color: var(--uni-primary-color);\n}\n.uni-picker__view {\n		position: relative;\n		flex: 1;\n}\n.uni-picker__view-item {\n		width: 100%;\n		text-align: center;\n		height: 50px;\n		line-height: 50px;\n}\n.uni-picker__mask {\n		/* 建立滚动容器，通过 CSS 阻止遮罩上的滚动传递到背景页面。 */\n		overflow: auto;\n		overscroll-behavior: none;\n		touch-action: none;\n}\n.uni-picker__container--desktop .uni-picker__mask {\n		background-color: transparent;\n}\n.uni-picker__inner-box--desktop {\n		background-color: var(--uni-dropdown-bg);\n		transform: none;\n		opacity: 0;\n		border-radius: var(--uni-dropdown-border-radius);\n		box-shadow: 0 0 20px 5px var(--uni-popover-shadow);\n		transition-property: opacity;\n}\n.uni-picker__inner-box--desktop.picker__ani-box-show {\n		transform: none;\n		opacity: 1;\n}\n.uni-picker__inner-box--desktop .uni-picker__header-btn {\n		flex-shrink: 0;\n}\n.uni-picker__inner-box--desktop .uni-picker__view {\n		min-height: 0;\n		overflow: hidden;\n		border-radius: 0 0 var(--uni-dropdown-border-radius) var(--uni-dropdown-border-radius);\n}\n.uni-picker__select {\n		height: 100%;\n		box-sizing: border-box;\n		padding: 6px 0;\n		border-radius: var(--uni-dropdown-border-radius);\n		overscroll-behavior: contain;\n}\n.uni-picker__select .uni-scroll-view {\n		overscroll-behavior: contain;\n}\n.uni-picker__select-item {\n		flex-shrink: 0;\n		height: 34px;\n		line-height: 34px;\n		padding: 0 10px;\n		text-align: center;\n		color: var(--uni-text);\n		white-space: nowrap;\n		text-overflow: ellipsis;\n		overflow: hidden;\n		cursor: pointer;\n}\n.uni-picker__select-item:hover {\n		background-color: var(--uni-hover-bg);\n}\n.uni-picker__select-item.uni-picker__select-item--selected {\n		color: var(--uni-primary-color);\n}\n\n";
 const _export_sfc = (sfc, props2) => {
   const target = sfc.__vccOpts || sfc;
   for (const [key, val] of props2) {
