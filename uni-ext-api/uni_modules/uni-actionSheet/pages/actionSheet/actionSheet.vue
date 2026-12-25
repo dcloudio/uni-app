@@ -574,10 +574,10 @@
   /* #ifdef APP */
 	.border-t{
 		/* #ifdef VUE3-VAPOR */
-		border-top: 1rpx solid var(--uni-separator);
+		border-top: 1px solid var(--uni-separator);
 		/* #endif */
 		/* #ifndef VUE3-VAPOR */
-		border-top: 1rpx solid #e7e7e8;
+		border-top: 1px solid #e7e7e8;
 		/* #endif */
 	}
   /* #ifndef VUE3-VAPOR */
@@ -587,10 +587,10 @@
   /* #endif */
   .border-b{
     /* #ifdef VUE3-VAPOR */
-    border-bottom: 1rpx solid var(--uni-separator);
+    border-bottom: 1px solid var(--uni-separator);
     /* #endif */
     /* #ifndef VUE3-VAPOR */
-    border-bottom: 1rpx solid #e7e7e8;
+    border-bottom: 1px solid #e7e7e8;
     /* #endif */
   }
   /* #ifndef VUE3-VAPOR */
@@ -663,7 +663,6 @@
     /* #ifndef VUE3-VAPOR */
     background-color: #e7e7e8;
     /* #endif */
-    transform: scaleY(0.5);
   }
   /* #ifndef VUE3-VAPOR */
   .divider.uni-action-sheet_dark__mode {
