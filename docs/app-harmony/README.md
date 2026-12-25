@@ -19,12 +19,15 @@ uni-app x 从4.61+起支持纯血鸿蒙，即Harmony next。
 > 新增于 HBuilderX 5.41
 
 - 页面脚本运行在JSVM内，和UTS插件在不同环境，页面调用UTS插件时需要经过通道转化。
+- 由于页面脚本通过JSVM运行，支持页面脚本热更新。
 - uni-app运行时真实包名为`@dcloudio/uni-app-x-vapor-runtime-jsvm`。仅在UTS插件混编的ETS代码内会用到此包名，uts文件内请使用`@dcloudio/uni-runtime`，编译器会自动替换。
 
-## 蒸汽模式JSVM运行时版注意事项
+## 蒸汽模式JSVM运行时版注意事项@vapor-jsvm
 
-- 页面、组件内不可引用鸿蒙的包名，也不可使用UTSHarmony这种只提供给ArkTS环境的能力。
 - UTS插件内不可使用vue相关能力
+- 页面、组件内不可引用鸿蒙的包名，也不可使用UTSHarmony这种只提供给ArkTS环境的能力。
+- 条件编译支持 `APP-HARMONY-JSVM` 用于区分 JSVM 运行时（HBuilderX 5.41+），`APP-HARMONY` 同时命中 ArkTS 和 JSVM 两种运行时。
+- 在 JSVM 运行时中使用 uasm 插件时，需要通过 uni-gyp 以 `--runtime=dual` 构建 ArkTS / JSVM 双运行时库；JSVM 下的 Node-API 兼容层只支持部分接口，已有插件需按兼容范围适配，详见 [uasm 插件](https://doc.dcloud.net.cn/uni-app-x/plugin/uasm-plugin.html) 和 [uni-gyp](https://doc.dcloud.net.cn/uni-app-x/plugin/uni-gyp.html)。
 
 ## 开发环境要求
 
