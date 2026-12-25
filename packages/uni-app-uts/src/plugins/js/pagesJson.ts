@@ -28,7 +28,7 @@ export function uniAppPagesPlugin(): Plugin {
     PAGES_JSON_UTS
   )
 
-  const isDom2 = process.env.UNI_APP_X_DOM2 === 'true'
+  const isVapor = process.env.UNI_APP_X_DOM2 === 'true'
   const dynamicImport =
     process.env.UNI_APP_DYNAMIC_IMPORT === 'true' ||
     process.env.UNI_APP_CODE_SPLITTING === 'true'
@@ -58,7 +58,7 @@ export function uniAppPagesPlugin(): Plugin {
       }
     },
     watchChange(id) {
-      if (isDom2 && normalizePath(id) === normalizePath(pagesJsonPath)) {
+      if (isVapor && normalizePath(id) === normalizePath(pagesJsonPath)) {
         // dom2 下 pages.json 变更需要页面模板重新编译，并走全量更新通知。
         process.env.UNI_APP_X_DOM2_PAGES_JSON_CHANGED = 'true'
       }
@@ -117,7 +117,10 @@ export function uniAppPagesPlugin(): Plugin {
           // 生成 app-config.js
           source: normalizeUniAppXAppConfig(pagesJson!, currentManifestJson),
         })
-        if (process.env.UNI_PLATFORM === 'app-harmony') {
+        if (
+          process.env.UNI_PLATFORM === 'app-harmony' &&
+          !(isVapor && process.env.UNI_APP_X_HARMONY_SCRIPT_ENGINE === 'jsvm')
+        ) {
           this.emitFile({
             type: 'asset',
             fileName: 'import/dynamic.ets',
