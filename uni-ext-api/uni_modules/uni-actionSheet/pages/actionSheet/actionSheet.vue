@@ -574,28 +574,28 @@
   /* #ifdef APP */
 	.border-t{
 		/* #ifdef VUE3-VAPOR */
-		border-top: 1rpx solid var(--uni-border);
+		border-top: 1rpx solid var(--uni-separator);
 		/* #endif */
 		/* #ifndef VUE3-VAPOR */
-		border-top: 1rpx solid #e5e5e5;
+		border-top: 1rpx solid #e7e7e8;
 		/* #endif */
 	}
   /* #ifndef VUE3-VAPOR */
   .border-t.uni-action-sheet_dark__mode {
-    border-top-color: #2F3131;
+    border-top-color: #38383b;
   }
   /* #endif */
   .border-b{
     /* #ifdef VUE3-VAPOR */
-    border-bottom: 1rpx solid var(--uni-border);
+    border-bottom: 1rpx solid var(--uni-separator);
     /* #endif */
     /* #ifndef VUE3-VAPOR */
-    border-bottom: 1rpx solid #e5e5e5;
+    border-bottom: 1rpx solid #e7e7e8;
     /* #endif */
   }
   /* #ifndef VUE3-VAPOR */
   .border-b.uni-action-sheet_dark__mode {
-    border-bottom-color: #2F3131;
+    border-bottom-color: #38383b;
   }
   /* #endif */
   /* #endif */
@@ -658,16 +658,16 @@
   .divider{
     height: 1px;
     /* #ifdef VUE3-VAPOR */
-    background-color: var(--uni-border);
+    background-color: var(--uni-separator);
     /* #endif */
     /* #ifndef VUE3-VAPOR */
-    background-color: #e5e5e5;
+    background-color: #e7e7e8;
     /* #endif */
     transform: scaleY(0.5);
   }
   /* #ifndef VUE3-VAPOR */
   .divider.uni-action-sheet_dark__mode {
-    background-color: #2F3131;
+    background-color: #38383b;
   }
   /* #endif */
   /* #endif */
@@ -841,18 +841,7 @@
     .uni-action-sheet_dialog__hover {
       background-color: #414141;
     }
-    /* #ifdef APP */
-    .border-t {
-      border-top-color: #2F3131;
-    }
-    .border-b {
-      border-bottom-color: #2F3131;
-    }
-    /* #endif */
     /* #ifdef WEB */
-    .divider {
-      background-color: #2F3131;
-    }
     .uni-action-sheet_dialog__triangle--bottom {
       border-color: var(--uni-sheet-bg) transparent transparent transparent;
     }
