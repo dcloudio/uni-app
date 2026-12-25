@@ -2,7 +2,7 @@
 	<!-- #ifdef WEB -->
 	<view ref="containerRef" class="uni-picker__container" :class="{'uni-picker__container--desktop': isDesktop}">
 		<view class="uni-picker__mask" :class="{'picker__ani-show': show}" @click="close"></view>
-		<view class="uni-picker__inner-box" :class="[show?'picker__ani-box-show':'','inner-box--'+theme, {'uni-picker__inner-box--desktop': isDesktop}]" :style="popupStyle.content">
+		<view class="uni-picker__inner-box" :class="[show?'picker__ani-box-show':'', {'uni-picker__inner-box--desktop': isDesktop}]" :style="popupStyle.content">
 			<scroll-view v-if="isSelect" ref="selectRef" class="uni-picker__select" direction="vertical" :show-scrollbar="true">
 				<text v-for="(item, selectorIdx) in range" :key="selectorIdx" class="uni-picker__select-item" :class="{'uni-picker__select-item--selected': eventValue[0] == selectorIdx}" @click="selectItem(selectorIdx)">{{rangeKey ? item[rangeKey] : item}}</text>
 			</scroll-view>
@@ -11,7 +11,7 @@
 	<!-- #ifndef WEB -->
 	<view class="uni-picker__container">
 		<view class="uni-picker__mask" :class="{'picker__ani-show': show}" @click="close"></view>
-		<view class="uni-picker__inner-box" :class="[show?'picker__ani-box-show':'','inner-box--'+theme]" :style="{ height: `${300 + bottomSafeArea}px` }">
+		<view class="uni-picker__inner-box" :class="[show?'picker__ani-box-show':'']" :style="{ height: `${300 + bottomSafeArea}px` }">
 	<!-- #endif -->
 			<view class="uni-picker__header-btn" @click.stop>
 				<text class="uni-picker__header-btn-cancel" @click="close">{{ cancelText }}</text>
@@ -110,9 +110,6 @@
 	const monthRange = ref<number[]>([])
 	const dayRange = ref<number[]>([])
 	const timer = ref(0)
-	const theme = ref('light')
-	const maskTopStyle = ref("background-image: linear-gradient(to bottom, rgba(255,255,255,1), rgba(255, 255, 255, 0));")
-	const maskBottomStyle = ref("background-image: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255, 255, 255, 1));")
 	const i18nText = {
 		"en": {
 			"cancel": "Cancel",
@@ -227,6 +224,15 @@
 		}
 	})
 
+	const panelColor = computed(() => {
+		// #ifdef WEB
+		if (isDesktop.value) return 'var(--uni-dropdown-bg)'
+		// #endif
+		return 'var(--uni-sheet-bg)'
+	})
+	const maskTopStyle = computed(() => `background-image: linear-gradient(to bottom, ${panelColor.value}, transparent);`)
+	const maskBottomStyle = computed(() => `background-image: linear-gradient(to bottom, transparent, ${panelColor.value});`)
+
 	const indicatorStyle = 'height: 50px; background-color: transparent; border-top-width: 1px; border-bottom-width: 1px;'
 
 	const cancelText = computed((): string => {
@@ -261,16 +267,6 @@
 	})
 
 	// methods
-	const switchTheme = (themeValue: string) => {
-		if (themeValue == 'light') {
-			maskTopStyle.value = "background-image: linear-gradient(to bottom, rgba(255,255,255,1), rgba(255, 255, 255, 0));"
-			maskBottomStyle.value = "background-image: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255, 255, 255, 1));"
-		} else {
-			maskTopStyle.value = "background-image: linear-gradient(to bottom, rgba(35, 35, 35, 1), rgba(35, 35, 35, 0));"
-			maskBottomStyle.value = "background-image: linear-gradient(to bottom, rgba(35, 35, 35, 0), rgba(35, 35, 35, 1));"
-		}
-	}
-
 	const confirm = () => {
 		// #ifdef WEB
 		if (closing) return
@@ -581,15 +577,13 @@
 		return defaultVal
 	}
 
-	const initLanguageAndTheme = () => {
-		const appBaseInfo = uni.getAppBaseInfo()
-
+	const initLanguage = () => {
 		// #ifdef WEB
 		language.value = uni.getLocale()
-		theme.value = appBaseInfo.hostTheme == 'dark' ? 'dark' : 'light'
 		// #endif
 
 		// #ifdef APP
+		const appBaseInfo = uni.getAppBaseInfo()
 		const systemInfo = uni.getDeviceInfo()
 		const appLanguage = appBaseInfo.appLanguage
 		const osLanguage = systemInfo.osLanguage
@@ -597,13 +591,6 @@
 			language.value = appLanguage
 		} else if (osLanguage != null) {
 			language.value = osLanguage
-		}
-		const osTheme = systemInfo.osTheme
-		const appTheme = appBaseInfo.appTheme
-		if (appTheme != null && appTheme != 'auto') {
-			theme.value = appTheme
-		} else if (osTheme != null) {
-			theme.value = osTheme
 		}
 		// #endif
 	}
@@ -715,26 +702,7 @@
 
 		uni.$emit(readyEventName.value)
 
-		initLanguageAndTheme()
-		switchTheme(theme.value)
-
-		// #ifdef WEB
-		uni.onHostThemeChange((res) => {
-			theme.value = res.hostTheme == 'dark' ? 'dark' : 'light'
-			switchTheme(theme.value)
-		})
-		// #endif
-
-		// #ifdef APP
-		uni.onAppThemeChange((res: AppThemeChangeResult) => {
-			theme.value = res.appTheme
-			switchTheme(theme.value)
-		})
-		uni.onOsThemeChange((res: OsThemeChangeResult) => {
-			theme.value = res.osTheme
-			switchTheme(theme.value)
-		})
-		// #endif
+		initLanguage()
 	})
 
 	// #ifdef APP
@@ -788,6 +756,7 @@
 	}
 
 	.uni-picker__inner-box {
+		background-color: var(--uni-sheet-bg);
 		position: absolute;
 		bottom: 0;
 		left: 0;
@@ -832,14 +801,6 @@
 		line-height: 50px;
 	}
 
-	.inner-box--light {
-		background-color: #fff;
-	}
-
-	.inner-box--dark {
-		background-color: #232323;
-	}
-
 	/* #ifdef WEB */
 	.uni-picker__mask {
 		/* 建立滚动容器，通过 CSS 阻止遮罩上的滚动传递到背景页面。 */
@@ -853,6 +814,7 @@
 	}
 
 	.uni-picker__inner-box--desktop {
+		background-color: var(--uni-dropdown-bg);
 		transform: none;
 		opacity: 0;
 		border-radius: var(--uni-dropdown-border-radius);

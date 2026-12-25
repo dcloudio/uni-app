@@ -18378,9 +18378,6 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
     const monthRange = ref([]);
     const dayRange = ref([]);
     const timer = ref(0);
-    const theme = ref("light");
-    const maskTopStyle = ref("background-image: linear-gradient(to bottom, rgba(255,255,255,1), rgba(255, 255, 255, 0));");
-    const maskBottomStyle = ref("background-image: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255, 255, 255, 1));");
     const i18nText = {
       "en": {
         "cancel": "Cancel",
@@ -18489,6 +18486,13 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
           return `${year}-${formatSingle(month)}-${formatSingle(day)}`;
       }
     });
+    const panelColor = computed(() => {
+      if (isDesktop.value)
+        return "var(--uni-dropdown-bg)";
+      return "var(--uni-sheet-bg)";
+    });
+    const maskTopStyle = computed(() => `background-image: linear-gradient(to bottom, ${panelColor.value}, transparent);`);
+    const maskBottomStyle = computed(() => `background-image: linear-gradient(to bottom, transparent, ${panelColor.value});`);
     const cancelText = computed(() => {
       return i18nHandle("cancel", "取消");
     });
@@ -18514,15 +18518,6 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
       });
       return arr;
     });
-    const switchTheme = (themeValue) => {
-      if (themeValue == "light") {
-        maskTopStyle.value = "background-image: linear-gradient(to bottom, rgba(255,255,255,1), rgba(255, 255, 255, 0));";
-        maskBottomStyle.value = "background-image: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255, 255, 255, 1));";
-      } else {
-        maskTopStyle.value = "background-image: linear-gradient(to bottom, rgba(35, 35, 35, 1), rgba(35, 35, 35, 0));";
-        maskBottomStyle.value = "background-image: linear-gradient(to bottom, rgba(35, 35, 35, 0), rgba(35, 35, 35, 1));";
-      }
-    };
     const confirm = () => {
       if (closing)
         return;
@@ -18795,10 +18790,8 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
       }
       return defaultVal;
     };
-    const initLanguageAndTheme = () => {
-      const appBaseInfo = uni.getAppBaseInfo();
+    const initLanguage = () => {
       language.value = uni.getLocale();
-      theme.value = appBaseInfo.hostTheme == "dark" ? "dark" : "light";
     };
     onLoad((options) => {
       readyEventName.value = options["readyEventName"];
@@ -18893,12 +18886,7 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
       window.addEventListener("resize", scheduleLayout);
       document.addEventListener("scroll", handleScroll, true);
       uni.$emit(readyEventName.value);
-      initLanguageAndTheme();
-      switchTheme(theme.value);
-      uni.onHostThemeChange((res) => {
-        theme.value = res.hostTheme == "dark" ? "dark" : "light";
-        switchTheme(theme.value);
-      });
+      initLanguage();
     });
     onReady(() => {
       show.value = true;
@@ -18929,13 +18917,13 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
       const _show = unref(show);
       setClass(n56, _isDesktop ? "uni-picker__container uni-picker__container--desktop" : "uni-picker__container", false, true);
       setClass(n0, _show ? "uni-picker__mask picker__ani-show" : "uni-picker__mask", false, true);
-      setClass(n55, ["uni-picker__inner-box", [_show ? "picker__ani-box-show" : "", "inner-box--" + unref(theme), { "uni-picker__inner-box--desktop": _isDesktop }]]);
+      setClass(n55, ["uni-picker__inner-box", [_show ? "picker__ani-box-show" : "", { "uni-picker__inner-box--desktop": _isDesktop }]]);
       setStyle(n55, unref(popupStyle).content);
     });
     setInsertionState(n55);
     createIf(() => unref(isSelect) ? 0 : 1, (_i) => {
       if (_i === 0) {
-        const n6 = withComponentId("3e320f62", () => createComponentWithFallback(_component_scroll_view, {
+        const n6 = withComponentId("3e320fde", () => createComponentWithFallback(_component_scroll_view, {
           class: "uni-picker__select",
           direction: "vertical",
           "show-scrollbar": true
@@ -18978,7 +18966,7 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
         setText(x9, normalizeUniText(toDisplayString(unref(confirmText))));
       });
       setInsertionState(n54);
-      withComponentId("3bf70b3e", () => createComponentWithFallback(_component_picker_view, {
+      withComponentId("3bf70b00", () => createComponentWithFallback(_component_picker_view, {
         style: { "flex": "1" },
         onChange: handleChange,
         "mask-top-style": () => unref(maskTopStyle),
@@ -18989,7 +18977,7 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
         const n11 = createIf(
           () => unref(mode) == "selector",
           () => {
-            const n16 = withComponentId("3bf712fa", () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
+            const n16 = withComponentId("3bf712bc", () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
               const n13 = createFor(
                 () => unref(range),
                 (_for_item0, _for_key0) => {
@@ -19019,7 +19007,7 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
             const n19 = createFor(
               () => unref(range),
               (_for_item0, _for_key0) => {
-                const n24 = withComponentId("3bf721a5-" + _for_key0.value, () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
+                const n24 = withComponentId("3bf72167-" + _for_key0.value, () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
                   const n21 = createFor(
                     () => _for_item0.value,
                     (_for_item1, _for_key1) => {
@@ -19050,7 +19038,7 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
           /* SLOT_ROOT */
         );
         const n25 = createIf(() => unref(mode) == "time", () => {
-          const n30 = withComponentId("3bf72d21", () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
+          const n30 = withComponentId("3bf72ce3", () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
             const n27 = createFor(
               () => unref(hours),
               (_for_item0, _for_key0) => {
@@ -19065,7 +19053,7 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
             );
             return n27;
           })));
-          const n34 = withComponentId("3bf782e1", () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
+          const n34 = withComponentId("3bf782a3", () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
             const n31 = createFor(
               () => unref(minutes),
               (_for_item0, _for_key0) => {
@@ -19083,7 +19071,7 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
           return [n30, n34];
         }, 4, 0, 1);
         const n35 = createIf(() => unref(mode) == "date", () => {
-          const n40 = withComponentId("3bf78a83", () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
+          const n40 = withComponentId("3bf78a45", () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
             const n37 = createFor(
               () => unref(years),
               (_for_item0) => {
@@ -19099,7 +19087,7 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
             return n37;
           })));
           const n41 = createIf(() => unref(fields) != "year", () => {
-            const n46 = withComponentId("3bf791a6", () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
+            const n46 = withComponentId("3bf78edd", () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
               const n43 = createFor(
                 () => unref(monthsText),
                 (_for_item0) => {
@@ -19117,7 +19105,7 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
             return n46;
           });
           const n47 = createIf(() => unref(fields) == "day", () => {
-            const n52 = withComponentId("3bf7994c", () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
+            const n52 = withComponentId("3bf7990e", () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
               const n49 = createFor(
                 () => unref(days),
                 (_for_item0) => {
@@ -19144,7 +19132,7 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
     return n56;
   }
 });
-const _style_0$8 = "\n.uni-picker__container {\n		flex: 1;\n}\n.uni-picker__mask {\n		flex: 1;\n		background-color: var(--uni-sheet-overlay);\n		opacity: 0;\n		transition-property: opacity;\n		transition-duration: 0.3s;\n}\n.picker__ani-show {\n		opacity: 1;\n}\n.uni-picker__inner-box {\n		position: absolute;\n		bottom: 0;\n		left: 0;\n		right: 0;\n		height: 300px;\n		transform: translateY(100%);\n		transition-property: transform;\n		transition-duration: 0.2s;\n}\n.picker__ani-box-show {\n		transform: translateY(0%);\n}\n.uni-picker__header-btn {\n		flex-direction: row;\n		justify-content: space-between;\n		border-bottom: 1px solid var(--uni-separator);\n}\n.uni-picker__header-btn-cancel {\n		font-size: 14px;\n		padding: 15px;\n		background-color: transparent;\n}\n.uni-picker__header-btn-ok {\n		font-size: 14px;\n		padding: 15px;\n		color: var(--uni-primary-color);\n}\n.uni-picker__view {\n		position: relative;\n		flex: 1;\n}\n.uni-picker__view-item {\n		width: 100%;\n		text-align: center;\n		height: 50px;\n		line-height: 50px;\n}\n.inner-box--light {\n		background-color: #fff;\n}\n.inner-box--dark {\n		background-color: #232323;\n}\n.uni-picker__mask {\n		/* 建立滚动容器，通过 CSS 阻止遮罩上的滚动传递到背景页面。 */\n		overflow: auto;\n		overscroll-behavior: none;\n		touch-action: none;\n}\n.uni-picker__container--desktop .uni-picker__mask {\n		background-color: transparent;\n}\n.uni-picker__inner-box--desktop {\n		transform: none;\n		opacity: 0;\n		border-radius: var(--uni-dropdown-border-radius);\n		box-shadow: 0 0 20px 5px var(--uni-popover-shadow);\n		transition-property: opacity;\n}\n.uni-picker__inner-box--desktop.picker__ani-box-show {\n		transform: none;\n		opacity: 1;\n}\n.uni-picker__inner-box--desktop .uni-picker__header-btn {\n		flex-shrink: 0;\n}\n.uni-picker__inner-box--desktop .uni-picker__view {\n		min-height: 0;\n		overflow: hidden;\n		border-radius: 0 0 var(--uni-dropdown-border-radius) var(--uni-dropdown-border-radius);\n}\n.uni-picker__select {\n		height: 100%;\n		box-sizing: border-box;\n		padding: 6px 0;\n		border-radius: var(--uni-dropdown-border-radius);\n		overscroll-behavior: contain;\n}\n.uni-picker__select .uni-scroll-view {\n		overscroll-behavior: contain;\n}\n.uni-picker__select-item {\n		flex-shrink: 0;\n		height: 34px;\n		line-height: 34px;\n		padding: 0 10px;\n		text-align: center;\n		color: var(--uni-text);\n		white-space: nowrap;\n		text-overflow: ellipsis;\n		overflow: hidden;\n		cursor: pointer;\n}\n.uni-picker__select-item:hover {\n		background-color: var(--uni-hover-bg);\n}\n.uni-picker__select-item.uni-picker__select-item--selected {\n		color: var(--uni-primary-color);\n}\n\n";
+const _style_0$8 = "\n.uni-picker__container {\n		flex: 1;\n}\n.uni-picker__mask {\n		flex: 1;\n		background-color: var(--uni-sheet-overlay);\n		opacity: 0;\n		transition-property: opacity;\n		transition-duration: 0.3s;\n}\n.picker__ani-show {\n		opacity: 1;\n}\n.uni-picker__inner-box {\n		background-color: var(--uni-sheet-bg);\n		position: absolute;\n		bottom: 0;\n		left: 0;\n		right: 0;\n		height: 300px;\n		transform: translateY(100%);\n		transition-property: transform;\n		transition-duration: 0.2s;\n}\n.picker__ani-box-show {\n		transform: translateY(0%);\n}\n.uni-picker__header-btn {\n		flex-direction: row;\n		justify-content: space-between;\n		border-bottom: 1px solid var(--uni-separator);\n}\n.uni-picker__header-btn-cancel {\n		font-size: 14px;\n		padding: 15px;\n		background-color: transparent;\n}\n.uni-picker__header-btn-ok {\n		font-size: 14px;\n		padding: 15px;\n		color: var(--uni-primary-color);\n}\n.uni-picker__view {\n		position: relative;\n		flex: 1;\n}\n.uni-picker__view-item {\n		width: 100%;\n		text-align: center;\n		height: 50px;\n		line-height: 50px;\n}\n.uni-picker__mask {\n		/* 建立滚动容器，通过 CSS 阻止遮罩上的滚动传递到背景页面。 */\n		overflow: auto;\n		overscroll-behavior: none;\n		touch-action: none;\n}\n.uni-picker__container--desktop .uni-picker__mask {\n		background-color: transparent;\n}\n.uni-picker__inner-box--desktop {\n		background-color: var(--uni-dropdown-bg);\n		transform: none;\n		opacity: 0;\n		border-radius: var(--uni-dropdown-border-radius);\n		box-shadow: 0 0 20px 5px var(--uni-popover-shadow);\n		transition-property: opacity;\n}\n.uni-picker__inner-box--desktop.picker__ani-box-show {\n		transform: none;\n		opacity: 1;\n}\n.uni-picker__inner-box--desktop .uni-picker__header-btn {\n		flex-shrink: 0;\n}\n.uni-picker__inner-box--desktop .uni-picker__view {\n		min-height: 0;\n		overflow: hidden;\n		border-radius: 0 0 var(--uni-dropdown-border-radius) var(--uni-dropdown-border-radius);\n}\n.uni-picker__select {\n		height: 100%;\n		box-sizing: border-box;\n		padding: 6px 0;\n		border-radius: var(--uni-dropdown-border-radius);\n		overscroll-behavior: contain;\n}\n.uni-picker__select .uni-scroll-view {\n		overscroll-behavior: contain;\n}\n.uni-picker__select-item {\n		flex-shrink: 0;\n		height: 34px;\n		line-height: 34px;\n		padding: 0 10px;\n		text-align: center;\n		color: var(--uni-text);\n		white-space: nowrap;\n		text-overflow: ellipsis;\n		overflow: hidden;\n		cursor: pointer;\n}\n.uni-picker__select-item:hover {\n		background-color: var(--uni-hover-bg);\n}\n.uni-picker__select-item.uni-picker__select-item--selected {\n		color: var(--uni-primary-color);\n}\n\n";
 const _export_sfc = (sfc, props2) => {
   const target = sfc.__vccOpts || sfc;
   for (const [key, val] of props2) {
