@@ -1,4 +1,4 @@
-# harmony开发指南
+# 概述
 
 uni-app x 从4.61+起支持纯血鸿蒙，即Harmony next。
 
@@ -22,7 +22,7 @@ uni-app x 从4.61+起支持纯血鸿蒙，即Harmony next。
 - 由于页面脚本通过JSVM运行，支持页面脚本热更新。
 - uni-app运行时真实包名为`@dcloudio/uni-app-x-vapor-runtime-jsvm`。仅在UTS插件混编的ETS代码内会用到此包名，uts文件内请使用`@dcloudio/uni-runtime`，编译器会自动替换。
 
-## 蒸汽模式JSVM运行时版注意事项@vapor-jsvm
+## 蒸汽模式JSVM运行时版注意事项@vapor-jsvm-tips
 
 - UTS插件内不可使用vue相关能力
 - 页面、组件内不可引用鸿蒙的包名，也不可使用UTSHarmony这种只提供给ArkTS环境的能力。
