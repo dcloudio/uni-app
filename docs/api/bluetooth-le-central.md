@@ -79,7 +79,7 @@ GATT 还区分 **客户端（Client）** 和 **服务端（Server）**：客户�
 [issues](<https://issues.dcloud.net.cn/?mid=api.device.bluetooth.bluetooth-ble.createBLEConnection>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-bluetooth>)
 
 
-创建 BLE 连接。HarmonyOS 要求在当前蓝牙适配器生命周期内已发现该设备，且 deviceId 仍然有效。对已连接的设备重复调用时，HarmonyOS 返回成功，Android 返回 1509007。
+创建 BLE 连接。HarmonyOS 要求在当前蓝牙适配器生命周期内已发现该设备，且 deviceId 仍然有效。对已连接的设备重复调用时，App 均返回成功。
 
 ### createBLEConnection 兼容性 <Help /> 
 | Web | [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.createBLEConnection.html>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=createBLEConnection&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
