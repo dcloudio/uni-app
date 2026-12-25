@@ -1,8 +1,8 @@
-.group { margin-top: 16px; border-radius: 8px; background-color: #ffffff; }
-.section-title { white-space: nowrap; text-overflow: ellipsis; height: 40px; line-height: 40px; padding-left: 12px; font-size: 16px; font-weight: bold; color: #111827; }
+.group { margin-top: 16px; border-radius: 8px; background-color: var(--list-background-color, #ffffff); }
+.section-title { white-space: nowrap; text-overflow: ellipsis; height: 40px; line-height: 40px; padding-left: 12px; font-size: 16px; font-weight: bold; color: var(--text-color, #111827); }
 .condition { flex-direction: row; align-items: center; height: 44px; padding: 0 12px; }
-.label { flex: 1; white-space: nowrap; text-overflow: ellipsis; font-size: 14px; line-height: 20px; color: #1f2937; }
+.label { flex: 1; white-space: nowrap; text-overflow: ellipsis; font-size: 14px; line-height: 20px; color: var(--text-color, #1f2937); }
 /* 保留可供读屏的状态文字，固定色块尺寸，避免字体差异影响截图。 */
 .status { width: 20px; height: 20px; border-radius: 4px; color: transparent; white-space: nowrap; overflow: hidden; }
 .matched { display: none; background-color: #16a34a; }
-.unmatched { display: flex; background-color: #cbd5e1; }
+.unmatched { display: flex; background-color: var(--active-color, #cbd5e1); }

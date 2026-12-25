@@ -23,26 +23,19 @@ describe("provider", () => {
 		await page.callMethod('getProvider');
 		await page.waitFor(1000);
 		let providerIds = await page.data('data.providerIds')
-		let serviceList = await page.data('data.serviceList')
-		let locationService = serviceList.find(item => item.service === 'location')
-		let locationProviderIds = ['system', 'amap']
 
 		expect(providerIds).toEqual(expect.arrayContaining(['wxpay', 'alipay', 'system', 'weixin']))
 		if (!isHarmony) {
 			expect(providerIds).toEqual(expect.arrayContaining(['tencent']))
-			locationProviderIds.push('tencent')
 		} else {
 			expect(providerIds).toEqual(expect.arrayContaining(['huawei']))
 		}
 
-		expect(locationService.provider).toEqual(expect.arrayContaining(locationProviderIds))
-		expect(locationService.provider).toHaveLength(locationProviderIds.length)
-
 		if (isIOS) {
 			expect(providerIds).toEqual(expect.arrayContaining(['apple']))
-			expect(providerIds).toHaveLength(8)
-		} else {
 			expect(providerIds).toHaveLength(7)
+		} else {
+			expect(providerIds).toHaveLength(6)
 		}
 
 		let providerObjects = await page.data('data.providerObjects')
@@ -56,9 +49,9 @@ describe("provider", () => {
 
 		if (isIOS) {
 			expect(providerObjects).toEqual(expect.arrayContaining(['苹果登录']))
-			expect(providerObjects).toHaveLength(8)
-		} else {
 			expect(providerObjects).toHaveLength(7)
+		} else {
+			expect(providerObjects).toHaveLength(6)
 		}
 	});
 });

@@ -10,6 +10,14 @@ import AMapLocationListener from "com.amap.api.location.AMapLocationListener";
 import AMapLocation from "com.amap.api.location.AMapLocation";
 import { UniLocationAmapProvider } from '../interface';
 
+function createLocationError(errCode : LocationErrorCode) : GetLocationFailImpl {
+	const error = new GetLocationFailImpl(errCode);
+	if (errCode == 1505605) {
+		error.errMsg = 'AMap API key is missing or invalid.';
+	}
+	return error;
+}
+
 export class UniLocationAmapProviderImpl implements UniLocationAmapProvider, io.dcloud.uts.json.IJsonStringify, AMapLocationListener {
 	override id : String = 'amap';
 	override description : String = "高德定位";
@@ -25,8 +33,8 @@ export class UniLocationAmapProviderImpl implements UniLocationAmapProvider, io.
 		this.notif = notif
 	}
 
-	private failedAction(errCode : number) {
-		let err = new GetLocationFailImpl(errCode);
+	private failedAction(errCode : LocationErrorCode) {
+		const err = createLocationError(errCode);
 		this.locationOptions?.fail?.(err);
 		this.locationOptions?.complete?.(err);
 	}
@@ -53,7 +61,7 @@ export class UniLocationAmapProviderImpl implements UniLocationAmapProvider, io.
 	}
 	override startLocationUpdate(locationOptions : StartLocationUpdateOptions) : void {
 		if (!checkLocationConfig()) {
-			let ret = new GetLocationFailImpl(1505605)
+			const ret = createLocationError(1505605)
 			locationOptions.fail?.(ret)
 			locationOptions.complete?.(ret)
 			return
@@ -133,7 +141,7 @@ export class UniLocationAmapProviderImpl implements UniLocationAmapProvider, io.
 	}
 	override startLocationUpdateBackground(options : StartLocationUpdateBackgroundOptions) : void {
 		if (!checkLocationConfig()) {
-			let ret = new GetLocationFailImpl(1505605)
+			const ret = createLocationError(1505605)
 			options.fail?.(ret)
 			options.complete?.(ret)
 			return
@@ -179,7 +187,7 @@ export class UniLocationAmapProviderImpl implements UniLocationAmapProvider, io.
 			}
 			this.locationUpdateCallback?.(ret);
 		} else {
-			this.locationUpdateErrorCallback?.(new GetLocationFailImpl(mapAmapErrorCode(amapLocation.getErrorCode())));
+			this.locationUpdateErrorCallback?.(createLocationError(mapAmapErrorCode(amapLocation.getErrorCode())));
 		}
 	}
 	constructor() {
@@ -260,7 +268,7 @@ class LocationOptionsWapper {
 			this.hostOption.success?.(ret)
 			this.hostOption.complete?.(ret)
 		} else {
-			let ret = new GetLocationFailImpl(mapAmapErrorCode(amapLocation.getErrorCode()));
+			const ret = createLocationError(mapAmapErrorCode(amapLocation.getErrorCode()));
 			this.hostOption.fail?.(ret)
 			this.hostOption.complete?.(ret)
 		}

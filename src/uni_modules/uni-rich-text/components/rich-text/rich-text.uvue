@@ -1,8 +1,8 @@
 <template>
   <!-- 避免id冲突、解决web-view不支持border/padding，需要外层嵌套view -->
-  <view
+  <view class="uni-rich-text-container"
     <!-- #ifdef VUE3-VAPOR -->
-	flatten
+    flatten
     <!-- #endif -->
     <!-- #ifdef APP-ANDROID || (APP-HARMONY && VUE3-VAPOR) || (APP-IOS && VUE3-VAPOR) -->
     v-if="props.mode != 'native'"
@@ -183,28 +183,6 @@
   // #endif
   const webviewStyles = { progress: false } as WebViewStyles
 
-  const effectiveTheme = ref('light')
-  let appThemeChangeId : number | null = null
-
-  function resolveTheme(theme : string) : string {
-    return theme == 'auto' ? (uni.getDeviceInfo().osTheme ?? 'light') : theme
-  }
-
-  function startThemeListener() {
-    if (appThemeChangeId != null) return
-    effectiveTheme.value = resolveTheme(uni.getAppBaseInfo().appTheme ?? 'auto')
-    appThemeChangeId = uni.onAppThemeChange((result : AppThemeChangeResult) => {
-      effectiveTheme.value = resolveTheme(result.appTheme)
-    })
-  }
-
-  function stopThemeListener() {
-    const id = appThemeChangeId
-    if (id == null) return
-    uni.offAppThemeChange(id)
-    appThemeChangeId = null
-  }
-
   // html内容
   const htmlContent = ref<string>('')
 
@@ -245,9 +223,10 @@
   const fontSize = computed<string>(() => {
     return style.get('font-size')?.toString() ?? '16px'
   })
+  const DEFAULT_TEXT_COLOR = '#000000'
   const color = computed<string>(() => {
     const value = style.get('color')?.toString() ?? ''
-    return value.length == 0 || value == 'auto' ? (effectiveTheme.value == 'dark' ? '#E5E5E5' : '#000000') : value
+    return value.length == 0 || value == 'auto' ? DEFAULT_TEXT_COLOR : value
   })
 
   const isSelectable = computed<boolean>(() => {
@@ -441,7 +420,6 @@
    * 重置web-view渲染状态
    */
   function resetWebview() {
-      stopThemeListener()
       webviewHeight = 0
       isWebviewLoaded = false
       webviewRef.value = null
@@ -641,7 +619,6 @@
     if (isNative) return
     //仅在首次获取到webviewRef.value时加载内容
     if(null == webviewRef.value || !isWebviewLoaded){
-      startThemeListener()
       webviewRef.value = event.target as UniWebViewElement | null
       isWebviewLoaded = true
       loadHtmlContent(false)
@@ -747,5 +724,15 @@
     /* #ifdef APP-HARMONY */
     height:1px;
     /* #endif */
+  }
+
+  .uni-rich-text-container {
+    color: #000000;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .uni-rich-text-container {
+      color: #e5e5e5;
+    }
   }
 </style>

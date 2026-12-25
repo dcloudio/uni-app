@@ -66,12 +66,35 @@
 	const showCommentPanel = ref(false as boolean)
 	const commentCount = ref(0 as number)
 
+	// #ifdef APP
+	const currentPage = getCurrentInstance()?.proxy?.$page
+	const keyboardBottomSafeArea = uni.getWindowInfo().safeAreaInsets.bottom
+	let commentInputBoxElement : UniElement | null = null
+	const keyboardAnimationChangeCallback = (res : OnKeyboardAnimationChangeCallbackResult) => {
+		const offset = Math.max(0, res.height - keyboardBottomSafeArea)
+		commentInputBoxElement?.style.setProperty('transform', `translateY(-${offset}px)`)
+	}
+	// #endif
+
 	function openCommentPanel() {
 		showCommentPanel.value = true
+		// #ifdef APP
+		// 评论输入框由 v-if 动态创建，需在面板渲染完成后注册键盘动画监听。
+		nextTick(() => {
+			if (showCommentPanel.value) {
+				commentInputBoxElement = currentPage?.getElementById('vertical-video-comment-input-box') ?? null
+				uni.onKeyboardAnimationChange(keyboardAnimationChangeCallback)
+			}
+		})
+		// #endif
 	}
 
 	function closeCommentPanel() {
 		showCommentPanel.value = false
+		// #ifdef APP
+		uni.offKeyboardAnimationChange(keyboardAnimationChangeCallback)
+		commentInputBoxElement = null
+		// #endif
 	}
 
 	function onCommentCountChange(count : number) {
@@ -288,6 +311,10 @@
 	})
 
 	onUnload(() => {
+		// #ifdef APP
+		uni.offKeyboardAnimationChange(keyboardAnimationChangeCallback)
+		commentInputBoxElement = null
+		// #endif
 		doPause(current.value)
 	})
 

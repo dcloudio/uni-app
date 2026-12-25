@@ -46,4 +46,8 @@
 	/* 限制示例宽度，避免分数像素密度下两端对视口宽度取整不同。 */
 	.panel { width: 100%; max-width: 328px; align-self: center; }
 	.toggle { margin-top: 16px; height: 36px; line-height: 36px; }
+
+	@media (min-width: 600px) {
+		.panel { max-width: 100%; }
+	}
 </style>

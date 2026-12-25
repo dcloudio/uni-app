@@ -28,27 +28,28 @@
 		loginSuccess: false
 	})
 
-	const preLogin = (callback: (() => void)) => {
-		uniVerifyManager.value?.preLogin({
-			success: (res) => {
-				phone.value = res.number;
-				slogan.value = res.slogan;
-				privacyName.value = res.privacyName;
-				privacyUrl.value = res.privacyUrl;
-				console.log("pre login success");
-				callback();
-			},
-			fail: (err) => {
-				console.log("pre login fail => " + JSON.stringify(err));
-				const hasCauseMessage = (err.cause?.cause?.message ?? '').length > 0
-				modalUniPage.value = uni.showModal({
-					title: '预登录失败',
-					content: hasCauseMessage ? (JSON.parse(err.cause?.cause?.message ?? '')?.errorDesc as string) : err.errMsg,
-					showCancel: false
-				});
-			}
-		});
-	}
+  const preLogin = (callback?: (() => void)) => {
+    uniVerifyManager.value?.preLogin({
+      success: (res) => {
+        console.log("pre login success => ", res);
+        phone.value = res.number;
+        slogan.value = res.slogan;
+        privacyName.value = res.privacyName;
+        privacyUrl.value = res.privacyUrl;
+        console.log("pre login success");
+        callback?.();
+      },
+      fail: (err) => {
+        console.log("pre login fail => ",err);
+        const hasCauseMessage = (err.cause?.cause?.message ?? '').length > 0
+        modalUniPage.value = uni.showModal({
+          title: '预登录失败',
+          content: hasCauseMessage ? (JSON.parse(err.cause?.cause?.message ?? '')?.errorDesc as string) : err.errMsg,
+          showCancel: false
+        });
+      }
+    });
+  }
 
 	const pushCustomPage = () => {
 		const url = '/pages/API/get-uni-verify-manager/uni-verify-custom-page?phone=' + phone.value + '&slogan=' + slogan.value + '&name=' + privacyName.value + '&link=' + encodeURIComponent(privacyUrl.value) + '&autoTest=' + JSON.stringify(data.autoTest) + '&onceEventName=' + onceEventName
@@ -160,28 +161,26 @@
 		}
 	}
 
-	onLoad(() => {
-		uniVerifyManager.value = uni.getUniVerifyManager();
-		// 预登录
-		preLogin(() => { });
+  onLoad(() => {
+    uniVerifyManager.value = uni.getUniVerifyManager(data.autoTest);
 
-		// #ifdef APP-HARMONY
-		watch(() => data.autoTest, (autoTest) => {
-			if (autoTest) {
-				// @ts-ignore
-				uniVerifyManager.value = uni.getUniVerifyManager(true);
-				preLogin(() => {
-					uni.closeDialogPage({ dialogPage: modalUniPage.value })
-					uni.$once(onceEventName, () => {
-						data.loginSuccess = true
-					})
-					data.autoTestPreLoginSuccess = true
-					pushCustomPage()
-				});
-			}
+    // #ifdef APP-HARMONY
+		watchEffect(() => {
+      if (data.autoTest) {
+        // @ts-ignore
+        uniVerifyManager.value = uni.getUniVerifyManager(true);
+        preLogin(() => {
+          uni.closeDialogPage({ dialogPage: modalUniPage.value })
+          uni.$once(onceEventName, () => {
+            data.loginSuccess = true
+          })
+          data.autoTestPreLoginSuccess = true
+          pushCustomPage()
+        });
+      }
 		})
-		// #endif
-	})
+    // #endif
+  })
 
 	// #ifdef APP-HARMONY
 	defineExpose({ data })

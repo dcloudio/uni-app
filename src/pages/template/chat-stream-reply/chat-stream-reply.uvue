@@ -2,7 +2,7 @@
 		<scroll-view style="flex: 1;padding-bottom: 10px;" @click="hideKeyboard" @touchmove="onUserScroll" @touchend="onUserScrollEnd" :show-scrollbar="false" :scroll-with-animation="true"  :bounces="false">
 			<list-view style="flex: 1;transform: scale(1, -1)"  ref="messageView" @scrolltoupper="clearData" @scrolltolower="loadData" :scroll-with-animation="true"
 				:show-scrollbar="false" @scroll="onListScroll">
-				<list-item style="transform: scale(1, -1);padding: 10px 12px;"  v-for="(item, index) in messageList" @longpress="listItemLongPress(index)" :key="'listItem' + index"
+				<list-item style="transform: scale(1, -1);padding: 10px 12px;"  v-for="(item, index) in messageList" @longpress="listItemLongPress(index)" :key="'listItem' + item.id"
 					:id="'listItem' + item.id" type="0">
 					<view class="item" :class="{self: item.self}">
 						<image :fade-show="true" :src="item.avatar"
@@ -445,6 +445,11 @@
 		} as MessageItem
 		messageList.value.unshift(item)
 		message.value = ''
+		nextTick(() => {
+			if (messageView.value != null) {
+				messageView.value.scrollTop = 0
+			}
+		})
 		setTimeout(() => {
 			demoStreamRichText()
 		}, 1000)

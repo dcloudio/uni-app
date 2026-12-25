@@ -2,7 +2,8 @@
 	<view class="popup-box" v-if="show" @click="onMaskClick">
 		<view class="popup-mask"></view>
 		<view ref="commentPanelRef" class="comment-panel" @click.stop
-			@touchstart="onPanelTouchStart" @touchmove="onPanelTouchMove" @touchend="onPanelTouchEnd">
+			@touchstart="onPanelTouchStart" @touchmove="onPanelTouchMove" @touchend="onPanelTouchEnd"
+			@touchcancel="onPanelTouchCancel">
 			<view class="comment-panel-header">
 				<text class="comment-panel-title">评论 {{commentList.length}}</text>
 				<view class="comment-panel-close" @click="handleClose">
@@ -23,21 +24,38 @@
 					</view>
 				</view>
 			</scroll-view>
-			<view class="comment-input-box" :style="'transform: translateY(-' + keyboardHeight + 'px);'">
+			<view id="vertical-video-comment-input-box" class="comment-input-box"
+				@touchstart.stop @touchmove.stop @touchend.stop @touchcancel.stop
+				<!-- #ifdef WEB -->
+				ref="commentInputBoxRef"
+				<!-- #endif -->
+				<!-- #ifdef MP -->
+				:style="'transform: translateY(-' + keyboardHeight + 'px);'"
+				<!-- #endif -->
+			>
 				<input
 					class="comment-input"
 					v-model="commentInput"
 					placeholder="说点什么..."
 					@confirm="submitComment"
 					:adjust-position="false"
+					<!-- #ifndef APP -->
 					@keyboardheightchange="onKeyboardHeightChange"
+					<!-- #endif -->
 				/>
 				<view class="comment-send-btn" :class="{ 'disabled': !canSend }" @click="submitComment">
 					<text class="send-text">发送</text>
 				</view>
 			</view>
-			<!-- 当前 uni-app x 框架在 iOS、Android 上报的键盘高度均已包含底部安全区，键盘弹出时隐藏额外占位 -->
+			<!-- #ifdef APP -->
+			<view class="safe-area-inset-bottom"></view>
+			<!-- #endif -->
+			<!-- #ifdef WEB -->
+			<view ref="safeAreaBottomRef" class="safe-area-inset-bottom"></view>
+			<!-- #endif -->
+			<!-- #ifdef MP -->
 			<view v-if="keyboardHeight == 0" class="safe-area-inset-bottom"></view>
+			<!-- #endif -->
 		</view>
 	</view>
 </template>
@@ -61,7 +79,13 @@ const emit = defineEmits<{
 
 const commentList = ref([] as CommentItem[])
 const commentInput = ref("" as string)
+// #ifdef MP
 const keyboardHeight = ref(0 as number)
+// #endif
+// #ifdef WEB
+const commentInputBoxRef = ref<UniElement | null>(null)
+const safeAreaBottomRef = ref<UniElement | null>(null)
+// #endif
 
 // 滚动到顶再下拉关闭（与 half-screen 一致）
 let panelMove = false
@@ -70,6 +94,7 @@ let panelOffset = 0
 let panelHeight = 0
 let lastTouchY = 0
 let lastTouchY2 = 0
+let panelTouchMoved = false
 let bAnimating = false
 const commentPanelRef = ref<UniElement | null>(null)
 const commentScrollRef = ref<UniScrollViewElement | null>(null)
@@ -98,7 +123,9 @@ function initComments() {
 }
 
 function handleClose() {
+	// #ifdef MP
 	keyboardHeight.value = 0
+	// #endif
 	panelMove = false
 	panelStartY = 0
 	panelOffset = 0
@@ -120,6 +147,9 @@ function measurePanelHeight() {
 }
 
 function onPanelTouchStart(_event : TouchEvent) {
+	lastTouchY = 0
+	lastTouchY2 = 0
+	panelTouchMoved = false
 	commentPanelRef.value?.style?.setProperty('transition-duration', '0')
 }
 
@@ -127,6 +157,7 @@ function onPanelTouchMove(e : TouchEvent) {
 	if (bAnimating) return
 	let top : number = commentScrollRef.value?.scrollTop ?? 0
 	let p = e.touches[0]
+	panelTouchMoved = true
 	lastTouchY2 = lastTouchY
 	lastTouchY = p.screenY
 	if (top <= 0.01 || panelMove) {
@@ -190,6 +221,7 @@ function resumePanel() {
 function onPanelTouchEnd(_event : TouchEvent) {
 	panelStartY = 0
 	if (bAnimating) return
+	if (!panelTouchMoved) return
 	let top : number = commentScrollRef.value?.scrollTop ?? 0
 	let bHide = panelHeight > 0 && (panelHeight - panelOffset) < panelHeight / 4
 	if (bHide) {
@@ -202,15 +234,32 @@ function onPanelTouchEnd(_event : TouchEvent) {
 	} else if (panelOffset > 0) {
 		resumePanel()
 	}
+	panelTouchMoved = false
+}
+
+function onPanelTouchCancel(_event : TouchEvent) {
+	panelStartY = 0
+	panelTouchMoved = false
+	lastTouchY = 0
+	lastTouchY2 = 0
 }
 
 function onMaskClick() {
 	handleClose()
 }
 
+// #ifndef APP
 function onKeyboardHeightChange(event : UniInputKeyboardHeightChangeEvent) {
+	// #ifdef MP
 	keyboardHeight.value = event.detail.height
+	// #endif
+	// #ifdef WEB
+	const height = event.detail.height
+	commentInputBoxRef.value?.style.setProperty('transform', `translateY(-${height}px)`)
+	safeAreaBottomRef.value?.style.setProperty('display', height == 0 ? 'flex' : 'none')
+	// #endif
 }
+// #endif
 
 function submitComment() {
 	if (commentInput.value.trim() == "") {
@@ -360,9 +409,11 @@ initComments()
 		border-top-width: 1px;
 		border-top-color: #333333;
 		background-color: #1a1a1a;
+		/* #ifndef APP */
 		transition-property: transform;
 		transition-duration: 0.1s;
 		transition-timing-function: ease-out;
+		/* #endif */
 	}
 
 	.safe-area-inset-bottom {

@@ -167,7 +167,7 @@ defineExpose({
 	}
 
 	.swiper-tabs-item-active {
-		color: #000000;
+		color: var(--uni-primary-color, #007aff);
 	}
 
 	.swiper-view {

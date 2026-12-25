@@ -236,15 +236,15 @@
 }
 
 .uni-container {
-	padding: 15px;
+  padding: 16px;
 }
 
 .uni-header-logo {
-	padding: 15px 15px;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	margin-top: 5px;
+  padding: 12px 12px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-top: 4px;
 }
 
 .uni-header-image {
@@ -257,7 +257,6 @@
 }
 
 .hello-text {
-	color: var(--text-color, #333333);
 	font-size: 14px;
 	line-height: 20px;
 }
@@ -285,37 +284,37 @@
 }
 
 .uni-panel-text {
-	color: var(--text-color, #333333);
-	font-size: 14px;
-	font-weight: normal;
+  font-size: 14px;
+  font-weight: normal;
 }
 
 .uni-navigate-item {
-	flex-direction: row;
-	align-items: center;
-	background-color: var(--list-background-color);
-	border-top-style: solid;
-	border-top-color: var(--border-color);
-	border-top-width: 1px;
-	padding: 12px 16px;
-	justify-content: space-between;
-	/* #ifdef WEB */
-	/* cursor: pointer; */
-	/* #endif */
+  flex-direction: row;
+  align-items: center;
+  background-color: var(--uni-card-group-bg);
+  border-top-style: solid;
+  border-top-color: var(--uni-border);
+  border-top-width: 1px;
+  padding: 12px 16px;
+  justify-content: space-between;
 }
-
+/* #ifdef WEB */
+.uni-navigate-item:hover {
+  cursor: pointer;
+  background-color: var(--uni-hover-bg);
+}
+  /* #endif */
 .is--active {
 	background-color: var(--active-background-color);
 }
 
 .uni-navigate-text {
-	color: var(--text-color, #333333);
-	font-size: 14px;
-	font-weight: normal;
-	width: 94%;
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
+  font-size: 14px;
+  font-weight: normal;
+  width: 94%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* left-windows */

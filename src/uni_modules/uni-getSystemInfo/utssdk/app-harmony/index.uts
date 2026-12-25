@@ -19,6 +19,9 @@ import {
 } from '@dcloudio/uni-runtime'
 import I18n from '@ohos.i18n'
 import deviceInfo from '@ohos.deviceInfo';
+// #ifdef VUE3-VAPOR
+import { display } from '@kit.ArkUI'
+// #endif
 
 /**
  * TODO 
@@ -45,6 +48,19 @@ function parseDeviceType(deviceType: string): 'phone' | 'pad' | 'tv' | 'watch' |
         default:
             return 'unknown'
     }
+}
+
+function getDeviceOrientation(): 'portrait' | 'landscape' {
+    let orientation: 'portrait' | 'landscape' = 'portrait'
+    // #ifdef VUE3-VAPOR
+    const app: ESObject = globalThis.getUniApp()
+    if (!app) return 'portrait'
+    const displayId: number = app!.window.getWindowProperties().displayId!
+    const displayOrientation = display.getDisplayByIdSync(displayId).orientation
+    orientation = displayOrientation === display.Orientation.LANDSCAPE || displayOrientation === display.Orientation.LANDSCAPE_INVERTED
+        ? 'landscape' : 'portrait'
+    // #endif
+    return orientation
 }
 
 export const getWindowInfo: GetWindowInfo = defineSyncApi<GetWindowInfoResult>(
@@ -102,7 +118,7 @@ function internalGetSystemInfo(): GetSystemInfoResult {
         deviceBrand: deviceInfo.brand.toLowerCase(),
         deviceId: getDeviceId(),
         deviceModel: deviceInfo.productModel,
-        deviceOrientation: 'portrait', // 暂未找到同步获取方法，可能需要监听窗口变化
+        deviceOrientation: getDeviceOrientation(),
         devicePixelRatio: vp2px(1),
         deviceType: parseDeviceType(deviceInfo.deviceType),
         osLanguage: I18n.System.getSystemLanguage(),

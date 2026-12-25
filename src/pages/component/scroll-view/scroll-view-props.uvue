@@ -41,12 +41,6 @@
 			<boolean-data :value="data.bounces" title="是否开启回弹效果"
 				@change="handleBouncesChange"></boolean-data>
 			<!-- #endif -->
-			<!-- #ifdef APP-ANDROID && VUE3-VAPOR -->
-			<boolean-data :value="androidScrollbarDraggable" :disabled="!data.showScrollbar || data.scrollX"
-				title="允许拖动滚动条（仅竖向）" @change="changeAndroidScrollbarDraggable"></boolean-data>
-			<boolean-data :value="data.androidOverscroll" :disabled="!data.bounces"
-				title="是否开启弹簧回弹效果（仅Android蒸汽模式）" @change="handleAndroidOverscrollChange"></boolean-data>
-			<!-- #endif -->
 			<boolean-data :value="data.scrollWithAnimation" title="是否开启滚动时使用动画过渡"
 				@change="changeScrollWithAnimation"></boolean-data>
 			<boolean-data :value="data.scrollX" title="是否横向滚动" @change="changeDirectionX"></boolean-data>
@@ -77,6 +71,12 @@
           滚动到id为`item3`的子视图
         </button>
 			</view>
+			<!-- #ifdef APP-ANDROID && VUE3-VAPOR -->
+			<boolean-data :value="androidScrollbarDraggable" :disabled="!data.showScrollbar || data.scrollX"
+				title="允许拖动滚动条（仅竖向）" @change="changeAndroidScrollbarDraggable"></boolean-data>
+			<boolean-data :value="data.androidOverscroll" :disabled="!data.bounces"
+				title="是否开启弹簧回弹效果（仅Android蒸汽模式）" @change="handleAndroidOverscrollChange"></boolean-data>
+			<!-- #endif -->
 			<view class="uni-list-cell uni-list-cell-padding">
 			</view>
 		</scroll-view>

@@ -10,11 +10,11 @@
 			{{ item._text }}
 		</text>
 	</view>
-	<checkbox-group v-else-if="multiple && hasData" class="uni-data-checkbox__group" :class="groupClass" @change="change">
+	<checkbox-group v-else-if="multiple && hasData" class="uni-data-checkbox__group gap-2" :class="groupClass" @change="change">
 		<label v-for="(item, index) in dataList" :key="item._v" class="uni-data-checkbox__label" :class="[item._labelClass, labelClass, item.selected ? labelSelectedClass : '']" @click="onLabelClick(item)"
 			<!-- #ifdef WEB -->
-			:tabindex="disabled || item.disabled ? '-1' : '0'"
-			@keydown="onOptionKeydown($event, item)"
+			:tabindex="icon === 'right' ? (disabled || item.disabled ? '-1' : '0') : null"
+			@keydown="onLabelKeydown($event, item)"
 			<!-- #endif -->
 		>
 			<checkbox v-if="icon !== 'right'" class="uni-data-checkbox__control" :class="[item._controlClass, checkboxClass, item.selected ? checkboxSelectedClass : '']" :value="item._v" :checked="item.selected" :disabled="disabled || item.disabled" />
@@ -23,11 +23,11 @@
 			<text flatten v-if="icon === 'right' && item.selected" class="uni-data-checkbox__right-icon" :class="[item._iconClass, iconClass]">{{'\uEA08'}}</text>
 		</label>
 	</checkbox-group>
-	<radio-group v-else-if="hasData" class="uni-data-checkbox__group" :class="groupClass" @change="change">
+	<radio-group v-else-if="hasData" class="uni-data-checkbox__group gap-2" :class="groupClass" @change="change">
 		<label v-for="(item, index) in dataList" :key="item._v" class="uni-data-checkbox__label" :class="[item._labelClass, labelClass, item.selected ? labelSelectedClass : '']" @click="onLabelClick(item)"
 			<!-- #ifdef WEB -->
-			:tabindex="disabled || item.disabled ? '-1' : '0'"
-			@keydown="onOptionKeydown($event, item)"
+			:tabindex="icon === 'right' ? (disabled || item.disabled ? '-1' : '0') : null"
+			@keydown="onLabelKeydown($event, item)"
 			<!-- #endif -->
 		>
 			<radio v-if="icon !== 'right'" class="uni-data-checkbox__control" :class="[item._controlClass, checkboxClass, item.selected ? checkboxSelectedClass : '']" :value="item._v" :checked="item.selected" :disabled="disabled || item.disabled" />
@@ -457,12 +457,16 @@ function onOptionKeydown(event : KeyboardEvent, item : any) {
 		return
 	}
 	const key = event.key as string
-	// label/原生控件在Space松开时会激活；避免keydown再切换一次。
-	if (key == ' ' && props.mode !== 'button' && props.mode !== 'tag') return
 	if (key == 'Enter' || key == ' ') {
 		event.preventDefault()
 		optionClick(item)
 	}
+}
+
+function onLabelKeydown(event : KeyboardEvent, item : any) {
+	// 原生 checkbox/radio 已负责焦点与按键；仅 icon=right 未渲染原生控件时由 label 处理
+	if (props.icon !== 'right') return
+	onOptionKeydown(event, item)
 }
 // #endif
 
@@ -531,53 +535,35 @@ defineExpose({
 </script>
 
 <style>
-.uni-data-checkbox__text {
+.uni-data-checkbox__text,
+.uni-data-checkbox__text--list {
 	font-size: 14px;
-	line-height: 20px;
-	font-weight: 400;
-	color: var(--uni-text, #000000);
-	min-width: 0;
-	max-width: 100%;
-	flex-shrink: 1;
-	/* #ifdef WEB || MP */
-	word-break: break-all;
-	/* #endif */
+	height: 24px;
+	align-content: center;
 }
 .uni-data-checkbox__group {
-	display: flex;
 	flex-direction: row;
 	flex-wrap: wrap;
-	min-width: 0;
-	max-width: 100%;
+}
+.gap-2 {
+	gap: 8px;
 }
 .uni-data-checkbox__group--list {
 	flex-direction: column;
 }
 .uni-data-checkbox__label {
-	display: flex;
 	flex-direction: row;
 	align-items: flex-start;
-	position: relative;
 	min-height: 24px;
-	min-width: 0;
-	max-width: 100%;
-	margin-top: 4px;
-	margin-bottom: 4px;
-	margin-right: 16px;
-	flex-shrink: 1;
+	margin-right: 8px;
+	padding: 4px 0px;
 }
-.uni-data-checkbox__text--default,
-.uni-data-checkbox__text--list {
-	margin-top: 2px;
-}
+
 .uni-data-checkbox__label--list {
 	width: 100%;
 	min-height: 44px;
 	margin: 0;
-	padding-top: 10px;
-	padding-bottom: 10px;
-	padding-left: 12px;
-	padding-right: 12px;
+	padding: 8px 12px;
 }
 .uni-data-checkbox__label--right-icon {
 	justify-content: space-between;
@@ -599,17 +585,13 @@ defineExpose({
 	border-width: 1px;
 	border-style: solid;
 	border-color: var(--uni-border, #e5e5e5);
-	border-radius: var(--uni-field-border-radius, 5px);
+	border-radius: 16px;
 	overflow: hidden;
 }
 .uni-data-checkbox__label--button {
-	flex-grow: 0;
-	flex-shrink: 1;
-	min-width: 40px;
-	min-height: 30px;
-	justify-content: center;
-	margin: 0;
-	padding: 5px 12px;
+	min-height: 32px;
+	align-content: center;
+	padding: 4px 12px;
 	border-width: 0;
 	border-left-width: 1px;
 	border-left-style: solid;
@@ -625,9 +607,9 @@ defineExpose({
 	margin-left: 0;
 }
 .uni-data-checkbox__label--tag {
-	margin: 2px 8px 6px 0px;
 	padding: 4px 12px;
 	min-height: 28px;
+	align-content: center;
 	border-radius: var(--uni-field-border-radius, 5px);
 	background-color: var(--uni-secondary-bg, #f2f2f7);
 }
@@ -636,7 +618,7 @@ defineExpose({
 }
 .uni-data-checkbox__tag-selected {
 	background-color: var(--uni-primary-color, #007aff);
-	color: #ffffff;
+	color: var(--uni-text-on-primary);
 }
 .uni-data-checkbox__label--tag-selected-disabled,
 .uni-data-checkbox__label--button-selected-disabled {
@@ -648,7 +630,7 @@ defineExpose({
 	margin-right: 8px;
 }
 .uni-data-checkbox__text--button-selected {
-	color: #ffffff;
+	color: var(--uni-text-on-primary);
 }
 .uni-data-checkbox__text--disabled,
 .uni-data-checkbox__text--selected-disabled,
@@ -672,7 +654,6 @@ defineExpose({
 	color: var(--uni-disabled-text, rgba(60, 60, 67, 0.3));
 }
 .uni-data-checkbox__loading {
-	display: flex;
 	flex-direction: row;
 	justify-content: center;
 	align-items: center;
@@ -687,9 +668,6 @@ defineExpose({
 	min-width: 0;
 	max-width: 100%;
 	flex-shrink: 1;
-	/* #ifdef WEB || MP */
-	word-break: break-all;
-	/* #endif */
 }
 .uni-data-checkbox__spinner {
 	width: 16px;
@@ -702,19 +680,19 @@ defineExpose({
 	box-shadow: none;
 }
 /* 仅Web选项容器放开绘制边界，不改变选项尺寸、间距或选择状态。 */
-.uni-data-checkbox__group { overflow: visible; }
+/* .uni-data-checkbox__group { overflow: visible; } */
 .uni-data-checkbox__label:focus-visible,
 .uni-data-checkbox__label:has(.uni-data-checkbox__control:focus-visible),
 .uni-data-checkbox__label--tag:focus-visible,
 .uni-data-checkbox__label--button:focus-visible { z-index: 1; }
-.uni-data-checkbox__label--button:first-child {
+./* uni-data-checkbox__label--button:first-child {
 	border-top-left-radius: var(--uni-field-border-radius, 5px);
 	border-bottom-left-radius: var(--uni-field-border-radius, 5px);
 }
 .uni-data-checkbox__label--button:last-child {
 	border-top-right-radius: var(--uni-field-border-radius, 5px);
 	border-bottom-right-radius: var(--uni-field-border-radius, 5px);
-}
+} */
 .uni-data-checkbox__label--tag,
 .uni-data-checkbox__label--button {
 	cursor: pointer;
@@ -753,9 +731,8 @@ defineExpose({
 	.uni-data-checkbox__label--button-selected,
 	.uni-data-checkbox__tag-selected { background-color: var(--uni-primary-color, #409cff); }
 	.uni-data-checkbox__label--selected { border-color: var(--uni-primary-color, #409cff); }
-	.uni-data-checkbox__text { color: var(--uni-text, #d1d1d1); }
 	.uni-data-checkbox__tag-selected,
-	.uni-data-checkbox__text--button-selected { color: #ffffff; }
+	.uni-data-checkbox__text--button-selected { color: var(--uni-text-on-primary);}
 	.uni-data-checkbox__label--tag-selected-disabled,
 	.uni-data-checkbox__label--button-selected-disabled {
 		background-color: var(--uni-primary-disabled-bg, rgba(0, 122, 255, 0.6));

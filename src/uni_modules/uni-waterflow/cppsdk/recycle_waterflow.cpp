@@ -685,6 +685,13 @@ namespace recycle_waterflow {
     }
 
     void RecycleWaterflow::updateRenderList() {
+        // 视口高度为零时清空渲染区，忽略上下缓存。
+        if (this->size <= 0.0f) {
+            this->renderRangeStart = 0;
+            this->renderRangeLength = 0;
+            this->preTriggerRenderListUpdate();
+            return;
+        }
         // 各列高度不同，按index排列的item底边可能是[1000, 100, 200, 300]。
         // 直接对底边二分查找250可能返回index 3，漏掉仍覆盖渲染区域的高项index 0。
         // 对应的maxEndOffset为[1000, 1000, 1000, 1000]，满足二分查找的单调性。

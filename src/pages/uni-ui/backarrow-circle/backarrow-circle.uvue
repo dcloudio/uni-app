@@ -4,6 +4,7 @@
 			<!-- 支付宝小程序导航栏左上角返回按钮始终存在，无法隐藏，会导致重叠，保留原生返回按钮，仅由页面绘制标题。 -->
 			<!-- #ifndef MP-ALIPAY -->
 			<uni-backarrow-circle id="default-back" class="navigation-back"
+				:class="{ 'navigation-back-scrolled': scrolled }"
 				:ios-glass="isDuo ? undefined : true"
 				:arrow-class="scrolled ? 'navigation-arrow-scrolled' : ''" auto-back @click="onBackClick" />
 			<!-- #endif -->
@@ -95,7 +96,7 @@
 	// #endif
 
 	onPageScroll((e: OnPageScrollOptions) => {
-		scrolled.value = e.scrollTop > 10
+		scrolled.value = e.scrollTop > 100
 	})
 
 	function onBackClick() {
@@ -109,7 +110,7 @@
 </script>
 
 <style>
-	@import '../../../common/uni-ui-common.css';
+  @import '../../../common/uni-ui-common.css';
 page {
 		padding: 0px;
 		background-color: var(--uni-page-bg, #ffffff);
@@ -184,8 +185,10 @@ page {
 		flex-direction: row;
 		align-items: center;
 		background-color: transparent;
+		border-bottom: 1px solid transparent;
 		z-index: 10;
 		height: calc(var(--status-bar-height, 0px) + 48px);
+		transition: background-color 180ms ease, border-color 180ms ease;
 		/* #ifdef MP */
 		padding-top: var(--status-bar-height, 0px);
 		/* #endif */
@@ -201,10 +204,14 @@ page {
 		margin-top: 0;
 		/* #endif */
 		flex-shrink: 0;
+		transition: background-color 180ms ease;
 	}
 
 	.navigation-arrow-scrolled {
 		color: var(--uni-text, #000000);
+	}
+
+	.navigation-back-scrolled {
 		background-color: #ffffff!important;
 	}
 
@@ -217,6 +224,7 @@ page {
 		font-weight: bold;
 		color: var(--uni-text, #000000);
 		opacity: 0;
+		transition: opacity 180ms ease;
 	}
 
 	.navigation-title--show {
@@ -250,7 +258,7 @@ page {
 		.navigation-title {
 			color: var(--uni-text, #d1d1d1);
 		}
-		.navigation-arrow-scrolled {
+		.navigation-back-scrolled {
 			background-color: #191919!important;
 		}
 

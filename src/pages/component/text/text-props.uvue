@@ -1,281 +1,328 @@
 <template>
-			<view v-if="data.singleCharacterAutoTest" style="flex-direction: row; align-items: flex-start;">
-				<text id="single-character-explicit-line-height" style="font-size: 18px; font-weight: 700; line-height: 22px;">0</text>
-				<text id="single-character-normal-line-height" style="font-size: 18px; font-weight: 700;">0</text>
-				<view flatten style="flex-direction: row; align-items: flex-start;">
-					<text id="single-character-flat-explicit-line-height" flatten style="font-size: 18px; font-weight: 700; line-height: 22px;">0</text>
-					<text id="single-character-flat-normal-line-height" flatten style="font-size: 18px; font-weight: 700;">0</text>
+	<view v-if="data.singleCharacterAutoTest" style="flex-direction: row; align-items: flex-start;">
+		<text id="single-character-explicit-line-height" style="font-size: 18px; font-weight: 700; line-height: 22px;">0
+		</text>
+		<text id="single-character-normal-line-height" style="font-size: 18px; font-weight: 700;">0</text>
+		<view flatten style="flex-direction: row; align-items: flex-start;">
+			<text id="single-character-flat-explicit-line-height" flatten
+				style="font-size: 18px; font-weight: 700; line-height: 22px;">0</text>
+			<text id="single-character-flat-normal-line-height" flatten style="font-size: 18px; font-weight: 700;">0
+			</text>
+		</view>
+	</view>
+	<page-head :title="title"></page-head>
+	<view class="uni-padding-wrap uni-common-mt">
+		<view class="uni-title">
+			<text class="uni-title-text">text相关属性示例</text>
+		</view>
+
+		<view class="text-compare-row">
+			<view class="text-compare-column">
+				<text class="uni-subtitle-text">根据宽度自动折行</text>
+				<view class="text-box">
+					<text class="text">{{ multiLineText }}</text>
 				</view>
 			</view>
-			<page-head :title="title"></page-head>
-			<view class="uni-padding-wrap uni-common-mt">
-				<view class="uni-title">
-					<text class="uni-title-text">text相关属性示例</text>
-				</view>
-
-				<view class="text-compare-row">
-					<view class="text-compare-column">
-						<text class="uni-subtitle-text">根据宽度自动折行</text>
-						<view class="text-box"><text class="text">{{ multiLineText }}</text></view>
-					</view>
-					<view class="text-compare-column">
-						<text class="uni-subtitle-text">根据宽度自动折行，拍平测试</text>
-						<view class="text-box"><text class="text" flatten>{{ multiLineText }}</text></view>
-					</view>
-				</view>
-
-				<view class="text-compare-row">
-					<view class="text-compare-column">
-						<text class="uni-subtitle-text">\\n换行</text>
-						<view class="text-box">
-							<text class="text">\n 换行</text><text class="text">\\n 换行</text><text class="text">\\\n 换行</text>
-							<text class="text">\n 换行 \\n 换行 \\\n 换行 \\\\n 换行 \\\\\n 换行</text>
-							<text class="text">\n\n连续换行\n\n连续换行\n\n连续换行</text>
-						</view>
-					</view>
-					<view class="text-compare-column">
-						<text class="uni-subtitle-text">\\n换行，拍平测试</text>
-						<view class="text-box">
-							<text class="text" flatten>\n 换行</text><text class="text" flatten>\\n 换行</text><text class="text" flatten>\\\n 换行</text>
-							<text class="text" flatten>\n 换行 \\n 换行 \\\n 换行 \\\\n 换行 \\\\\n 换行</text>
-							<text class="text" flatten>\n\n连续换行\n\n连续换行\n\n连续换行</text>
-						</view>
-					</view>
-				</view>
-
-				<view class="uni-title">
-					<text class="uni-subtitle-text">selectable属性</text>
-				</view>
+			<view class="text-compare-column">
+				<text class="uni-subtitle-text">根据宽度自动折行，拍平测试</text>
 				<view class="text-box">
-					<text class="text" :selectable="true">{{ singleLineText }}</text>
+					<text class="text" flatten>{{ multiLineText }}</text>
 				</view>
+			</view>
+		</view>
 
-				<template v-if="data.autoTest">
-					<view class="uni-title">
-						<text class="uni-subtitle-text">max-lines="1"（v-if 动态文本）</text>
-					</view>
-					<view class="text-box">
-						<text v-if="data.maxLinesText" id="max-lines-v-if-text" class="max-lines-text" :max-lines="1">{{ data.maxLinesText }}</text>
-					</view>
-				</template>
-
-				<view class="text-compare-row">
-					<view class="text-compare-column">
-						<text class="uni-subtitle-text">max-lines="2"</text>
-						<view class="text-box">
-							<text id="max-lines-text" class="max-lines-demo-text" max-lines="2">{{ multiLineText }}</text>
-						</view>
-					</view>
-					<view class="text-compare-column">
-						<text class="uni-subtitle-text">max-lines="2"，拍平测试</text>
-						<view class="text-box">
-							<text id="max-lines-flat-text" class="max-lines-demo-text" max-lines="2" flatten>{{ multiLineText }}</text>
-						</view>
-					</view>
-				</view>
-
-				<view class="uni-title">
-					<text class="uni-subtitle-text">space属性（App平台蒸汽模式不支持，推荐改用css white-space）</text>
-					<text class="uni-subtitle-text">依次为nbsp ensp emsp效果</text>
-				</view>
+		<view class="text-compare-row">
+			<view class="text-compare-column">
+				<text class="uni-subtitle-text">\\n换行</text>
 				<view class="text-box">
-					<!-- #ifndef VUE3-VAPOR && APP -->
-					<text class="text" space="nbsp">{{ singleLineText }}</text>
-					<text class="text" space="ensp">{{ singleLineText }}</text>
-					<text class="text" space="emsp">{{ singleLineText }}</text>
-					<!-- #endif -->
-					<!-- #ifdef VUE3-VAPOR && APP -->
-					<text class="text">{{ singleLineText }}</text>
-					<text class="text">{{ singleLineText }}</text>
-					<text class="text">{{ singleLineText }}</text>
-					<!-- #endif -->
+					<text class="text">\n 换行</text>
+					<text class="text">\\n 换行</text>
+					<text class="text">\\\n 换行</text>
+					<text class="text">\n 换行 \\n 换行 \\\n 换行 \\\\n 换行 \\\\\n 换行</text>
+					<text class="text">\n\n连续换行\n\n连续换行\n\n连续换行</text>
 				</view>
-
-				<view class="uni-title">
-					<text class="uni-subtitle-text">decode属性（App平台蒸汽模式不支持）</text>
-					<text class="uni-subtitle-text">依次为lt gt amp apos nbsp ensp emsp效果</text>
-				</view>
+			</view>
+			<view class="text-compare-column">
+				<text class="uni-subtitle-text">\\n换行，拍平测试</text>
 				<view class="text-box">
-					<!-- #ifndef VUE3-VAPOR && APP -->
-					<text class="text" :decode="data.decode">{{ decodeStr }}</text>
-					<text class="text" :decode="data.decode">uni-app&nbsp;x，终极跨平台方案</text>
-					<text class="text" :decode="data.decode">uni-app&ensp;x，终极跨平台方案</text>
-					<text class="text" :decode="data.decode">uni-app&emsp;x，终极跨平台方案</text>
-					<!-- #endif -->
-					<!-- #ifdef VUE3-VAPOR && APP -->
-					<text class="text">{{ decodeStr }}</text>
-					<text class="text">uni-app&nbsp;x，终极跨平台方案</text>
-					<text class="text">uni-app&ensp;x，终极跨平台方案</text>
-					<text class="text">uni-app&emsp;x，终极跨平台方案</text>
-					<!-- #endif -->
+					<text class="text" flatten>\n 换行</text>
+					<text class="text" flatten>\\n 换行</text>
+					<text class="text" flatten>\\\n 换行</text>
+					<text class="text" flatten>\n 换行 \\n 换行 \\\n 换行 \\\\n 换行 \\\\\n 换行</text>
+					<text class="text" flatten>\n\n连续换行\n\n连续换行\n\n连续换行</text>
 				</view>
+			</view>
+		</view>
 
-				<view class="text-compare-row">
-					<view class="text-compare-column">
-					<text class="uni-subtitle-text">嵌套1</text><view class="text-box">
+		<view class="uni-title">
+			<text class="uni-subtitle-text">selectable属性</text>
+		</view>
+		<view class="text-box">
+			<text class="text" :selectable="true">{{ singleLineText }}</text>
+		</view>
+
+		<template v-if="data.autoTest">
+			<view class="uni-title">
+				<text class="uni-subtitle-text">max-lines="1"（v-if 动态文本）</text>
+			</view>
+			<view class="text-box">
+				<text v-if="data.maxLinesText" id="max-lines-v-if-text" class="max-lines-text" :max-lines="1">
+					{{ data.maxLinesText }}</text>
+			</view>
+		</template>
+
+		<view class="text-compare-row">
+			<view class="text-compare-column">
+				<text class="uni-subtitle-text">max-lines="2"</text>
+				<view class="text-box">
+					<text id="max-lines-text" class="max-lines-demo-text" max-lines="2">{{ multiLineText }}</text>
+				</view>
+			</view>
+			<view class="text-compare-column">
+				<text class="uni-subtitle-text">max-lines="2"，拍平测试</text>
+				<view class="text-box">
+					<text id="max-lines-flat-text" class="max-lines-demo-text" max-lines="2" flatten>{{ multiLineText }}
+					</text>
+				</view>
+			</view>
+		</view>
+
+		<view class="uni-title">
+			<text class="uni-subtitle-text">space属性（App平台蒸汽模式不支持，推荐改用css white-space）</text>
+			<text class="uni-subtitle-text">依次为nbsp ensp emsp效果</text>
+		</view>
+		<view class="text-box">
+			<!-- #ifndef VUE3-VAPOR && APP -->
+			<text class="text" space="nbsp">{{ singleLineText }}</text>
+			<text class="text" space="ensp">{{ singleLineText }}</text>
+			<text class="text" space="emsp">{{ singleLineText }}</text>
+			<!-- #endif -->
+			<!-- #ifdef VUE3-VAPOR && APP -->
+			<text class="text">{{ singleLineText }}</text>
+			<text class="text">{{ singleLineText }}</text>
+			<text class="text">{{ singleLineText }}</text>
+			<!-- #endif -->
+		</view>
+
+		<view class="uni-title">
+			<text class="uni-subtitle-text">decode属性（App平台蒸汽模式不支持）</text>
+			<text class="uni-subtitle-text">依次为lt gt amp apos nbsp ensp emsp效果</text>
+		</view>
+		<view class="text-box">
+			<!-- #ifndef VUE3-VAPOR && APP -->
+			<text class="text" :decode="data.decode">{{ decodeStr }}</text>
+			<text class="text" :decode="data.decode">uni-app&nbsp;x，终极跨平台方案</text>
+			<text class="text" :decode="data.decode">uni-app&ensp;x，终极跨平台方案</text>
+			<text class="text" :decode="data.decode">uni-app&emsp;x，终极跨平台方案</text>
+			<!-- #endif -->
+			<!-- #ifdef VUE3-VAPOR && APP -->
+			<text class="text">{{ decodeStr }}</text>
+			<text class="text">uni-app&nbsp;x，终极跨平台方案</text>
+			<text class="text">uni-app&ensp;x，终极跨平台方案</text>
+			<text class="text">uni-app&emsp;x，终极跨平台方案</text>
+			<!-- #endif -->
+		</view>
+
+		<view class="text-compare-row">
+			<view class="text-compare-column">
+				<text class="uni-subtitle-text">嵌套1</text>
+				<view class="text-box">
 					<text class="text" @tap="nestedText1Tap">一级节点黑/白色
-            <text style="color: red;background-color: yellow;" @tap="nestedText2Tap">二级节点红色且背景色黄色
-              <text style="text-decoration-line:underline;color:blue;" @tap="nestedText3Tap">App三级节点不继承二级的颜色</text>
+						<text style="color: red;background-color: yellow;" @tap="nestedText2Tap">二级节点红色且背景色黄色
+							<text style="text-decoration-line:underline;color:blue;" @tap="nestedText3Tap">
+								App三级节点不继承二级的颜色</text>
 						</text>
 						<text style="font-size: 50px">二级节点大字体</text>
 					</text>
-					</view></view>
-					<view class="text-compare-column">
-				<text class="uni-subtitle-text">嵌套1，拍平测试</text><view class="text-box">
-					<text class="text" flatten @tap="nestedText1Tap">一级节点黑/白色
-            <text style="color: red;background-color: yellow;" @tap="nestedText2Tap">二级节点红色且背景色黄色
-              <text style="text-decoration-line:underline;color:blue;" @tap="nestedText3Tap">App三级节点不继承二级的颜色</text>
-						</text>
-						<text style="font-size: 50px">二级节点大字体</text>
-					</text>
-					</view></view>
 				</view>
+			</view>
+			<view class="text-compare-column">
+				<text class="uni-subtitle-text">嵌套1，拍平测试</text>
+				<view class="text-box">
+					<text class="text" flatten @tap="nestedText1Tap">一级节点黑/白色
+						<text style="color: red;background-color: yellow;" @tap="nestedText2Tap">二级节点红色且背景色黄色
+							<text style="text-decoration-line:underline;color:blue;" @tap="nestedText3Tap">
+								App三级节点不继承二级的颜色</text>
+						</text>
+						<text style="font-size: 50px">二级节点大字体</text>
+					</text>
+				</view>
+			</view>
+		</view>
 
-				<text class="uni-subtitle-text">动态text嵌套</text>
-				<text>
-					<text v-for="n in textArr" :key="n">{{ n }}</text>
-				</text>
+		<text class="uni-subtitle-text">动态text嵌套</text>
+		<text>
+			<text v-for="n in textArr" :key="n">{{ n }}</text>
+		</text>
 
-				<view class="text-compare-row">
-					<view class="text-compare-column"><text class="uni-subtitle-text">空嵌套测试</text><view class="text-box">
+		<text class="uni-subtitle-text">text嵌套以text为根的vue组件</text>
+		<text>
+			<!-- <text>嵌套：</text>
+			<navigator url="/pages/component/text/text">navigator组件</navigator> -->
+			<text>嵌套：</text>
+			<uni-link href="https://uniapp.dcloud.net.cn">uni-link组件</uni-link>
+			<text>；嵌套：</text>
+			<uni-rate :value="3"></uni-rate>
+			<text>；嵌套 uni-icon组件arrow-down：</text>
+			<uni-icons type="arrow-down"></uni-icons>
+      <!-- TODO: text嵌套时，阴影等样式会不正常 -->
+			<!-- <text>；嵌套 fab-button：</text>
+			<uni-fab-button></uni-fab-button> -->
+		</text>
+
+		<view class="text-compare-row">
+			<view class="text-compare-column">
+				<text class="uni-subtitle-text">空嵌套测试</text>
+				<view class="text-box">
 					<text class="text">
 						<text>
-              文字应居中显示<text></text>
+							文字应居中显示<text></text>
 						</text>
 					</text>
-					</view></view>
-					<view class="text-compare-column"><text class="uni-subtitle-text">空嵌套测试（根拍平）</text><view class="text-box">
+				</view>
+			</view>
+			<view class="text-compare-column">
+				<text class="uni-subtitle-text">空嵌套测试（根拍平）</text>
+				<view class="text-box">
 					<text class="text" flatten>
 						<text>
-              文字应居中显示<text></text>
-						</text>
-					</text>
-					</view></view>
-				</view>
-
-				<view class="text-compare-row">
-					<view class="text-compare-column"><text class="uni-subtitle-text">含换行符的多行文本(3行)，但不自动换行，可横向滚动</text><scroll-view class="text-container" direction="horizontal">
-					<text class="text" style="white-space: nowrap;align-self: flex-start;">HBuilderX，轻巧、极速，极客编辑器；\nuni-app x，是下一代 uni-app，是一个跨平台应用开发引擎。uni-app x 是一个庞大的工程，它包括uts语言、uvue渲染引擎、uni的组件和API、以及扩展机制。\nuts是一门类ts的、跨平台的、新语言。</text>
-					</scroll-view></view>
-					<view class="text-compare-column"><text class="uni-subtitle-text">含换行符的多行文本(3行)，但不自动换行，可横向滚动【拍平测试】</text><scroll-view class="text-container" direction="horizontal">
-					<text class="text" flatten style="white-space: nowrap;align-self: flex-start;">HBuilderX，轻巧、极速，极客编辑器；\nuni-app x，是下一代 uni-app，是一个跨平台应用开发引擎。uni-app x 是一个庞大的工程，它包括uts语言、uvue渲染引擎、uni的组件和API、以及扩展机制。\nuts是一门类ts的、跨平台的、新语言。</text>
-					</scroll-view></view>
-				</view>
-
-				<!-- #ifdef APP -->
-				<view class="uni-title">
-					<text class="uni-subtitle-text">点击事件测试</text>
-				</view>
-				<view class="text-box" style="flex-direction: row;">
-					<text class="text-icon" style="background-color: aqua;" @tap="iconTap">{{String.fromCharCode(parseInt('E650',16))}}</text>
-					<text class="text-icon" style="background-color: yellow;" @tap="iconTap2">{{String.fromCharCode(parseInt('EA08',16))}}</text>
-				</view>
-				<!-- #endif -->
-
-				<!-- #ifdef VUE3-VAPOR -->
-				<view class="uni-title">
-					<text class="uni-title-text">hover-class 测试</text>
-				</view>
-				<text id="text-hover-parent" class="text text-hover-main"
-					:hover-class="hoverData.hover_class ? 'is-parent-hover' : 'none'"
-					:hover-start-time="hoverData.start_time"
-					:hover-stay-time="hoverData.stay_time"
-				>
-          点击测试 hover-class
-        </text>
-
-				<view class="uni-common-mb">
-					<boolean-data :value="false" title="是否指定按下去的样式类" @change="change_hover_class_boolean"></boolean-data>
-
-					<enum-data-checkbox :items="hoverData.start_time_enum" title="按住后多久出现点击态" @change="radio_change_start_time_enum"></enum-data-checkbox>
-					<enum-data-checkbox :items="hoverData.stay_time_enum" title="手指松开后点击态保留时间" @change="radio_change_stay_time_enum"></enum-data-checkbox>
-				</view>
-				<!-- #endif -->
-
-				<view v-if="data.autoTest">
-					<view class="uni-row">
-						<text id="empty-text"></text>
-					</view>
-					<view class="uni-row">
-						<text id="empty-text2">{{data.emptyText}}</text>
-					</view>
-					<view class="uni-row">
-						<text id="empty-text3" style="width: 100px;height: 100px;">{{data.emptyText}}</text>
-					</view>
-					<text>一级节点文本
-            <text>二级节点文本
-              <text id="nested-text">{{data.nestedText}}</text>
-						</text>
-					</text>
-					<text id="height-text" style="height: 50px;">{{data.heightText}}</text>
-					<text style="position: fixed;" id="nested-text2" @tap="nestedText1TapForTest">1
-            <text @tap="nestedText2TapForTest">2
-              <text>3</text>
+							文字应居中显示<text></text>
 						</text>
 					</text>
 				</view>
-
-				<!-- #ifdef VUE3-VAPOR -->
-				<view class="uni-title">
-					<text class="uni-subtitle-text">Text属性交叉测试</text>
-				</view>
-				<view class="text-cross-column">
-					<view class="text-compare-column text-cross-item">
-						<text class="uni-subtitle-text">user-select + max-lines + flatten</text>
-						<view class="text-box">
-							<text id="text-cross-user-select" class="text-cross-test" user-select max-lines="2" flatten>
-                可选择的长文本内容<text>用于验证 user-select、flatten 和 max-lines 属性同时使用时的渲染与布局行为，继续补充文本内容触发两行限制。</text>
-							</text>
-						</view>
-					</view>
-					<view class="text-compare-column text-cross-item">
-						<text class="uni-subtitle-text">max-lines + flatten + hover</text>
-						<view class="text-box">
-							<text id="text-cross-hover" class="text-cross-test"
-								max-lines="2"
-								flatten
-								hover-class="is-cross-hover"
-								hover-start-time="50"
-								hover-stay-time="3000"
-							>
-                可按压的长文本内容<text>用于验证 flatten、max-lines 和 hover 属性同时使用时的渲染与布局行为，继续补充文本内容触发两行限制。</text>
-							</text>
-						</view>
-					</view>
-				</view>
-				<!-- #endif -->
-
-				<!-- #ifdef APP && VUE3-VAPOR -->
-				<view class="uni-title p-10-0 color-text-333">
-					<text>hover-stop-propagation</text>
-				</view>
-				<view class="p-20 mb-20 bg-eee" hover-class="bg-f00" :hover-stay-time="1000">
-					<text class="color-text-333">按压父区域显示红色；按压下方文字仅文字背景变蓝</text>
-					<text id="text-hover-stop-propagation" class="p-15-15 mt-15 color-text-333 bg-fff"
-						hover-class="bg-dceaff" :hover-stop-propagation="true" :hover-stay-time="1000">
-            按住此文字，阻止父元素出现按压样式
-          </text>
-				</view>
-				<!-- #endif -->
 			</view>
+		</view>
+
+		<view class="text-compare-row">
+			<view class="text-compare-column">
+				<text class="uni-subtitle-text">含换行符的多行文本(3行)，但不自动换行，可横向滚动</text><scroll-view class="text-container"
+					direction="horizontal">
+					<text class="text" style="white-space: nowrap;align-self: flex-start;">
+						HBuilderX，轻巧、极速，极客编辑器；\nuni-app x，是下一代 uni-app，是一个跨平台应用开发引擎。uni-app x
+						是一个庞大的工程，它包括uts语言、uvue渲染引擎、uni的组件和API、以及扩展机制。\nuts是一门类ts的、跨平台的、新语言。</text>
+				</scroll-view>
+			</view>
+			<view class="text-compare-column">
+				<text class="uni-subtitle-text">含换行符的多行文本(3行)，但不自动换行，可横向滚动【拍平测试】</text><scroll-view
+					class="text-container" direction="horizontal">
+					<text class="text" flatten style="white-space: nowrap;align-self: flex-start;">
+						HBuilderX，轻巧、极速，极客编辑器；\nuni-app x，是下一代 uni-app，是一个跨平台应用开发引擎。uni-app x
+						是一个庞大的工程，它包括uts语言、uvue渲染引擎、uni的组件和API、以及扩展机制。\nuts是一门类ts的、跨平台的、新语言。</text>
+				</scroll-view>
+			</view>
+		</view>
+
+		<!-- #ifdef APP -->
+		<view class="uni-title">
+			<text class="uni-subtitle-text">点击事件测试</text>
+		</view>
+		<view class="text-box" style="flex-direction: row;">
+			<text class="text-icon" style="background-color: aqua;" @tap="iconTap">
+				{{String.fromCharCode(parseInt('E650',16))}}</text>
+			<text class="text-icon" style="background-color: yellow;" @tap="iconTap2">
+				{{String.fromCharCode(parseInt('EA08',16))}}</text>
+		</view>
+		<!-- #endif -->
+
+		<!-- #ifdef VUE3-VAPOR -->
+		<view class="uni-title">
+			<text class="uni-title-text">hover-class 测试</text>
+		</view>
+		<text id="text-hover-parent" class="text text-hover-main"
+			:hover-class="hoverData.hover_class ? 'is-parent-hover' : 'none'" :hover-start-time="hoverData.start_time"
+			:hover-stay-time="hoverData.stay_time">
+			点击测试 hover-class
+		</text>
+
+		<view class="uni-common-mb">
+			<boolean-data :value="false" title="是否指定按下去的样式类" @change="change_hover_class_boolean"></boolean-data>
+
+			<enum-data-checkbox :items="hoverData.start_time_enum" title="按住后多久出现点击态"
+				@change="radio_change_start_time_enum"></enum-data-checkbox>
+			<enum-data-checkbox :items="hoverData.stay_time_enum" title="手指松开后点击态保留时间"
+				@change="radio_change_stay_time_enum"></enum-data-checkbox>
+		</view>
+		<!-- #endif -->
+
+		<view v-if="data.autoTest">
+			<view class="uni-row">
+				<text id="empty-text"></text>
+			</view>
+			<view class="uni-row">
+				<text id="empty-text2">{{data.emptyText}}</text>
+			</view>
+			<view class="uni-row">
+				<text id="empty-text3" style="width: 100px;height: 100px;">{{data.emptyText}}</text>
+			</view>
+			<text>一级节点文本
+				<text>二级节点文本
+					<text id="nested-text">{{data.nestedText}}</text>
+				</text>
+			</text>
+			<text id="height-text" style="height: 50px;">{{data.heightText}}</text>
+			<text style="position: fixed;" id="nested-text2" @tap="nestedText1TapForTest">1
+				<text @tap="nestedText2TapForTest">2
+					<text>3</text>
+				</text>
+			</text>
+		</view>
+
+		<!-- #ifdef VUE3-VAPOR -->
+		<view class="uni-title">
+			<text class="uni-subtitle-text">Text属性交叉测试</text>
+		</view>
+		<view class="text-cross-column">
+			<view class="text-compare-column text-cross-item">
+				<text class="uni-subtitle-text">user-select + max-lines + flatten</text>
+				<view class="text-box">
+					<text id="text-cross-user-select" class="text-cross-test" user-select max-lines="2" flatten>
+						可选择的长文本内容<text>用于验证 user-select、flatten 和 max-lines 属性同时使用时的渲染与布局行为，继续补充文本内容触发两行限制。</text>
+					</text>
+				</view>
+			</view>
+			<view class="text-compare-column text-cross-item">
+				<text class="uni-subtitle-text">max-lines + flatten + hover</text>
+				<view class="text-box">
+					<text id="text-cross-hover" class="text-cross-test" max-lines="2" flatten
+						hover-class="is-cross-hover" hover-start-time="50" hover-stay-time="3000">
+						可按压的长文本内容<text>用于验证 flatten、max-lines 和 hover 属性同时使用时的渲染与布局行为，继续补充文本内容触发两行限制。</text>
+					</text>
+				</view>
+			</view>
+		</view>
+		<!-- #endif -->
+
+		<!-- #ifdef APP && VUE3-VAPOR -->
+		<view class="uni-title p-10-0 color-text-333">
+			<text>hover-stop-propagation</text>
+		</view>
+		<view class="p-20 mb-20 bg-eee" hover-class="bg-f00" :hover-stay-time="1000">
+			<text class="color-text-333">按压父区域显示红色；按压下方文字仅文字背景变蓝</text>
+			<text id="text-hover-stop-propagation" class="p-15-15 mt-15 color-text-333 bg-fff" hover-class="bg-dceaff"
+				:hover-stop-propagation="true" :hover-stay-time="1000">
+				按住此文字，阻止父元素出现按压样式
+			</text>
+		</view>
+		<!-- #endif -->
+	</view>
 </template>
 
 <script setup lang="ts">
 	import { ItemType } from '@/components/enum-data-checkbox/enum-data-checkbox-types'
 
-const decodeStr = ref('&lt; &gt; &amp; &apos;')
-const title = ref('text-props')
-const multiLineText = ref('HBuilderX，轻巧、极速，极客编辑器；uni-app x，终极跨平台方案；uts，大一统语言；HBuilderX，轻巧、极速，极客编辑器；uni-app x，终极跨平台方案；uts，大一统语言')
-const singleLineText = ref('uni-app x，终极跨平台方案')
-const textArr= ref(["嵌套 text 1 ","嵌套 text 2 ","嵌套 text 3 "])
+	const decodeStr = ref('&lt; &gt; &amp; &apos;')
+	const title = ref('text-props')
+	const multiLineText = ref('HBuilderX，轻巧、极速，极客编辑器；uni-app x，终极跨平台方案；uts，大一统语言；HBuilderX，轻巧、极速，极客编辑器；uni-app x，终极跨平台方案；uts，大一统语言')
+	const singleLineText = ref('uni-app x，终极跨平台方案')
+	const textArr = ref(["嵌套 text 1 ", "嵌套 text 2 ", "嵌套 text 3 "])
 
 	// #ifdef VUE3-VAPOR
 	type HoverDataType = {
-		hover_class: boolean;
-		start_time: number;
-		stay_time: number;
-		start_time_enum: ItemType[];
-		stay_time_enum: ItemType[];
+		hover_class : boolean;
+		start_time : number;
+		stay_time : number;
+		start_time_enum : ItemType[];
+		stay_time_enum : ItemType[];
 	}
 
 	// 使用reactive解决ref数据在自动化测试中无法访问
@@ -287,125 +334,125 @@ const textArr= ref(["嵌套 text 1 ","嵌套 text 2 ","嵌套 text 3 "])
 		stay_time_enum: [{ "value": 600, "name": "600毫秒" }, { "value": 1000, "name": "1000毫秒" }]
 	} as HoverDataType)
 
-	const change_hover_class_boolean = (checked: boolean) => {
+	const change_hover_class_boolean = (checked : boolean) => {
 		hoverData.hover_class = checked
 	}
 
-	const radio_change_start_time_enum = (time: number) => {
+	const radio_change_start_time_enum = (time : number) => {
 		hoverData.start_time = time
 	}
 
-	const radio_change_stay_time_enum = (time: number) => {
+	const radio_change_stay_time_enum = (time : number) => {
 		hoverData.stay_time = time
 	}
 	// #endif
 
-type DataType = {
-	autoTest: boolean,
-	singleCharacterAutoTest: boolean,
-	maxLinesText: string,
-	nestedText: string,
-	emptyText: string,
-	heightText: string,
-	isNestedText1TapTriggered: boolean,
-	isNestedText2TapTriggered: boolean,
-	decode: boolean
-}
+	type DataType = {
+		autoTest : boolean,
+		singleCharacterAutoTest : boolean,
+		maxLinesText : string,
+		nestedText : string,
+		emptyText : string,
+		heightText : string,
+		isNestedText1TapTriggered : boolean,
+		isNestedText2TapTriggered : boolean,
+		decode : boolean
+	}
 
-// 自动化测试
-const data = reactive({
-	autoTest: false,
-	singleCharacterAutoTest: false,
-	maxLinesText: '',
-	nestedText: '三级节点文本',
-	emptyText: '空文本',
-	heightText: '设置高度文本',
-	isNestedText1TapTriggered: false,
-	isNestedText2TapTriggered: false,
-	decode: true
-} as DataType)
+	// 自动化测试
+	const data = reactive({
+		autoTest: false,
+		singleCharacterAutoTest: false,
+		maxLinesText: '',
+		nestedText: '三级节点文本',
+		emptyText: '空文本',
+		heightText: '设置高度文本',
+		isNestedText1TapTriggered: false,
+		isNestedText2TapTriggered: false,
+		decode: true
+	} as DataType)
 
-function nestedText1Tap() {
-	uni.showModal({
-		title: '点击了',
-		content: '一级节点黑色',
-		showCancel: false
-	});
-}
+	function nestedText1Tap() {
+		uni.showModal({
+			title: '点击了',
+			content: '一级节点黑色',
+			showCancel: false
+		});
+	}
 
-function nestedText2Tap(e : UniPointerEvent) {
-	e.stopPropagation();
-	uni.showModal({
-		title: '点击了',
-		content: '二级节点红色且背景色黄色',
-		showCancel: false
-	});
-}
+	function nestedText2Tap(e : UniPointerEvent) {
+		e.stopPropagation();
+		uni.showModal({
+			title: '点击了',
+			content: '二级节点红色且背景色黄色',
+			showCancel: false
+		});
+	}
 
-function nestedText3Tap(e : UniPointerEvent) {
-	e.stopPropagation();
-	uni.showModal({
-		title: '点击了',
-		content: 'App三级节点不继承二级的颜色',
-		showCancel: false
-	});
-}
+	function nestedText3Tap(e : UniPointerEvent) {
+		e.stopPropagation();
+		uni.showModal({
+			title: '点击了',
+			content: 'App三级节点不继承二级的颜色',
+			showCancel: false
+		});
+	}
 
-function iconTap() {
-	uni.showModal({
-		title: '点击了',
-		content: '字体图标1',
-		showCancel: false
-	});
-}
+	function iconTap() {
+		uni.showModal({
+			title: '点击了',
+			content: '字体图标1',
+			showCancel: false
+		});
+	}
 
-function iconTap2() {
-	uni.showModal({
-		title: '点击了',
-		content: '字体图标2',
-		showCancel: false
-	});
-}
+	function iconTap2() {
+		uni.showModal({
+			title: '点击了',
+			content: '字体图标2',
+			showCancel: false
+		});
+	}
 
-// 自动化测试
-function setNestedText() {
-	data.nestedText = "修改三级节点文本";
-}
+	// 自动化测试
+	function setNestedText() {
+		data.nestedText = "修改三级节点文本";
+	}
 
-function setEmptyText() {
-	data.emptyText = "";
-}
+	function setEmptyText() {
+		data.emptyText = "";
+	}
 
-function setHeightText() {
-	data.heightText = "修改设置高度文本";
-}
+	function setHeightText() {
+		data.heightText = "修改设置高度文本";
+	}
 
-function getBoundingClientRectForTest() {
-	return uni.getElementById('nested-text2')?.getBoundingClientRect();
-}
+	function getBoundingClientRectForTest() {
+		return uni.getElementById('nested-text2')?.getBoundingClientRect();
+	}
 
-function getSingleCharacterRectForTest(id : string) {
-	return uni.getElementById(id)?.getBoundingClientRect() ?? null;
-}
+	function getSingleCharacterRectForTest(id : string) {
+		return uni.getElementById(id)?.getBoundingClientRect() ?? null;
+	}
 
-function nestedText1TapForTest() {
-	data.isNestedText1TapTriggered = true;
-}
+	function nestedText1TapForTest() {
+		data.isNestedText1TapTriggered = true;
+	}
 
-function nestedText2TapForTest() {
-	data.isNestedText2TapTriggered = true;
-}
+	function nestedText2TapForTest() {
+		data.isNestedText2TapTriggered = true;
+	}
 
-defineExpose({
-	data,
-	setNestedText,
-	setEmptyText,
-	setHeightText,
-	getBoundingClientRectForTest,
-	getSingleCharacterRectForTest,
-	nestedText1TapForTest,
-	nestedText2TapForTest
-})
+	defineExpose({
+		data,
+		setNestedText,
+		setEmptyText,
+		setHeightText,
+		getBoundingClientRectForTest,
+		getSingleCharacterRectForTest,
+		nestedText1TapForTest,
+		nestedText2TapForTest
+	})
 </script>
 
 <style>
@@ -509,6 +556,7 @@ defineExpose({
 		margin-top: 10px;
 		text-align: center;
 	}
+
 	/* #endif */
 
 	.text-hover-main {

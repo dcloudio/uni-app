@@ -441,6 +441,11 @@
 </script>
 
 <style>
+	page {
+		padding-left: 12px;
+		padding-right: 12px;
+	}
+
 	.uni-title {
 		font-size: 15px;
 	}
@@ -448,7 +453,6 @@
 	.uni-picker-section-header {
 		display: flex;
 		flex-direction: column;
-		padding: 0 15px;
 		margin-top: 15px;
 		margin-bottom: 8px;
 	}

@@ -18,7 +18,7 @@
 				<text class="scan-status-title">{{ props.discovering ? '正在扫描' : '扫描已停止' }}</text>
 				<text class="scan-status-meta">{{ scanStatusMeta() }}</text>
 			</view>
-			<button class="scan-button" :class="scanButtonClass" size="mini"
+			<button class="scan-button" :class="scanButtonClass" hover-class="none" size="mini"
 				@click="toggleScan">{{ props.discovering ? '停止' : '开始' }}</button>
 		</view>
 

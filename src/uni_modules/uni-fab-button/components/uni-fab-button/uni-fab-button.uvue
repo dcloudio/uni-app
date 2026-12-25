@@ -34,22 +34,22 @@
 	<!-- #endif -->
 </template>
 <script lang="ts" setup>
-	/**
-	 * 悬浮加号按钮
-	 * @description 悬浮加号按钮组件
-	 * @uniPlatform {
-	 *   "app": {
-	 *     "android": {"unixVaporVer": "5.21"},
-	 *     "ios": {"unixVaporVer": "5.11"},
-	 *     "harmony": {"unixVaporVer": "5.07"}
-	 *   },
-	 *   "mp": {
-	 *     "weixin": {"unixVer": "5.07"},
-	 *     "alipay": {"unixVer": "5.31"}
-	 *   },
-	 *   "web": {"unixVer": "5.07"}
-	 * }
-	 */
+  /**
+   * 悬浮加号按钮
+   * @description 悬浮加号按钮组件
+   * @uniPlatform {
+   *   "app": {
+   *     "android": {"unixVaporVer": "5.21"},
+   *     "ios": {"unixVaporVer": "5.11"},
+   *     "harmony": {"unixVaporVer": "5.07"}
+   *   },
+   *   "mp": {
+   *     "weixin": {"unixVer": "5.07"},
+   *     "alipay": {"unixVer": "5.31"}
+   *   },
+   *   "web": {"unixVer": "5.07"}
+   * }
+   */
 	// #ifdef uniVersion<5.36
 	defineOptions({
 		externalClasses: ['plus-class']
@@ -101,7 +101,7 @@
 		font-weight: 900;
 		transform: rotate(45deg);
 		/* rotate: 45deg; */
-		color: #fff;
+		color: var(--uni-text-on-primary);
 		/* #ifdef APP */
 		line-height: 44px;
 		/* #endif */

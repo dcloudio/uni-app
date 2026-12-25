@@ -50,7 +50,8 @@
 		{
 			"path": "pages/component/scroll-view/scroll-view-props",
 			"style": {
-				"navigationBarTitleText": "非下拉刷新的scroll-view属性示例"
+				"navigationBarTitleText": "非下拉刷新的scroll-view属性示例",
+				"disableScroll": true
 			}
 		},
 		// #ifdef APP
@@ -928,7 +929,8 @@
 		{
 			"path": "pages/component/button/privacy",
 			"style": {
-				"navigationBarTitleText": ""
+				"navigationBarTitleText": "",
+				"disableScroll": true
 			}
 		},
 		// #endif

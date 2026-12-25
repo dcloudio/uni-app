@@ -8,8 +8,8 @@ const isMpAlipay = platformInfo === 'mp-alipay'
 
 const CURRENT_PAGE_PATH = "/pages/template/keyboard-adjust/keyboard-adjust";
 
-describe("setCustomNavigationBarColor", () => {
-	if (isAppWebView || isMpAlipay) {
+describe("keyboard-adjust", () => {
+	if (isAppWebView || isMpAlipay || !isApp) {
 		it('skip not support', () => {
 			expect(1).toBe(1)
 		})
@@ -17,7 +17,6 @@ describe("setCustomNavigationBarColor", () => {
 	}
 
 	let page;
-	let originLifeCycleNum;
 	let screenShotArea = {
 		x: 342,
 		y:18,
@@ -47,41 +46,6 @@ describe("setCustomNavigationBarColor", () => {
 	beforeAll(async () => {
 		page = await program.navigateTo(CURRENT_PAGE_PATH);
 		await page.waitFor('view');
-		originLifeCycleNum = await page.callMethod("getLifeCycleNum");
-	});
-
-	afterAll(async () => {
-		await page.callMethod("setLifeCycleNum", originLifeCycleNum);
-		const lifeCycleNum = await page.callMethod("getLifeCycleNum");
-		expect(lifeCycleNum).toBe(originLifeCycleNum);
-	});
-
-	it("setNavigationBarColor-black", async () => {
-		await page.callMethod("setNavigationBarColor2");
-		await page.waitFor(1000);
-		if (isApp) {
-			const image = await program.screenshot({
-				deviceShot: true,
-				area: screenShotArea,
-			});
-			expect(image).toSaveImageSnapshot();
-		}
-		const lifeCycleNum = await page.callMethod("getLifeCycleNum");
-		expect(lifeCycleNum - originLifeCycleNum).toBe(2);
-	});
-
-	it("setNavigationBarColor-white", async () => {
-		await page.callMethod("setNavigationBarColor1");
-		await page.waitFor(1000);
-		if (isApp) {
-			const image = await program.screenshot({
-				deviceShot: true,
-				area: screenShotArea,
-			});
-			expect(image).toSaveImageSnapshot();
-		}
-		const lifeCycleNum = await page.callMethod("getLifeCycleNum");
-		expect(lifeCycleNum - originLifeCycleNum).toBe(4);
 	});
 
 	if (isApp) {

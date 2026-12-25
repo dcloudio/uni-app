@@ -76,5 +76,6 @@ const toggle = () => {
 		font-size: 13px;
 		color: var(--page-intro-content-color, #1d39c4);
 		line-height: 22px;
+		word-break: break-all;
 	}
 </style>

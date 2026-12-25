@@ -201,8 +201,8 @@
 	@import './media-conditions.css';
 
 	.columns { flex-direction: column; padding: 0 8px 8px; }
-	.card { height: 44px; margin: 4px; border-radius: 6px; background-color: #dbeafe; justify-content: center; align-items: center; }
-	.card-title { font-size: 14px; line-height: 20px; color: #1e40af; }
+	.card { height: 44px; margin: 4px; border-radius: 6px; background-color: var(--tips-background-color, #dbeafe); justify-content: center; align-items: center; }
+	.card-title { font-size: 14px; line-height: 20px; color: var(--tips-color, #1e40af); }
 
 	@media (500px <= height <= 1000px) {
 		.range-height-wide { display: flex; }

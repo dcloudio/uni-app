@@ -16,6 +16,7 @@
 import card from './card/card.uvue';
 
 const CARD_SWIPED_EVENT = 'swipe-card-stack-swiped'
+const RECYCLE_CARD_EVENT = 'swipe-card-stack-recycle-card'
 const cardColors = ref([
 	'#5B8E7D',
 	'#D66B5D',
@@ -23,6 +24,7 @@ const cardColors = ref([
 ] as string[])
 
 const stackOffset = ref(0)
+const outgoingCardIndices : number[] = []
 const initialWindowInfo = uni.getWindowInfo()
 const windowWidth = ref(initialWindowInfo.windowWidth)
 const windowHeight = ref(initialWindowInfo.windowHeight)
@@ -39,6 +41,13 @@ function handleCardSwiped(cardIndex : number) : void {
 		return
 	}
 	stackOffset.value = (stackOffset.value + 1) % cardColors.value.length
+	outgoingCardIndices.push(cardIndex)
+	if (outgoingCardIndices.length > 1) {
+		const recycleCardIndex = outgoingCardIndices.shift()
+		if (recycleCardIndex != null) {
+			uni.$emit(RECYCLE_CARD_EVENT, recycleCardIndex)
+		}
+	}
 }
 
 function syncWindowSize() : void {

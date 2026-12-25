@@ -1,6 +1,23 @@
 <template>
 	<page-head :title="title"></page-head>
 	<view class="uni-common-mt">
+		<view class="uni-list list-pd" style="padding: 15px;">
+			<view class="uni-row" style="margin-bottom: 10px;">
+				<view class="uni-list-cell-left">点击可预览选好的图片</view>
+				<view style="margin-left: auto;">
+					<text class="click-t">{{imageList.length}}/{{count}}</text>
+				</view>
+			</view>
+			<view class="uni-row" style="flex-wrap: wrap;">
+				<view v-for="(image,index) in imageList" :key="index" class="uni-uploader__input-box" style="border: 0;">
+					<image style="width: 104px; height: 104px;" :src="image" @tap="previewImage(index)">
+					</image>
+					<text class="image-remove" @click="removeImage(index)">{{ "\uE650" }}</text>
+				</view>
+				<view class="add-image uni-uploader__input-box" @tap="chooseImage"><text class="add-image-icon">{{ "\uE650" }}</text></view>
+			</view>
+		</view>
+
 		<view class="uni-list">
 			<view class="uni-list-cell cell-pd">
 				<text class="uni-list-cell-left uni-label">
@@ -28,8 +45,9 @@
 					<input class="click-t" :value="count" type="number" :maxlength="1" @blur="chooseImageCount" />
 				</view>
 			</view>
+			<boolean-data style="padding-left: 25px;border-bottom: none;" :value="isCrop" title="图像裁剪" @change="switchCrop"></boolean-data>
 			<!-- #ifdef WEB -->
-			<boolean-data style="padding-left: 25px;" :value="onlyPng" title="仅选择 PNG 图片（extension）" @change="changeOnlyPng"></boolean-data>
+			<boolean-data style="padding-left: 25px;border-bottom: none;" :value="onlyPng" title="仅选择 PNG 图片（extension）" @change="changeOnlyPng"></boolean-data>
 			<!-- #endif -->
 			<!-- #ifdef APP-ANDROID || APP-IOS -->
 			<view class="uni-list-cell cell-pd">
@@ -51,7 +69,6 @@
 				</view>
 			</view>
 			<!-- #endif -->
-			<boolean-data :value="isCrop" title="图像裁剪" @change="switchCrop"></boolean-data>
 			<view ref="cropOptionNode" class="crop-option"
 				:style="{'height':isCrop?'200px':'0px','margin-bottom':isCrop?'11px':'0px'}">
 				<view class="uni-list-cell cell-pd">
@@ -79,23 +96,6 @@
 					</view>
 				</view>
 				<boolean-data :value="cropResize" title="保留原宽高" @change="cropResizeChange"></boolean-data>
-			</view>
-		</view>
-
-		<view class="uni-list list-pd" style="padding: 15px;">
-			<view class="uni-row" style="margin-bottom: 10px;">
-				<view class="uni-list-cell-left">点击可预览选好的图片</view>
-				<view style="margin-left: auto;">
-					<text class="click-t">{{imageList.length}}/{{count}}</text>
-				</view>
-			</view>
-			<view class="uni-row" style="flex-wrap: wrap;">
-				<view v-for="(image,index) in imageList" :key="index" class="uni-uploader__input-box" style="border: 0;">
-					<image style="width: 104px; height: 104px;" :src="image" @tap="previewImage(index)">
-					</image>
-					<text class="image-remove" @click="removeImage(index)">{{ "\uE650" }}</text>
-				</view>
-				<view class="add-image uni-uploader__input-box" @tap="chooseImage"><text class="add-image-icon">{{ "\uE650" }}</text></view>
 			</view>
 		</view>
 	</view>
@@ -330,7 +330,7 @@ const previewImage = (index: number) => {
 	}
 
 	.list-pd {
-		margin-top: 25px;
+		margin-bottom: 25px;
 	}
 
 	.uni-uploader__input-box {

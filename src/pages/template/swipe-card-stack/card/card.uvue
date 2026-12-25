@@ -24,6 +24,8 @@ const stateIconLike = ref<UniElement | null>(null)
 const stateIconDislike = ref<UniElement | null>(null)
 
 // Props
+const RECYCLE_CARD_EVENT = 'swipe-card-stack-recycle-card'
+
 const props = defineProps({
 	color: {
 		type: String,
@@ -49,8 +51,12 @@ const props = defineProps({
 // Module-level variables
 let sX : number = 0
 let sY : number = 0
+// 标记卡片是否正在执行飞出或回弹动画
 let floating : boolean = false
 let touchstartAfter : boolean = false
+let swipeNotified : boolean = false
+let activeInterval : number | null = null
+let opacityTimer : number | null = null
 
 // Data
 const $elementMap = new Map<string, UniElement>()
@@ -139,6 +145,32 @@ function moveCard() {
 	setElementStyle("state-icon-dislike", 'opacity', x.value > 0 ? 0 : movePercent.value * 10)
 }
 
+function recycleCard(cardIndex : number) : void {
+	if (cardIndex != props.cardIndex || !floating) {
+		return
+	}
+	if (activeInterval != null) {
+		clearInterval(activeInterval)
+		activeInterval = null
+	}
+	if (opacityTimer != null) {
+		clearTimeout(opacityTimer)
+		opacityTimer = null
+	}
+	x.value = 0
+	y.value = 0
+	setElementStyle('card', 'opacity', 1)
+	setElementStyle('state-icon-like', 'opacity', 0)
+	setElementStyle('state-icon-dislike', 'opacity', 0)
+	swipeNotified = false
+	floating = false
+	applyCardLayout()
+}
+
+function handleRecycleCard(cardIndex : number) : void {
+	recycleCard(cardIndex)
+}
+
 function touchstart(e : TouchEvent) {
 	e.preventDefault()
 	if (props.stackIndex != 2 || floating) {
@@ -222,20 +254,29 @@ function touchend() {
 				callback()
 			}
 		}, 16)
+		activeInterval = interval
 	}
 
 	if (Math.floor(k) != 0) {
+		// 先切换堆叠，让下一张卡片在飞出动画期间即可接收新的手势。
+		swipeNotified = true
+		uni.$emit('swipe-card-stack-swiped', props.cardIndex)
 		cardTo(k * props.windowWidth * 1.3, y.value * 3, () => {
 			setElementStyle("state-icon-like", 'opacity', 0)
 			setElementStyle("state-icon-dislike", 'opacity', 0)
 			setElementStyle("card", 'opacity', 0)
-			setTimeout(() => {
+			opacityTimer = setTimeout(() => {
 				setElementStyle("card", 'opacity', 1)
+				opacityTimer = null
 			}, 300)
 			x.value = 0
 			y.value = 0
-			uni.$emit('swipe-card-stack-swiped', props.cardIndex)
+			if (!swipeNotified) {
+				uni.$emit('swipe-card-stack-swiped', props.cardIndex)
+			}
+			swipeNotified = false
 			floating = false
+			applyCardLayout()
 		}, 8)
 	} else {
 		const _x : number = x.value
@@ -268,13 +309,26 @@ function applyCardLayout() : void {
 	setElementStyle('card', 'width', cardWidth + 'px')
 	setElementStyle('card', 'margin-left', sideMargin + 'px')
 	setElementStyle('card', 'margin-right', sideMargin + 'px')
-	initCardStyle()
+	if (!floating) {
+		initCardStyle()
+	}
 }
 
 onMounted(() => {
+	uni.$on(RECYCLE_CARD_EVENT, handleRecycleCard)
 	setTimeout(() => {
 		applyCardLayout()
 	}, 200)
+})
+
+onUnmounted(() => {
+	uni.$off(RECYCLE_CARD_EVENT, handleRecycleCard)
+	if (activeInterval != null) {
+		clearInterval(activeInterval)
+	}
+	if (opacityTimer != null) {
+		clearTimeout(opacityTimer)
+	}
 })
 
 watch(() => props.stackIndex, () => {

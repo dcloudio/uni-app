@@ -7,6 +7,7 @@ const isWeb = platformInfo.startsWith('web')
 const isAndroid = platformInfo.startsWith('android')
 const isHarmony = platformInfo.startsWith('harmony')
 const isAppWebView = process.env.UNI_AUTOMATOR_APP_WEBVIEW == 'true'
+const isPad = process.env.UNI_AUTOMATOR_IS_PAD == 'true'
 
 describe('API-saveVideoToPhotosAlbum', () => {
 	if (isIOS || isWeb || isMP || isAppWebView) {
@@ -15,6 +16,7 @@ describe('API-saveVideoToPhotosAlbum', () => {
 		});
 		return;
 	}
+	const allowSaveButton = isPad ? { x: 825, y: 625 } : { x: 305, y: 555 }
 
 	let page;
 	beforeAll(async () => {
@@ -37,7 +39,7 @@ describe('API-saveVideoToPhotosAlbum', () => {
 		await page.callMethod('saveVideo');
 		if (isHarmony) {
 			await page.waitFor(2000);
-			await program.tap({x: 305, y: 567})
+			await program.tap(allowSaveButton)
 		}
 		await page.waitFor(1000);
 

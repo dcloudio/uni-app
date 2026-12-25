@@ -94,30 +94,32 @@ export function hideLoadingImpl() {
 const onReadyToast = new Map<ComponentPublicInstance,UTSJSONObject>()
 // #endif
 
-function closeToast(type : string | null) {
+function closeToast(type : string | null, closeSystemToast : boolean = true, closeCustomToast : boolean = true) {
 	if (type != null && type !== toastType) {
 		return
 	}
-	// #ifdef UNI-APP-X && !VUE3-VAPOR
-	let pages = getCurrentPages();
-	if (pages.length > 0) {
-		let page = pages[pages.length - 1].vm!;
-		onReadyToast.remove(page)
+	if (closeCustomToast) {
+		// #ifdef UNI-APP-X && !VUE3-VAPOR
+		let pages = getCurrentPages();
+		if (pages.length > 0) {
+			let page = pages[pages.length - 1].vm!;
+			onReadyToast.remove(page)
+		}
+		// #endif
+		if (timeout != null && (timeout as number) > 0) {
+			clearTimeout(timeout as number)
+			timeout = null
+		}
+		if (toast != null) {
+			(toast as WaitingView).close()
+			toast = null
+		}
+		if (toast != null) {
+			(toast as WaitingView).close()
+			toast = null
+		}
 	}
-	// #endif
-	if (timeout != null && (timeout as number) > 0) {
-		clearTimeout(timeout as number)
-		timeout = null
-	}
-	if (toast != null) {
-		(toast as WaitingView).close()
-		toast = null
-	}
-	if (toast != null) {
-		(toast as WaitingView).close()
-		toast = null
-	}
-	if (androidToastCache?.get() != null) {
+	if (closeSystemToast && androidToastCache?.get() != null) {
 		let cacheInstance = androidToastCache!.get()
 		cacheInstance!.cancel()
 		cacheInstance = null
@@ -214,7 +216,12 @@ function makeLoading(style : ShowLoadingOptions, type : string, errMsg : string)
 let androidToastCache:WeakReference<Toast>| null = null
 
 function makeToast(style : ShowToastOptions, type : string, errMsg : string) {
-	closeToast(null)
+	const showSystemToast = ["top", "center", "bottom"].indexOf(style.position) >= 0
+	if (showSystemToast) {
+		closeToast(null, true, false)
+	} else {
+		closeToast(null, false, true)
+	}
 	if (style.title == null || style.title.length == 0) {
 		let res = new PromptErrorImpl(1001, "showLoading:title is null");
 		style.fail?.(res)
@@ -223,7 +230,7 @@ function makeToast(style : ShowToastOptions, type : string, errMsg : string) {
 	} else {
 		
 		toastType = type
-		if (["top", "center", "bottom"].indexOf(style.position) >= 0) {
+		if (showSystemToast) {
 			let androidToast = Toast.makeText(UTSAndroid.getAppContext(), style.title, Toast.LENGTH_SHORT);
 			switch (style.position) {
 				case "top": {

@@ -222,13 +222,13 @@ defineExpose({
 	}
 
 	.swiper-tabs-item-active {
-		color: #007AFF;
+		color: var(--uni-primary-color, #007aff);
 	}
 
 	.swiper-tabs-indicator {
 		width: 1px;
 		height: 2px;
-		background-color: #007AFF;
+		background-color: var(--uni-primary-color, #007aff);
 	}
 
 	.swiper-view {

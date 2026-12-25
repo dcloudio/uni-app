@@ -1,5 +1,5 @@
 <template>
-		<uni-nav-bar :navigationBarTextStyle="navigationBarTextColor">
+		<uni-nav-bar>
 			<template #mid>
 				<text class="nav-title">{{ title }}</text>
 			</template>
@@ -51,10 +51,7 @@
 	 */
 	const currentPage = getCurrentInstance()?.proxy?.$page
 
-	import { state, setLifeCycleNum as setLifeCycleNumStore } from '@/store/index.ts'
-
 	const title = ref('输入框上推示例')
-	const navigationBarTextColor = ref('black')
 	const data = reactive({
 		indexView: 0,
 		scrollViewInputFocus: false,
@@ -66,51 +63,6 @@
 	let inputTranslateY = 0
 	let inputBlured = false
 	let inputBluredTimer = 0
-
-	// 自动化测试
-	function setLifeCycleNum(num : number) {
-		setLifeCycleNumStore(num)
-	}
-
-	function setNavigationBarColor1() {
-		uni.setNavigationBarColor({
-			frontColor: '#ffffff',
-			backgroundColor: '#0000',
-			success: () => {
-				navigationBarTextColor.value = '#fff'
-				console.log('setNavigationBarColor success')
-				setLifeCycleNum(state.lifeCycleNum + 1)
-			},
-			fail: () => {
-				console.log('setNavigationBarColor fail')
-				setLifeCycleNum(state.lifeCycleNum - 1)
-			},
-			complete: () => {
-				console.log('setNavigationBarColor complete')
-				setLifeCycleNum(state.lifeCycleNum + 1)
-			}
-		})
-	}
-
-	function setNavigationBarColor2() {
-		uni.setNavigationBarColor({
-			frontColor: '#000000',
-			backgroundColor: '#0000',
-			success: () => {
-				navigationBarTextColor.value = '#000'
-				console.log('setNavigationBarColor success')
-				setLifeCycleNum(state.lifeCycleNum + 1)
-			},
-			fail: () => {
-				console.log('setNavigationBarColor fail')
-				setLifeCycleNum(state.lifeCycleNum - 1)
-			},
-			complete: () => {
-				console.log('setNavigationBarColor complete')
-				setLifeCycleNum(state.lifeCycleNum + 1)
-			}
-		})
-	}
 
 	function ChangeView(value : string){
 		data.indexView = parseInt(value)
@@ -156,16 +108,7 @@
 		}
 	}
 
-	// 自动化测试
-	function getLifeCycleNum() : number {
-		return state.lifeCycleNum
-	}
-
 	defineExpose({
-		getLifeCycleNum,
-		setLifeCycleNum,
-		setNavigationBarColor1,
-		setNavigationBarColor2,
 		data
 	})
 

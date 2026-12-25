@@ -1,20 +1,20 @@
 <template>
 	<!-- #ifdef WEB -->
-	<view ref="containerRef" class="uni-picker__container" :class="['uni-picker-theme--'+theme, {'uni-picker__container--desktop': isDesktop}]">
+	<view ref="containerRef" class="uni-picker__container" :class="{'uni-picker__container--desktop': isDesktop}">
 		<view class="uni-picker__mask" :class="{'picker__ani-show': show}" @click="close"></view>
-		<view class="uni-picker__inner-box" :class="[show?'picker__ani-box-show':'','inner-box--'+theme, {'uni-picker__inner-box--desktop': isDesktop}]" :style="popupStyle.content">
+		<view class="uni-picker__inner-box" :class="[show?'picker__ani-box-show':'', {'uni-picker__inner-box--desktop': isDesktop}]" :style="popupStyle.content">
 			<scroll-view v-if="isSelect" ref="selectRef" class="uni-picker__select" direction="vertical" :show-scrollbar="true">
 				<text v-for="(item, selectorIdx) in range" :key="selectorIdx" class="uni-picker__select-item" :class="{'uni-picker__select-item--selected': eventValue[0] == selectorIdx}" @click="selectItem(selectorIdx)">{{rangeKey ? item[rangeKey] : item}}</text>
 			</scroll-view>
 			<template v-else>
 	<!-- #endif -->
 	<!-- #ifndef WEB -->
-	<view class="uni-picker__container" :class="['uni-picker-theme--'+theme]">
+	<view class="uni-picker__container">
 		<view class="uni-picker__mask" :class="{'picker__ani-show': show}" @click="close"></view>
-		<view class="uni-picker__inner-box" :class="[show?'picker__ani-box-show':'','inner-box--'+theme]" :style="{ height: `${300 + bottomSafeArea}px` }">
+		<view class="uni-picker__inner-box" :class="[show?'picker__ani-box-show':'']" :style="{ height: `${300 + bottomSafeArea}px` }">
 	<!-- #endif -->
-			<view class="uni-picker__header-btn" :class="['header-btn--'+theme]" @click.stop>
-				<text class="uni-picker__header-btn-cancel" :class="['header-btn-cannel--'+theme]" @click="close">{{ cancelText }}</text>
+			<view class="uni-picker__header-btn" @click.stop>
+				<text class="uni-picker__header-btn-cancel" @click="close">{{ cancelText }}</text>
 				<text class="uni-picker__header-btn-ok" @click="confirm">{{ confirmText }}</text>
 			</view>
 			<view class="uni-picker__view">
@@ -22,7 +22,7 @@
 					<template v-if="mode == 'selector'">
 						<picker-view-column>
 							<template v-for="(item,selectorIdx) in range" :key="selectorIdx">
-								<text class="uni-picker__view-item" :class="['view-item--'+theme]" flatten>{{rangeKey ? item[rangeKey] : item}}</text>
+								<text class="uni-picker__view-item" flatten>{{rangeKey ? item[rangeKey] : item}}</text>
 							</template>
 						</picker-view-column>
 					</template>
@@ -30,28 +30,28 @@
 						<template v-for="(item,multiIdx) in range" :key="multiIdx">
 							<picker-view-column>
 								<template v-for="(column,colIdx) in item" :key="colIdx">
-									<text class="uni-picker__view-item" :class="['view-item--'+theme]" flatten>{{rangeKey ? column[rangeKey] : column}}</text>
+									<text class="uni-picker__view-item" flatten>{{rangeKey ? column[rangeKey] : column}}</text>
 								</template>
 							</picker-view-column>
 						</template>
 					</template>
 					<template v-if="mode == 'time'">
 						<picker-view-column>
-							<text v-for="(h,hIdx) in hours" :key="h" class="uni-picker__view-item" :class="['view-item--'+theme]" flatten>{{h}}</text>
+							<text v-for="(h,hIdx) in hours" :key="h" class="uni-picker__view-item" flatten>{{h}}</text>
 						</picker-view-column>
 						<picker-view-column>
-							<text v-for="(m,mIdx) in minutes" :key="m" class="uni-picker__view-item" :class="['view-item--'+theme]" flatten>{{m}}</text>
+							<text v-for="(m,mIdx) in minutes" :key="m" class="uni-picker__view-item" flatten>{{m}}</text>
 						</picker-view-column>
 					</template>
 					<template v-if="mode == 'date'">
 						<picker-view-column>
-							<text v-for="year in years" :key="year" class="uni-picker__view-item" :class="['view-item--'+theme]" flatten>{{year}}{{yearText}}</text>
+							<text v-for="year in years" :key="year" class="uni-picker__view-item" flatten>{{year}}{{yearText}}</text>
 						</picker-view-column>
 						<picker-view-column v-if="fields != 'year'">
-							<text v-for="month in monthsText" :key="month" class="uni-picker__view-item" :class="['view-item--'+theme]" flatten>{{formatSingle(month)}}{{monthText}}</text>
+							<text v-for="month in monthsText" :key="month" class="uni-picker__view-item" flatten>{{formatSingle(month)}}{{monthText}}</text>
 						</picker-view-column>
 						<picker-view-column v-if="fields == 'day'">
-							<text v-for="day in days" :key="day" class="uni-picker__view-item" :class="['view-item--'+theme]" flatten>{{formatSingle(day)}}{{dayText}}</text>
+							<text v-for="day in days" :key="day" class="uni-picker__view-item" flatten>{{formatSingle(day)}}{{dayText}}</text>
 						</picker-view-column>
 					</template>
 				</picker-view>
@@ -110,9 +110,6 @@
 	const monthRange = ref<number[]>([])
 	const dayRange = ref<number[]>([])
 	const timer = ref(0)
-	const theme = ref('light')
-	const maskTopStyle = ref("background-image: linear-gradient(to bottom, rgba(255,255,255,1), rgba(255, 255, 255, 0));")
-	const maskBottomStyle = ref("background-image: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255, 255, 255, 1));")
 	const i18nText = {
 		"en": {
 			"cancel": "Cancel",
@@ -227,10 +224,16 @@
 		}
 	})
 
-	const indicatorStyle = computed(() => {
-		const color = theme.value == 'dark' ? 'rgba(255,255,255,0.05)' : '#F5F5F5'
-		return `height:50px;background:rgba(255,255,255,0);border-top:1px ${color} solid;border-bottom:1px ${color} solid;`
+	const panelColor = computed(() => {
+		// #ifdef WEB
+		if (isDesktop.value) return 'var(--uni-dropdown-bg)'
+		// #endif
+		return 'var(--uni-sheet-bg)'
 	})
+	const maskTopStyle = computed(() => `background-image: linear-gradient(to bottom, ${panelColor.value}, transparent);`)
+	const maskBottomStyle = computed(() => `background-image: linear-gradient(to bottom, transparent, ${panelColor.value});`)
+
+	const indicatorStyle = 'height: 50px; background-color: transparent; border-top-width: 1px; border-bottom-width: 1px;'
 
 	const cancelText = computed((): string => {
 		return i18nHandle('cancel', '取消') as string
@@ -264,16 +267,6 @@
 	})
 
 	// methods
-	const switchTheme = (themeValue: string) => {
-		if (themeValue == 'light') {
-			maskTopStyle.value = "background-image: linear-gradient(to bottom, rgba(255,255,255,1), rgba(255, 255, 255, 0));"
-			maskBottomStyle.value = "background-image: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255, 255, 255, 1));"
-		} else {
-			maskTopStyle.value = "background-image: linear-gradient(to bottom, rgba(35, 35, 35, 1), rgba(35, 35, 35, 0));"
-			maskBottomStyle.value = "background-image: linear-gradient(to bottom, rgba(35, 35, 35, 0), rgba(35, 35, 35, 1));"
-		}
-	}
-
 	const confirm = () => {
 		// #ifdef WEB
 		if (closing) return
@@ -584,15 +577,13 @@
 		return defaultVal
 	}
 
-	const initLanguageAndTheme = () => {
-		const appBaseInfo = uni.getAppBaseInfo()
-
+	const initLanguage = () => {
 		// #ifdef WEB
 		language.value = uni.getLocale()
-		theme.value = appBaseInfo.hostTheme == 'dark' ? 'dark' : 'light'
 		// #endif
 
 		// #ifdef APP
+		const appBaseInfo = uni.getAppBaseInfo()
 		const systemInfo = uni.getDeviceInfo()
 		const appLanguage = appBaseInfo.appLanguage
 		const osLanguage = systemInfo.osLanguage
@@ -600,13 +591,6 @@
 			language.value = appLanguage
 		} else if (osLanguage != null) {
 			language.value = osLanguage
-		}
-		const osTheme = systemInfo.osTheme
-		const appTheme = appBaseInfo.appTheme
-		if (appTheme != null && appTheme != 'auto') {
-			theme.value = appTheme
-		} else if (osTheme != null) {
-			theme.value = osTheme
 		}
 		// #endif
 	}
@@ -718,26 +702,7 @@
 
 		uni.$emit(readyEventName.value)
 
-		initLanguageAndTheme()
-		switchTheme(theme.value)
-
-		// #ifdef WEB
-		uni.onHostThemeChange((res) => {
-			theme.value = res.hostTheme == 'dark' ? 'dark' : 'light'
-			switchTheme(theme.value)
-		})
-		// #endif
-
-		// #ifdef APP
-		uni.onAppThemeChange((res: AppThemeChangeResult) => {
-			theme.value = res.appTheme
-			switchTheme(theme.value)
-		})
-		uni.onOsThemeChange((res: OsThemeChangeResult) => {
-			theme.value = res.osTheme
-			switchTheme(theme.value)
-		})
-		// #endif
+		initLanguage()
 	})
 
 	// #ifdef APP
@@ -791,6 +756,7 @@
 	}
 
 	.uni-picker__inner-box {
+		background-color: var(--uni-sheet-bg);
 		position: absolute;
 		bottom: 0;
 		left: 0;
@@ -808,7 +774,7 @@
 	.uni-picker__header-btn {
 		flex-direction: row;
 		justify-content: space-between;
-		border-bottom: 1px #f7f7f7 solid;
+		border-bottom: 1px solid var(--uni-separator);
 	}
 
 	.uni-picker__header-btn-cancel {
@@ -835,29 +801,6 @@
 		line-height: 50px;
 	}
 
-	.inner-box--light {
-		background-color: #fff;
-	}
-
-	.header-btn-cannel--light {
-		color: #000;
-	}
-
-	.inner-box--dark {
-		background-color: #232323;
-	}
-
-	.header-btn-cannel--dark {
-		color: rgba(255, 255, 255, .8);
-	}
-
-	.view-item--dark {
-		color: rgba(255, 255, 255, .8);
-	}
-
-	.header-btn--dark {
-		border-color: rgba(255, 255, 255, .05);
-	}
 	/* #ifdef WEB */
 	.uni-picker__mask {
 		/* 建立滚动容器，通过 CSS 阻止遮罩上的滚动传递到背景页面。 */
@@ -871,10 +814,11 @@
 	}
 
 	.uni-picker__inner-box--desktop {
+		background-color: var(--uni-dropdown-bg);
 		transform: none;
 		opacity: 0;
-		border-radius: 5px;
-		box-shadow: 0 0 20px 5px rgba(0, 0, 0, .3);
+		border-radius: var(--uni-dropdown-border-radius);
+		box-shadow: 0 0 20px 5px var(--uni-popover-shadow);
 		transition-property: opacity;
 	}
 
@@ -890,14 +834,14 @@
 	.uni-picker__inner-box--desktop .uni-picker__view {
 		min-height: 0;
 		overflow: hidden;
-		border-radius: 0 0 5px 5px;
+		border-radius: 0 0 var(--uni-dropdown-border-radius) var(--uni-dropdown-border-radius);
 	}
 
 	.uni-picker__select {
 		height: 100%;
 		box-sizing: border-box;
 		padding: 6px 0;
-		border-radius: 5px;
+		border-radius: var(--uni-dropdown-border-radius);
 		overscroll-behavior: contain;
 	}
 
@@ -911,7 +855,7 @@
 		line-height: 34px;
 		padding: 0 10px;
 		text-align: center;
-		color: #555;
+		color: var(--uni-text);
 		white-space: nowrap;
 		text-overflow: ellipsis;
 		overflow: hidden;
@@ -919,15 +863,7 @@
 	}
 
 	.uni-picker__select-item:hover {
-		background-color: #f6f6f6;
-	}
-
-	.uni-picker-theme--dark .uni-picker__select-item {
-		color: rgba(255, 255, 255, .8);
-	}
-
-	.uni-picker-theme--dark .uni-picker__select-item:hover {
-		background-color: rgba(255, 255, 255, .1);
+		background-color: var(--uni-hover-bg);
 	}
 
 	.uni-picker__select-item.uni-picker__select-item--selected {

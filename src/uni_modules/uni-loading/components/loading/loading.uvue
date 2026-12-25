@@ -123,22 +123,6 @@ defineOptions({
   }
 });
 
-// #ifdef APP-ANDROID || APP-IOS || APP-HARMONY
-const deviceInfo = uni.getDeviceInfo()
-const appBaseInfo = uni.getAppBaseInfo()
-const configuredAppTheme = appBaseInfo.appTheme ?? 'auto'
-const effectiveTheme = ref<string>(configuredAppTheme == 'auto' ? (deviceInfo.osTheme ?? 'light') : configuredAppTheme)
-const appThemeChangeId = uni.onAppThemeChange((result: AppThemeChangeResult) => {
-  effectiveTheme.value = result.appTheme
-})
-const defaultLoadingColor = computed<string>(() => {
-  return effectiveTheme.value == 'dark' ? '#E5E5E5FF' : '#000000FF'
-})
-onUnmounted(() => {
-  uni.offAppThemeChange(appThemeChangeId)
-})
-// #endif
-
 // #ifdef WEB
 const LoadingRef = ref<HTMLElement | null>(null)
 const loadingStyle = reactive(useLoadingStyle(LoadingRef, computed(() => props.bold)))
@@ -188,14 +172,13 @@ function rgba2argb(color: string | null): string | null {
 }
 // #endif
 
+const DEFAULT_LOADING_COLOR = '#000000FF'
+
 // border-color 会被解为四个方向的值，取 top 值（哪个方向都一样）vapor 模式下需要转换为 argb 格式
-const borderColor = computed<string | null>(() => style.get('border-color')?.toString() ?? style.get('border-top-color')?.toString())
-// #ifdef APP-ANDROID || APP-IOS || APP-HARMONY
-const resolvedBorderColor = computed<string | null>(() => {
-  const value = borderColor.value
+const borderColor = computed<string | null>(() => {
+  const value = style.get('border-color')?.toString() ?? style.get('border-top-color')?.toString()
   return value != null && value.length > 0 ? value : null
 })
-// #endif
 // ios 增加ios-spinner = true, color 优先级 > border-color, 两个css style 均生效
 const color = computed<string | null>(() => style.get('color')?.toString())
 const timingFunction = computed<string | null>(() => style.get('animation-timing-function')?.toString())
@@ -212,7 +195,8 @@ function getPage(): UniPage {
 }
 
 watchEffect(() => {
-  loadingColor.value = rgba2argb(resolvedBorderColor.value ?? defaultLoadingColor.value) ?? defaultLoadingColor.value
+  const color = borderColor.value ?? DEFAULT_LOADING_COLOR
+  loadingColor.value = rgba2argb(color) ?? color
   loadingBold.value = props.bold == true
 })
 
@@ -254,7 +238,7 @@ const loadingState = reactive<LoadingState>({
 })
 
 watchEffect(() => {
-  let colorValue = resolvedBorderColor.value
+  let colorValue = borderColor.value
 	// #ifdef APP-IOS
 	if (color?.value != null && color.value.length > 0 && props.iosSpinner == true) {
 		colorValue = color.value
@@ -262,7 +246,7 @@ watchEffect(() => {
 	// #endif
 
   if (colorValue == null) {
-    colorValue = defaultLoadingColor.value
+    colorValue = DEFAULT_LOADING_COLOR
   }
   const width = props.bold ? 'thick' : 'medium'
   loadingState.nativeLoading?.updateStyle(
@@ -305,7 +289,7 @@ const loadingState = reactive<LoadingState>({
 
 watchEffect(() => {
   const width = props.bold ? 'thick' : 'medium'
-  loadingState.nativeLoading?.updateStyle(resolvedBorderColor.value ?? defaultLoadingColor.value, width)
+  loadingState.nativeLoading?.updateStyle(borderColor.value ?? DEFAULT_LOADING_COLOR, width)
 })
 
 watchEffect(() => {
@@ -328,15 +312,7 @@ onUnmounted(() => {
 .default {
   width: 16px;
   height: 16px;
-  /* #ifdef WEB || MP */
-  /* #ifdef VUE3-VAPOR */
-  color: var(--uni-text);
-  border-color: currentColor;
-  /* #endif */
-  /* #ifndef VUE3-VAPOR */
-  color: #000;
-  /* #endif */
-  /* #endif */
+  border-color: #000000;
 }
 .defaultNativeView {
   width: 100%;
@@ -386,14 +362,11 @@ onUnmounted(() => {
 }
 /* #endif */
 
-/* #ifdef (WEB || MP) && !VUE3-VAPOR */
 @media (prefers-color-scheme: dark) {
-  /* VDOM 不内置 --uni-text */
   .default {
-    color: #e5e5e5;
+    border-color: #e5e5e5;
   }
 }
-/* #endif */
 
 /* #ifdef VUE3-VAPOR && APP-HARMONY */
 .uni_loading_container {
