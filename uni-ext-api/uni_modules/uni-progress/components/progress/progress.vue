@@ -363,7 +363,7 @@
   }
 
   .uni-progress-value {
-    color: #000000;
+    color: var(--uni-secondary-text);
     margin-left: 10px;
     text-align: right;
   }
