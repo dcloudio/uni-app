@@ -594,6 +594,10 @@
         justify-content: center;
     }
 
+    /* #ifdef WEB */
+    /* 让禁用样式优先于页面编译后的单类选择器 */
+    .uni-picker-trigger.uni-picker-trigger--disabled[aria-disabled="true"],
+    /* #endif */
     .uni-picker-trigger.uni-picker-trigger--disabled {
         color: var(--uni-disabled-text);
         background-color: var(--uni-disabled-bg);
@@ -604,7 +608,7 @@
 
     /* #ifdef WEB */
     .uni-picker-trigger {
-        font-size: 14px;
+        font-size: 16px;
         cursor: pointer;
     }
 
