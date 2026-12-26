@@ -2241,6 +2241,10 @@ export default {
 - 鸿蒙平台和iOS平台暂不支持 `to` 设置为 `body`。
 - App平台和web平台 teleport 首次挂载时会立即查找目标节点，如果目标节点当时还没渲染出来，就会出现 Failed to locate Teleport target 警告，解决方法是用 v-if 配合 onReady 延迟显示。
 
+**微信小程序注意事项**
+
+- `<teleport to="page">` 会编译为 `root-portal`。如果弹层文字未继承 `page` 的颜色，详见 [root-portal 注意事项](../component/root-portal.md#注意事项)。
+
 
 
 示例 [详情](https://gitcode.com/dcloud/hello-uvue/blob/alpha/pages/built-in/component/teleport/teleport-composition.uvue)
