@@ -93,3 +93,94 @@ describe('mp-alipay: transform v-slot', () => {
     )
   })
 })
+
+describe('mp-alipay: named slot fallback', () => {
+  const originalPlatform = process.env.UNI_PLATFORM
+
+  beforeEach(() => {
+    process.env.UNI_PLATFORM = 'mp-alipay'
+  })
+
+  afterEach(() => {
+    if (originalPlatform === undefined) {
+      delete (process.env as Record<string, string | undefined>).UNI_PLATFORM
+    } else {
+      process.env.UNI_PLATFORM = originalPlatform
+    }
+  })
+
+  test('keeps native fallback on other platforms using the a: prefix', () => {
+    process.env.UNI_PLATFORM = 'mp-weixin'
+    assert(
+      `<slot name="load">默认提示</slot>`,
+      `<slot name="load">默认提示</slot>`,
+      `(_ctx, _cache) => {
+  return {}
+}`
+    )
+  })
+
+  test('preserves named slot fallback alongside a scoped slot in uni-app', () => {
+    assert(
+      `<slot :item="item"/><slot name="load">默认提示</slot>`,
+      `<slot name="d"/><slot/><block a:if="{{uS && !uS.includes('load')}}">默认提示</block><block a:else><slot name="load">默认提示</slot></block>`,
+      `(_ctx, _cache) => {
+  return { a: _r("d", { item: _ctx.item }) }
+}`
+    )
+  })
+
+  test('preserves named slot fallback alongside a scoped slot in uni-app-x', () => {
+    assert(
+      `<slot :item="item"/><slot name="load">默认提示</slot>`,
+      `<slot name="d"/><slot/><block a:if="{{uS && !uS.includes('load')}}">默认提示</block><block a:else><slot name="load">默认提示</slot></block>`,
+      `(_ctx, _cache) => { "raw js"
+  const __returned__ = { a: _r("d", { item: _ctx.item }) }
+  return __returned__
+}`,
+      { isX: true }
+    )
+  })
+
+  test('checks fallback content independently for each named slot', () => {
+    assert(
+      `<slot :item="item"/><slot name="header">默认头部</slot><slot name="load">默认提示</slot><slot name="footer">默认底部</slot>`,
+      `<slot name="d"/><slot/><block a:if="{{uS && !uS.includes('header')}}">默认头部</block><block a:else><slot name="header">默认头部</slot></block><block a:if="{{uS && !uS.includes('load')}}">默认提示</block><block a:else><slot name="load">默认提示</slot></block><block a:if="{{uS && !uS.includes('footer')}}">默认底部</block><block a:else><slot name="footer">默认底部</slot></block>`,
+      `(_ctx, _cache) => { "raw js"
+  const __returned__ = { a: _r("d", { item: _ctx.item }) }
+  return __returned__
+}`,
+      { isX: true }
+    )
+  })
+
+  test('preserves the outer v-if and inner v-for in both branches', () => {
+    assert(
+      `<view><slot v-if="ok" name="load-more"><text v-for="item in list" :key="item">{{item}}</text></slot></view>`,
+      `<view><block a:if="{{a}}"><block a:if="{{uS && !uS.includes('load-more')}}"><text a:for="{{b}}" a:for-item="item" a:key="b">{{item.a}}</text></block><block a:else><slot name="load-more"><text a:for="{{b}}" a:for-item="item" a:key="b">{{item.a}}</text></slot></block></block></view>`,
+      `(_ctx, _cache) => {
+  return _e({ a: _ctx.ok }, _ctx.ok ? { b: _f(_ctx.list, (item, k0, i0) => { return { a: _t(item), b: item }; }) } : {})
+}`
+    )
+  })
+
+  test('applies v-for on the slot to both branches', () => {
+    assert(
+      `<view><slot v-for="item in list" name="footer">{{item}}</slot></view>`,
+      `<view><block a:for="{{a}}" a:for-item="item"><block a:if="{{uS && !uS.includes('footer')}}">{{item.a}}</block><block a:else><slot name="footer">{{item.a}}</slot></block></block></view>`,
+      `(_ctx, _cache) => {
+  return { a: _f(_ctx.list, (item, k0, i0) => { return { a: _t(item) }; }) }
+}`
+    )
+  })
+
+  test('skips default slots, dynamic names and slots without fallback', () => {
+    assert(
+      `<view><slot>默认</slot><slot :name="name">动态</slot><slot name="header"/></view>`,
+      `<view><slot>默认</slot><slot name="{{a}}">动态</slot><slot name="header"/></view>`,
+      `(_ctx, _cache) => {
+  return { a: _d(_ctx.name) }
+}`
+    )
+  })
+})

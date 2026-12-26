@@ -1,3 +1,4 @@
+import { stringLiteral } from '@babel/types'
 import { extend, hyphenate, isFunction, isPlainObject } from '@vue/shared'
 import {
   SLOT_DEFAULT_NAME,
@@ -35,7 +36,7 @@ import {
 } from '@vue/compiler-core'
 import type { TemplateCodegenOptions } from '../options'
 import type { NameScopedSlotDirectiveNode } from '../transforms/transformSlot'
-import { genExpr } from '../codegen'
+import { genBabelExpr, genExpr } from '../codegen'
 import { type ForElementNode, isForElementNode } from '../transforms/vFor'
 import { type IfElementNode, isIfElementNode } from '../transforms/vIf'
 import { findSlotName } from '../transforms/vSlot'
@@ -269,17 +270,23 @@ function genSlot(node: SlotOutletNode, context: TemplateCodegenContext) {
       return prop.arg.content === 'name'
     }
   })
+  if (!node.children.length) {
+    return genElement(node, context)
+  }
   const isDefaultSlot = node.props.some(
     (p) =>
       isAttributeNode(p) &&
       p.name === 'name' &&
       p.value?.content === SLOT_DEFAULT_NAME
   )
-  if (
-    !node.children.length ||
-    (context.slot.fallbackContent && !isDefaultSlot)
-  ) {
-    // 无后备内容或支持后备内容
+  if (context.slot.fallbackContent && !isDefaultSlot) {
+    // 支付宝更新循环中的动态槽名时，其他具名槽的后备内容可能消失。
+    if (process.env.UNI_PLATFORM === 'mp-alipay') {
+      const name = findProp(node, 'name')
+      if (name && isAttributeNode(name) && name.value?.content) {
+        return genAlipayNamedSlot(node, name.value.content, context)
+      }
+    }
     return genElement(node, context)
   }
   const { push } = context
@@ -335,6 +342,38 @@ function genSlot(node: SlotOutletNode, context: TemplateCodegenContext) {
   push(`</block>`)
   if (isVIfSlot) {
     push(`</block>`)
+  }
+}
+
+// uS 明确未声明该槽时直接输出后备内容，原生调用和已声明的槽仍由支付宝处理。
+function genAlipayNamedSlot(
+  node: SlotOutletNode,
+  name: string,
+  context: TemplateCodegenContext
+) {
+  const { push } = context
+  if (isIfElementNode(node)) {
+    push('<block')
+    genVIfCode(node, context)
+    push('>')
+  }
+  if (isForElementNode(node)) {
+    push('<block')
+    genVFor(node, context)
+    push('>')
+  }
+  const key = genBabelExpr(stringLiteral(name))
+  push(`<block a:if="{{uS && !uS.includes(${key})}}">`)
+  // 生成子节点时可能会移除 key 等属性，只遍历一次并复用生成结果。
+  const start = context.code.length
+  node.children.forEach((child) => genNode(child, context))
+  const fallback = context.code.slice(start)
+  push(`</block><block a:else><slot name="${name}">${fallback}</slot></block>`)
+  if (isForElementNode(node)) {
+    push('</block>')
+  }
+  if (isIfElementNode(node)) {
+    push('</block>')
   }
 }
 
