@@ -8904,8 +8904,8 @@ class UniNavigatorElement extends UniViewElement {
     return {};
   }
 }
-const t0$f = Vue.template("<span uni-navigator uni-text>", 1);
-const t1$9 = Vue.template("<div uni-navigator uni-view>", 1);
+const t0$f = Vue.template('<span uni-navigator uni-text style="cursor: pointer;">', 1);
+const t1$9 = Vue.template('<div uni-navigator uni-view style="cursor: pointer;">', 1);
 const _uniNavigatorElement = { value: "NAVIGATOR" };
 const _sfc_main$f = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{

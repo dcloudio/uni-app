@@ -9433,11 +9433,17 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent$2({
     const isStringSlot = ((_a = slots["default"]) == null ? void 0 : _a["returnType"]) === "string";
     return (_ctx, _push, _parent, _attrs) => {
       if (isStringSlot) {
-        _push(`<span${ssrRenderAttrs(mergeProps({ "uni-text": "" }, _attrs))}>`);
+        _push(`<span${ssrRenderAttrs(mergeProps({
+          "uni-text": "",
+          style: { "cursor": "pointer" }
+        }, _attrs))}>`);
         ssrRenderSlot(_ctx.$slots, "default", {}, null, _push, _parent, null, true);
         _push(`</span>`);
       } else {
-        _push(`<div${ssrRenderAttrs(mergeProps({ "uni-view": "" }, _attrs))}>`);
+        _push(`<div${ssrRenderAttrs(mergeProps({
+          "uni-view": "",
+          style: { "cursor": "pointer" }
+        }, _attrs))}>`);
         ssrRenderSlot(_ctx.$slots, "default", {}, null, _push, _parent);
         _push(`</div>`);
       }
