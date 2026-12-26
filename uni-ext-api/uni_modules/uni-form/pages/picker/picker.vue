@@ -9,7 +9,6 @@
 				<view v-for="(item, selectorIdx) in selectItems" :key="selectorIdx" class="uni-picker__select-item"
 					role="option" tabindex="-1" :aria-selected="eventValue[0] == selectorIdx" @click="selectItem(selectorIdx)">
 					<text class="uni-picker__select-text">{{ isYearOnly ? item + yearText : (rangeKey ? item[rangeKey] : item) }}</text>
-					<text v-if="eventValue[0] == selectorIdx" class="uni-picker__select-check" aria-hidden="true">{{ '\uEA08' }}</text>
 				</view>
 			</view>
 			<template v-else>
@@ -20,8 +19,10 @@
 		<view class="uni-picker__inner-box" :class="[show?'picker__ani-box-show':'']" :style="{ height: `${300 + bottomSafeArea}px` }">
 	<!-- #endif -->
 			<view class="uni-picker__header-btn" @click.stop>
-				<text class="uni-picker__header-btn-cancel" @click="close">{{ cancelText }}</text>
-				<text class="uni-picker__header-btn-ok" @click="confirm">{{ confirmText }}</text>
+				<text class="uni-picker__header-btn-cancel" hover-class="uni-press-bg" hover-stay-time="70" hover-start-time="20"
+					@click="close">{{ cancelText }}</text>
+				<text class="uni-picker__header-btn-ok" hover-class="uni-press-bg" hover-stay-time="70" hover-start-time="20"
+					@click="confirm">{{ confirmText }}</text>
 			</view>
 			<view class="uni-picker__view">
 				<picker-view style="flex:1" @change="handleChange" :mask-top-style="maskTopStyle" :mask-bottom-style="maskBottomStyle" :indicatorStyle="indicatorStyle" :value="value">
@@ -877,6 +878,10 @@
 		color: var(--uni-primary-color);
 	}
 
+	.uni-press-bg {
+		background-color: var(--uni-pressed-bg);
+	}
+
 	.uni-picker__view {
 		position: relative;
 		flex: 1;
@@ -974,16 +979,6 @@
 		white-space: nowrap;
 		text-overflow: ellipsis;
 		overflow: hidden;
-	}
-
-	.uni-picker__select-check {
-		flex-shrink: 0;
-		width: 16px;
-		margin-left: 8px;
-		font-family: uni-icon;
-		font-size: 16px;
-		line-height: 20px;
-		color: var(--uni-primary-color);
 	}
 
 	.uni-picker__inner-box .picker-view-column:focus-visible {
