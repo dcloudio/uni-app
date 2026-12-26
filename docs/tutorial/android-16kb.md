@@ -105,8 +105,24 @@ Android17+，默认会开启16KB兼容性检测，如果应用中包含未适配
 
 ### [腾讯地图](../component/map.md)  
 
+**HBuilder X 5.41 及以上版本**  
+已更新`腾讯地图`模块使用的腾讯地图 SDK 为 `6.17.0` 版，及依赖的 com.tencent.openmap:foundation 为 `0.9.1.6875646-pro` 版，完整适配支持 16KB 内存页面大小。  
+
 **HBuilder X 5.31 及以上版本**  
 已更新`腾讯地图`模块使用的腾讯地图 SDK 为 `6.13.0` 版，适配支持 16KB 内存页面大小。  
+
+地图依赖的`com.tencent.openmap:foundation:0.9.1.6875646`库使用 `libBugly-rqd.so` 没有适配支持 16KB 内存页面大小，可在 manifest.json 配置[packagingOptions](../collocation/manifest-android.md#packagingoptions)如下规则去掉此so库：
+```json
+{
+  "app-android": {
+    "distribute": {
+      "packagingOptions": [
+        "exclude '**/libBugly-rqd.so'"    //排除文件libBugly-rqd.so
+      ]
+    }
+  }
+}
+```
 
 **HBuilder X 5.31 以下版本**  
 `腾讯地图`使用的 SDK 版本为 `5.8.3`，未适配支持 16KB 内存页面大小，请更新到最新版本HBuilder X解决。
