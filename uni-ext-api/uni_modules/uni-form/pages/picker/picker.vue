@@ -15,7 +15,7 @@
 			<template v-else>
 	<!-- #endif -->
 	<!-- #ifndef WEB -->
-	<view class="uni-picker__container">
+	<view class="uni-picker__container" :style="{ '--uni-picker-wheel-height': wheelItemHeight + 'px' }">
 		<view class="uni-picker__mask" :class="{'picker__ani-show': show}" @click="close"></view>
 		<view class="uni-picker__inner-box" :class="[show?'picker__ani-box-show':'']" :style="{ height: `${300 + bottomSafeArea}px` }">
 	<!-- #endif -->
@@ -859,7 +859,7 @@
 		flex-direction: row;
 		justify-content: space-between;
 		align-items: center;
-		height: var(--uni-picker-wheel-height, 44px);
+		height: var(--uni-picker-wheel-height);
 		flex-shrink: 0;
 		box-sizing: border-box;
 		border-bottom: 1px solid var(--uni-separator);
@@ -869,7 +869,7 @@
 	.uni-picker__header-btn-ok {
 		font-size: 14px;
 		padding: 0 16px;
-		line-height: var(--uni-picker-wheel-height, 44px);
+		line-height: var(--uni-picker-wheel-height);
 		background-color: transparent;
 	}
 
@@ -886,8 +886,8 @@
 		width: 100%;
 		text-align: center;
 		font-size: 14px;
-		height: var(--uni-picker-wheel-height, 44px);
-		line-height: var(--uni-picker-wheel-height, 44px);
+		height: var(--uni-picker-wheel-height);
+		line-height: var(--uni-picker-wheel-height);
 	}
 
 	/* #ifdef WEB */

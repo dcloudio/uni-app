@@ -1,8 +1,5 @@
 <template>
-    <view class="uni-picker-trigger" @click="handleClick"
-        <!-- #ifdef APP -->
-        :class="{ 'uni-picker-trigger--disabled': disabled }"
-        <!-- #endif -->
+    <text class="uni-picker-trigger" :class="{ 'uni-picker-trigger--disabled': disabled }" @click="handleClick"
         <!-- #ifdef WEB -->
         role="button" aria-haspopup="dialog"
         :aria-disabled="disabled"
@@ -11,7 +8,7 @@
         <!-- #endif -->
     >
         <slot></slot>
-    </view>
+    </text>
 </template>
 
 <script setup lang="ts">
@@ -592,30 +589,23 @@
 
 <style>
     .uni-picker-trigger {
-        min-height: var(--uni-field-min-height, 32px);
+        min-height: var(--uni-field-min-height);
         align-content: center;
         justify-content: center;
     }
 
-    /* #ifdef APP */
-    .uni-picker-trigger--disabled {
+    .uni-picker-trigger.uni-picker-trigger--disabled {
+        color: var(--uni-disabled-text);
         background-color: var(--uni-disabled-bg);
+        /* #ifdef WEB */
+        cursor: not-allowed;
+        /* #endif */
     }
-    /* #endif */
 
     /* #ifdef WEB */
     .uni-picker-trigger {
         font-size: 14px;
         cursor: pointer;
-    }
-
-    .uni-picker-trigger[aria-disabled="true"] {
-        cursor: not-allowed;
-    }
-
-    /* 插槽可直接放文字，也可用 view 包裹。背景只绘制一层，避免半透明色叠加。 */
-    .uni-picker-trigger[aria-disabled="true"] > :deep(*) {
-        background-color: var(--uni-disabled-bg);
     }
 
     .uni-picker-trigger[aria-disabled="false"]:focus-visible {
