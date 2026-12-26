@@ -367,7 +367,7 @@ describe('框架构建的结构标签分类', () => {
     expect(result[0]).toContain('wrapper')
     expect(result[1]).toContain('_template("<uni-layout')
     expect(result[1]).toContain('_template("<uni-main')
-    expect(result[1]).toContain('_createPlainElement("uni-input"')
+    expect(result[1]).toContain('_createCustomElement("uni-input"')
     expect(result[1]).toContain('createIf')
     for (const output of result) {
       expect(output).not.toContain('resolveComponent')

@@ -243,17 +243,17 @@ describe('Web Vapor Editor 原生宿主', () => {
     })
   })
 
-  function mount(props: Record<string, Function> = {}) {
+  function mount(props: () => Record<string, unknown> = () => ({})) {
     const ref = vue.shallowRef()
     const host = document.createElement('div')
     document.body.appendChild(host)
     const app = vue.createVaporApp(
       vue.defineVaporComponent({
         setup() {
-          const component = vue.createComponent(Editor, {
-            id: () => 'editor',
-            ...props,
-          })
+          const component = vue.createComponent(Editor, () => ({
+            id: 'editor',
+            ...props(),
+          }))
           vue.setStaticTemplateRef(component, ref)
           vue.onMounted(() => expect(ref.value.uniTagName).toBe('EDITOR'))
           return component
@@ -286,10 +286,10 @@ describe('Web Vapor Editor 原生宿主', () => {
   test('原生宿主保持 ref、类型、dataset 和 Context 注册，Quill 在同一节点初始化', async () => {
     const ready = jest.fn()
     const payload = vue.ref({ count: 1 })
-    const { element, ref, quill } = mount({
+    const { element, ref, quill } = mount(() => ({
       onReady: ready,
-      'data-payload': () => payload.value,
-    })
+      'data-payload': payload.value,
+    }))
     expect(element.tagName).toBe('DIV')
     expect(element).toBeInstanceOf(UniElement)
     expect(element).toBeInstanceOf(elements.UniViewElement)
@@ -328,13 +328,13 @@ describe('Web Vapor Editor 原生宿主', () => {
       type: '',
       color: 'red',
     })
-    const { element, quill } = mount({
-      readOnly: () => state.readOnly,
-      placeholder: () => state.placeholder,
-      type: () => state.type,
-      class: () => 'custom-editor',
-      style: () => ({ color: state.color }),
-    })
+    const { element, quill } = mount(() => ({
+      readOnly: state.readOnly,
+      placeholder: state.placeholder,
+      type: state.type,
+      class: 'custom-editor',
+      style: { color: state.color },
+    }))
     expect(quill.isEnabled()).toBe(true)
     expect(quill.root.dataset.placeholder).toBe('请输入')
     callEditor('setContents', { delta: { ops: [{ insert: '测试内容\n' }] } })
@@ -364,11 +364,11 @@ describe('Web Vapor Editor 原生宿主', () => {
     const input = jest.fn(),
       focus = jest.fn(),
       blur = jest.fn()
-    const { element, quill } = mount({
+    const { element, quill } = mount(() => ({
       onInput: input,
       onFocus: focus,
       onBlur: blur,
-    })
+    }))
     callEditor('setContents', { html: '<p>正文</p>' })
     expect(callEditor('getContents')).toMatchObject({ text: '正文\n' })
     quill.setSelection(0, 2, 'silent')

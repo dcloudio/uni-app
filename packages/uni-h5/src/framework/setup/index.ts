@@ -441,7 +441,7 @@ export function setupApp(comp: any) {
       //#else
       const render = () => {
         //#if _X_VAPOR_
-        return createComponent(LayoutComponent, null, null, true)
+        return createComponent(LayoutComponent, null, null, 1 /* SINGLE_ROOT */)
         //#else
         return openBlock(), createBlock(LayoutComponent)
         //#endif

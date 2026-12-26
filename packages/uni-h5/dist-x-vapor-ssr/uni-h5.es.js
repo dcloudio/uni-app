@@ -1,6 +1,6 @@
 import { getGlobal, UTS as UTS$1, UTSJSONObject, UTSValueIterable, UniError as UniError$1, getUniElementPage, once, getEnvLocale, I18N_JSON_DELIMITERS, Emitter, normalizeStyles, addLeadingSlash, ON_BACK_PRESS, invokeArrayFnsWithResults, invokeArrayFns, normalizeTarget, passive, LINEFEED, parseQuery, NAVBAR_HEIGHT, ON_THEME_CHANGE, removeLeadingSlash, ON_REACH_BOTTOM_DISTANCE, normalizeTitleColor, SCHEME_RE, DATA_RE, addFont, ON_NAVIGATION_BAR_CHANGE, createUniAppMethodWarningProxy, decodedQuery, UNI_SSR_TITLE, ON_NAVIGATION_BAR_BUTTON_TAP, ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, PRIMARY_COLOR, debounce, ON_LOAD, ON_READY, ON_UNLOAD, ON_RESIZE, ON_WEB_INVOKE_APP_SERVICE, callOptions, ON_ERROR, UniLifecycleHooks, invokeCreateErrorHandler, invokeCreateVueAppHook } from "@dcloudio/uni-shared";
 import { UTS as UTS2, UTSJSONObject as UTSJSONObject2, UTSValueIterable as UTSValueIterable2, UniError as UniError2 } from "@dcloudio/uni-shared";
-import { defineVaporComponent, createPlainElement, openBlock, createBlock, setAttr, template, getCurrentInstance, ref, watch, reactive, onMounted, onBeforeUnmount, computed, inject, onBeforeMount, nextTick, isVNode, createElementBlock, Fragment, createElementVNode, Comment, Text, cloneVNode, renderList, createVNode, defineComponent as defineComponent$2, withModifiers, mergeProps, onActivated, h, shallowRef, watchEffect, provide, isReactive, onBeforeDeactivate, createFor, createCommentVNode, withDirectives, vShow, unref, useSSRContext, ssrContextKey, initUniElement, toRaw, createKeyedFragment, createTextNode, renderEffect, setText, remove, setDynamicProps, effectScope, insert, syncSelectValue, onDeactivated, useAttrs as useAttrs$1, useSlots, onUnmounted, withCtx, renderSlot, isInSSRComponentSetup, injectHook, toDisplayString, queuePostFlushCb, logError } from "vue";
+import { defineVaporComponent, createPlainElement, openBlock, createBlock, setAttr, template, getCurrentInstance, ref, watch, reactive, onMounted, onBeforeUnmount, computed, inject, onBeforeMount, nextTick, isVNode, createElementBlock, Fragment, createElementVNode, Comment, Text, cloneVNode, renderList, createVNode, defineComponent as defineComponent$2, withModifiers, mergeProps, onActivated, h, shallowRef, watchEffect, provide, isReactive, onBeforeDeactivate, createFor, createCommentVNode, withDirectives, vShow, unref, useSSRContext, ssrContextKey, initUniElement, toRaw, createKeyedFragment, renderEffect, setText, remove, setDynamicProps, effectScope, insert, setValue, onDeactivated, useAttrs as useAttrs$1, useSlots, onUnmounted, withCtx, renderSlot, isInSSRComponentSetup, injectHook, toDisplayString, queuePostFlushCb, logError } from "vue";
 import { capitalize, camelize, isArray, isString, extend, isFunction, hyphenate, hasOwn, normalizeStyle, isPlainObject, isObject, toRawType, makeMap as makeMap$1, isPromise, EMPTY_OBJ, Namespaces } from "@vue/shared";
 import { useRoute, RouterView, useRouter, createRouter, createMemoryHistory } from "vue-router";
 import { ssrRenderAttrs, ssrInterpolate, ssrRenderComponent, ssrRenderStyle, ssrRenderAttr, ssrRenderClass, ssrRenderSlot, ssrRenderList } from "vue/server-renderer";
@@ -22,7 +22,13 @@ function defineComponent$1(options) {
   return defineVaporComponent(options);
 }
 function createUnsupportedRender$1(name) {
-  const element = createPlainElement("div", null, null, true);
+  const element = createPlainElement(
+    "div",
+    null,
+    null,
+    1
+    /* SINGLE_ROOT */
+  );
   element.setAttribute("uni-" + name, "");
   element.setAttribute("uni-view", "");
   element.textContent = name + " is unsupported";
@@ -6081,6 +6087,7 @@ function normalizeAttrs(tagName, attrs) {
   });
   return normalizedAttrs;
 }
+const createText = /* @__PURE__ */ template(" ");
 function nodeType(node) {
   if (!isPlainObject(node))
     return "";
@@ -6192,12 +6199,12 @@ function nodeList2Block(source, scopeId, triggerItemClick, namespace = () => Nam
         if (!name)
           return [];
         if (name === "#text") {
-          const text2 = createTextNode();
+          const text2 = createText();
           renderEffect(() => setText(text2, decodeEntities(item.value.text)));
           return text2;
         }
         const ns = name === "svg" ? Namespaces.SVG : name === "math" ? Namespaces.MATH_ML : namespace();
-        const element = createPlainElement(name, null, null, false, false, ns);
+        const element = createPlainElement(name, null, null, 0, false, ns);
         let childScope;
         let children;
         renderEffect(() => {
@@ -6239,8 +6246,9 @@ function nodeList2Block(source, scopeId, triggerItemClick, namespace = () => Nam
             insert(children, element);
           }
         });
-        if (element.tagName === "SELECT")
-          syncSelectValue(element);
+        if (element.tagName === "SELECT" && "_value" in element) {
+          setValue(element, element._value);
+        }
         return element;
       }
     ),
@@ -6254,9 +6262,9 @@ function renderRichText(props2, rootRef, triggerItemClick) {
   );
   const root = createPlainElement(
     "div",
-    {
-      selectable: () => props2.userSelect || props2.selectable ? true : null
-    },
+    () => ({
+      selectable: props2.userSelect || props2.selectable ? true : null
+    }),
     {
       default: () => createPlainElement("div", null, {
         default: () => (
@@ -6269,7 +6277,8 @@ function renderRichText(props2, rootRef, triggerItemClick) {
         )
       })
     },
-    true
+    1
+    /* SINGLE_ROOT */
   );
   root.setAttribute("uni-rich-text", "");
   root.setAttribute("uni-view", "");

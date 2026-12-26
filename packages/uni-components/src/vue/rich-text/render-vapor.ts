@@ -22,9 +22,9 @@ export function renderRichText(
   )
   const root = createPlainElement(
     'div',
-    {
-      selectable: () => (props.userSelect || props.selectable ? true : null),
-    },
+    () => ({
+      selectable: props.userSelect || props.selectable ? true : null,
+    }),
     {
       default: () =>
         createPlainElement('div', null, {
@@ -37,7 +37,7 @@ export function renderRichText(
             ),
         }),
     },
-    true
+    1 /* SINGLE_ROOT */
   )
   // 静态宿主标记只初始化一次，不参与 selectable 的响应式更新。
   root.setAttribute('uni-rich-text', '')

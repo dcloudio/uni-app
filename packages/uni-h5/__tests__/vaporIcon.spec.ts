@@ -176,17 +176,17 @@ describe('Web Vapor Icon 原生宿主', () => {
     })
   })
 
-  function mount(props: Record<string, Function> = {}) {
+  function mount(props: () => Record<string, unknown> = () => ({})) {
     const node = vue.shallowRef()
     const host = document.createElement('div')
     document.body.appendChild(host)
     const app = vue.createVaporApp(
       vue.defineVaporComponent({
         setup() {
-          const component = vue.createComponent(Icon, {
-            type: () => 'success',
-            ...props,
-          })
+          const component = vue.createComponent(Icon, () => ({
+            type: 'success',
+            ...props(),
+          }))
           vue.setStaticTemplateRef(component, node)
           vue.onMounted(() => expect(node.value.uniTagName).toBe('ICON'))
           return component
@@ -210,7 +210,7 @@ describe('Web Vapor Icon 原生宿主', () => {
     ['warn', 'WARN'],
     ['search', 'SEARCH'],
   ])('%s 使用内置字体和尺寸，通过语义 class 设置默认颜色', (type, key) => {
-    const { root } = mount({ type: () => type })
+    const { root } = mount(() => ({ type: type }))
     const font = root.querySelector('i')!
     expect(root.querySelector('svg')).toBeNull()
     expect(font.classList.contains('uni-icon-font')).toBe(true)
@@ -223,10 +223,10 @@ describe('Web Vapor Icon 原生宿主', () => {
 
   test('字体图标允许通过 CSS color 设置和更新颜色，不生成子节点行内颜色', async () => {
     const color = vue.ref('#123456')
-    const { root } = mount({
-      type: () => 'info',
-      style: () => ({ color: color.value }),
-    })
+    const { root } = mount(() => ({
+      type: 'info',
+      style: { color: color.value },
+    }))
     const font = root.querySelector('i')!
     expect(root.style.color).toBe('rgb(18, 52, 86)')
     expect(font.style.color).toBe('')
@@ -248,7 +248,7 @@ describe('Web Vapor Icon 原生宿主', () => {
     ['download', 'DOWNLOAD', '#007aff'],
     ['clear', 'CLEAR', '#b2b2b2'],
   ])('%s 保留 SVG 路径、默认颜色与尺寸', (type, key, color) => {
-    const { root } = mount({ type: () => type })
+    const { root } = mount(() => ({ type: type }))
     expect(root.classList.contains('uni-icon-' + type)).toBe(true)
     const svg = root.querySelector('svg')!
     expect(svg.namespaceURI).toBe('http://www.w3.org/2000/svg')
@@ -265,7 +265,7 @@ describe('Web Vapor Icon 原生宿主', () => {
     const payload = { count: 1 }
     const attrs = vue.ref({ 'data-payload': payload })
     const click = jest.fn()
-    const { root, node } = mount({ onClick: click })
+    const { root, node } = mount(() => ({ onClick: click }))
     expect(root.tagName).toBe('DIV')
     expect(root).toBeInstanceOf(dom.window.HTMLDivElement)
     expect(root).toBeInstanceOf(UniElement)
@@ -288,9 +288,9 @@ describe('Web Vapor Icon 原生宿主', () => {
     expect(click).toHaveBeenCalledTimes(1)
     expect(click.mock.calls[0][0].target).toBe(root)
     expect(node.value).toBe(root)
-    const second = mount({
-      'data-payload': () => attrs.value['data-payload'],
-    }).root
+    const second = mount(() => ({
+      'data-payload': attrs.value['data-payload'],
+    })).root
     expect((second.dataset as any).get('payload')).toBe(
       attrs.value['data-payload']
     )
@@ -312,11 +312,11 @@ describe('Web Vapor Icon 原生宿主', () => {
       size: 23 as number | string,
       color: '',
     })
-    const { root, node } = mount({
-      type: () => props.type,
-      size: () => props.size,
-      color: () => props.color,
-    })
+    const { root, node } = mount(() => ({
+      type: props.type,
+      size: props.size,
+      color: props.color,
+    }))
     const descriptor = Object.getOwnPropertyDescriptor(root, 'uniTagName')
     props.type = 'warn'
     props.size = '40rpx'

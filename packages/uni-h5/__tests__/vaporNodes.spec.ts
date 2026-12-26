@@ -183,7 +183,7 @@ describe('Web Vapor 手写节点', () => {
       const result = runtime.createUnsupportedRender('video')
       if (vapor) {
         expect(result).toBe(block)
-        expect(createPlainElement).toHaveBeenCalledWith('div', null, null, true)
+        expect(createPlainElement).toHaveBeenCalledWith('div', null, null, 1)
         expect(block.setAttribute).toHaveBeenCalledTimes(2)
         expect(block.setAttribute).toHaveBeenCalledWith('uni-video', '')
         expect(block.setAttribute).toHaveBeenCalledWith('uni-view', '')
@@ -200,36 +200,6 @@ describe('Web Vapor 手写节点', () => {
       }
     }
   )
-
-  test('Vapor 弹层使用独立 app 和动态 props，不修改原组件 setup', async () => {
-    const vue = {
-      createVaporApp: jest.fn((component, props) => ({ component, props })),
-    }
-    const utils = await load(
-      'packages/uni-h5/src/service/api/ui/popup/utils.ts',
-      true,
-      {
-        vue,
-        '../../../../helpers/useKeyboard': {},
-      }
-    )
-    const block = {}
-    const setup = jest.fn(() => block)
-    const component = { setup }
-    const state = { visible: true, title: 'first' }
-    const close = jest.fn()
-    const first = utils.createRootApp(component, state, close)
-    const second = utils.createRootApp(component, state, close)
-    expect(first.component).toBe(component)
-    expect(second.component).toBe(component)
-    expect(setup).not.toHaveBeenCalled()
-    expect(component.setup).toBe(setup)
-    state.title = 'second'
-    expect(first.props.$[0]().title).toBe('second')
-    ;(state as any).onClose('done')
-    expect(state.visible).toBe(false)
-    expect(close).toHaveBeenCalledWith('done')
-  })
 })
 
 describe('RichText Vapor 节点规则', () => {
@@ -249,7 +219,7 @@ describe('RichText Vapor 节点规则', () => {
       name: string,
       props: any,
       slots: any,
-      _root: boolean,
+      _flags: number,
       _once: boolean,
       namespace: number
     ) => ({
@@ -262,7 +232,7 @@ describe('RichText Vapor 节点规则', () => {
     insert: (children: any[], parent: any) => (parent.children = children),
     remove: (_children: any[], parent: any) => (parent.children = []),
     setDynamicProps: (node: any, props: any[]) => (node.attrs = props[0]),
-    createTextNode: () => ({ text: '' }),
+    template: () => () => ({ text: ' ' }),
     renderEffect: (fn: Function) => fn(),
     setText: (node: { text: string }, text: string) => (node.text = text),
   }
@@ -381,6 +351,7 @@ describe('Web Vapor 真实运行时节点', () => {
       'Node',
       'Element',
       'HTMLElement',
+      'MutationObserver',
       'SVGElement',
       'Text',
       'Comment',
@@ -538,6 +509,45 @@ describe('Web Vapor 真实运行时节点', () => {
     childScopesCreated.mockClear()
   })
 
+  test('Vapor 弹层独立挂载后仍跟踪状态更新和新增属性，不修改原组件 setup', async () => {
+    const utils = await load(
+      'packages/uni-h5/src/service/api/ui/popup/utils.ts',
+      true,
+      {
+        vue,
+        '../../../../helpers/useKeyboard': {},
+      }
+    )
+    const setup = (props: any) => {
+      const el = document.createElement('span')
+      vue.renderEffect(() => {
+        el.textContent = props.visible ? props.title : ''
+      })
+      return el
+    }
+    const component = vue.defineVaporComponent({
+      props: ['visible', 'title'],
+      setup,
+    })
+    const state = vue.reactive({ visible: true, title: 'first' })
+    const close = jest.fn()
+    const host = document.createElement('div')
+    const app = utils.createRootApp(component, state, close)
+    apps.push(app)
+    app.mount(host)
+    expect(component.setup).toBe(setup)
+    expect(host.textContent).toBe('first')
+    state.title = 'second'
+    state.id = 'new'
+    await vue.nextTick()
+    expect(host.textContent).toBe('second')
+    expect(host.firstElementChild!.id).toBe('new')
+    state.onClose('done')
+    await vue.nextTick()
+    expect(host.textContent).toBe('')
+    expect(close).toHaveBeenCalledWith('done')
+  })
+
   test.each([
     'ad-content-page',
     'ad-draw',
@@ -642,7 +652,7 @@ describe('Web Vapor 真实运行时节点', () => {
     }
   )
 
-  function mountRichText(props: Record<string, Function>) {
+  function mountRichText(props: () => Record<string, unknown>) {
     const host = document.createElement('div')
     document.body.appendChild(host)
     const ref = vue.shallowRef()
@@ -672,13 +682,13 @@ describe('Web Vapor 真实运行时节点', () => {
       selected: false,
       color: 'red',
     })
-    const { element, ref } = mountRichText({
-      nodes: () => state.nodes,
-      'data-payload': () => state.payload,
-      class: () => 'rich',
-      style: () => ({ color: state.color }),
-      selectable: () => state.selected,
-    })
+    const { element, ref } = mountRichText(() => ({
+      nodes: state.nodes,
+      'data-payload': state.payload,
+      class: 'rich',
+      style: { color: state.color },
+      selectable: state.selected,
+    }))
     expect(element.tagName).toBe('DIV')
     expect(element).toBeInstanceOf(UniElement)
     expect(element).toBeInstanceOf(elements.UniViewElement)
@@ -725,10 +735,10 @@ describe('Web Vapor 真实运行时节点', () => {
   test('RichText 链接和图片保留 itemclick 内容与宿主 target', () => {
     const itemclick = jest.fn()
     const outerClick = jest.fn()
-    const { host, element } = mountRichText({
-      nodes: () => '<a href="/detail">链接</a><img src="/image.png">',
+    const { host, element } = mountRichText(() => ({
+      nodes: '<a href="/detail">链接</a><img src="/image.png">',
       onItemclick: itemclick,
-    })
+    }))
     host.addEventListener('click', outerClick)
     for (const [selector, detail] of [
       ['a', { href: '/detail' }],
@@ -846,6 +856,66 @@ describe('Web Vapor 真实运行时节点', () => {
     expect(paragraph.textContent).toBe('child')
     expect(listsCreated).toHaveBeenCalledTimes(2)
     expect(childScopesCreated).toHaveBeenCalledTimes(1)
+  })
+
+  test('富文本 select 只注册一次选项观察器', () => {
+    const observe = jest.spyOn(MutationObserver.prototype, 'observe')
+    try {
+      const { element } = mount([{ name: 'select', attrs: { value: 'b' } }])
+      const select = element.querySelector('select')
+      expect(observe.mock.calls.filter(([el]) => el === select)).toHaveLength(1)
+    } finally {
+      observe.mockRestore()
+    }
+  })
+
+  test.each(['value', '.value'])('select 初始化只读取一次 %s', (key) => {
+    const read = jest.fn(() => 'b')
+    const { element } = mount([
+      {
+        name: 'select',
+        attrs: {
+          get [key]() {
+            return read()
+          },
+        },
+        children: ['a', 'b'].map((value) => ({
+          name: 'option',
+          attrs: { value },
+        })),
+      },
+    ])
+    expect(element.querySelector('select')!.value).toBe('b')
+    expect(read).toHaveBeenCalledTimes(1)
+  })
+
+  test('select 未绑定时保留默认选项，显式绑定 undefined 时匹配空值选项', () => {
+    const { element } = mount(
+      [{}, { value: undefined }].map((attrs) => ({
+        name: 'select',
+        attrs,
+        children: ['a', ''].map((value) => ({
+          name: 'option',
+          attrs: { value },
+        })),
+      }))
+    )
+    const [unbound, bound] = Array.from(element.querySelectorAll('select'))
+    expect(unbound.selectedIndex).toBe(0)
+    expect(bound.selectedIndex).toBe(1)
+  })
+
+  test('select 的 .value 在 innerHTML 创建选项后立即生效', () => {
+    const { element } = mount([
+      {
+        name: 'select',
+        attrs: {
+          '.value': 'b',
+          innerHTML: '<option>a</option><option>b</option>',
+        },
+      },
+    ])
+    expect(element.querySelector('select')!.value).toBe('b')
   })
 
   test('select value 的初始值、option 更新及移除绑定与 VDOM 一致', async () => {

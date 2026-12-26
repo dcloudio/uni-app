@@ -320,7 +320,9 @@ describe('Web Vapor ScrollView 原生宿主', () => {
 
   test('getAttribute 读取 props 默认值和更新值，保持 DOM 属性独立', async () => {
     const threshold = vue.ref(80)
-    const { root, instance } = mount({ upperThreshold: () => threshold.value })
+    const { root, instance } = mount(() => ({
+      upperThreshold: threshold.value,
+    }))
     expect(root.__uniProps).toBe(instance.props)
     expect(root.getAttribute('upper-threshold')).toBe('80')
     expect(root.getAttribute('lower-threshold')).toBe('50')
@@ -345,10 +347,10 @@ describe('Web Vapor ScrollView 原生宿主', () => {
     const payload = { id: 1 }
     const direction = vue.ref('all')
     const { root, node, instance } = mount(
-      {
-        direction: () => direction.value,
-        'data-payload': () => payload,
-      },
+      () => ({
+        direction: direction.value,
+        'data-payload': payload,
+      }),
       { default: () => document.createElement('article') }
     )
     await vue.nextTick()
@@ -416,13 +418,13 @@ describe('Web Vapor ScrollView 原生宿主', () => {
     })
     let target: HTMLElement
     const { root } = mount(
-      {
-        direction: () => direction.value,
-        scrollTop: () => props.top,
-        scrollLeft: () => props.left,
-        scrollIntoView: () => props.target,
-        scrollWithAnimation: () => props.animation,
-      },
+      () => ({
+        direction: direction.value,
+        scrollTop: props.top,
+        scrollLeft: props.left,
+        scrollIntoView: props.target,
+        scrollWithAnimation: props.animation,
+      }),
       {
         default: () => {
           target = document.createElement('div')
@@ -496,10 +498,10 @@ describe('Web Vapor ScrollView 原生宿主', () => {
 
   test('Context 动画参数独立于根节点的 scrollWithAnimation 默认行为', async () => {
     const animation = vue.ref(true)
-    const { root } = mount({
-      direction: () => 'all',
-      scrollWithAnimation: () => animation.value,
-    })
+    const { root } = mount(() => ({
+      direction: 'all',
+      scrollWithAnimation: animation.value,
+    }))
     await vue.nextTick()
     const context = scrollContexts.getScrollViewContext(root)
     expect(context).toBeDefined()
@@ -870,7 +872,7 @@ describe('Web Vapor ScrollView 原生宿主', () => {
 
   test('不存在的 scrollIntoView 不移动，非法 ID 输出错误且不抛选择器异常', async () => {
     const target = vue.ref('')
-    mount({ scrollIntoView: () => target.value })
+    mount(() => ({ scrollIntoView: target.value }))
     await vue.nextTick()
     nativeScrollTo.mockClear()
     target.value = 'missing'
@@ -890,7 +892,7 @@ describe('Web Vapor ScrollView 原生宿主', () => {
       onLower = jest.fn(),
       onEnd = jest.fn()
     const { root, app } = mount({
-      direction: () => 'all',
+      direction: 'all',
       onScroll,
       onScrolltoupper: onUpper,
       onScrolltolower: onLower,
@@ -940,8 +942,8 @@ describe('Web Vapor ScrollView 原生宿主', () => {
     const onUpper = jest.fn(),
       onLower = jest.fn()
     const { root } = mount({
-      upperThreshold: () => '0',
-      lowerThreshold: () => '0',
+      upperThreshold: '0',
+      lowerThreshold: '0',
       onScrolltoupper: onUpper,
       onScrolltolower: onLower,
     })
@@ -1064,16 +1066,16 @@ describe('Web Vapor ScrollView 原生宿主', () => {
       text: 'initial',
     })
     const { root, node } = mount(
-      {
-        direction: () => props.direction,
-        showScrollbar: () => !props.hidden,
-        class: () => 'business-scroll',
-        style: () => ({
+      () => ({
+        direction: props.direction,
+        showScrollbar: !props.hidden,
+        class: 'business-scroll',
+        style: {
           height: '300px',
           padding: '12px',
           border: '8px solid black',
-        }),
-      },
+        },
+      }),
       {
         default: () => {
           const element = document.createElement('article')
@@ -1115,7 +1117,7 @@ describe('Web Vapor ScrollView 原生宿主', () => {
     const active = vue.ref(true)
     const init = jest.spyOn(scrollElement, 'initScrollViewElement')
     const { root, host } = mount(
-      { direction: () => 'all', scrollWithAnimation: () => true },
+      { direction: 'all', scrollWithAnimation: true },
       {},
       active
     )

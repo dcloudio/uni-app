@@ -204,17 +204,17 @@ describe('Web Vapor WebView 原生宿主', () => {
       else (global as any)[key] = value
     })
   })
-  function mount(props: Record<string, Function> = {}) {
+  function mount(props: () => Record<string, unknown> = () => ({})) {
     const node = vue.shallowRef()
     const host = document.createElement('uni-app')
     document.body.appendChild(host)
     const app = vue.createVaporApp(
       vue.defineVaporComponent({
         setup() {
-          const component = vue.createComponent(WebView, {
-            src: () => 'about:blank',
-            ...props,
-          })
+          const component = vue.createComponent(WebView, () => ({
+            src: 'about:blank',
+            ...props(),
+          }))
           vue.setStaticTemplateRef(component, node)
           vue.onMounted(() => {
             expect(node.value.uniTagName).toBe('WEB-VIEW')
@@ -284,14 +284,14 @@ describe('Web Vapor WebView 原生宿主', () => {
       allowFullscreen: true,
     })
     const click = jest.fn()
-    const { element, iframe } = mount({
-      id: () => 'webview',
-      title: () => state.title,
-      class: () => state.class,
-      style: () => ({ width: state.width }),
-      allowFullscreen: () => state.allowFullscreen,
+    const { element, iframe } = mount(() => ({
+      id: 'webview',
+      title: state.title,
+      class: state.class,
+      style: { width: state.width },
+      allowFullscreen: state.allowFullscreen,
       onClick: click,
-    })
+    }))
     expect(iframe.id).toBe('webview')
     expect(iframe.title).toBe('初始标题')
     expect(element.id).toBe('webview')
@@ -316,7 +316,7 @@ describe('Web Vapor WebView 原生宿主', () => {
 
   test('iframe 保留默认尺寸、无边框和 hidden 样式', async () => {
     const hidden = vue.ref(false)
-    const { iframe } = mount({ hidden: () => hidden.value })
+    const { iframe } = mount(() => ({ hidden: hidden.value }))
     const style = dom.window.getComputedStyle(iframe)
     expect(style.display).toBe('block')
     expect(style.width).toBe('100%')
@@ -332,10 +332,10 @@ describe('Web Vapor WebView 原生宿主', () => {
   test('src 更新复用 iframe，load 事件的目标和 detail 保持旧协议', async () => {
     const src = vue.ref('/first')
     const load = jest.fn()
-    const { element, iframe, node } = mount({
-      src: () => src.value,
+    const { element, iframe, node } = mount(() => ({
+      src: src.value,
       onLoad: load,
-    })
+    }))
     expect(iframe.getAttribute('src')).toBe('/first')
     iframe.dispatchEvent(new dom.window.Event('load'))
     expect(load).toHaveBeenCalledTimes(1)
@@ -358,7 +358,7 @@ describe('Web Vapor WebView 原生宿主', () => {
 
   test('卸载停止 src 更新，非 Vapor 保留旧宿主和属性读取机制', async () => {
     const src = vue.ref('/first')
-    const { iframe, app } = mount({ src: () => src.value })
+    const { iframe, app } = mount(() => ({ src: src.value }))
     app.unmount()
     apps.splice(apps.indexOf(app), 1)
     getRealPath.mockClear()

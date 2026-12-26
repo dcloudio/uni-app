@@ -721,14 +721,14 @@ describe('框架 TSX 动态行为', () => {
         setup: () =>
           vue.createComponent(
             vue.VaporKeepAlive,
-            { matchBy: () => 'key' },
+            { matchBy: 'key' },
             {
               default: () =>
                 vue.createDynamicComponent(
                   () => vue.createComponent(Page),
                   null,
                   null,
-                  5,
+                  33 /* SINGLE_ROOT | SLOT_ROOT */,
                   () => route.value
                 ),
             }
@@ -841,14 +841,14 @@ describe('框架 TSX 动态行为', () => {
         setup() {
           vue.provide('parentInstance', parentInstance)
           return ['dialog', 'system-dialog', undefined].map((type, index) =>
-            vue.createComponent(Component, {
-              route: () => '/dialog',
-              'data-type': () => type,
-              class: () => `dialog-${index}`,
-              style: () => ({
+            vue.createComponent(Component, () => ({
+              route: '/dialog',
+              'data-type': type,
+              class: `dialog-${index}`,
+              style: {
                 '--uni-dialog-page-index': index,
-              }),
-            })
+              },
+            }))
           )
         },
       })

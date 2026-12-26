@@ -235,13 +235,13 @@ describe('Web Vapor Teleport page 目标', () => {
         ).default
         Page.__uniPageComponent = vue.defineVaporComponent({
           setup() {
-            return vue.createComponent(asyncContent, {
-              child: () => Content,
-              origin: () => 'direct',
-              target: () => target.value,
-              disabled: () => disabled.value,
-              defer: () => false,
-            })
+            return vue.createComponent(asyncContent, () => ({
+              child: Content,
+              origin: 'direct',
+              target: target.value,
+              disabled: disabled.value,
+              defer: false,
+            }))
           },
         })
         const DialogHost = vue.defineVaporComponent({
@@ -250,8 +250,8 @@ describe('Web Vapor Teleport page 目标', () => {
             hostPage.$pageInstance = hostPage
             hostPage.proxy.$basePage = { id: 1 }
             return vue.createComponent(Page, {
-              route: () => '/dialog',
-              'data-type': () => 'dialog',
+              route: '/dialog',
+              'data-type': 'dialog',
             })
           },
         })
@@ -271,14 +271,14 @@ describe('Web Vapor Teleport page 目标', () => {
           setup: () =>
             vue.createComponent(
               vue.VaporKeepAlive,
-              { matchBy: () => 'key' },
+              { matchBy: 'key' },
               {
                 default: () =>
                   vue.createDynamicComponent(
                     () => vue.createComponent(active.value ? Pages : Other),
                     null,
                     null,
-                    5,
+                    33 /* SINGLE_ROOT | SLOT_ROOT */,
                     () => (active.value ? 'pages' : 'other')
                   ),
               }

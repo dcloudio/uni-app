@@ -3,7 +3,7 @@
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
-import { computed, createComponent, createDynamicComponent, createDynamicSlotProps, createKeyedFragment, createSlot, createTemplateRefSetter, defineVaporComponent, getCurrentInstance, inject, isVaporComponent, nextTick, onActivated, onMounted, onUnmounted, queuePostFlushCb, reactive, renderEffect, setDynamicProps, setInsertionState, template, toValue, watch, watchEffect } from "vue";
+import { computed, createComponent, createDynamicComponent, createKeyedFragment, createSlot, createTemplateRefSetter, defineVaporComponent, getCurrentInstance, inject, isVaporComponent, nextTick, onActivated, onMounted, onUnmounted, queuePostFlushCb, reactive, renderEffect, setDynamicProps, setInsertionState, template, toValue, watch, watchEffect } from "vue";
 import { L as assign, M as diagnostics, U as noop, W as isBrowser, d as routerKey, f as routerViewLocationKey, i as useRouterViewState, m as isRouteLocation, n as callEnterCallbacks, o as includesParams, r as routerViewProps, s as shouldHandleLinkClick, y as isSameRouteLocationParams } from "../shared.js";
 // src/experimental/RouterLink.ts
 const experimental_routerViewLocationKey = routerViewLocationKey;
@@ -121,7 +121,7 @@ const RouterLink = /* @__PURE__ */ defineVaporComponent({
 			class: (props.linkClass || routerLinkClass)(+link.isActive + +link.isExactActive, link.route, currentRoute.value)
 		}, attrs]));
 		setInsertionState(a);
-		createSlot("default", createDynamicSlotProps(() => link));
+		createSlot("default", () => link);
 		return a;
 	}
 });
@@ -171,11 +171,11 @@ const RouterView = /* @__PURE__ */ defineVaporComponent({
 				if (!view || !isVaporComponent(view) || view.type !== Component || view.isMounted && !isFresh) {
 					isFresh = true;
 					queuePostFlushCb(() => isFresh = false);
-					view = createComponent(Component, { $: [() => {
+					view = createComponent(Component, () => {
 						const route = routeToDisplay.value;
 						const routePropsOption = matchedRouteRef.value.props[props.name];
 						return assign({}, routePropsOption ? routePropsOption === true ? route.params : typeof routePropsOption === "function" ? routePropsOption(route) : routePropsOption : null, attrs);
-					}] }, null, true);
+					}, null, 9);
 					setRef(view, viewRef);
 					if (!isVaporComponent(view)) settleView();
 					else if (!tracked.has(view)) {
@@ -208,7 +208,7 @@ const RouterView = /* @__PURE__ */ defineVaporComponent({
 		function renderView() {
 			const render = slots.default;
 			if (!render) return createDynamicComponent(() => slotProps.Component);
-			return instance.hydrationStart !== void 0 ? createComponent(HydrationOutlet, null, () => render(slotProps), true) : render(slotProps);
+			return instance.hydrationStart !== void 0 ? createComponent(HydrationOutlet, null, () => render(slotProps), 1) : render(slotProps);
 		}
 		return instance.rawSlots && instance.rawSlots.$ ? createKeyedFragment(() => slots.default, renderView) : renderView();
 	}

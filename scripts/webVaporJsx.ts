@@ -183,11 +183,12 @@ function isSetNodesChild(path: NodePath): boolean {
 }
 
 // fixed by uts：仅在 uni-h5 内部 Web Vapor 客户端构建时适配 vue-jsx 3.3.0-rc.2。
-// Vue rc.20 改了 createIf 参数，并将组件监听函数默认视为直接回调。
+// Vue rc.20 改了 createIf 参数，rc.21 将逐属性 getter 改为整个对象的工厂。
 // 兼容逻辑和编译校验可独立移除，全部移除后再删除 Vite 插件入口。
 export function transformWebVaporJsx(code: string) {
   if (
     !code.includes('createIf as ') &&
+    !code.includes('createPlainElement as ') &&
     !code.includes('/vue-jsx/vapor') &&
     !/define(?:BuiltInComponent|SystemComponent|VaporComponent|Toast)\b/.test(
       code
@@ -201,35 +202,22 @@ export function transformWebVaporJsx(code: string) {
     parserOpts: { plugins: ['typescript', 'jsx'] },
   })!
   let changed = false
-  let listeners: t.Identifier | undefined
-  function markListeners(props: t.ObjectExpression, uid: () => t.Identifier) {
-    let hasListeners = false
-    for (const prop of props.properties) {
-      if (!t.isObjectProperty(prop) || prop.computed) continue
-      const key = t.isIdentifier(prop.key)
-        ? prop.key.name
-        : t.isStringLiteral(prop.key)
-        ? prop.key.value
-        : ''
-      if (key === '$' && t.isArrayExpression(prop.value)) {
-        // 展开绑定后还有静态属性组，只有这些组里的监听才是 getter。
-        for (const group of prop.value.elements) {
-          if (t.isObjectExpression(group)) markListeners(group, uid)
-        }
-      } else if (
-        /^on[^a-z]/.test(key) &&
-        t.isArrowFunctionExpression(prop.value)
-      ) {
-        hasListeners = true
+  let mergeProps: t.Identifier | undefined
+  // vue-jsx 将动态值（含监听函数）统一包成无参 getter，静态值保持原样。
+  function unwrap(prop: t.Expression) {
+    if (t.isArrowFunctionExpression(prop) && !t.isBlockStatement(prop.body))
+      return prop.body
+    return prop
+  }
+  function unwrapGroup(group: t.ObjectExpression) {
+    let dynamic = false
+    for (const prop of group.properties) {
+      if (t.isObjectProperty(prop) && t.isArrowFunctionExpression(prop.value)) {
+        prop.value = unwrap(prop.value)
+        dynamic = true
       }
     }
-    if (hasListeners) {
-      // 旧版 JSX 将监听包装为 () => handler，rc.20 需要按属性组标记这些 getter。
-      listeners ||= uid()
-      props.properties.unshift(
-        t.objectProperty(listeners, t.booleanLiteral(true), true)
-      )
-    }
+    return dynamic
   }
   traverse(ast, {
     CallExpression(path) {
@@ -288,29 +276,60 @@ export function transformWebVaporJsx(code: string) {
           path.node.arguments.push(t.numericLiteral(noScope))
         if (multi) path.node.arguments.push(t.numericLiteral(multi))
         changed = true
-      } else if (callee.referencesImport('/vue-jsx/vapor', 'createComponent')) {
-        if (
-          t.isBooleanLiteral(args[3], { value: true }) &&
-          isSetNodesChild(path)
-        ) {
-          args[3] = t.booleanLiteral(false)
-          changed = true
+      } else if (
+        callee.referencesImport('/vue-jsx/vapor', 'createComponent') ||
+        callee.referencesImport('vue', 'createPlainElement')
+      ) {
+        const props = args[1]
+        let flags =
+          t.isBooleanLiteral(args[3], { value: true }) && !isSetNodesChild(path)
+            ? 1
+            : 0
+        if (t.isObjectExpression(props)) {
+          const dynamic = unwrapGroup(props)
+          const last = props.properties[props.properties.length - 1]
+          // 展开前的属性在对象上，后续各组在末尾的 $ 数组中，按原顺序合并。
+          if (
+            t.isObjectProperty(last) &&
+            t.isIdentifier(last.key, { name: '$' }) &&
+            t.isArrayExpression(last.value)
+          ) {
+            flags |= 8 // DYNAMIC_PROPS
+            props.properties.pop()
+            const groups: t.Expression[] = props.properties.length
+              ? [props]
+              : []
+            for (const group of last.value.elements) {
+              if (!t.isExpression(group)) continue
+              if (t.isObjectExpression(group)) unwrapGroup(group)
+              groups.push(unwrap(group))
+            }
+            let source = groups[0] || t.objectExpression([])
+            if (groups.length > 1) {
+              mergeProps ||= path.scope
+                .getProgramParent()
+                .generateUidIdentifier('mergeProps')
+              source = t.callExpression(mergeProps, groups)
+            }
+            args[1] = t.arrowFunctionExpression([], source)
+          } else if (dynamic) {
+            args[1] = t.arrowFunctionExpression([], props)
+            changed = true
+          }
         }
-        if (t.isObjectExpression(args[1])) {
-          markListeners(args[1], () =>
-            path.scope
-              .getProgramParent()
-              .generateUidIdentifier('listenerGetters')
-          )
+        if (flags || t.isBooleanLiteral(args[3])) {
+          args[2] ||= t.nullLiteral()
+          args[3] = t.numericLiteral(flags)
+          changed = true
         }
       }
     },
   })
-  if (!changed && !listeners) return code
-  if (listeners) {
+  if (!changed) return code
+  if (mergeProps) {
     ast.program.body.unshift(
       t.importDeclaration(
-        [t.importSpecifier(listeners, t.identifier('listenerGetters'))],
+        [t.importSpecifier(mergeProps, t.identifier('mergeProps'))],
         t.stringLiteral('vue')
       )
     )

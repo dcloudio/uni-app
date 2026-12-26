@@ -42,11 +42,14 @@ export function renderDialogPages(currentInstance: ComponentInternalInstance) {
   return createFor(
     () => getDialogPages(),
     (dialogPage: { value: DialogPageInfo }) =>
-      createDynamicComponent(() => dialogPage.value.component, {
-        style: () => dialogPage.value.style,
-        'data-type': () => dialogPage.value.type,
-        route: () => dialogPage.value.route,
-      }),
+      createDynamicComponent(
+        () => dialogPage.value.component,
+        () => ({
+          style: dialogPage.value.style,
+          'data-type': dialogPage.value.type,
+          route: dialogPage.value.route,
+        })
+      ),
     (dialogPage: DialogPageInfo) => dialogPage.route,
     18 /* IS_COMPONENT | IS_FRAGMENT：沿用原列表的卸载、插入和按 key 复用行为。 */
   )

@@ -19,7 +19,7 @@ export function defineComponent(options: any) {
 
 export function createUnsupportedRender(name: string) {
   // 未支持组件仅显示提示，复用 View 的默认布局和 hidden；不增加专有 Element 能力。
-  const element = createPlainElement('div', null, null, true)
+  const element = createPlainElement('div', null, null, 1 /* SINGLE_ROOT */)
   element.setAttribute('uni-' + name, '')
   element.setAttribute('uni-view', '')
   element.textContent = name + ' is unsupported'

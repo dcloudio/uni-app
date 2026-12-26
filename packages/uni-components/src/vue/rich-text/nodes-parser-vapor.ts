@@ -8,8 +8,6 @@ import {
   createKeyedFragment,
   // @ts-expect-error 当前 Vue 类型尚未升级到 3.6，Vapor runtime 已导出该方法
   createPlainElement,
-  // @ts-expect-error 当前 Vue 类型尚未升级到 3.6，Vapor runtime 已导出该方法
-  createTextNode,
   effectScope,
   // @ts-expect-error 当前 Vue 类型尚未升级到 3.6，Vapor runtime 已导出该方法
   insert,
@@ -22,7 +20,9 @@ import {
   // @ts-expect-error 当前 Vue 类型尚未升级到 3.6，Vapor runtime 已导出该方法
   setText,
   // @ts-expect-error 当前 Vue 类型尚未升级到 3.6，Vapor runtime 已导出该方法
-  syncSelectValue,
+  setValue,
+  // @ts-expect-error 当前 Vue 类型尚未升级到 3.6，Vapor runtime 已导出该方法
+  template,
   toRaw,
 } from 'vue'
 import {
@@ -39,6 +39,8 @@ import {
   normalizeAttrs,
   processClickEvent,
 } from './nodes-parser'
+
+const createText = /*#__PURE__*/ template(' ')
 
 function nodeType(node: Node) {
   if (!isPlainObject(node)) return ''
@@ -181,7 +183,7 @@ export function nodeList2Block(
           const name = nodeType(item.value)
           if (!name) return []
           if (name === '#text') {
-            const text = createTextNode()
+            const text = createText()
             renderEffect(() => setText(text, decodeEntities(item.value.text)))
             return text
           }
@@ -191,7 +193,7 @@ export function nodeList2Block(
               : name === 'math'
               ? Namespaces.MATH_ML
               : namespace()
-          const element = createPlainElement(name, null, null, false, false, ns)
+          const element = createPlainElement(name, null, null, 0, false, ns)
           let childScope: EffectScope | undefined
           let children: ReturnType<typeof createFor>
           renderEffect(() => {
@@ -236,8 +238,11 @@ export function nodeList2Block(
               insert(children, element)
             }
           })
-          // 初次设置 value 时 option 尚未插入；后续更新复用 setValue 注册的标准同步机制。
-          if (element.tagName === 'SELECT') syncSelectValue(element)
+          // option 插入后复用 Vue 缓存的绑定值，避免再次读取业务 getter。
+          // 后续变化由 createPlainElement 注册的观察器处理。
+          if (element.tagName === 'SELECT' && '_value' in element) {
+            setValue(element, element._value)
+          }
           return element
         }
       ),

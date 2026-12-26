@@ -379,7 +379,7 @@ test('Web Vapor JSX 放行普通数据映射、文本和手写 createFor', () =>
   )
   expect(output).toContain('renderList(() => items.map(toData)')
   expect(output).toContain('() => item.value')
-  expect(output).toMatch(/_createComponent\(Row,[^;]+null, false\)/)
+  expect(output).toMatch(/_createComponent\(Row,[^;]+null, 8\)/)
   expect(() =>
     transformWebVaporJsx(`
     import { setNodes as insert } from '/vue-jsx/vapor'
@@ -394,39 +394,39 @@ test('Web Vapor JSX 只取消 DOM 动态子节点的单根标记，保留 v-once
     {ok && <Once v-once />}
     {ok && <Container render={() => <RenderRoot />}>{ok && <SlotRoot />}</Container>}
   </div>`)
-  expect(output).toContain('_createComponent(Child, null, null, false)')
+  expect(output).toContain('_createComponent(Child, null, null, 0)')
   expect(output).toContain('_createKeyedFragment(')
   expect(output).toContain('_createIf(() => visible')
-  expect(output).toContain('_createComponent(Once, null, null, false, true)')
-  expect(output).toContain('_createComponent(RenderRoot, null, null, true)')
-  expect(output).toContain('_createComponent(SlotRoot, null, null, true)')
+  expect(output).toContain('_createComponent(Once, null, null, 0, true)')
+  expect(output).toContain('_createComponent(RenderRoot, null, null, 1)')
+  expect(output).toContain('_createComponent(SlotRoot, null, null, 1)')
   expect(compileWebVaporJsx('<Root />')).toContain(
-    '_createComponent(Root, null, null, true)'
+    '_createComponent(Root, null, null, 1)'
   )
 })
 
-test('Web Vapor JSX 的条件分支和展开前后的组件监听使用 rc.20 协议', () => {
+test('Web Vapor JSX 的条件分支和展开前后的组件监听使用 rc.21 协议', () => {
   const source =
     '<Child onClick={click} {...attrs} onInput={input}>{ok ? <i/> : <b/>}</Child>'
   const output = compileWebVaporJsx(source)
-  expect(output.match(/\[_listenerGetters\]: true/g)).toHaveLength(2)
+  expect(output).toContain('() => _mergeProps(')
+  expect(output).toContain('onClick: click')
+  expect(output).toContain('onInput: input')
+  expect(output).toContain('}), 9)')
   expect(output).toContain('ok ? 0 : 1')
   expect({ source, output }).toMatchInlineSnapshot(`
     {
-      "output": "import { listenerGetters as _listenerGetters } from "vue";
+      "output": "import { mergeProps as _mergeProps } from "vue";
     import { createComponent as _createComponent } from "/vue-jsx/vapor";
     import { createIf as _createIf, extend as _extend, template as _template } from "vue";
     const _t0 = _template("<i>", 2);
     const _t1 = _template("<b>", 2);
     const node = (() => {
-      const _n5 = _createComponent(Child, {
-        [_listenerGetters]: true,
-        onClick: () => click,
-        $: [() => attrs, {
-          [_listenerGetters]: true,
-          onInput: () => input
-        }]
-      }, _extend(() => {
+      const _n5 = _createComponent(Child, () => _mergeProps({
+        onClick: click
+      }, attrs, {
+        onInput: input
+      }), _extend(() => {
         const _n0 = _createIf(() => ok ? 0 : 1, _branch => {
           if (_branch) {
             const _n4 = _t1();
@@ -439,10 +439,19 @@ test('Web Vapor JSX 的条件分支和展开前后的组件监听使用 rc.20 �
         return _n0;
       }, {
         _: 1
-      }), true);
+      }), 9);
       return _n5;
     })();",
       "source": "<Child onClick={click} {...attrs} onInput={input}>{ok ? <i/> : <b/>}</Child>",
     }
   `)
+})
+
+test('Web Vapor JSX 处理空的动态属性组', () => {
+  const output = transformWebVaporJsx(`
+    import { createComponent, createPlainElement } from '/vue-jsx/vapor'
+    const component = createComponent(Child, { $: [] }, null, true)
+    const element = createPlainElement('div', { $: [] }, null, true)
+  `)
+  expect(output).toContain('() => ({}), null, 9')
 })

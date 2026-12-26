@@ -399,7 +399,10 @@ describe('Web Vapor Map 原生宿主', () => {
       else (global as any)[key] = value
     })
   })
-  function mount(props: Record<string, Function> = {}, slots = {}) {
+  function mount(
+    props: () => Record<string, unknown> = () => ({}),
+    slots = {}
+  ) {
     const node = vue.shallowRef(),
       host = document.createElement('div')
     document.body.appendChild(host)
@@ -408,13 +411,13 @@ describe('Web Vapor Map 原生宿主', () => {
         setup() {
           const comp = vue.createComponent(
             Component,
-            {
-              id: () => 'map',
-              latitude: () => 30,
-              longitude: () => 120,
-              scale: () => 16,
-              ...props,
-            },
+            () => ({
+              id: 'map',
+              latitude: 30,
+              longitude: 120,
+              scale: 16,
+              ...props(),
+            }),
             slots
           )
           vue.setStaticTemplateRef(comp, node)
@@ -439,12 +442,12 @@ describe('Web Vapor Map 原生宿主', () => {
     async (mode) => {
       provider = mode
       const point = vue.reactive({ latitude: 30, longitude: 120, scale: 16 })
-      const { element, node } = mount({
-        latitude: () => point.latitude,
-        longitude: () => point.longitude,
-        scale: () => point.scale,
-        libraries: () => ['geometry'],
-      })
+      const { element, node } = mount(() => ({
+        latitude: point.latitude,
+        longitude: point.longitude,
+        scale: point.scale,
+        libraries: ['geometry'],
+      }))
       expect(element.tagName).toBe('DIV')
       expect(element).toBeInstanceOf(UniMapElement)
       expect(element).toBeInstanceOf(UniElement)
@@ -484,13 +487,13 @@ describe('Web Vapor Map 原生宿主', () => {
       scale = jest.fn(),
       payload = vue.ref({ value: 1 })
     const { element, app } = mount(
-      {
+      () => ({
         onTap: tap,
         onUpdated: updated,
         onRegionchange: region,
         'onUpdate:scale': scale,
-        'data-payload': () => payload.value,
-      },
+        'data-payload': payload.value,
+      }),
       {
         default: () => {
           const el = document.createElement('span')
@@ -545,7 +548,7 @@ describe('Web Vapor Map 原生宿主', () => {
       const overlays = vue.ref([
         { id: 1, points: [], latitude: 30, longitude: 120 },
       ])
-      const { element } = mount({ [name]: () => overlays.value })
+      const { element } = mount(() => ({ [name]: overlays.value }))
       expect(element.children).toHaveLength(2)
       overlays.value = []
       await vue.nextTick()
@@ -561,12 +564,12 @@ describe('Web Vapor Map 原生宿主', () => {
       iconPath: '/control.png',
       position: { left: 5, top: 180 },
     }
-    const { element } = mount({
-      class: () => className.value,
-      style: () => ({ height: '300px' }),
-      rotate: () => 30,
-      controls: () => (visible.value ? [control] : []),
-    })
+    const { element } = mount(() => ({
+      class: className.value,
+      style: { height: '300px' },
+      rotate: 30,
+      controls: visible.value ? [control] : [],
+    }))
     ready(sdk)
     visible.value = true
     await vue.nextTick()
@@ -594,11 +597,11 @@ describe('Web Vapor Map 原生宿主', () => {
         },
       ]),
       tap = jest.fn()
-    const { element } = mount({
-      circles: () => circleList.value,
-      controls: () => controls.value,
+    const { element } = mount(() => ({
+      circles: circleList.value,
+      controls: controls.value,
       onControltap: tap,
-    })
+    }))
     ready(sdk)
     expect(circles[0].options.map).toBe(instances[0])
     expect(circles[0].options.radius).toBe(100)
@@ -650,14 +653,13 @@ describe('Web Vapor Map 原生宿主', () => {
         polygons.push(this)
       }
     }
-    const source = () => rows.value
-    const { element } = mount({
-      circles: source,
-      polyline: source,
-      polygons: source,
-      controls: source,
+    const { element } = mount(() => ({
+      circles: rows.value,
+      polyline: rows.value,
+      polygons: rows.value,
+      controls: rows.value,
       onControltap: tap,
-    })
+    }))
     ready({ ...sdk, Polyline, Polygon })
     const container = element.firstElementChild
     const icons = () => element.querySelectorAll('.uni-map-control-icon')
@@ -708,7 +710,7 @@ describe('Web Vapor Map 原生宿主', () => {
 
   test('开启定位后等待异步坐标，更新时复用标记，关闭时移除', async () => {
     const show = vue.ref(true)
-    mount({ showLocation: () => show.value })
+    mount(() => ({ showLocation: show.value }))
     ready({ ...sdk, Size: Point })
     expect(markers).toHaveLength(0)
     expect(getLocation).toHaveBeenCalledTimes(1)
@@ -751,7 +753,7 @@ describe('Web Vapor Map 原生宿主', () => {
       }))
     )
     const tap = jest.fn()
-    mount({ markers: () => markerList.value, onMarkertap: tap })
+    mount(() => ({ markers: markerList.value, onMarkertap: tap }))
     ready(sdk)
     expect(markers).toHaveLength(5)
 

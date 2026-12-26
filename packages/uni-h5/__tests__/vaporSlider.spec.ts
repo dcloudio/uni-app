@@ -156,17 +156,17 @@ describe('Slider 原生根节点的专有 Element API', () => {
       vue.defineVaporComponent({
         setup() {
           if (form) vue.provide(common.FORM_KEY, form)
-          const block = vue.createComponent(Slider, {
-            id: () => 'slider-test',
-            name: () => 'amount',
-            value: () => prop.value,
-            min: () => 10,
-            max: () => 95,
-            step: () => 10,
-            showValue: () => true,
+          const block = vue.createComponent(Slider, () => ({
+            id: 'slider-test',
+            name: 'amount',
+            value: prop.value,
+            min: 10,
+            max: 95,
+            step: 10,
+            showValue: true,
             onChange: change,
             onChanging: change,
-          })
+          }))
           vue.setStaticTemplateRef(block, rootRef)
           // 父组件 mounted 取得的 ref 已具备 value；更早的内部 ref 时机由编译器运行时测试覆盖。
           vue.onMounted(() => expect(rootRef.value.value).toBe(value))
@@ -269,8 +269,8 @@ describe('Slider 原生根节点的专有 Element API', () => {
           vue.createComponent(vue.VaporKeepAlive, null, {
             default: () =>
               vue.createDynamicComponent(() => (show.value ? Slider : other), {
-                id: () => 'cached-slider',
-                value: () => 20,
+                id: 'cached-slider',
+                value: 20,
               }),
           }),
       })

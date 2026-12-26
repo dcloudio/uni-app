@@ -19068,14 +19068,14 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
         setText(x13, normalizeUniText(toDisplayString(unref(confirmText))));
       });
       setInsertionState(n58);
-      withComponentId("3bf71967", () => createComponentWithFallback(_component_picker_view, {
+      withComponentId("3bf71967", () => createComponentWithFallback(_component_picker_view, () => ({
         style: { "flex": "1" },
         onChange: handleChange,
-        "mask-top-style": () => unref(maskTopStyle),
-        "mask-bottom-style": () => unref(maskBottomStyle),
-        indicatorStyle: () => unref(indicatorStyle),
-        value: () => unref(value)
-      }, markNonStableSlot(() => {
+        "mask-top-style": unref(maskTopStyle),
+        "mask-bottom-style": unref(maskBottomStyle),
+        indicatorStyle: unref(indicatorStyle),
+        value: unref(value)
+      }), markNonStableSlot(() => {
         const n15 = createIf(
           () => unref(mode) == "selector",
           () => {

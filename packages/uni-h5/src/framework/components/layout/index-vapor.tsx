@@ -118,7 +118,7 @@ export default /*#__PURE__*/ defineSystemComponent({
                         () => slotProps.Component,
                         null,
                         null,
-                        5 /* SINGLE_ROOT | SLOT_ROOT */,
+                        33 /* SINGLE_ROOT | SLOT_ROOT */,
                         () => unref(routeKey)
                       ),
                   }}

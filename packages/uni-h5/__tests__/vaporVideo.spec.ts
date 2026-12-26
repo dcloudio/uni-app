@@ -297,7 +297,10 @@ describe('Web Vapor Video 原生宿主', () => {
       else (global as any)[key] = value
     })
   })
-  function mount(props: Record<string, Function> = {}, slots = {}) {
+  function mount(
+    props: () => Record<string, unknown> = () => ({}),
+    slots = {}
+  ) {
     const node = vue.shallowRef()
     const host = document.createElement('div')
     document.body.appendChild(host)
@@ -306,7 +309,7 @@ describe('Web Vapor Video 原生宿主', () => {
         setup() {
           const component = vue.createComponent(
             Video,
-            { id: () => 'player', src: () => '/video.mp4', ...props },
+            () => ({ id: 'player', src: '/video.mp4', ...props() }),
             slots
           )
           vue.setStaticTemplateRef(component, node)
@@ -378,7 +381,7 @@ describe('Web Vapor Video 原生宿主', () => {
   }
 
   test('保留根节点和全屏容器，内置结构最深不超过五层', async () => {
-    const { element, container, video } = mount({ vslideGesture: () => true })
+    const { element, container, video } = mount(() => ({ vslideGesture: true }))
     mockProgress(element, video)
     jest
       .spyOn(container, 'getBoundingClientRect')
@@ -493,9 +496,9 @@ describe('Web Vapor Video 原生宿主', () => {
   })
 
   test('仅按下或点击不显示进度提示，水平移动后才显示', async () => {
-    const { element, video, container } = mount({
-      showCenterPlayBtn: () => false,
-    })
+    const { element, video, container } = mount(() => ({
+      showCenterPlayBtn: false,
+    }))
     mockProgress(element, video)
     jest
       .spyOn(container, 'getBoundingClientRect')
@@ -558,11 +561,11 @@ describe('Web Vapor Video 原生宿主', () => {
   test.each(['pageGesture', 'vslideGesture'])(
     '%s 开启时鼠标纵向拖动调节音量，且不触发进度跳转',
     async (prop) => {
-      const { element, video, container } = mount({
-        [prop]: () => true,
-        enableProgressGesture: () => false,
-        showCenterPlayBtn: () => false,
-      })
+      const { element, video, container } = mount(() => ({
+        [prop]: true,
+        enableProgressGesture: false,
+        showCenterPlayBtn: false,
+      }))
       mockProgress(element, video)
       jest
         .spyOn(container, 'getBoundingClientRect')
@@ -603,9 +606,9 @@ describe('Web Vapor Video 原生宿主', () => {
   )
 
   test('鼠标音量拖动失焦后清理提示和计时器，下一次拖动仍正常', async () => {
-    const { element, video, container, app } = mount({
-      vslideGesture: () => true,
-    })
+    const { element, video, container, app } = mount(() => ({
+      vslideGesture: true,
+    }))
     mockProgress(element, video)
     jest
       .spyOn(container, 'getBoundingClientRect')
@@ -633,7 +636,7 @@ describe('Web Vapor Video 原生宿主', () => {
   test.each(['touchend', 'touchcancel'])(
     '触摸音量手势 %s 后清理提示和计时器',
     async (end) => {
-      const { element, video } = mount({ vslideGesture: () => true })
+      const { element, video } = mount(() => ({ vslideGesture: true }))
       mockProgress(element, video)
       video.volume = 0.5
       await vue.nextTick()
@@ -765,9 +768,9 @@ describe('Web Vapor Video 原生宿主', () => {
   })
 
   test('关闭进度手势后不能拖动画面，但仍可拖动圆点', async () => {
-    const { element, video, container } = mount({
-      enableProgressGesture: () => false,
-    })
+    const { element, video, container } = mount(() => ({
+      enableProgressGesture: false,
+    }))
     const { ball } = mockProgress(element, video)
     const measure = jest.spyOn(container, 'getBoundingClientRect')
     await vue.nextTick()
@@ -785,9 +788,9 @@ describe('Web Vapor Video 原生宿主', () => {
   test.each(['mouseup', 'blur'])(
     '鼠标拖动显示控制栏，%s 后延迟三秒隐藏',
     async (end) => {
-      const { element, video, container } = mount({
-        showCenterPlayBtn: () => false,
-      })
+      const { element, video, container } = mount(() => ({
+        showCenterPlayBtn: false,
+      }))
       mockProgress(element, video)
       jest
         .spyOn(container, 'getBoundingClientRect')
@@ -827,9 +830,9 @@ describe('Web Vapor Video 原生宿主', () => {
   )
 
   test('再次拖动会取消上一次隐藏计时，并在结束后重新计时', async () => {
-    const { element, video, container } = mount({
-      showCenterPlayBtn: () => false,
-    })
+    const { element, video, container } = mount(() => ({
+      showCenterPlayBtn: false,
+    }))
     mockProgress(element, video)
     jest
       .spyOn(container, 'getBoundingClientRect')
@@ -857,10 +860,10 @@ describe('Web Vapor Video 原生宿主', () => {
 
   test('鼠标拖动保留原本可见的控制栏，且不覆盖 controls=false', async () => {
     for (const controls of [true, false]) {
-      const { element, video, container } = mount({
-        controls: () => controls,
-        showCenterPlayBtn: () => false,
-      })
+      const { element, video, container } = mount(() => ({
+        controls: controls,
+        showCenterPlayBtn: false,
+      }))
       mockProgress(element, video)
       jest
         .spyOn(container, 'getBoundingClientRect')
@@ -880,9 +883,9 @@ describe('Web Vapor Video 原生宿主', () => {
   test.each(['封面', '弹幕'])(
     '%s覆盖画面时仍可使用鼠标拖动进度',
     async (overlay) => {
-      const { element, video, container } = mount({
-        enableDanmu: () => true,
-      })
+      const { element, video, container } = mount(() => ({
+        enableDanmu: true,
+      }))
       const { ball } = mockProgress(element, video)
       jest
         .spyOn(container, 'getBoundingClientRect')
@@ -1004,9 +1007,9 @@ describe('Web Vapor Video 原生宿主', () => {
 
   test('根节点、Element 类型与 dataset 正常，公开方法直接使用已有 ref', async () => {
     const payload = vue.ref({ value: 1 })
-    const { element, video, node } = mount({
-      'data-payload': () => payload.value,
-    })
+    const { element, video, node } = mount(() => ({
+      'data-payload': payload.value,
+    }))
     expect(element.tagName).toBe('DIV')
     expect(element).toBeInstanceOf(UniElement)
     expect(element).toBeInstanceOf(elements.UniViewElement)
@@ -1057,15 +1060,13 @@ describe('Web Vapor Video 原生宿主', () => {
     const onPlay = jest.fn(),
       onTimeupdate = jest.fn(),
       onLoadedmetadata = jest.fn()
-    const props: Record<string, Function> = {}
-    Object.keys(state).forEach((key) => (props[key] = () => state[key]))
-    const { element, video } = mount({
-      ...props,
-      initialTime: () => 5,
+    const { element, video } = mount(() => ({
+      ...state,
+      initialTime: 5,
       onPlay,
       onTimeupdate,
       onLoadedmetadata,
-    })
+    }))
     Object.defineProperties(video, {
       duration: { configurable: true, value: 120 },
       videoWidth: { value: 640 },
@@ -1134,7 +1135,7 @@ describe('Web Vapor Video 原生宿主', () => {
   test('模拟全屏移动固定容器，退出恢复根节点，插槽和事件保持正常', async () => {
     const fullscreen = jest.fn()
     const { element, container, video } = mount(
-      { onFullscreenchange: fullscreen },
+      () => ({ onFullscreenchange: fullscreen }),
       {
         default: () => {
           const el = document.createElement('span')
@@ -1162,9 +1163,9 @@ describe('Web Vapor Video 原生宿主', () => {
 
   test('原生全屏继续使用内部容器，浏览器事件更新状态', async () => {
     const fullscreen = jest.fn()
-    const { element, container } = mount({
+    const { element, container } = mount(() => ({
       onFullscreenchange: fullscreen,
-    })
+    }))
     const request = jest.fn(),
       exit = jest.fn()
     Object.defineProperty(document, 'fullscreenEnabled', {
@@ -1195,9 +1196,9 @@ describe('Web Vapor Video 原生宿主', () => {
   })
 
   test('VideoContext 复用原订阅通道，弹幕和卸载清理仍然生效', async () => {
-    const { element, video, app, container } = mount({
-      enableDanmu: () => true,
-    })
+    const { element, video, app, container } = mount(() => ({
+      enableDanmu: true,
+    }))
     expect(element.__uniContextInfo).toMatchObject({
       id: 'player',
       type: 'video',

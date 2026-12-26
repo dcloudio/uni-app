@@ -82,14 +82,14 @@ test('VaporKeepAlive 插回页面后恢复各自的区域滚动位置', async ()
       setup() {
         return vue.createComponent(
           vue.VaporKeepAlive,
-          { matchBy: () => 'key' },
+          { matchBy: 'key' },
           {
             default: () =>
               vue.createDynamicComponent(
                 () => vue.createComponent(Page),
                 null,
                 null,
-                5,
+                33 /* SINGLE_ROOT | SLOT_ROOT */,
                 () => route.value
               ),
           }

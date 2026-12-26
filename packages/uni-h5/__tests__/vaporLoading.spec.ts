@@ -149,17 +149,17 @@ describe('Loading 的真实 Web Vapor 编译与元素行为', () => {
     const app = vue.createVaporApp(
       vue.defineVaporComponent({
         setup() {
-          const block = vue.createComponent(loading, {
-            paused: () => paused.value,
-            bold: () => bold.value,
-            class: () => 'navigation-loading',
-            style: () => ({
+          const block = vue.createComponent(loading, () => ({
+            paused: paused.value,
+            bold: bold.value,
+            class: 'navigation-loading',
+            style: {
               display: 'inline-block',
               width: '20px',
               height: '20px',
               color: 'red',
-            }),
-          })
+            },
+          }))
           vue.setStaticTemplateRef(block, ref)
           vue.onMounted(() => expect(ref.value.localName).toBe('div'))
           return block

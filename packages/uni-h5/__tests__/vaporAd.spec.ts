@@ -229,14 +229,14 @@ describe('Web Vapor Ad 原生宿主', () => {
             setup: () =>
               vue.createComponent(
                 Ad,
-                {
-                  adpid: () => state.adpid,
-                  class: () => state.class,
-                  style: () => state.style,
+                () => ({
+                  adpid: state.adpid,
+                  class: state.class,
+                  style: state.style,
                   onLoad: loaded,
                   onError: error,
                   onClick: click,
-                },
+                }),
                 slots
               ),
           })

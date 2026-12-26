@@ -49,11 +49,13 @@ function renderOverlays<T>(
   return createFor(
     source,
     (item: Ref<T>) =>
-      createComponent(component, {
-        $: trigger
-          ? [() => item.value, { trigger: () => trigger }]
-          : [() => item.value],
-      }),
+      createComponent(
+        component,
+        () =>
+          trigger ? Object.assign({}, item.value, { trigger }) : item.value,
+        null,
+        8 /* DYNAMIC_PROPS */
+      ),
     getKey,
     2 /* IS_COMPONENT，列表与地图容器共享父节点 */
   )

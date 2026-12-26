@@ -137,10 +137,10 @@ describe('Vapor Icon 颜色渲染', () => {
     const app = vue.createVaporApp(
       vue.defineVaporComponent({
         setup: () =>
-          vue.createComponent(Icon, {
-            type: () => props.type,
-            color: () => props.color,
-          }),
+          vue.createComponent(Icon, () => ({
+            type: props.type,
+            color: props.color,
+          })),
       })
     )
     apps.push(app)

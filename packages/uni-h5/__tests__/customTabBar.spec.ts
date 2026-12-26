@@ -193,11 +193,11 @@ describe('Web Vapor CustomTabBar', () => {
     const selected = vue.ref(1)
     app = vue.createVaporApp(
       vue.defineVaporComponent(() =>
-        vue.createComponent(Component, {
-          selected: () => selected.value,
+        vue.createComponent(Component, () => ({
+          selected: selected.value,
           direction: 'vertical',
           showIcon: false,
-        })
+        }))
       )
     )
     app.mount(host)
@@ -208,5 +208,9 @@ describe('Web Vapor CustomTabBar', () => {
     selected.value = 0
     await vue.nextTick()
     expect(tabBar.selectedIndex).toBe(0)
+    // 初始 selectedIndex 也是 0，切回 1 才能确认外部属性更新已生效。
+    selected.value = 1
+    await vue.nextTick()
+    expect(tabBar.selectedIndex).toBe(1)
   })
 })

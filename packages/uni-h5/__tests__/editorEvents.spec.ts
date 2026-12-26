@@ -129,7 +129,7 @@ describe('Editor 组件事件声明', () => {
         setup(_: any, ctx: any) {
           context = ctx
           return vapor
-            ? vue.createPlainElement('div', null, null, true)
+            ? vue.createPlainElement('div', null, null, 1)
             : () => vue.h('div')
         },
       }
@@ -137,15 +137,7 @@ describe('Editor 组件事件声明', () => {
         ? vue.createVaporApp(
             vue.defineVaporComponent({
               setup: () =>
-                vue.createComponent(
-                  vue.defineVaporComponent(component),
-                  Object.fromEntries(
-                    Object.entries(props).map(([key, value]) => [
-                      key,
-                      () => value,
-                    ])
-                  )
-                ),
+                vue.createComponent(vue.defineVaporComponent(component), props),
             })
           )
         : vue.createApp(component, props)

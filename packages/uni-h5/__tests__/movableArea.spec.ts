@@ -311,7 +311,7 @@ describe('Web Vapor MovableArea', () => {
         setup: () =>
           vue.createComponent(
             MovableArea,
-            { scaleArea: () => scaleArea },
+            () => ({ scaleArea: scaleArea }),
             slot
           ),
       })
@@ -366,14 +366,14 @@ describe('Web Vapor MovableArea', () => {
         vue.createFor(
           () => ids.value,
           (id: any) =>
-            vue.createComponent(MovableView, {
-              scale: () => true,
-              scaleValue: () => scaleValue.value,
-              animation: () => false,
-              direction: () => 'all',
-              'data-id': () => String(id.value),
+            vue.createComponent(MovableView, () => ({
+              scale: true,
+              scaleValue: scaleValue.value,
+              animation: false,
+              direction: 'all',
+              'data-id': String(id.value),
               onScale: (event: any) => scale(id.value, event.detail.scale),
-            }),
+            })),
           (id: number) => id
         ),
       scaleArea
@@ -400,13 +400,13 @@ describe('Web Vapor MovableArea', () => {
         setup() {
           const area = vue.createComponent(
             MovableArea,
-            {
-              'data-payload': () => payload.value,
-            },
+            () => ({
+              'data-payload': payload.value,
+            }),
             () => {
-              const view = vue.createComponent(MovableView, {
-                'data-payload': () => payload.value,
-              })
+              const view = vue.createComponent(MovableView, () => ({
+                'data-payload': payload.value,
+              }))
               vue.setStaticTemplateRef(view, viewRef)
               return view
             }
@@ -475,12 +475,12 @@ describe('Web Vapor MovableArea', () => {
   test('原生宿主保留位置属性更新与区域边界约束', async () => {
     const position = vue.reactive({ x: 300, y: 200 })
     mount(() =>
-      vue.createComponent(MovableView, {
-        direction: () => 'all',
-        animation: () => false,
-        x: () => position.x,
-        y: () => position.y,
-      })
+      vue.createComponent(MovableView, () => ({
+        direction: 'all',
+        animation: false,
+        x: position.x,
+        y: position.y,
+      }))
     )
     await vue.nextTick()
     sensors.forEach((callback) => callback())
@@ -709,9 +709,9 @@ describe('Web Vapor MovableArea', () => {
 
   test('静态 slot 正常渲染，仅直接子节点参与区域缩放和尺寸更新', () => {
     mount(() => [
-      vue.createComponent(Child, { id: () => 1 }),
+      vue.createComponent(Child, { id: 1 }),
       vue.createPlainElement('div', null, () =>
-        vue.createComponent(Child, { id: () => 2 })
+        vue.createComponent(Child, { id: 2 })
       ),
     ])
     expect(host.querySelectorAll('[uni-movable-view]')).toHaveLength(2)
@@ -730,7 +730,7 @@ describe('Web Vapor MovableArea', () => {
     mount(() =>
       vue.createFor(
         () => ids.value,
-        (id: any) => vue.createComponent(Child, { id: () => id.value }),
+        (id: any) => vue.createComponent(Child, () => ({ id: id.value })),
         (id: number) => id
       )
     )
@@ -766,7 +766,7 @@ describe('Web Vapor MovableArea', () => {
 
   test('非区域缩放只操作两指命中的同一子节点，后代目标和跨子节点判断不变', () => {
     mount(
-      () => [1, 2].map((id) => vue.createComponent(Child, { id: () => id })),
+      () => [1, 2].map((id) => vue.createComponent(Child, () => ({ id: id }))),
       false
     )
     const first = contexts.get(1)
@@ -786,7 +786,7 @@ describe('Web Vapor MovableArea', () => {
     mount(() =>
       vue.createIf(
         () => visible.value,
-        () => vue.createComponent(Child, { id: () => 1 })
+        () => vue.createComponent(Child, { id: 1 })
       )
     )
     expect(contexts.size).toBe(0)

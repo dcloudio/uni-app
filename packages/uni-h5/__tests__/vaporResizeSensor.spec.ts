@@ -166,10 +166,10 @@ describe('Web Vapor ResizeSensor 原生宿主', () => {
     document.body.appendChild(host)
     const Page = vue.defineVaporComponent({
       setup: () =>
-        vue.createComponent(Sensor, {
-          initial: () => initial,
+        vue.createComponent(Sensor, () => ({
+          initial: initial,
           onResize: resize,
-        }),
+        })),
     })
     const Empty = vue.defineVaporComponent({
       setup: () => document.createElement('aside'),

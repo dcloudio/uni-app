@@ -223,17 +223,17 @@ describe('Web Vapor Canvas 原生宿主', () => {
     })
   })
 
-  function mount(props: Record<string, Function> = {}) {
+  function mount(props: () => Record<string, unknown> = () => ({})) {
     const node = vue.shallowRef()
     const host = document.createElement('uni-app')
     document.body.appendChild(host)
     const app = vue.createVaporApp(
       vue.defineVaporComponent({
         setup() {
-          const canvas = vue.createComponent(Canvas, {
-            id: () => 'canvas',
-            ...props,
-          })
+          const canvas = vue.createComponent(Canvas, () => ({
+            id: 'canvas',
+            ...props(),
+          }))
           vue.setStaticTemplateRef(canvas, node)
           vue.onMounted(() => {
             expect(node.value.uniTagName).toBe('CANVAS')
@@ -262,10 +262,10 @@ describe('Web Vapor Canvas 原生宿主', () => {
   test('原生宿主保留逻辑类型、组件 ref、dataset 与事件，实例之间相互独立', async () => {
     const payload = vue.ref({ count: 1 })
     const click = jest.fn()
-    const { element, canvas, node } = mount({
-      'data-payload': () => payload.value,
+    const { element, canvas, node } = mount(() => ({
+      'data-payload': payload.value,
       onClick: click,
-    })
+    }))
     expect(element.tagName).toBe('CANVAS')
     expect(element).toBe(canvas)
     expect(element.firstElementChild).toBeNull()
@@ -319,11 +319,11 @@ describe('Web Vapor Canvas 原生宿主', () => {
   test('默认显示尺寸不随绘图缓冲区变化，用户样式可覆盖并恢复默认值', async () => {
     const size = vue.reactive({ width: 640, height: 320 })
     const style = vue.ref({})
-    const { canvas } = mount({
-      width: () => size.width,
-      height: () => size.height,
-      style: () => style.value,
-    })
+    const { canvas } = mount(() => ({
+      width: size.width,
+      height: size.height,
+      style: style.value,
+    }))
     const expectDisplaySize = (width: string, height: string) => {
       const computed = dom.window.getComputedStyle(canvas)
       expect(computed.width).toBe(width)
@@ -353,11 +353,11 @@ describe('Web Vapor Canvas 原生宿主', () => {
 
   test('尺寸遵循原生 canvas 规则，样式尺寸和绘图缓冲区尺寸相互独立', async () => {
     const size = vue.reactive({ width: 640, height: 320 })
-    const { element, canvas } = mount({
-      width: () => size.width,
-      height: () => size.height,
-      style: () => ({ width: '200px', height: '100px' }),
-    })
+    const { element, canvas } = mount(() => ({
+      width: size.width,
+      height: size.height,
+      style: { width: '200px', height: '100px' },
+    }))
     expect(canvas.width).toBe(640)
     expect(canvas.height).toBe(320)
     expect(element.style.width).toBe('200px')

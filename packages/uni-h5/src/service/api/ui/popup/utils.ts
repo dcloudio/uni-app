@@ -1,7 +1,7 @@
 import { ref, watch, watchEffect } from 'vue'
 import type { Component } from 'vue'
 //#if _X_VAPOR_
-import { createVaporApp } from 'vue'
+import { createComponent, createVaporApp, defineVaporComponent } from 'vue'
 //#else
 import {
   createApp,
@@ -32,9 +32,18 @@ export function createRootApp(
     (rootState.visible = false), callback.apply(null, args)
   )
   //#if _X_VAPOR_
-  return createVaporApp(component as any, {
-    $: [() => rootState],
-  })
+  // rc.21 挂载时只复制一次根属性，弹层需由子组件的动态属性工厂跟踪后续更新。
+  return createVaporApp(
+    defineVaporComponent({
+      setup: () =>
+        createComponent(
+          component,
+          () => rootState,
+          null,
+          8 /* DYNAMIC_PROPS */
+        ),
+    })
+  )
   //#else
   return createApp(
     defineComponent({

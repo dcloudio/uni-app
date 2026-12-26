@@ -10250,14 +10250,14 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
         Vue.setText(x13, Vue.normalizeUniText(Vue.toDisplayString(Vue.unref(confirmText))));
       });
       Vue.setInsertionState(n58);
-      Vue.withComponentId("3bf71967", () => Vue.createComponentWithFallback(_component_picker_view, {
+      Vue.withComponentId("3bf71967", () => Vue.createComponentWithFallback(_component_picker_view, () => ({
         style: { "flex": "1" },
         onChange: handleChange,
-        "mask-top-style": () => Vue.unref(maskTopStyle),
-        "mask-bottom-style": () => Vue.unref(maskBottomStyle),
-        indicatorStyle: () => Vue.unref(indicatorStyle),
-        value: () => Vue.unref(value)
-      }, Vue.markNonStableSlot(() => {
+        "mask-top-style": Vue.unref(maskTopStyle),
+        "mask-bottom-style": Vue.unref(maskBottomStyle),
+        indicatorStyle: Vue.unref(indicatorStyle),
+        value: Vue.unref(value)
+      }), Vue.markNonStableSlot(() => {
         const n15 = Vue.createIf(
           () => Vue.unref(mode) == "selector",
           () => {
