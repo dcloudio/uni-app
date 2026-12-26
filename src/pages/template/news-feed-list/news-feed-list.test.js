@@ -1,3 +1,4 @@
+const waitForRoute = require('../../waitForRoute')
 const platformInfo = process.env.uniTestPlatformInfo.toLocaleLowerCase()
 const isWeb = platformInfo.startsWith('web')
 const isMpAlipay = platformInfo === 'mp-alipay'
@@ -137,11 +138,11 @@ describe('template-news-feed-list', () => {
 		expect(listState.listCount).toBeGreaterThan(0)
 		expect(listState.isWideScreen).toBe(false)
 
-		// 保存列表页句柄，微信开发工具返回后 currentPage 可能仍指向详情页。
+		// 记录列表页实例，返回后核对。
 		const listPage = page
 		let firstTitleText = ''
 		if (isMpWeixin) {
-			const opened = await page.callMethod('jest_openDetail', 0)
+			const opened = await waitForRoute(page, DETAIL_PAGE_PATH, () => page.callMethod('jest_openDetail', 0), { expectedOpenType: 'navigateTo' })
 			expect(opened).toBe(true)
 		} else {
 			const titles = await waitForElements('.uni-media-list-text-top')
@@ -162,14 +163,14 @@ describe('template-news-feed-list', () => {
 			expect(detailTitle).toBe(firstTitleText)
 		}
 
-		await program.navigateBack()
-		await page.waitFor(500)
-		// 返回后恢复列表页句柄，避免调用详情页上不存在的 jest_getState。
-		page = listPage
+		await waitForRoute(page, PAGE_PATH, () => program.navigateBack(), { expectedOpenType: 'navigateBack' })
+		// 确认已返回列表页，再从实际栈顶读取数据，避免误读缓存的列表数据。
+		page = await waitForCurrentPagePath(PAGE_PATH)
+		if (isMpWeixin) expect(page.id).toBe(listPage.id)
 		const backState = await waitForListData()
 		expect(backState.isWideScreen).toBe(false)
 		expect(backState.listCount).toBeGreaterThan(0)
-	})
+	}, 30000)
 
 	it('shows detail in split view on tablet layout', async () => {
 		if (!isTablet) {

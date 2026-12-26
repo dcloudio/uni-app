@@ -21,18 +21,19 @@
 			@change="radioChangePosition"></enum-data-checkbox>
 		<button class="uni-btn uni-common-mb" type="default" @tap="toast2Tap" id="btn-toast-position">点击弹出设置position的toast</button>
 		<!-- #endif -->
-		<!-- #ifdef APP-HARMONY || APP-ANDROID || WEB -->
-		<button class="uni-btn uni-common-mb" type="default" @tap="toast4Tap">
-			<!-- #ifndef WEB -->
-      显示系统toast和原生toast
+		<!-- #ifdef APP || WEB -->
+		<button class="uni-btn uni-common-mb" type="default" @tap="toast4Tap" id="btn-toast-show-both">
+			<!-- #ifdef APP-ANDROID || APP-HARMONY -->
+      同时显示页面级和系统级toast
       <!-- #endif -->
-			<!-- #ifdef WEB -->
+			<!-- #ifdef APP-IOS || WEB -->
       同时显示页面级和应用级toast
       <!-- #endif -->
 		</button>
 		<!-- #endif -->
-		<!-- #ifdef APP-HARMONY || WEB -->
+		<!-- #ifdef APP || WEB -->
 		<button class="uni-btn uni-common-mb" type="default" @tap="hideSystemToast" id="btn-toast-hide-all">关闭所有toast</button>
+		<button class="uni-btn uni-common-mb" type="default" @tap="hideSingleTypeToast" id="btn-toast-hide-single">关闭toast（allType:false）</button>
 		<!-- #endif -->
 		<text>{{data.exeRet}}</text>
 	</view>
@@ -53,6 +54,7 @@
 	type DataType = {
 		title: string;
 		exeRet: string;
+		hideToastResult: string;
 		imageSelect: boolean;
 		maskSelect: boolean;
 		intervalSelect: number;
@@ -67,6 +69,7 @@
 	const data = reactive({
 		title: 'toast',
 		exeRet: '',
+		hideToastResult: '',
 		imageSelect: false,
 		maskSelect: false,
 		intervalSelect: 1500,
@@ -205,12 +208,11 @@
 		})
 	}
 
-	// #ifdef APP-HARMONY || APP-ANDROID || WEB
 	let text = 'uni-app x，是下一代 uni-app，是一个基于vue、js/ts/uts、css和原生渲染的跨平台开发框架。uni-app x 四年磨一剑，在2026年推出蒸汽模式后，终于实现了跨平台框架的终极愿景：即跨平台，又做到了比原生更快的渲染速度'
-	let title1 = '系统toast' + text
-	let title2 = '原生toast' + text
-	// #ifdef WEB
-	title1 = '页面toast；' + text
+	let title1 = '页面toast' + text
+	// #ifdef APP-ANDROID || APP-HARMONY
+	let title2 = '系统toast' + text
+	// #ifdef APP-IOS || WEB
 	title2 = '应用toast；' + text
 	// #endif
 	const toast4Tap = () => {
@@ -233,15 +235,37 @@
 	}
 	// #endif
 
-	// #ifdef APP-HARMONY || WEB
-	// Harmony 关闭系统 toast，Web 同时关闭页面级和应用级 toast。
+	// #ifdef APP || WEB
+	// 关闭系统 toast，Web 同时关闭页面级和应用级 toast。
 	const hideSystemToast = () => {
+		data.hideToastResult = ''
 		uni.hideToast({
 			allType: true,
 			success: (res) => {
+				data.hideToastResult = "success:" + JSON.stringify(res)
 				data.exeRet = "success:" + JSON.stringify(res)
 			},
 			fail: (res) => {
+				data.hideToastResult = "fail:" + JSON.stringify(res)
+				data.exeRet = "fail:" + JSON.stringify(res)
+			},
+			complete: (res) => {
+				data.exeRet = "complete:" + JSON.stringify(res)
+			}
+		})
+	}
+
+	// 关闭当前类型的 toast，不关闭其他类型的 toast。
+	const hideSingleTypeToast = () => {
+		data.hideToastResult = ''
+		uni.hideToast({
+			allType: false,
+			success: (res) => {
+				data.hideToastResult = "success:" + JSON.stringify(res)
+				data.exeRet = "success:" + JSON.stringify(res)
+			},
+			fail: (res) => {
+				data.hideToastResult = "fail:" + JSON.stringify(res)
 				data.exeRet = "fail:" + JSON.stringify(res)
 			},
 			complete: (res) => {
@@ -276,13 +300,10 @@
 		data,
 		toast1Tap,
 		toast3Tap,
-		// #ifdef APP-HARMONY || APP-ANDROID || WEB
-		toast4Tap,
-		// #endif
-		// #ifdef APP-HARMONY || WEB
-		hideSystemToast,
-		// #endif
 		// #ifdef APP || WEB
+		toast4Tap,
+		hideSystemToast,
+		hideSingleTypeToast,
 		toast2Tap,
 		// #endif
 		hideToast

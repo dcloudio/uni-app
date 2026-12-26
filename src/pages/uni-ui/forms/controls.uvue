@@ -23,7 +23,9 @@
 			</uni-forms-item>
 
 			<uni-forms-item name="agree" label="原生 switch" required>
-				<switch :checked="formData.agree" @change="onAgreeChange" />
+				<view class="uni-row">
+					<switch :checked="formData.agree" @change="onAgreeChange" />
+				</view>
 			</uni-forms-item>
 
 			<uni-forms-item name="nativeCity" label="原生 picker" required>

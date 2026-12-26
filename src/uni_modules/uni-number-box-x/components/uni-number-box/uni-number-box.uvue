@@ -3,6 +3,9 @@
 		<view
 			class="uni-numbox__btn uni-numbox__minus"
 			:class="[btnClass, minusDisabled ? 'uni-numbox__btn--disabled' : '']"
+			hover-class="uni-press-bg"
+			hover-stay-time="70"
+			hover-start-time="20"
 		<!-- #ifdef WEB -->
 			:tabindex="minusDisabled ? '-1' : '0'"
 			@pointerdown="onMinus"
@@ -47,6 +50,9 @@
 		<view
 			class="uni-numbox__btn uni-numbox__plus"
 			:class="[btnClass, plusDisabled ? 'uni-numbox__btn--disabled' : '']"
+			hover-class="uni-press-bg"
+			hover-stay-time="70"
+			hover-start-time="20"
 			<!-- #ifdef WEB -->
 				:tabindex="plusDisabled ? '-1' : '0'"
 				@pointerdown="onPlus"
@@ -506,6 +512,7 @@ initValue()
 
 <style>
 .uni-numbox {
+	/* height: 32px; */ /* nunber-box默认高度为28，未达到32px*/
 	flex-direction: row;
 	align-self: flex-start;
 	/* #ifdef WEB */
@@ -514,14 +521,9 @@ initValue()
 }
 
 .uni-numbox__btn {
-	width: 26px;
-	height: 26px;
-	/* #ifdef uniVersion <5.41 */
-	background-color: #e9e9e9;
-	/* #endif */
-	/* #ifdef uniVersion >=5.41 */
+	width: 28px;
+	height: 28px;
 	background-color: var(--uni-noborder-click-fill, #e9e9e9);
-	/* #endif */
 	align-items: center;
 	justify-content: center;
 	/* #ifdef WEB */
@@ -530,37 +532,20 @@ initValue()
 }
 
 .uni-numbox__minus {
-	/* #ifdef uniVersion <5.41 */
-	border-top-left-radius: 5px;
-	border-bottom-left-radius: 5px;
-	/* #endif */
-	/* #ifdef uniVersion >=5.41 */
 	border-top-left-radius: var(--uni-field-border-radius, 5px);
 	border-bottom-left-radius: var(--uni-field-border-radius, 5px);
-	/* #endif */
 }
 
 .uni-numbox__plus {
-	/* #ifdef uniVersion <5.41 */
-	border-top-right-radius: 5px;
-	border-bottom-right-radius: 5px;
-	/* #endif */
-	/* #ifdef uniVersion >=5.41 */
 	border-top-right-radius: var(--uni-field-border-radius, 5px);
 	border-bottom-right-radius: var(--uni-field-border-radius, 5px);
-	/* #endif */
 }
 
 .uni-numbox__icon-line {
 	position: absolute;
 	width: 10px;
 	height: 1px;
-	/* #ifdef uniVersion <5.41 */
-	background-color: #000000;
-	/* #endif */
-	/* #ifdef uniVersion >=5.41 */
 	background-color: var(--uni-text, #000000);
-	/* #endif */
 }
 
 .uni-numbox__icon-line--vertical {
@@ -568,26 +553,18 @@ initValue()
 }
 
 .uni-numbox__icon-line--disabled {
-	/* #ifdef uniVersion <5.41 */
-	background-color: rgba(60, 60, 67, 0.3);
-	/* #endif */
-	/* #ifdef uniVersion >=5.41 */
 	background-color: var(--uni-disabled-text, rgba(60, 60, 67, 0.3));
-	/* #endif */
+}
+
+.uni-press-bg{
+	background-color: var(--uni-pressed-bg);
 }
 
 .uni-numbox__input {
 	margin: 0 2px;
-	/* #ifdef uniVersion <5.41 */
-	background-color: #e9e9e9;
-	color: #000000;
-	/* #endif */
-	/* #ifdef uniVersion >=5.41 */
 	background-color: var(--uni-noborder-click-fill, #e9e9e9);
-	color: var(--uni-text, #000000);
-	/* #endif */
 	width: 40px;
-	height: 26px;
+	height: 28px;
 	text-align: center;
 	font-size: 14px;
 	border-width: 0;
@@ -621,9 +598,7 @@ initValue()
 	padding: 0;
 	border-width: 0;
 	background-color: transparent;
-	font-size: inherit;
-	color: inherit;
-	text-align: inherit;
+	text-align: center;
 }
 .uni-numbox__btn--disabled,
 .uni-numbox__input--disabled {
@@ -631,12 +606,7 @@ initValue()
 }
 
 .uni-numbox__btn:not(.uni-numbox__btn--disabled):hover {
-	/* #ifdef uniVersion <5.41 */
-	box-shadow: inset 0 0 0 100vmax rgba(0, 0, 0, 0.04);
-	/* #endif */
-	/* #ifdef uniVersion >=5.41 */
 	box-shadow: inset 0 0 0 100vmax var(--uni-hover-bg, rgba(0, 0, 0, 0.04));
-	/* #endif */
 }
 
 /* Web承载层保留禁用前景优先级，避免调用页文字色覆盖禁用语义。 */
@@ -645,84 +615,44 @@ initValue()
 }
 
 .uni-numbox__btn:not(.uni-numbox__btn--disabled):focus-visible {
-	/* #ifdef uniVersion <5.41 */
 	box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
-	/* #endif */
-	/* #ifdef uniVersion >=5.41 */
-	box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
-	/* #endif */
 	outline: none;
 }
 /* #endif */
 
 @media (prefers-color-scheme: dark) {
-	.uni-numbox__btn,
+	/* .uni-numbox__btn, */
 	.uni-numbox__input {
-		/* #ifdef uniVersion <5.41 */
-		background-color: #343434;
-		/* #endif */
-		/* #ifdef uniVersion >=5.41 */
 		background-color: var(--uni-noborder-click-fill, #343434);
-		/* #endif */
 	}
 
 	.uni-numbox__icon-line {
-		/* #ifdef uniVersion <5.41 */
-		background-color: #d1d1d1;
-		/* #endif */
-		/* #ifdef uniVersion >=5.41 */
-		background-color: var(--uni-text, #d1d1d1);
-		/* #endif */
+		background-color: var(--uni-text, #e5e5e5);
 	}
 
 	.uni-numbox__input {
-		/* #ifdef uniVersion <5.41 */
-		color: #d1d1d1;
-		/* #endif */
-		/* #ifdef uniVersion >=5.41 */
-		color: var(--uni-text, #d1d1d1);
-		/* #endif */
+		color: var(--uni-text, #e5e5e5);
 	}
 
 	.uni-numbox__icon-line--disabled {
-		/* #ifdef uniVersion <5.41 */
-		background-color: rgba(255, 255, 255, 0.4);
-		/* #endif */
-		/* #ifdef uniVersion >=5.41 */
 		background-color: var(--uni-disabled-text, rgba(255, 255, 255, 0.4));
-		/* #endif */
 	}
 
 	.uni-numbox__input--disabled {
-		/* #ifdef uniVersion <5.41 */
-		color: rgba(255, 255, 255, 0.4);
-		/* #endif */
-		/* #ifdef uniVersion >=5.41 */
 		color: var(--uni-disabled-text, rgba(255, 255, 255, 0.4));
-		/* #endif */
 	}
 
 	/* #ifdef WEB */
 	.uni-numbox__btn:not(.uni-numbox__btn--disabled):hover {
-		/* #ifdef uniVersion <5.41 */
-		box-shadow: inset 0 0 0 100vmax rgba(255, 255, 255, 0.06);
-		/* #endif */
-		/* #ifdef uniVersion >=5.41 */
 		box-shadow: inset 0 0 0 100vmax var(--uni-hover-bg, rgba(255, 255, 255, 0.06));
-		/* #endif */
 	}
 
 	.uni-numbox__input.uni-numbox__input--disabled {
-	    color: var(--uni-disabled-text, rgba(255, 255, 255, 0.4));
+		color: var(--uni-disabled-text, rgba(255, 255, 255, 0.4));
 	}
 
 	.uni-numbox__btn:not(.uni-numbox__btn--disabled):focus-visible {
-		/* #ifdef uniVersion <5.41 */
 		box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
-		/* #endif */
-		/* #ifdef uniVersion >=5.41 */
-		box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
-		/* #endif */
 	}
 	/* #endif */
 }

@@ -1,8 +1,16 @@
 <template>
-  <text v-if="isStringSlot" @click="handleTap">
+  <text v-if="isStringSlot" @click="handleTap"
+  <!-- #ifdef WEB -->
+  style="cursor: pointer;"
+  <!-- #endif -->
+  >
     <slot></slot>
   </text>
-  <view v-else @click="handleTap">
+  <view v-else @click="handleTap"
+  <!-- #ifdef WEB -->
+  style="cursor: pointer;"
+  <!-- #endif -->
+  >
     <slot></slot>
   </view>
 </template>

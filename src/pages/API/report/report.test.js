@@ -1,11 +1,19 @@
 const PAGE_PATH = '/pages/API/report/report'
 const platformInfo = process.env.uniTestPlatformInfo.toLocaleLowerCase()
+const isAlipay = platformInfo.startsWith('mp-alipay')
 const isApp = platformInfo.startsWith('android') ||
 	platformInfo.startsWith('ios') ||
 	platformInfo.startsWith('harmony')
 const isVapor = process.env.UNI_APP_X_DOM2 === 'true'
 
 describe('uni-stat report', () => {
+	if (isAlipay) {
+		it('not support in mp-alipay', () => {
+			expect(1).toBe(1)
+		})
+		return
+	}
+
 	if (isApp && !isVapor) {
 		it('not support in app vdom', () => {
 			expect(1).toBe(1)

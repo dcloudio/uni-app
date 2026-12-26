@@ -26,28 +26,36 @@ describe('css-media-pointer-hover', () => {
 			// 微信小程序更新自定义组件的 group 属性后，组件内部节点查询可能一直使用旧节点。
 			// 每个分组重新进入页面，确保查询和截图都基于当前分组的实际节点。
 			const page = await program.reLaunch('/pages/CSS/media-query/pointer-hover?group=' + group)
-			await waitForMediaGroup(page, group, componentClass)
-			if (canAssertMedia) {
-				let state
-				await page.waitFor(async () => {
-					state = await readMediaState(page, groupConditionClasses[group], componentClass)
-					const pointerClasses = group === 'any'
-						? ['any-pointer-none', 'any-pointer-coarse', 'any-pointer-fine']
-						: ['pointer-none', 'pointer-coarse', 'pointer-fine']
-					const hoverClasses = group === 'any'
-						? ['any-hover-none', 'any-hover-hover']
-						: ['hover-none', 'hover-hover']
-					return state != null && (group === 'combination' ||
-						pointerClasses.filter(className => state[className]).length === 1 &&
-						hoverClasses.filter(className => state[className]).length === 1)
-				}, 5000)
-				if (group === 'combination') {
-					for (const className of groupConditionClasses.combination) {
-						expect(typeof state[className]).toBe('boolean')
+			let stage = '查询分组节点'
+			let state = null
+			try {
+				await waitForMediaGroup(page, group, componentClass)
+				if (canAssertMedia) {
+					stage = '读取媒体条件'
+					await page.waitFor(async () => {
+						state = await readMediaState(page, groupConditionClasses[group], componentClass)
+						return state != null
+					}, 5000)
+					stage = '校验媒体条件'
+					if (group === 'primary') {
+						expect(['pointer-none', 'pointer-coarse', 'pointer-fine'].filter(key => state[key])).toHaveLength(1)
+						expect(state['hover-none']).toBe(!state['hover-hover'])
+					} else if (group === 'any') {
+						// 触屏和鼠标可同时命中 coarse 和 fine，只有两者均不匹配时才命中 none。
+						expect(state['any-pointer-none']).toBe(!state['any-pointer-coarse'] && !state['any-pointer-fine'])
+						expect(state['any-hover-none']).toBe(!state['any-hover-hover'])
+					} else {
+						for (const className of groupConditionClasses.combination) {
+							expect(typeof state[className]).toBe('boolean')
+						}
 					}
 				}
+				stage = '保存截图'
+				await saveMediaGroupScreenshots(page, 'pointer-hover', [group], componentClass)
+			} catch (error) {
+				error.message = `[pointer-hover/${group}] ${stage}，状态 ${JSON.stringify(state)}，${error.message}`
+				throw error
 			}
-			await saveMediaGroupScreenshots(page, 'pointer-hover', [group], componentClass)
 		}
 	})
 })

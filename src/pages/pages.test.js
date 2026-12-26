@@ -450,8 +450,6 @@ if (isWeb) {
 	)
 }
 
-let page;
-
 function getWaitForTagName(pagePath) {
 	if (pagePath === '/pages/component/list-view/list-view-multiplex-input') {
 		return 'input'
@@ -506,7 +504,6 @@ pageBatches.forEach((batch, batchIndex) => {
 			});
 			return;
 		};
-		let localPageIndex = 0;
 
 		beforeAll(async () => {
 			console.log(`Starting batch ${batchIndex + 1} with ${batch.length} pages`);
@@ -516,10 +513,8 @@ pageBatches.forEach((batch, batchIndex) => {
 			console.log(`Finished batch ${batchIndex + 1}`);
 		});
 
-		test.each(batch)("%s", async (pagePath) => {
-			// 支付宝超时后上一页的异步操作可能继续执行，直接使用当前用例的路径。
-			const currentPagePath = isMpAlipay ? pagePath : batch[localPageIndex];
-			page = await program.reLaunch(currentPagePath);
+		test.each(batch)("%s", async (currentPagePath) => {
+			const page = await program.reLaunch(currentPagePath);
 			await page.waitFor(getWaitForTagName(currentPagePath));
 			await page.waitFor(500)
 			await preparePageForScreenshot(currentPagePath, page)
@@ -545,7 +540,6 @@ pageBatches.forEach((batch, batchIndex) => {
 				}
 			})
 			await page.waitFor(800);
-			localPageIndex++;
 		});
 	});
 });

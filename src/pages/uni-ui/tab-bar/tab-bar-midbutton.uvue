@@ -24,7 +24,7 @@
 			</uni-tab-item>
 			<uni-tab-midbutton :width="60" :height="60">
 				<view class="mid-button-shell">
-					<view class="mid-button-core" hover-class="mid-button-core-hover" :hover-stop-propagation="true"
+					<view class="mid-button-core" hover-class="mid-button-core-hover" :hover-stop-propagation="true" hover-stay-time="70" hover-start-time="20"
 						@click="handleMidButtonClick"
 						<!-- #ifdef WEB -->
 						:tabindex="'0'"
@@ -103,7 +103,7 @@
 </script>
 
 <style>
-	@import '../../../common/uni-ui-common.css';
+  @import '../../../common/uni-ui-common.css';
 	page{
 		padding: 0px;
 	}

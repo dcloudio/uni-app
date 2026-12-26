@@ -247,6 +247,10 @@
 
   watch(itemHeight, () => {
     setTimeout(() => {
+      // #ifdef WEB
+      // 输入设备变化时标题栏也会变高或变矮，重新计算滚轮居中所需的留白。
+      if (pickViewRef.value) offsetHeight.value = pickViewRef.value.offsetHeight
+      // #endif
       // indicatorStyle 高度变化只调整滚动位置，不重置选中值或触发 change。
       for (let i = 0; i < columns.length; i++) {
         const api = columns[i]
@@ -306,6 +310,9 @@
     indicatorStyle: () => props.indicatorStyle,
     registerColumn,
     unregisterColumn,
+    // #ifdef WEB
+    getColumnIndex: (col: number) => innerValue.value[col] ?? 0,
+    // #endif
     onColumnIndexChange,
   })
   const formCtx = inject<FormContext | null>(FORM_KEY, null)

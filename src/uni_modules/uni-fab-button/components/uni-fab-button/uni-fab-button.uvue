@@ -1,6 +1,6 @@
 <template>
 	<!-- #ifdef uniVersion>=5.36 -->
-	<text class="uni-fab-text fab" hover-class="uni-fab-button-press" hover-stay-time="100"
+	<text class="uni-fab-text fab" hover-class="uni-fab-button-press" hover-stay-time="70" hover-start-time="20"
 	<!-- #ifdef MP -->
 	@click="handleClick"
 	<!-- #endif -->

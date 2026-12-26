@@ -91,6 +91,7 @@
 					v-for="(item, index) in visibleOptions"
 					:id="getOptionId(index)"
 					:key="item + '_' + index.toString()"
+					hover-class="uni-press-bg" hover-stay-time="70" hover-start-time="20"
 					class="uni-combobox-pop__item"
 					:class="[
 						item == currentValue && currentValue != '' ? 'uni-combobox-pop__item--selected' : '',
@@ -1492,6 +1493,10 @@ watch(() => popupRef.value, () => { if (opened.value) updatePosition() }, { flus
 	background-color: var(--uni-hover-bg, rgba(0, 0, 0, 0.04));
 }
 
+.uni-press-bg{
+	background-color: var(--uni-pressed-bg);
+}
+
 .uni-combobox-pop__empty {
 	width: 100%;
 	box-sizing: border-box;
@@ -1584,6 +1589,7 @@ watch(() => popupRef.value, () => { if (opened.value) updatePosition() }, { flus
 	/* #endif */
 
 	.uni-dropdown {
+		color: var(--uni-text, #e5e5e5);
 		background-color: var(--uni-dropdown-bg, #252525);
 		border-color: var(--uni-border, #383838);
 		box-shadow: 0 4px 12px var(--uni-popover-shadow, rgba(0, 0, 0, 0.28));

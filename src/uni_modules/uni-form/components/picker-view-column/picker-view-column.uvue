@@ -70,8 +70,10 @@
       return
     }
     const step = event.key === 'ArrowUp' ? -1 : 1
-    const targetIndex = Math.max(0, Math.min(itemCount - 1, selectedIndex.value + step))
-    if (targetIndex === selectedIndex.value) {
+    // 滚动位置会延迟同步，刚打开或联动更新时以 picker-view 的选中值为准。
+    const currentIndex = ctx?.getColumnIndex(columnIndex) ?? selectedIndex.value
+    const targetIndex = Math.max(0, Math.min(itemCount - 1, currentIndex + step))
+    if (targetIndex === currentIndex) {
       return
     }
     keyboardTargetIndex = targetIndex

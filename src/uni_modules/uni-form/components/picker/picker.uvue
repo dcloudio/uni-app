@@ -1,7 +1,14 @@
 <template>
-    <view @click="handleClick">
+    <text class="uni-picker-trigger" :class="{ 'uni-picker-trigger--disabled': disabled }" @click="handleClick"
+        <!-- #ifdef WEB -->
+        role="button" aria-haspopup="dialog"
+        :aria-disabled="disabled"
+        :tabindex="disabled ? null : 0"
+        @keydown="handleKeydown"
+        <!-- #endif -->
+    >
         <slot></slot>
-    </view>
+    </text>
 </template>
 
 <script setup lang="ts">
@@ -317,6 +324,14 @@
     }
 
     // #ifdef WEB
+    function handleKeydown(event: KeyboardEvent) {
+        if (props.disabled || event.target !== event.currentTarget || event.defaultPrevented ||
+            event.isComposing || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return
+        if (event.key !== 'Enter' && event.key !== 'ArrowDown') return
+        event.preventDefault()
+        if (!event.repeat) handleClick()
+    }
+
     function getPopover(): PickerPopover | null {
         const element = proxy?.$el
         if (element == null) return null
@@ -571,3 +586,40 @@
         }
     })
 </script>
+
+<style>
+    .uni-picker-trigger {
+        min-height: var(--uni-field-min-height);
+        align-content: center;
+        justify-content: center;
+    }
+
+    .uni-picker-trigger.uni-picker-trigger--disabled {
+        color: var(--uni-disabled-text);
+        background-color: var(--uni-disabled-bg);
+        /* #ifdef WEB */
+        cursor: not-allowed;
+        /* #endif */
+    }
+
+    /* #ifdef WEB */
+    .uni-picker-trigger {
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+    .uni-picker-trigger[aria-disabled="false"]:focus-visible {
+        outline: none;
+    }
+
+    /* 在插槽内容上方绘制内边框，避免父容器裁剪或插槽背景遮挡。 */
+    .uni-picker-trigger[aria-disabled="false"]:focus-visible::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border: 1px solid var(--uni-primary-focus);
+        border-radius: inherit;
+        pointer-events: none;
+    }
+    /* #endif */
+</style>

@@ -1232,10 +1232,10 @@ const rangeSeparatorText = computed<string>(() : string => {
 	return pickerLocaleMessages.value.separator
 })
 
-// 紧凑弹层模式：0 = 普通，1 = 纯文本紧凑（单元格 36），2 = 三段式紧凑（单元格 44）
+// 紧凑弹层模式：0 = 普通，1 = 纯文本紧凑，2 = 三段式紧凑
 const compactMode = ref(0)
 
-// 宽屏布局状态：App 与小程序的 @media 不支持宽度媒体特性，改用运行时计算并在打开时固定
+// 宽屏布局状态：App 与小程序的 @media 不支持宽度媒体特性，在打开和窗口变化时计算
 const isWideLayout = ref(false)
 
 function padZero(value : number) : string {
@@ -1464,12 +1464,10 @@ const footerRef = ref<UniElement | null>(null)
 const scrollStyle = ref('')
 let measuredContentHeight = 0
 let measuredChromeHeight = 0
-let sheetDensityResolved = false
-let contentRequestId = 0
 let contentDisposed = false
-let contentTimer : ReturnType<typeof setTimeout> | null = null
-let contentSettleTimer : ReturnType<typeof setTimeout> | null = null
 // #ifdef WEB
+let contentRequestId = 0
+let contentTimer : ReturnType<typeof setTimeout> | null = null
 let contentObserver : ResizeObserver | null = null
 // #endif
 
@@ -1528,9 +1526,6 @@ let wideTriggerTop = 0
 // 锚定定位请求序号，用于丢弃过期的异步测量结果
 let positionRequestId = 0
 
-// 宽屏阈值（px）：达到该宽度后范围选择使用左右横排布局，Web 宽屏同时改为锚定弹层
-
-
 // 是否使用锚定触发区的弹层：仅 Web 宽屏使用；App 与小程序（含宽屏、Pad）统一从底部弹出
 function isAnchoredPopup() : boolean {
 	// #ifdef WEB
@@ -1541,16 +1536,9 @@ function isAnchoredPopup() : boolean {
 	// #endif
 }
 
-// 宽屏弹层始终使用紧凑单元格，使弹层贴合内容、更紧凑：
-// 三段式布局（day-extras / 范围首尾标签）用 44px 单元格，纯文本布局用 36px 行高
-// 窄屏范围选择时，按可用空间选择紧凑模式；空间不足时返回 0 保持滚动布局
-function computeCompactMode() : number {
-	return anchoredMode.value || (props.range && !sheetDensityResolved) ? (hasCellLayout.value ? 2 : 1) : 0
-}
-
 function isMouseCalendar() : boolean {
 	// #ifdef WEB
-	return uni.getWindowInfo().windowWidth > 700 && window.matchMedia('(hover: hover) and (pointer: fine)').matches
+	return anchoredMode.value && window.matchMedia('(hover: hover) and (pointer: fine)').matches
 	// #endif
 	// #ifndef WEB
 	return false
@@ -1561,15 +1549,15 @@ function updateCalendarLayout(contentWidth : number) {
 	isWideLayout.value = props.range && canFitCalendarPair(contentWidth, isMouseCalendar())
 }
 
-function fallbackContentHeight() : number {
+// 与 uni-calendar-view 的紧凑行高、六周网格保持一致。
+function estimateCompactContentHeight() : number {
 	const mouse = isMouseCalendar()
 	const navigation = mouse ? 32 : 44
 	const week = mouse ? 24 : 28
-	let row = mouse ? 36 : 44
-	if (hasCellLayout.value) row = compactMode.value == 2 ? (mouse ? 48 : 52) : 56
-	else if (compactMode.value == 1) row = mouse ? 32 : 40
+	const row = hasCellLayout.value ? (mouse ? 48 : 52) : (mouse ? 32 : 40)
 	const month = navigation + week + row * 6
-	return month * (props.range && !isWideLayout.value ? 2 : 1) + (props.range && !isWideLayout.value ? 16 : 0) + 16
+	const stacked = props.range && !isWideLayout.value
+	return (stacked ? month * 2 + 16 : month) + 16
 }
 
 function hasHeader() : boolean {
@@ -1577,16 +1565,40 @@ function hasHeader() : boolean {
 }
 
 function fallbackChromeHeight() : number {
-	return (hasHeader() ? 44 : 0) + (props.confirm ? 44 : 0) + 2
+	return (hasHeader() ? 44 : 0) + (props.confirm ? 44 : 0) + (anchoredMode.value ? 2 : 0)
 }
 
 function getPopupTargetHeight() : number {
-	return (measuredContentHeight > 0 ? measuredContentHeight : fallbackContentHeight()) +
+	return (measuredContentHeight > 0 ? measuredContentHeight : estimateCompactContentHeight()) +
 		(measuredContentHeight > 0 ? measuredChromeHeight : fallbackChromeHeight())
 }
 
+// 底部弹层铺满窗口宽度。挂载前按六行日历估算双月密度，避免入场中途切换行高。
+function preparePopupLayout() {
+	measuredContentHeight = 0
+	measuredChromeHeight = 0
+	const compact = hasCellLayout.value ? 2 : 1
+	if (anchoredMode.value) {
+		updateCalendarLayout((props.range ? WIDE_POPUP_WIDTH_RANGE : WIDE_POPUP_WIDTH_SINGLE) - 2 - 16)
+		compactMode.value = compact
+		return
+	}
+	if (!props.range) {
+		isWideLayout.value = false
+		compactMode.value = 0
+		return
+	}
+	const info = uni.getWindowInfo()
+	updateCalendarLayout(info.windowWidth - 16)
+	// 与 .cp-popup 的 max-height 和底部安全区一致，超出部分由滚动区承载。
+	const available = info.windowHeight * 0.85 - (info.safeAreaInsets?.bottom ?? 0) - fallbackChromeHeight()
+	compactMode.value = estimateCompactContentHeight() <= available ? compact : 0
+}
+
+// #ifdef WEB
+// 只有宽屏下拉需要根据实测内容决定上下方向和滚动区高度。
 function queueContentMeasurement() {
-	if (contentDisposed || !isOpened.value || !active.value) return
+	if (contentDisposed || !anchoredMode.value || !isOpened.value || !active.value) return
 	contentRequestId++
 	if (contentTimer != null) clearTimeout(contentTimer)
 	contentTimer = setTimeout(() => {
@@ -1599,10 +1611,10 @@ function measurePopupContent() {
 	const content = contentRef.value
 	const popup = popupRef.value
 	const body = bodyRef.value
-	if (contentDisposed || !isOpened.value || !active.value || content == null || popup == null || body == null) return
+	if (contentDisposed || !anchoredMode.value || !isOpened.value || !active.value || content == null || popup == null || body == null) return
 	const request = ++contentRequestId
 	Promise.all([content.getBoundingClientRectAsync(), popup.getBoundingClientRectAsync(), body.getBoundingClientRectAsync()]).then((rects) => {
-		if (contentDisposed || request != contentRequestId || !isOpened.value || !active.value) return
+		if (contentDisposed || request != contentRequestId || !anchoredMode.value || !isOpened.value || !active.value) return
 		const contentRect = rects[0]
 		const popupRect = rects[1]
 		const bodyRect = rects[2]
@@ -1614,51 +1626,22 @@ function measurePopupContent() {
 		const changed = Math.abs(measuredContentHeight - nextHeight) > 1 || Math.abs(measuredChromeHeight - nextChrome) > 1
 		measuredContentHeight = nextHeight
 		measuredChromeHeight = nextChrome
-		if (!anchoredMode.value && props.range && compactMode.value != 0 && nextHeight > bodyRect.height + 1) {
-			// 先渲染并测紧凑双月；仍放不下时恢复触屏普通密度，交给内容滚动。
-			sheetDensityResolved = true
-			compactMode.value = 0
-			nextTick(() => queueContentMeasurement())
-		}
 		updateCalendarLayout(Math.max(0, contentRect.width - 16))
-		if (anchoredMode.value) {
-			if (changed) repositionWide()
-			else buildPopupStyle()
-		}
+		if (changed) repositionWide()
+		else buildPopupStyle()
 	}).catch(() => {
 		// 测量失败保留首帧兜底，不把异步失败变成未处理异常。
 	})
 }
 
-function startContentWatch() {
-	if (contentDisposed || !isOpened.value || !active.value) return
-	queueContentMeasurement()
-	// #ifdef WEB
-	contentObserver?.disconnect()
-	contentObserver = new ResizeObserver(() => queueContentMeasurement())
-	bindContentObserver()
-	// #endif
-	// 非Web子组件的swiper异步布局可能晚于父nextTick，再测稳定帧；不是持续轮询。
-	// #ifndef WEB
-	contentSettleTimer = setTimeout(() => {
-		contentSettleTimer = null
-		queueContentMeasurement()
-	}, POPUP_DURATION)
-	// #endif
-}
-
 function stopContentWatch() {
 	contentRequestId++
 	if (contentTimer != null) clearTimeout(contentTimer)
-	if (contentSettleTimer != null) clearTimeout(contentSettleTimer)
 	contentTimer = null
-	contentSettleTimer = null
-	// #ifdef WEB
 	contentObserver?.disconnect()
 	contentObserver = null
-	// #endif
 }
-// #ifdef WEB
+
 function bindContentObserver() {
 	if (contentObserver == null) return
 	contentObserver.disconnect()
@@ -1671,13 +1654,8 @@ function bindContentObserver() {
 // #ifndef WEB
 function onNativeWindowResize() {
 	if (contentDisposed || !isOpened.value || !active.value) return
-	measuredContentHeight = 0
-	measuredChromeHeight = 0
-	sheetDensityResolved = false
-	updateCalendarLayout(uni.getWindowInfo().windowWidth - 16)
-	compactMode.value = computeCompactMode()
+	preparePopupLayout()
 	buildPopupStyle()
-	nextTick(() => queueContentMeasurement())
 }
 onResize(onNativeWindowResize)
 // #endif
@@ -1721,7 +1699,8 @@ function buildMeasuredPopupStyle() : string {
 function buildPopupStyle() {
 	if (anchoredMode.value && widePopupReady) {
 		const chrome = measuredContentHeight > 0 ? measuredChromeHeight : fallbackChromeHeight()
-		scrollStyle.value = 'height: ' + Math.max(0, Math.min(measuredContentHeight > 0 ? measuredContentHeight : fallbackContentHeight(), widePopupMaxHeight - chrome)).toFixed(2) + 'px; flex: none;'
+		const content = measuredContentHeight > 0 ? measuredContentHeight : estimateCompactContentHeight()
+		scrollStyle.value = 'height: ' + Math.max(0, Math.min(content, widePopupMaxHeight - chrome)).toFixed(2) + 'px; flex: none;'
 	} else scrollStyle.value = ''
 	let style = ''
 	if (anchoredMode.value && widePopupReady) {
@@ -1753,7 +1732,7 @@ function buildPopupStyle() {
 		// 底部弹层由内容撑开，最大高度由 .cp-popup 的 max-height 限制。
 		let sheetHeight = ''
 		// #ifdef APP-ANDROID
-		// Android 范围模式包含两个日历，先预留较高空间，避免测量完成后反复调整弹层高度。
+		// Android 双月固定弹层高度，确保中间滚动区受限。
 		if (props.range) sheetHeight = 'height: 85%;'
 		// #endif
 		style = 'position: fixed; left: 0; right: 0; top: auto; bottom: 0; ' + sheetHeight + 'z-index: 200; border-width: 0;'
@@ -1887,15 +1866,12 @@ function onWindowResize() {
 	resetDrag()
 	curOffset = 0
 	dragTransitionOff.value = false
-	measuredContentHeight = 0
-	measuredChromeHeight = 0
-	sheetDensityResolved = false
 	anchoredMode.value = isAnchoredPopup()
-	updateCalendarLayout((anchoredMode.value ? (props.range ? WIDE_POPUP_WIDTH_RANGE : WIDE_POPUP_WIDTH_SINGLE) - 2 : uni.getWindowInfo().windowWidth) - 16)
-	compactMode.value = computeCompactMode()
-	if (isAnchoredPopup()) {
+	preparePopupLayout()
+	if (anchoredMode.value) {
 		// 宽屏：重新测量触发区，更新锚定定位与弹层高度
 		repositionWide()
+		queueContentMeasurement()
 		return
 	}
 	// 窄屏：作废挂起的宽屏测量，清除锚定状态并交回底部弹层默认样式
@@ -1932,6 +1908,7 @@ function clearDragStyle() {
 	buildPopupStyle()
 }
 
+
 function open() {
 	if (isOpened.value) {
 		return
@@ -1944,32 +1921,27 @@ function open() {
 	resetCalendarMonths()
 	bodyScrollTop = 0
 	committed = false
-	measuredContentHeight = 0
-	measuredChromeHeight = 0
-	sheetDensityResolved = false
 	anchoredMode.value = isAnchoredPopup()
-	updateCalendarLayout((anchoredMode.value ? (props.range ? WIDE_POPUP_WIDTH_RANGE : WIDE_POPUP_WIDTH_SINGLE) - 2 : uni.getWindowInfo().windowWidth) - 16)
-	compactMode.value = computeCompactMode()
-	if (isAnchoredPopup()) {
+	preparePopupLayout()
+	if (anchoredMode.value) {
 		// 宽屏：锚定触发区展示，无过渡动画
 		openWide()
 		emit('popupopened')
 		return
 	}
 	buildPopupStyle()
+	// 双月挂载本身较重，挂载完成后直接激活，避免再叠加固定等待时间。
+	animating = true
 	isOpened.value = true
 	nextTick(() => {
-		animating = true
+		if (!isOpened.value) {
+			animating = false
+			return
+		}
+		active.value = true
 		setTimeout(() => {
-			if (!isOpened.value) {
-				animating = false
-				return
-			}
-			active.value = true
-			setTimeout(() => {
-				animating = false
-			}, POPUP_DURATION)
-		}, 20)
+			animating = false
+		}, POPUP_DURATION)
 	})
 	emit('popupopened')
 }
@@ -2440,26 +2412,34 @@ defineExpose({
 	clearRange
 })
 
-watch(() => active.value, (visible : boolean) => {
-	if (visible) nextTick(() => { if (active.value) startContentWatch() })
-	else stopContentWatch()
+onUnmounted(() => {
+	contentDisposed = true
+	// #ifdef WEB
+	stopContentWatch()
+	// #endif
 })
-onUnmounted(() => { contentDisposed = true; stopContentWatch() })
 watch(() => [props.range, props.confirm, props.title, props.dayExtras, props.rangeStartLabel, props.rangeEndLabel, props.locale, props.weekStart], () => {
 	if (!isOpened.value || !active.value) return
-	measuredContentHeight = 0
-	measuredChromeHeight = 0
-	sheetDensityResolved = false
-	compactMode.value = computeCompactMode()
-	if (anchoredMode.value) repositionWide()
-	nextTick(() => queueContentMeasurement())
+	preparePopupLayout()
+	// #ifdef WEB
+	if (anchoredMode.value) {
+		repositionWide()
+		queueContentMeasurement()
+		return
+	}
+	// #endif
+	buildPopupStyle()
 })
-watch(() => [firstMonth.value, secondMonth.value, compactMode.value, isWideLayout.value], () => {
-	nextTick(() => queueContentMeasurement())
-})
+
 // #ifdef WEB
-watch(() => [contentRef.value, headerRef.value, footerRef.value], () => {
-	if (!isOpened.value || !active.value) return
+watch(() => [active.value, anchoredMode.value, contentRef.value, headerRef.value, footerRef.value], () => {
+	if (!active.value || !anchoredMode.value) {
+		stopContentWatch()
+		return
+	}
+	if (contentObserver == null) {
+		contentObserver = new ResizeObserver(() => queueContentMeasurement())
+	}
 	bindContentObserver()
 	queueContentMeasurement()
 }, { flush: 'post' })

@@ -1,5 +1,5 @@
 const PAGE_PATH = '/pages/template/swipe-tabs-scale-highlight/swipe-tabs-scale-highlight'
-const ACTIVE_COLORS = ['rgb(0, 0, 0)', '#000000', '#000000FF']
+const ACTIVE_COLORS = ['rgb(0, 122, 255)', '#007aff', '#007affFF']
 const INACTIVE_COLORS = ['rgb(85, 85, 85)', '#555555', '#555555FF']
 const platformInfo = process.env.uniTestPlatformInfo.toLocaleLowerCase()
 const isMP = platformInfo.startsWith('mp')

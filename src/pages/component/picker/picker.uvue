@@ -136,12 +136,13 @@
 			<text class="uni-picker-description">值与普通选择器同步，但不可选择</text>
 		</view>
 		<view class="uni-list">
-			<view class="uni-list-cell">
+			<view class="uni-list-cell picker-disabled-row">
 				<text class="uni-list-cell-left">当前选择</text>
 				<view class="uni-list-cell-db">
-					<picker class="picker-disabled--test uni-picker-container-wrap" @change="bindPickerChange" disabled :value="data.index"
+					<picker class="picker-disabled--test uni-picker-container-wrap" style="background-color: transparent;"
+						@change="bindPickerChange" disabled :value="data.index"
 						:range="data.selectorArray" range-key="name">
-						<text class="uni-input picker-disabled--value uni-picker-text">{{data.selectorArray[data.index].name}}</text>
+						<text class="picker-disabled--value">{{data.selectorArray[data.index].name}}</text>
 					</picker>
 				</view>
 			</view>
@@ -487,7 +488,11 @@
 		/* #endif */
 	}
 
-	.uni-picker-text {
+	.uni-picker-text,
+	.picker-disabled--value {
+		/* #ifdef MP-ALIPAY */
+		display: block;
+		/* #endif */
 		color: var(--text-color, #333333);
 		line-height: 25px;
 		height: 25px;
@@ -530,4 +535,12 @@
 		}
 	}
 	/* #endif */
+
+	.picker-disabled-row {
+		background-color: var(--uni-disabled-bg);
+	}
+
+	.picker-disabled--value {
+		color: var(--uni-disabled-text);
+	}
 </style>

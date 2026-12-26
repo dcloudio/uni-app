@@ -101,6 +101,8 @@
     --uni-danger-bg: #cf5148;
     /* 背景色为primary时的前景色，如button、radio */
     --uni-text-on-primary: #ffffff;
+    /* 按下时的背景色 */
+    --uni-pressed-bg: rgba(0, 0, 0, 0.08);
     /* 表单输入区域最小高度 */
     --uni-field-min-height: 32px;
     /* 表单输入区域左内边距 */
@@ -205,6 +207,8 @@
         /* 系统六级灰色，用于图标、边框或占位图形 */
         --uni-system-gray-6: #252525;
         /* 更明显边框颜色 */
-        --uni-border-obvious: #656565
+        --uni-border-obvious: #656565;
+        /* 按下时的背景色 */
+        --uni-pressed-bg: rgba(255, 255, 255, 0.1);
     }
 }

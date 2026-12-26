@@ -60,7 +60,9 @@
 			</uni-forms-item>
 
 			<uni-forms-item name="termsAccepted" label="布尔同意项" required>
-				<switch :checked="formData.termsAccepted" @change="onTermsChange" />
+				<view class="uni-row">
+					<switch :checked="formData.termsAccepted" @change="onTermsChange" />
+				</view>
 			</uni-forms-item>
 
 			<uni-forms-item name="contact.value" label="联系信息" required>

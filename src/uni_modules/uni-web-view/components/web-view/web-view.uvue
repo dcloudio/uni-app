@@ -14,7 +14,11 @@
 
     <!-- #ifdef APP-HARMONY -->
     <native-view class="default" @init="init" @message="onMessage" @error="onError" @load="onLoad" @loading="onLoading"
-      @download="onDownload" @contentheightchange="onContentheightchange" />
+      @download="onDownload" @contentheightchange="onContentheightchange"
+      <!-- #ifdef VUE3-VAPOR -->
+      @onWebViewServiceMessage="onWebViewServiceMessage"
+      <!-- #endif -->
+    />
     <!-- #endif -->
 
     <!-- #ifdef APP-ANDROID -->
@@ -175,7 +179,7 @@
     darkMode ?: boolean,
     /**
      * 关联的滚动容器
-     * 
+     *
      * @uniPlatform {
        "app": {
           "android": {
@@ -347,6 +351,9 @@
     download : [event: UniWebViewDownloadEvent];
     contentheightchange : [event: UniWebViewContentHeightChangeEvent];
     error : [event: UniWebViewErrorEvent];
+    // #ifdef VUE3-VAPOR
+    onWebViewServiceMessage : [event: UniNativeViewEvent];
+    // #endif
   }>();
   // #endif
 
@@ -416,7 +423,7 @@
   }
   // #endif
 
-  // #ifdef APP-IOS || (APP-ANDROID && VUE3-VAPOR)
+  // #ifdef APP-IOS || (APP-ANDROID && VUE3-VAPOR) || (APP-HARMONY && VUE3-VAPOR)
   const onWebViewServiceMessage = (customEvent : UniNativeViewEvent) => {
 	  const data = customEvent?.detail?.data?.args?.data as UTSJSONObject | undefined;
 
@@ -478,6 +485,9 @@
       },
       {
         onMessage,
+        // #ifdef APP-HARMONY && VUE3-VAPOR
+        onWebViewServiceMessage,
+        // #endif
         onLoad,
         onLoading,
         onDownload,

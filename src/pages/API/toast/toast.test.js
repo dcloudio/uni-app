@@ -9,7 +9,7 @@ const isAppWebView = process.env.UNI_AUTOMATOR_APP_WEBVIEW == 'true'
 const isMP = platformInfo.startsWith('mp')
 
 describe('API-toast', () => {
-	if ( isMP) {
+	if (isMP) {
 		it('skip', async () => {
 			expect(1).toBe(1);
 		});
@@ -106,6 +106,8 @@ describe('API-toast', () => {
 		await page.callMethod('hideToast')
 		await page.waitFor(TOAST_HIDE_SETTLE_TIME)
 		const expectedData = {
+			exeRet: '',
+			hideToastResult: '',
 			imageSelect: false,
 			maskSelect: false,
 			intervalSelect: TOAST_DURATION,
@@ -119,11 +121,21 @@ describe('API-toast', () => {
 		await page.waitFor(async () => {
 			const pageData = await page.data('data')
 			return pageData.intervalSelect === expectedData.intervalSelect &&
+				pageData.exeRet === expectedData.exeRet &&
+				pageData.hideToastResult === expectedData.hideToastResult &&
 				pageData.icon_current === expectedData.icon_current &&
 				pageData.imageSelect === expectedData.imageSelect &&
 				pageData.maskSelect === expectedData.maskSelect &&
 				pageData.position_current === expectedData.position_current
 		})
+	}
+
+	async function hideAllToastsByButton() {
+		const button = await page.$('#btn-toast-hide-all')
+		await button.tap()
+		await page.waitFor(TOAST_HIDE_SETTLE_TIME)
+		const result = await page.data('data.hideToastResult')
+		expect(result).toContain('success:')
 	}
 
 	async function showToastAndScreenShot(methodName, imgName) {
@@ -204,32 +216,44 @@ describe('API-toast', () => {
 		}
 	})
 
-	if (isHarmony || isWeb) {
-		it("system-toast-hide-test", async () => {
-			await resetToastOptions()
-			await page.callMethod('toast4Tap')
-			await page.waitFor(TOAST_SHOW_SETTLE_TIME)
-
-			let pageData = await page.data('data')
-			expect(pageData.exeRet).toContain('success:')
-
-			await page.callMethod('hideSystemToast')
-			await page.waitFor(TOAST_HIDE_SETTLE_TIME)
-
-			pageData = await page.data('data')
-			expect(pageData.exeRet).toContain('complete:')
+	it("system-toast-hide-test", async () => {
+		await resetToastOptions()
+		const showBothButton = await page.$('#btn-toast-show-both')
+		await showBothButton.tap()
+		await page.waitFor(async () => {
+			const result = await page.data('data.exeRet')
+			return result.startsWith('success:') || result.startsWith('fail:')
 		})
 
-		it("system-toast-close-race-test", async () => {
-			await resetToastOptions()
-			await page.callMethod('toast2Tap')
-			await page.callMethod('toast2Tap')
-			await page.waitFor(TOAST_SHOW_SETTLE_TIME)
-			await page.callMethod('hideSystemToast')
-			await page.waitFor(TOAST_HIDE_SETTLE_TIME)
+		expect(await page.data('data.exeRet')).toContain('success:')
 
-			const pageData = await page.data('data')
-			expect(pageData.exeRet).toContain('complete:')
+		await hideAllToastsByButton()
+	})
+
+	it("system-toast-hide-single-type-test", async () => {
+		await resetToastOptions()
+		const showBothButton = await page.$('#btn-toast-show-both')
+		await showBothButton.tap()
+		await page.waitFor(async () => {
+			const result = await page.data('data.exeRet')
+			return result.startsWith('success:') || result.startsWith('fail:')
 		})
-	}
+
+		expect(await page.data('data.exeRet')).toContain('success:')
+
+		const hideSingleButton = await page.$('#btn-toast-hide-single')
+		await hideSingleButton.tap()
+		await page.waitFor(TOAST_HIDE_SETTLE_TIME)
+		expect(await page.data('data.hideToastResult')).toContain('success:')
+
+		await hideAllToastsByButton()
+	})
+
+	it("system-toast-close-race-test", async () => {
+		await resetToastOptions()
+		await page.callMethod('toast2Tap')
+		await page.callMethod('toast2Tap')
+		await page.waitFor(TOAST_SHOW_SETTLE_TIME)
+		await hideAllToastsByButton()
+	})
 });

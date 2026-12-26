@@ -1,7 +1,9 @@
+const waitForRoute = require('../../waitForRoute')
 const PAGE_PATH = '/pages/API/interceptor/interceptor'
 
 const platformInfo = process.env.uniTestPlatformInfo.toLocaleLowerCase()
 const isMP = platformInfo.startsWith('mp')
+const isWeixin = platformInfo.startsWith('mp-weixin')
 const isVapor = process.env.UNI_APP_X_DOM2 === "true"
 
 describe('interceptor', () => {
@@ -65,11 +67,9 @@ describe('interceptor', () => {
 	}
 
 	it('addInterceptor navigateTo api', async () => {
-		page = await program.reLaunch(PAGE_PATH)
-		await page.waitFor('text')
 		await page.callMethod('addInterceptor')
-		await page.callMethod('navigateTo')
-		await page.waitFor(500)
+		await waitForRoute(page, 'pages/API/interceptor/page2', () => page.callMethod('navigateTo'), { expectedOpenType: 'navigateTo' })
+		if (!isWeixin) await page.waitFor(500)
 
 		const currentPage = await program.currentPage()
 		expect(currentPage.path).toBe('pages/API/interceptor/page2')
@@ -77,12 +77,10 @@ describe('interceptor', () => {
 	})
 
 	it('removeInterceptor', async () => {
-		page = await program.reLaunch(PAGE_PATH)
-		await page.waitFor('text')
 		await page.callMethod('addInterceptor')
 		await page.callMethod('removeInterceptor')
-		await page.callMethod('navigateTo')
-		await page.waitFor(500)
+		await waitForRoute(page, 'pages/API/interceptor/page1', () => page.callMethod('navigateTo'), { expectedOpenType: 'navigateTo' })
+		if (!isWeixin) await page.waitFor(500)
 
 		const currentPage = await program.currentPage()
 		expect(currentPage.path).toBe('pages/API/interceptor/page1')
@@ -93,8 +91,8 @@ describe('interceptor', () => {
 	// dom2 tabbar 页面暂时为页面+组件实现，没有真正的 tabbar 故无法 switchTab
 	it('addSwitchTabInterceptor', async () => {
 		await page.callMethod('addSwitchTabInterceptor')
-		await page.callMethod('switchTab')
-		await page.waitFor(500)
+		await waitForRoute(page, 'pages/tabBar/API', () => page.callMethod('switchTab'))
+		if (!isWeixin) await page.waitFor(500)
 		const currentPage = await program.currentPage()
 		expect(currentPage.path).toBe('pages/tabBar/API')
 	})
@@ -102,8 +100,8 @@ describe('interceptor', () => {
 	it('removeSwitchTabInterceptor', async () => {
 		await page.callMethod('addSwitchTabInterceptor')
 		await page.callMethod('removeSwitchTabInterceptor')
-		await page.callMethod('switchTab')
-		await page.waitFor(500)
+		await waitForRoute(page, 'pages/tabBar/component', () => page.callMethod('switchTab'))
+		if (!isWeixin) await page.waitFor(500)
 		const currentPage = await program.currentPage()
 		expect(currentPage.path).toBe('pages/tabBar/component')
 	})

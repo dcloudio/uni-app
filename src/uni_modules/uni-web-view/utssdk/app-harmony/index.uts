@@ -150,6 +150,9 @@ interface BuilderWebViewParams {
 // #ifdef VUE3-VAPOR
 interface BuilderWebViewEvents {
   onMessage?: (customEvent: UniNativeViewEvent) => void
+  // #ifdef APP-HARMONY-JSVM && VUE3-VAPOR
+  onWebViewServiceMessage?: (customEvent: UniNativeViewEvent) => void
+  // #endif
   onLoad?: (customEvent: UniNativeViewEvent) => void
   onLoading?: (customEvent: UniNativeViewEvent) => void
   onDownload?: (customEvent: UniNativeViewEvent) => void
@@ -230,6 +233,12 @@ export class NativeWebView {
     // TODO 暂不支持
     this.params.onTitleUpdate = (event: TitleUpdateEvent) => { }
     this.params.onPostMessageToService = (event: PostMessageToServiceEvent) => {
+      // #ifdef APP-HARMONY-JSVM && VUE3-VAPOR
+      const serviceDetail = new UTSJSONObject()
+      serviceDetail.set('data', event.detail)
+      this.events.onWebViewServiceMessage?.(new UniNativeViewEvent('onWebViewServiceMessage', serviceDetail))
+      // #endif
+      // #ifndef APP-HARMONY-JSVM && VUE3-VAPOR
       const detail = event.detail
       const name = detail.args.data.name
       const arg: ESObject = detail.args.data.arg
@@ -261,6 +270,7 @@ export class NativeWebView {
           })
           break;
       }
+      // #endif
     }
     this.params.onContentHeightChange = (contentHeight: number) => {
       this.lastPageHeight = contentHeight

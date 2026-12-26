@@ -16,7 +16,9 @@
 			>
 			{{ text }}
 		</text>
-		<text v-if="showTrigger && (!isExpanded || props.showCollapse)" class="uni-expandable-text-default-trigger-class" :class="triggerClass" @click="toggle">
+		<text v-if="showTrigger && (!isExpanded || props.showCollapse)" class="uni-expandable-text-default-trigger-class" :class="triggerClass"
+		hover-class="uni-press-bg" hover-stay-time="70" hover-start-time="20"
+		@click="toggle">
 			{{ isExpanded ? collapseText : expandText}}
 		</text>
 		<!--
@@ -419,7 +421,7 @@
 	// #endif
 	// 监听 props.text 和 line 的变化，重新检查是否需要显示展开/收起按钮。当设置max-line时，文字变短但可视行数不变时不会触发resize，必须同时监听文字内容变化
 	watch([() => props.text, () => props.lines], () => {
-		checkOverflow('text')
+	  checkOverflow('text')
 	})
 
 	defineExpose({
@@ -492,6 +494,10 @@
 </script>
 
 <style>
+	.uni-press-bg{
+		background-color: var(--uni-pressed-bg);
+	}
+	/* 收起文字的颜色,没有使用css的变量,而是取自微信朋友圈的颜色固定值 */
 	@media (prefers-color-scheme: dark) {
 		.uni-expandable-text-default-trigger-class {
 			color: #7d90aa;
@@ -503,8 +509,8 @@
 		}
 	}
 	.uni-expandable-text-default-trigger-class {
-		padding: 4px 4px 4px 1px;
-		/* 适当扩大点击区域。左边扩的少，因为扩了左边，会导致左边换行对不齐*/
+		padding: 4px 0px; /* 上下适当扩大点击区域*/
+		align-self: flex-start; /* 默认这样，不然width会变100%。但需要居中时得覆盖重设*/
 	}
 
 	/* inline = true 时的行尾内联样式 */

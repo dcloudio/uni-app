@@ -25,7 +25,7 @@
 				<text class="tab-label" :class="activeIndex == 1 ? 'tab-label-active' : ''">消息</text>
 			</uni-tab-item>
 			<uni-tab-midbutton :width="106" :height="94">
-				<view class="floating-ball" hover-class="floating-ball-hover" :hover-stop-propagation="true" @click="handleMidButtonClick"
+				<view class="floating-ball" hover-class="floating-ball-hover" :hover-stop-propagation="true" hover-stay-time="70" hover-start-time="20" @click="handleMidButtonClick"
 					<!-- #ifdef WEB -->
 					:tabindex="'0'"
 					@keydown="onMidButtonKeydown"
@@ -105,7 +105,7 @@
 </script>
 
 <style>
-	@import '../../../common/uni-ui-common.css';
+  @import '../../../common/uni-ui-common.css';
 	page{
 		padding: 0px;
 	}
@@ -205,6 +205,13 @@
 		border-radius: 2px;
 		width: 40%;
 		height: 2px;
+	}
+	@media (prefers-color-scheme: dark) {
+		.floating-ball {
+			border-width: 0px;
+			border-style: none;
+			/* border-color: #ffffff; */
+		}
 	}
 
 </style>
