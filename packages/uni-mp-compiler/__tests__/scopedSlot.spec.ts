@@ -58,6 +58,15 @@ describe('compiler: transform scoped slots', () => {
 }`
     )
   })
+  test('列表重排时插槽名和渲染参数使用同一个 key', () => {
+    assert(
+      `<view v-for="(item, index) in list" :key="keys[index]"><slot :item="item" :index="index"/></view>`,
+      `<view wx:for="{{a}}" wx:for-item="item" wx:key="c"><slot name="{{item.a}}"/></view>`,
+      `(_ctx, _cache) => {
+  return { a: _f(_ctx.list, (item, index, i0) => { return { a: "d-" + _ctx.keys[index], b: _r("d", { item: item, index: index }, _ctx.keys[index]), c: _ctx.keys[index] }; }) }
+}`
+    )
+  })
   test('v-for + v-for + scoped slots', () => {
     assert(
       `<view v-for="(item, index) in 4" :key="index"><view v-for="(item, index) in 4"><slot :text="1"></slot></view></view>`,
@@ -98,7 +107,7 @@ describe('compiler: transform scoped slots', () => {
       `<button v-for="item in 1" :key="item"><slot name="text" :item="item">Submit</slot></button>`,
       `<button wx:for="{{a}}" wx:for-item="item" wx:key="c"><block wx:if="{{$slots.text}}"><slot name="{{item.a}}"></slot></block><block wx:else>Submit</block></button>`,
       `(_ctx, _cache) => {
-  return { a: _f(1, (item, k0, i0) => { return { a: "text-" + i0, b: _r("text", { item: item }, i0), c: item }; }) }
+  return { a: _f(1, (item, k0, i0) => { return { a: "text-" + item, b: _r("text", { item: item }, item), c: item }; }) }
 }`
     )
   })

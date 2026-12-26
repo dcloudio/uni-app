@@ -36,21 +36,21 @@ describe('compiler: transform slot', () => {
       `<view v-for="(item,index) in 3" :key="index"><slot :name="'title'+index" :content="{name:'name'+index}"></slot></view>`,
       `<view wx:for="{{a}}" wx:for-item="item" wx:key="c"><slot name="{{item.a}}"></slot></view>`,
       `(_ctx, _cache) => {
-  return { a: _f(3, (item, index, i0) => { return { a: _d('title' + index, i0), b: _r(_d('title' + index), { content: { name: 'name' + index } }, i0), c: index }; }) }
+  return { a: _f(3, (item, index, i0) => { return { a: _d('title' + index, index), b: _r(_d('title' + index), { content: { name: 'name' + index } }, index), c: index }; }) }
 }`
     )
     assert(
       `<view v-for="(item,index) in 3" :key="index"><slot :name="item.slot" :content="{name:'name'+index}"></slot></view>`,
       `<view wx:for="{{a}}" wx:for-item="item" wx:key="c"><slot name="{{item.a}}"></slot></view>`,
       `(_ctx, _cache) => {
-  return { a: _f(3, (item, index, i0) => { return { a: _d(item.slot, i0), b: _r(_d(item.slot), { content: { name: 'name' + index } }, i0), c: index }; }) }
+  return { a: _f(3, (item, index, i0) => { return { a: _d(item.slot, index), b: _r(_d(item.slot), { content: { name: 'name' + index } }, index), c: index }; }) }
 }`
     )
     assert(
       `<view v-for="(item,index) in 3" :key="index"><view v-for="item in 2"><slot :name="item.slot" :content="{name:'name'+index}"></slot></view></view>`,
       `<view wx:for="{{a}}" wx:for-item="item" wx:key="b"><view wx:for="{{item.a}}" wx:for-item="item"><slot name="{{item.a}}"></slot></view></view>`,
       `(_ctx, _cache) => {
-  return { a: _f(3, (item, index, i0) => { return { a: _f(2, (item, k1, i1) => { return { a: _d(item.slot, i0 + '-' + i1), b: _r(_d(item.slot), { content: { name: 'name' + index } }, i0 + '-' + i1) }; }), b: index }; }) }
+  return { a: _f(3, (item, index, i0) => { return { a: _f(2, (item, k1, i1) => { return { a: _d(item.slot, index + '-' + i1), b: _r(_d(item.slot), { content: { name: 'name' + index } }, index + '-' + i1) }; }), b: index }; }) }
 }`
     )
   })
@@ -151,14 +151,14 @@ describe('compiler: transform slot', () => {
       `<slot v-for="(item,index) in items" :key="index"></slot>`,
       `<slot wx:for="{{a}}" wx:for-item="item" name="{{item.a}}"></slot>`,
       `(_ctx, _cache) => {
-  return { a: _f(_ctx.items, (item, index, i0) => { return { a: "d-" + i0, b: _r("d", { key: index }, i0) }; }) }
+  return { a: _f(_ctx.items, (item, index, i0) => { return { a: "d-" + index, b: _r("d", { key: index }, index) }; }) }
 }`
     )
     assert(
       `<slot v-for="(item,index) in items" :key="index" name="test"></slot>`,
       `<slot wx:for="{{a}}" wx:for-item="item" name="{{item.a}}"></slot>`,
       `(_ctx, _cache) => {
-  return { a: _f(_ctx.items, (item, index, i0) => { return { a: "test-" + i0, b: _r("test", { key: index }, i0) }; }) }
+  return { a: _f(_ctx.items, (item, index, i0) => { return { a: "test-" + index, b: _r("test", { key: index }, index) }; }) }
 }`
     )
   })
@@ -167,7 +167,7 @@ describe('compiler: transform slot', () => {
       `<view v-for="(item,index) in items" :key="index"><slot v-for="(item1,index1) in item.list" :key="index1"></slot></view>`,
       `<view wx:for="{{a}}" wx:for-item="item" wx:key="b"><slot wx:for="{{item.a}}" wx:for-item="item1" name="{{item1.a}}"></slot></view>`,
       `(_ctx, _cache) => {
-  return { a: _f(_ctx.items, (item, index, i0) => { return { a: _f(item.list, (item1, index1, i1) => { return { a: "d-" + i0 + '-' + i1, b: _r("d", { key: index1 }, i0 + '-' + i1) }; }), b: index }; }) }
+  return { a: _f(_ctx.items, (item, index, i0) => { return { a: _f(item.list, (item1, index1, i1) => { return { a: "d-" + index + '-' + index1, b: _r("d", { key: index1 }, index + '-' + index1) }; }), b: index }; }) }
 }`
     )
   })

@@ -15,6 +15,7 @@ import {
 } from '@vue/compiler-core'
 import { camelize } from '@vue/shared'
 import { SLOT_DEFAULT_NAME, dynamicSlotName } from '@dcloudio/uni-shared'
+import { parseExpr } from '../ast'
 import { RENDER_SLOT } from '../runtimeHelpers'
 import { genExpr } from '../codegen'
 import {
@@ -23,7 +24,7 @@ import {
   isVForScope,
 } from '../transform'
 import { processProps } from './transformElement'
-import { removeAttribute, rewriteExpression } from './utils'
+import { isReferencedByIds, removeAttribute, rewriteExpression } from './utils'
 import {
   createAttributeNode,
   createBindDirectiveNode,
@@ -218,11 +219,35 @@ function parseSlotKeyByVForIndexes(indexes: string[]) {
 }
 
 function parseScopedSlotKey(context: TransformContext) {
-  const indexes = parseVForIndexes(context)
-  const inFor = !!indexes.length
-  if (inFor) {
-    return parseSlotKeyByVForIndexes(indexes)
+  const keys = parseVForIndexes(context)
+  if (!keys.length) {
+    return
   }
+  const innerLocals: string[] = []
+  let { currentScope } = context
+  let i = 0
+  while (i < keys.length) {
+    const scope = currentScope
+    currentScope = scope.parent!
+    if (!isVForScope(scope)) {
+      continue
+    }
+    if (!isScopedSlotVFor(scope)) {
+      const key = findProp(scope.node, 'key')
+      const exp = key && (isDirectiveNode(key) ? key.exp : key.value)
+      if (exp) {
+        const code = genExpr(exp)
+        // 外层 key 引用的变量被内层循环遮蔽时，保留外层索引。
+        const expr = innerLocals.length && parseExpr(code, context)
+        if (!expr || !isReferencedByIds(expr, innerLocals)) {
+          keys[i] = `(${code})`
+        }
+      }
+      i++
+    }
+    innerLocals.push(...scope.locals)
+  }
+  return parseSlotKeyByVForIndexes(keys)
 }
 
 function transformProperty(
