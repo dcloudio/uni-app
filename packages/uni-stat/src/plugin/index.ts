@@ -183,7 +183,7 @@ export default () => [
           // 本地运行默认不采集，避免开发数据污染；发行构建仍只受 enable 控制。
           if (isEnable && !shouldRunStatRuntime(statConfig.debug)) {
             logStatEnabledTip(platform, statType)
-            shouldStubReport = shouldImportRuntime
+            shouldStubReport = shouldImportRuntime || vaporLifecycleEnabled
             shouldImportRuntime = false
             vaporLifecycleEnabled = false
             isEnable = false

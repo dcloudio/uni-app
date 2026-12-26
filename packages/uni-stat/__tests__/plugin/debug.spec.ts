@@ -115,7 +115,16 @@ describe.each([
           expect(result?.code).toBe(`export const app = {};import '${entry}';`)
         } else {
           if (appX) {
-            expect(result).toBeUndefined()
+            expect(result?.code).toContain('uni.report = function () {}')
+            const runtime = { report: undefined as undefined | Function }
+            vm.runInNewContext(
+              transpileModule(result!.code, {
+                compilerOptions: { module: ModuleKind.CommonJS },
+              }).outputText,
+              { uni: runtime, exports: {} }
+            )
+            expect(typeof runtime.report).toBe('function')
+            expect(() => runtime.report!('debug_probe', {})).not.toThrow()
           } else {
             expect(result.code).not.toContain('import ')
             const runtime = { report: undefined as undefined | Function }
