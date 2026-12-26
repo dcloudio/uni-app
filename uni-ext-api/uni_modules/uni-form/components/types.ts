@@ -50,6 +50,9 @@ export type PickerViewContext = {
   containerPaddingPx: () => string,
   registerColumn: (api: PickerViewColumnApi) => number,
   unregisterColumn: (api: PickerViewColumnApi) => void,
+  // #ifdef WEB
+  getColumnIndex: (col: number) => number,
+  // #endif
   onColumnIndexChange: (col: number, index: number) => void,
   maskClass: () => string,
   indicatorClass: () => string,
