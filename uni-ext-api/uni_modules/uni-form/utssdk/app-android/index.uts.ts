@@ -13,7 +13,7 @@ import { Build } from 'android.os'
 import { TypedValue } from 'android.util'
 import WeakReference from 'java.lang.ref.WeakReference'
 import ScrollingView from 'androidx.core.view.ScrollingView'
-import ValueHelper from 'io.dcloud.uniappxv.utils.ValueHelper'
+import ValueHelper from 'uts.sdk.modules.uniForm.ValueHelper'
 import IntArray from 'kotlin.IntArray'
 
 function toBoolean(value: any): boolean {
@@ -1418,11 +1418,14 @@ class UniAndroidAdjustPositionHelper {
 
 	private resolvePageBodyView(): View | null {
 		let currentElement: UniElement | null = this.element
-		while (currentElement?.parentElement != null) {
+		// 回收池里的 list-item 也可能没有父节点，只有真正的 BODY 才能参与页面平移。
+		while (currentElement != null) {
+			if (currentElement.tagName == 'BODY') {
+				return currentElement.getAndroidView<View>()
+			}
 			currentElement = currentElement.parentElement
 		}
-		// fixed 内容会重挂到 BODY，业务根节点不再是它的原生祖先。
-		return currentElement?.getAndroidView<View>() ?? null
+		return null
 	}
 
 	private collectScrollAbleParents(includePage: boolean = false) {

@@ -39,7 +39,13 @@ function defineComponent(options) {
   return Vue.defineVaporComponent(options);
 }
 function createUnsupportedRender$1(name) {
-  const element = Vue.createPlainElement("div", null, null, true);
+  const element = Vue.createPlainElement(
+    "div",
+    null,
+    null,
+    1
+    /* SINGLE_ROOT */
+  );
   element.setAttribute("uni-" + name, "");
   element.setAttribute("uni-view", "");
   element.textContent = name + " is unsupported";
@@ -3675,9 +3681,9 @@ const TabBar = /* @__PURE__ */ defineSystemComponent({
       };
     }
     return () => (() => {
-      const _n4 = Vue.createPlainElement("uni-tabbar", {
-        class: () => "uni-tabbar-" + tabBar.position
-      }, () => {
+      const _n4 = Vue.createPlainElement("uni-tabbar", () => ({
+        class: "uni-tabbar-" + tabBar.position
+      }), () => {
         const _n2 = _t0$b();
         const _n0 = Vue.child(_n2);
         const _n1 = Vue.next(_n0, true);
@@ -3801,7 +3807,7 @@ const TabBar = /* @__PURE__ */ defineSystemComponent({
           Vue.setStyle(_n3, placeholderStyle.value);
         });
         return [_n2, _n3];
-      }, true);
+      }, 1);
       return _n4;
     })();
   }
@@ -3978,29 +3984,29 @@ const LayoutComponent = /* @__PURE__ */ defineSystemComponent({
       if (__UNI_FEATURE_PAGES__) {
         return (() => {
           const _n0 = Vue.createIf(() => route == null ? void 0 : route.meta.route, () => {
-            const _n2 = createComponent(vapor.RouterView, {
-              type: () => Vue.unref(isTabBar) ? "tabBar" : ""
-            }, (slotProps) => (() => {
-              const _n02 = createComponent(Vue.VaporKeepAlive, {
+            const _n2 = createComponent(vapor.RouterView, () => ({
+              type: Vue.unref(isTabBar) ? "tabBar" : ""
+            }), (slotProps) => (() => {
+              const _n02 = createComponent(Vue.VaporKeepAlive, () => ({
                 "match-by": "key",
-                cache: () => Vue.unref(routeCache2)
-              }, () => Vue.createDynamicComponent(() => slotProps.Component, null, null, 5, () => Vue.unref(routeKey)), true);
+                cache: Vue.unref(routeCache2)
+              }), () => Vue.createDynamicComponent(() => slotProps.Component, null, null, 33, () => Vue.unref(routeKey)), 1);
               return _n02;
-            })(), true);
+            })(), 1);
             return _n2;
           });
           return _n0;
         })();
       }
       return (() => {
-        const _n0 = createComponent(FirstPageComponent, null, null, true);
+        const _n0 = createComponent(FirstPageComponent, null, null, 1);
         return _n0;
       })();
     }
     function renderTabBar() {
       if (__UNI_FEATURE_TABBAR__) {
         return (() => {
-          const _n0 = createComponent(TabBar, null, null, true);
+          const _n0 = createComponent(TabBar, null, null, 1);
           Vue.applyVShow(_n0, () => Vue.unref(showTabBar));
           return _n0;
         })();
@@ -4015,10 +4021,9 @@ const LayoutComponent = /* @__PURE__ */ defineSystemComponent({
               const _n2 = _t0$a();
               Vue.renderEffect(() => Vue.setStyle(_n2, layoutState.topWindowStyle));
               Vue.setInsertionState(_n2);
-              const _n1 = createComponent(TopWindow, {
-                "navigation-bar-title-text": () => layoutState.navigationBarTitleText,
-                $: [() => windowState.value]
-              });
+              const _n1 = createComponent(TopWindow, () => Vue.mergeProps({
+                "navigation-bar-title-text": layoutState.navigationBarTitleText
+              }, windowState.value), null, 8);
               const _n3 = _t1$4();
               Vue.renderEffect(() => {
                 _setTemplateRef(_n1, topWindowRef);
@@ -4027,7 +4032,7 @@ const LayoutComponent = /* @__PURE__ */ defineSystemComponent({
                 });
               });
               return [_n2, _n3];
-            }, true);
+            }, 1);
             Vue.applyVShow(_n02, () => layoutState.showTopWindow || layoutState.apiShowTopWindow);
             return _n02;
           })());
@@ -4040,10 +4045,10 @@ const LayoutComponent = /* @__PURE__ */ defineSystemComponent({
             }));
             const _n4 = createNodes(() => __UNI_FEATURE_LEFTWINDOW__ && LeftWindow && (() => {
               const _setTemplateRef = Vue.createTemplateRefSetter();
-              const _n02 = Vue.createPlainElement("uni-left-window", {
-                "data-show": () => layoutState.apiShowLeftWindow || void 0,
-                style: () => layoutState.leftWindowStyle
-              }, () => {
+              const _n02 = Vue.createPlainElement("uni-left-window", () => ({
+                "data-show": layoutState.apiShowLeftWindow || void 0,
+                style: layoutState.leftWindowStyle
+              }), () => {
                 const _n1 = Vue.createIf(() => layoutState.apiShowLeftWindow ? 0 : 1, (_branch) => {
                   if (_branch) {
                     const _n5 = createNodes(null);
@@ -4056,20 +4061,18 @@ const LayoutComponent = /* @__PURE__ */ defineSystemComponent({
                 }, 10, 0, 2);
                 const _n7 = _t3$2();
                 Vue.setInsertionState(_n7);
-                const _n62 = createComponent(LeftWindow, {
-                  $: [() => windowState.value]
-                });
+                const _n62 = createComponent(LeftWindow, () => windowState.value, null, 8);
                 Vue.renderEffect(() => _setTemplateRef(_n62, leftWindowRef));
                 return [_n1, _n7];
-              }, true);
+              }, 1);
               Vue.applyVShow(_n02, () => layoutState.showLeftWindow || layoutState.apiShowLeftWindow);
               return _n02;
             })(), () => __UNI_FEATURE_RIGHTWINDOW__ && RightWindow && (() => {
               const _setTemplateRef = Vue.createTemplateRefSetter();
-              const _n02 = Vue.createPlainElement("uni-right-window", {
-                "data-show": () => layoutState.apiShowRightWindow || void 0,
-                style: () => layoutState.rightWindowStyle
-              }, () => {
+              const _n02 = Vue.createPlainElement("uni-right-window", () => ({
+                "data-show": layoutState.apiShowRightWindow || void 0,
+                style: layoutState.rightWindowStyle
+              }), () => {
                 const _n1 = Vue.createIf(() => layoutState.apiShowRightWindow ? 0 : 1, (_branch2) => {
                   if (_branch2) {
                     const _n5 = createNodes(null);
@@ -4082,12 +4085,10 @@ const LayoutComponent = /* @__PURE__ */ defineSystemComponent({
                 }, 10, 0, 2);
                 const _n7 = _t4$2();
                 Vue.setInsertionState(_n7);
-                const _n62 = createComponent(RightWindow, {
-                  $: [() => windowState.value]
-                });
+                const _n62 = createComponent(RightWindow, () => windowState.value, null, 8);
                 Vue.renderEffect(() => _setTemplateRef(_n62, rightWindowRef));
                 return [_n1, _n7];
-              }, true);
+              }, 1);
               Vue.applyVShow(_n02, () => layoutState.showRightWindow || layoutState.apiShowRightWindow);
               return _n02;
             })());
@@ -4103,14 +4104,14 @@ const LayoutComponent = /* @__PURE__ */ defineSystemComponent({
     }
     return () => (() => {
       const _setTemplateRef = Vue.createTemplateRefSetter();
-      const _n1 = Vue.createPlainElement("uni-app", {
-        class: () => clazz.value
-      }, Vue.extend(() => {
+      const _n1 = Vue.createPlainElement("uni-app", () => ({
+        class: clazz.value
+      }), Vue.extend(() => {
         const _n0 = createNodes(() => renderLayout());
         return _n0;
       }, {
         _: 1
-      }), true);
+      }), 1);
       Vue.renderEffect(() => _setTemplateRef(_n1, rootRef));
       return _n1;
     })();
@@ -4550,7 +4551,13 @@ function setupApp(comp) {
       comp2.mpType = "app";
       const { setup } = comp2;
       const render = () => {
-        return Vue.createComponent(LayoutComponent, null, null, true);
+        return Vue.createComponent(
+          LayoutComponent,
+          null,
+          null,
+          1
+          /* SINGLE_ROOT */
+        );
       };
       comp2.setup = (props2, ctx) => {
         const res = setup && setup(props2, ctx);
@@ -4747,33 +4754,31 @@ const PageHead = /* @__PURE__ */ defineSystemComponent({
           Vue.setInsertionState(_n8, 1);
           Vue.createIf(() => navigationBar.searchInput.disabled ? 0 : 1, (_branch3) => {
             if (_branch3) {
-              const _n7 = createComponent(Input, {
-                [Vue.listenerGetters]: true,
-                focus: () => navigationBar.searchInput.autoFocus,
-                style: () => ({
+              const _n7 = createComponent(Input, () => ({
+                focus: navigationBar.searchInput.autoFocus,
+                style: {
                   color: navigationBar.searchInput.color
-                }),
-                "placeholder-style": () => "color: " + navigationBar.searchInput.placeholderColor,
+                },
+                "placeholder-style": "color: " + navigationBar.searchInput.placeholderColor,
                 class: "uni-page-head-search-input",
                 "confirm-type": "search",
-                onConfirm: () => searchOnConfirm,
-                onInput: () => searchOnInput,
-                onBlur: () => searchOnBlur,
-                onFocus: () => searchOnFocus
-              });
+                onConfirm: searchOnConfirm,
+                onInput: searchOnInput,
+                onBlur: searchOnBlur,
+                onFocus: searchOnFocus
+              }));
               return _n7;
             } else {
-              const _n5 = createComponent(Input, {
-                [Vue.listenerGetters]: true,
+              const _n5 = createComponent(Input, () => ({
                 disabled: true,
-                style: () => ({
+                style: {
                   color: navigationBar.searchInput.color
-                }),
-                "placeholder-style": () => "color: " + navigationBar.searchInput.placeholderColor,
+                },
+                "placeholder-style": "color: " + navigationBar.searchInput.placeholderColor,
                 class: "uni-page-head-search-input",
                 "confirm-type": "search",
-                onClick: () => searchOnClick
-              });
+                onClick: searchOnClick
+              }));
               return _n5;
             }
           }, 10);
@@ -4784,9 +4789,9 @@ const PageHead = /* @__PURE__ */ defineSystemComponent({
     }
     return () => (() => {
       const _setTemplateRef = Vue.createTemplateRefSetter();
-      const _n5 = Vue.createPlainElement("uni-page-head", {
-        "uni-page-head-type": () => navigationBar.type || "default"
-      }, () => {
+      const _n5 = Vue.createPlainElement("uni-page-head", () => ({
+        "uni-page-head-type": navigationBar.type || "default"
+      }), () => {
         const _n3 = _t4$1();
         const _n0 = Vue.child(_n3);
         const _n1 = Vue.next(_n0, true);
@@ -4924,7 +4929,7 @@ const PageHead = /* @__PURE__ */ defineSystemComponent({
           _setTemplateRef(_n3, headRef);
         });
         return [_n3, _n4];
-      }, true);
+      }, 1);
       return _n5;
     })();
   }
@@ -5158,43 +5163,38 @@ function usePageBody(meta, renderPage, options = {}) {
   const pageRefresh = Vue.ref(null);
   Vue.watch(() => pageMeta == null ? void 0 : pageMeta.enablePullDownRefresh, () => {
     pageRefresh.value = (pageMeta == null ? void 0 : pageMeta.enablePullDownRefresh) ? _pageRefresh : null;
-  }, { immediate: true });
+  }, {
+    immediate: true
+  });
   return () => (() => {
     const _setTemplateRef = Vue.createTemplateRefSetter();
     const _n0 = createNodes(() => __UNI_FEATURE_PULL_DOWN_REFRESH__ && !!pageMeta && !!pageMeta.enablePullDownRefresh && (() => {
       const _setTemplateRef2 = Vue.createTemplateRefSetter();
-      const _n02 = createComponent(_sfc_main$s, {
-        "data-type": () => {
-          var _a;
-          return (_a = options.attrs) == null ? void 0 : _a["data-type"];
-        },
-        style: () => {
-          var _a;
-          return ((_a = options.attrs) == null ? void 0 : _a["data-type"]) ? options.attrs.style : void 0;
-        }
-      }, null, true);
+      const _n02 = createComponent(_sfc_main$s, () => {
+        var _a, _b;
+        return {
+          "data-type": (_a = options.attrs) == null ? void 0 : _a["data-type"],
+          style: ((_b = options.attrs) == null ? void 0 : _b["data-type"]) ? options.attrs.style : void 0
+        };
+      }, null, 1);
       Vue.renderEffect(() => _setTemplateRef2(_n02, refreshRef));
       return _n02;
     })());
-    const _n2 = Vue.createPlainElement("uni-page-body", { $: [
-      () => options.attrs,
-      {
-        "data-page": () => meta.route,
-        "data-page-id": () => meta.id,
-        style: () => {
-          var _a;
-          return [
-            (_a = options.attrs) == null ? void 0 : _a.style,
-            options.style,
-            { overflowY: meta.disableScroll ? "hidden" : void 0 }
-          ];
-        }
-      },
-      () => pageRefresh.value
-    ] }, Vue.extend(() => {
+    const _n2 = Vue.createPlainElement("uni-page-body", () => {
+      var _a;
+      return Vue.mergeProps(options.attrs, {
+        "data-page": meta.route,
+        "data-page-id": meta.id,
+        style: [(_a = options.attrs) == null ? void 0 : _a.style, options.style, {
+          overflowY: meta.disableScroll ? "hidden" : void 0
+        }]
+      }, pageRefresh.value);
+    }, Vue.extend(() => {
       const _n1 = createNodes(() => renderPage());
       return _n1;
-    }, { _: 1 }));
+    }, {
+      _: 1
+    }), 8);
     Vue.renderEffect(() => _setTemplateRef(_n2, setBodyRef));
     return [_n0, _n2];
   })();
@@ -5266,7 +5266,7 @@ const PageComponent = /* @__PURE__ */ defineSystemComponent({
     }
     const renderPageBody = usePageBody(pageMeta, () => (() => {
       const _setTemplateRef = Vue.createTemplateRefSetter();
-      const _n0 = createComponent(PageComponent2, { $: [() => pageProps] }, null, true);
+      const _n0 = createComponent(PageComponent2, () => pageProps, null, 9);
       _setTemplateRef(_n0, "page");
       return _n0;
     })(), {
@@ -5280,7 +5280,7 @@ const PageComponent = /* @__PURE__ */ defineSystemComponent({
       const _n0 = createNodes(() => __UNI_FEATURE_NAVIGATIONBAR__ && (() => {
         const _setTemplateRef = Vue.createTemplateRefSetter();
         const _n02 = Vue.createIf(() => !isDialogPageInstance(currentInstance) && navigationBar.style !== "custom", () => {
-          const _n2 = createComponent(PageHead, null, null, true);
+          const _n2 = createComponent(PageHead, null, null, 1);
           _setTemplateRef(_n2, "pageHead");
           return _n2;
         });
@@ -5860,6 +5860,7 @@ function normalizeAttrs(tagName, attrs2) {
   });
   return normalizedAttrs;
 }
+const createText = /* @__PURE__ */ Vue.template(" ");
 function nodeType(node) {
   if (!shared.isPlainObject(node))
     return "";
@@ -5971,12 +5972,12 @@ function nodeList2Block(source, scopeId, triggerItemClick, namespace = () => sha
         if (!name)
           return [];
         if (name === "#text") {
-          const text = Vue.createTextNode();
+          const text = createText();
           Vue.renderEffect(() => Vue.setText(text, decodeEntities(item.value.text)));
           return text;
         }
         const ns = name === "svg" ? shared.Namespaces.SVG : name === "math" ? shared.Namespaces.MATH_ML : namespace();
-        const element = Vue.createPlainElement(name, null, null, false, false, ns);
+        const element = Vue.createPlainElement(name, null, null, 0, false, ns);
         let childScope;
         let children;
         Vue.renderEffect(() => {
@@ -6018,8 +6019,9 @@ function nodeList2Block(source, scopeId, triggerItemClick, namespace = () => sha
             Vue.insert(children, element);
           }
         });
-        if (element.tagName === "SELECT")
-          Vue.syncSelectValue(element);
+        if (element.tagName === "SELECT" && "_value" in element) {
+          Vue.setValue(element, element._value);
+        }
         return element;
       }
     ),
@@ -6033,9 +6035,9 @@ function renderRichText(props2, rootRef, triggerItemClick) {
   );
   const root = Vue.createPlainElement(
     "div",
-    {
-      selectable: () => props2.userSelect || props2.selectable ? true : null
-    },
+    () => ({
+      selectable: props2.userSelect || props2.selectable ? true : null
+    }),
     {
       default: () => Vue.createPlainElement("div", null, {
         default: () => (
@@ -6048,7 +6050,8 @@ function renderRichText(props2, rootRef, triggerItemClick) {
         )
       })
     },
-    true
+    1
+    /* SINGLE_ROOT */
   );
   root.setAttribute("uni-rich-text", "");
   root.setAttribute("uni-view", "");
@@ -6595,12 +6598,12 @@ const _sfc_main$r = /* @__PURE__ */ Vue.defineVaporComponent({
             Vue.setAttr(n2, "data-mouse-hover", Vue.unref(mouseHoverEnabled));
           });
           Vue.setInsertionState(n2, n6);
-          Vue.withComponentId("0ed9fc4c", () => Vue.createComponentWithFallback(_component_loading, { class: () => ["uni-button-loading-icon", Vue.unref(classes)(
+          Vue.withComponentId("0ed9fc4c", () => Vue.createComponentWithFallback(_component_loading, () => ({ class: ["uni-button-loading-icon", Vue.unref(classes)(
             [Vue.unref(buttonType) == "default", "uni-loading-default"],
             [__props.plain && Vue.unref(buttonType) == "primary", "uni-loading-plain-primary"],
             [__props.plain && Vue.unref(buttonType) == "warn", "uni-loading-plain-warn"],
             __props.loadingClass || "uni-button-loading-color-inherit"
-          )] }));
+          )] })));
           Vue.renderEffect(() => {
             Vue.setClass(n5, ["uni-button-loading-text", __props.loadingTextClass || ""]);
             Vue.setStyle(n5, Vue.unref(loadingTextStyle));
@@ -7913,28 +7916,34 @@ const _sfc_main$k = /* @__PURE__ */ Vue.defineVaporComponent({
       queueLayout();
     });
     __expose({ renderRange, updateList, updateListIds, updateRenderInfo });
-    const n9 = Vue.withComponentId("34459316", () => Vue.createComponent(__syscom_0, { onScroll }, {
-      "refresher": Vue.markNonStableSlot((_slotProps, _uniTextMode) => {
-        const n7 = Vue.createSlot("refresher", null, null, 4 | (_uniTextMode ? 256 : 0));
-        return n7;
-      }),
-      "default": () => {
-        const n1 = t0$k();
-        Vue.setInsertionState(n1);
-        Vue.createSlot("header");
-        const n4 = t1$a();
-        const n2 = Vue.child(n4);
-        Vue.setStaticTemplateRef(n1, headerElement, "headerElement");
-        Vue.setStaticTemplateRef(n2, placeholderElement, "placeholderElement");
-        Vue.setInsertionState(n4, 1);
-        Vue.createSlot();
-        const n6 = t0$k();
-        Vue.setStaticTemplateRef(n4, bodyElement, "bodyElement");
-        Vue.setInsertionState(n6);
-        Vue.createSlot("footer");
-        return [n1, n4, n6];
-      }
-    }, true));
+    const n9 = Vue.withComponentId("34459316", () => Vue.createComponent(
+      __syscom_0,
+      { onScroll },
+      {
+        "refresher": Vue.markNonStableSlot((_slotProps, _uniTextMode) => {
+          const n7 = Vue.createSlot("refresher", null, null, 4 | (_uniTextMode ? 256 : 0));
+          return n7;
+        }),
+        "default": () => {
+          const n1 = t0$k();
+          Vue.setInsertionState(n1);
+          Vue.createSlot("header");
+          const n4 = t1$a();
+          const n2 = Vue.child(n4);
+          Vue.setStaticTemplateRef(n1, headerElement, "headerElement");
+          Vue.setStaticTemplateRef(n2, placeholderElement, "placeholderElement");
+          Vue.setInsertionState(n4, 1);
+          Vue.createSlot();
+          const n6 = t0$k();
+          Vue.setStaticTemplateRef(n4, bodyElement, "bodyElement");
+          Vue.setInsertionState(n6);
+          Vue.createSlot("footer");
+          return [n1, n4, n6];
+        }
+      },
+      1
+      /* SINGLE_ROOT */
+    ));
     Vue.setStaticTemplateRef(n9, scrollElement, "scrollElement");
     const _uniListViewRoot = Vue.getBlockFirstNode(n9);
     if (_uniListViewRoot && _uniListViewRoot.nodeType === 1) {
@@ -10250,8 +10259,9 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
         Vue.setText(x13, Vue.normalizeUniText(Vue.toDisplayString(Vue.unref(confirmText))));
       });
       Vue.setInsertionState(n58);
+      const _p = { "flex": "1" };
       Vue.withComponentId("3bf71967", () => Vue.createComponentWithFallback(_component_picker_view, () => ({
-        style: { "flex": "1" },
+        style: _p,
         onChange: handleChange,
         "mask-top-style": Vue.unref(maskTopStyle),
         "mask-bottom-style": Vue.unref(maskBottomStyle),
@@ -10313,8 +10323,8 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
                 return n28;
               },
               (item, multiIdx) => multiIdx,
-              34
-              /* IS_COMPONENT, SLOT_ROOT */
+              162
+              /* IS_COMPONENT, SLOT_ROOT, SHARED_SCOPE */
             );
             return n23;
           },
@@ -10722,14 +10732,14 @@ const _sfc_main$a = /* @__PURE__ */ Vue.defineVaporComponent({
     const n6 = Vue.next(n5);
     Vue.initUniElement(n0, _uniPickerViewColumnElement);
     Vue.setInsertionState(n0, n7);
-    const n3 = Vue.withComponentId("8e57cce2", () => Vue.createComponent(__syscom_0, {
+    const n3 = Vue.withComponentId("8e57cce2", () => Vue.createComponent(__syscom_0, () => ({
       class: "picker-view-scroll",
       direction: "vertical",
       "show-scrollbar": false,
-      "scroll-with-animation": () => Vue.unref(scrollWithAnimation),
+      "scroll-with-animation": Vue.unref(scrollWithAnimation),
       onScrollend: onScrollEnd,
       onScroll
-    }, () => {
+    }), () => {
       const n2 = t0$a();
       Vue.renderEffect(() => {
         const _containerPaddingPx = Vue.unref(containerPaddingPx);
@@ -12968,27 +12978,33 @@ const _sfc_main = /* @__PURE__ */ Vue.defineVaporComponent({
       }
     );
     __expose({ renderRange, updateList, updateListIds, updateRenderInfo });
-    const n8 = Vue.withComponentId("2edab972", () => Vue.createComponent(__syscom_0, {
-      onScroll,
-      onScrollend: onScrollEnd
-    }, {
-      "refresher": Vue.markNonStableSlot((_slotProps, _uniTextMode) => {
-        const n4 = Vue.createSlot("refresher", null, null, 4 | (_uniTextMode ? 256 : 0));
-        return n4;
-      }),
-      "default": () => {
-        const n3 = t0();
-        const n2 = Vue.child(n3);
-        const n1 = Vue.next(n2);
-        Vue.setInsertionState(n3, n2);
-        Vue.createSlot();
-        const n7 = t1();
-        Vue.setStaticTemplateRef(n1, placeholderElement, "placeholderElement");
-        Vue.setInsertionState(n7);
-        Vue.createSlot("load-more");
-        return [n3, n7];
-      }
-    }, true));
+    const n8 = Vue.withComponentId("2edab972", () => Vue.createComponent(
+      __syscom_0,
+      {
+        onScroll,
+        onScrollend: onScrollEnd
+      },
+      {
+        "refresher": Vue.markNonStableSlot((_slotProps, _uniTextMode) => {
+          const n4 = Vue.createSlot("refresher", null, null, 4 | (_uniTextMode ? 256 : 0));
+          return n4;
+        }),
+        "default": () => {
+          const n3 = t0();
+          const n2 = Vue.child(n3);
+          const n1 = Vue.next(n2);
+          Vue.setInsertionState(n3, n2);
+          Vue.createSlot();
+          const n7 = t1();
+          Vue.setStaticTemplateRef(n1, placeholderElement, "placeholderElement");
+          Vue.setInsertionState(n7);
+          Vue.createSlot("load-more");
+          return [n3, n7];
+        }
+      },
+      1
+      /* SINGLE_ROOT */
+    ));
     Vue.setStaticTemplateRef(n8, scrollElement, "scrollElement");
     const _uniWaterflowRoot = Vue.getBlockFirstNode(n8);
     if (_uniWaterflowRoot && _uniWaterflowRoot.nodeType === 1) {
@@ -14735,16 +14751,15 @@ const MapLocation = /* @__PURE__ */ defineSystemComponent({
     });
     const hasLocation = Vue.ref(false);
     const renderMarker = () => (() => {
-      const _n0 = createComponent(MapMarker, {
+      const _n0 = createComponent(MapMarker, () => Vue.mergeProps({
         anchor: {
           x: 0.5,
           y: 0.5
         },
         width: "44",
         height: "44",
-        iconPath: () => ICON_PATH_ORIGIN,
-        $: [() => state]
-      }, null, true);
+        iconPath: ICON_PATH_ORIGIN
+      }, state), null, 9);
       return _n0;
     })();
     return Vue.createIf(() => hasLocation.value, renderMarker);
@@ -15167,11 +15182,9 @@ function renderOverlays(component, source, {
   getKey,
   trigger
 } = {}) {
-  return Vue.createFor(source, (item) => Vue.createComponent(component, {
-    $: trigger ? [() => item.value, {
-      trigger: () => trigger
-    }] : [() => item.value]
-  }), getKey, 2);
+  return Vue.createFor(source, (item) => Vue.createComponent(component, () => trigger ? Object.assign({}, item.value, {
+    trigger
+  }) : item.value, null, 8), getKey, 2);
 }
 const indexVapor$1 = /* @__PURE__ */ defineBuiltInComponent({
   name: "Map",
@@ -15201,7 +15214,7 @@ const indexVapor$1 = /* @__PURE__ */ defineBuiltInComponent({
       }), () => renderOverlays(MapPolyline, () => props2.polyline), () => renderOverlays(MapCircle, () => props2.circles), () => renderOverlays(MapControl, () => props2.controls, {
         trigger
       }), () => props2.showLocation && (() => {
-        const _n02 = createComponent(MapLocation, null, null, false);
+        const _n02 = createComponent(MapLocation, null, null, 0);
         return _n02;
       })(), () => renderOverlays(MapPolygon, () => props2.polygons));
       const _x2 = Vue.txt(_n2);

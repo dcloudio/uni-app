@@ -1,7 +1,7 @@
 import { getGlobal, UTS as UTS$1, UTSJSONObject, UTSValueIterable, UniError as UniError$1, getUniElementPage, initVaporDataset, once, UNI_STORAGE_LOCALE, I18N_JSON_DELIMITERS, Emitter, passive, resolveComponentInstance, isComponentInternalInstance, normalizeStyles, addLeadingSlash, ON_BACK_PRESS, invokeArrayFnsWithResults, invokeArrayFns, removeLeadingSlash, ON_SHOW, ON_HIDE, ON_RESIZE, ON_APP_ENTER_FOREGROUND, ON_APP_ENTER_BACKGROUND, ON_PAGE_SCROLL, ON_REACH_BOTTOM, EventChannel, LINEFEED, parseQuery, NAVBAR_HEIGHT, ON_ERROR, callOptions, ON_UNHANDLE_REJECTION, ON_PAGE_NOT_FOUND, getLen, getCustomDataset, createUniDOMStringMap, parseUrl, decodedQuery, stringifyQuery as stringifyQuery$1, ON_THEME_CHANGE, ON_REACH_BOTTOM_DISTANCE, normalizeTitleColor, setUniElementPage, ON_UNLOAD, SCHEME_RE, DATA_RE, addFont, ON_NAVIGATION_BAR_CHANGE, RESPONSIVE_MIN_WIDTH, createUniAppMethodWarningProxy, debounce, WEB_INVOKE_APPSERVICE, ON_WEB_INVOKE_APP_SERVICE, ON_NAVIGATION_BAR_BUTTON_TAP, ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, ON_PULL_DOWN_REFRESH, PRIMARY_COLOR, ON_LOAD, ON_READY, isUniLifecycleHook, invokeCreateErrorHandler, invokeCreateVueAppHook, ON_HOST_THEME_CHANGE, OFF_HOST_THEME_CHANGE, OFF_THEME_CHANGE, updateElementStyle, onCreateVueApp } from "@dcloudio/uni-shared";
 import { UTS as UTS2, UTSJSONObject as UTSJSONObject2, UTSValueIterable as UTSValueIterable2, UniError as UniError2, onCreateVueApp as onCreateVueApp2 } from "@dcloudio/uni-shared";
 import * as Vue from "vue";
-import { defineVaporComponent, createPlainElement, initUniElement, template, withModifiers, setAttr, getCurrentInstance, ref, watch, reactive, onMounted, onBeforeUnmount, computed, inject, onBeforeMount, nextTick, Fragment, EffectScope, setInsertionState, insert, createIf, createTemplateRefSetter, on as on$1, renderEffect, setDynamicProps, setValue as setValue$1, txt, setStyle, setClass, onActivated, child, next, setClassName, createFor, createComponent as createComponent$1, shallowRef, watchEffect, provide, injectHook, isReactive, onBeforeDeactivate, markRaw, onScopeDispose, querySelectorInComponent, querySelectorAllInComponent, setProp, extend as extend$1, applyVShow, VaporKeepAlive, unref, createDynamicComponent, setText, toDisplayString, initUniPageHooks, onBeforeActivate, setHtml, listenerGetters, toRaw, createKeyedFragment, createTextNode, remove as remove$1, effectScope, syncSelectValue, onDeactivated, initUniElementType, setHover, withComponentId, createComponentWithFallback, createSlot, useAttrs as useAttrs$1, useSlots, onUnmounted, normalizeUniText, setStaticTemplateRef, markNonStableSlot, getBlockFirstNode, enableScopeId, isInSSRComponentSetup, queuePostFlushCb, logError, setUniPageHooksInitializer, setRealPathResolver, setNativeEventNormalizer, createVaporApp, VaporTransition, nthChild, setTextMaxLines, withImageEventDetail, setImageMode, setImageSrc } from "vue";
+import { defineVaporComponent, createPlainElement, initUniElement, template, withModifiers, setAttr, getCurrentInstance, ref, watch, reactive, onMounted, onBeforeUnmount, computed, inject, onBeforeMount, nextTick, Fragment, EffectScope, setInsertionState, insert, createIf, createTemplateRefSetter, on as on$1, renderEffect, setDynamicProps, setValue as setValue$1, txt, setStyle, setClass, onActivated, child, next, setClassName, createFor, createComponent as createComponent$1, shallowRef, watchEffect, provide, injectHook, isReactive, onBeforeDeactivate, markRaw, onScopeDispose, querySelectorInComponent, querySelectorAllInComponent, setProp, extend as extend$1, mergeProps, applyVShow, VaporKeepAlive, unref, createDynamicComponent, setText, toDisplayString, initUniPageHooks, onBeforeActivate, setHtml, toRaw, createKeyedFragment, remove as remove$1, effectScope, onDeactivated, initUniElementType, setHover, withComponentId, createComponentWithFallback, createSlot, useAttrs as useAttrs$1, useSlots, onUnmounted, normalizeUniText, setStaticTemplateRef, markNonStableSlot, getBlockFirstNode, enableScopeId, isInSSRComponentSetup, queuePostFlushCb, logError, setUniPageHooksInitializer, setRealPathResolver, setNativeEventNormalizer, createVaporApp, VaporTransition, nthChild, setTextMaxLines, withImageEventDetail, setImageMode, setImageSrc } from "vue";
 import { capitalize, camelize, isArray, isString, extend, remove, isPlainObject, isFunction, hyphenate, hasOwn, normalizeStyle, isObject, toRawType, makeMap as makeMap$1, isPromise, invokeArrayFns as invokeArrayFns$1, EMPTY_OBJ, Namespaces } from "@vue/shared";
 import { useRoute, isNavigationFailure, useRouter, createRouter, createWebHistory, createWebHashHistory } from "vue-router";
 import { initVueI18n, isI18nStr, LOCALE_EN, LOCALE_ES, LOCALE_FR, LOCALE_ZH_HANS, LOCALE_ZH_HANT } from "@dcloudio/uni-i18n";
@@ -22,7 +22,13 @@ function defineComponent(options) {
   return defineVaporComponent(options);
 }
 function createUnsupportedRender$1(name) {
-  const element = createPlainElement("div", null, null, true);
+  const element = createPlainElement(
+    "div",
+    null,
+    null,
+    1
+    /* SINGLE_ROOT */
+  );
   element.setAttribute("uni-" + name, "");
   element.setAttribute("uni-view", "");
   element.textContent = name + " is unsupported";
@@ -10316,9 +10322,9 @@ const TabBar = /* @__PURE__ */ defineSystemComponent({
       };
     }
     return () => (() => {
-      const _n4 = createPlainElement("uni-tabbar", {
-        class: () => "uni-tabbar-" + tabBar.position
-      }, () => {
+      const _n4 = createPlainElement("uni-tabbar", () => ({
+        class: "uni-tabbar-" + tabBar.position
+      }), () => {
         const _n2 = _t0$d();
         const _n0 = child(_n2);
         const _n1 = next(_n0, true);
@@ -10442,7 +10448,7 @@ const TabBar = /* @__PURE__ */ defineSystemComponent({
           setStyle(_n3, placeholderStyle.value);
         });
         return [_n2, _n3];
-      }, true);
+      }, 1);
       return _n4;
     })();
   }
@@ -10629,29 +10635,29 @@ const LayoutComponent = /* @__PURE__ */ defineSystemComponent({
       if (__UNI_FEATURE_PAGES__) {
         return (() => {
           const _n0 = createIf(() => route == null ? void 0 : route.meta.route, () => {
-            const _n2 = createComponent(RouterView, {
-              type: () => unref(isTabBar) ? "tabBar" : ""
-            }, (slotProps) => (() => {
-              const _n02 = createComponent(VaporKeepAlive, {
+            const _n2 = createComponent(RouterView, () => ({
+              type: unref(isTabBar) ? "tabBar" : ""
+            }), (slotProps) => (() => {
+              const _n02 = createComponent(VaporKeepAlive, () => ({
                 "match-by": "key",
-                cache: () => unref(routeCache2)
-              }, () => createDynamicComponent(() => slotProps.Component, null, null, 5, () => unref(routeKey)), true);
+                cache: unref(routeCache2)
+              }), () => createDynamicComponent(() => slotProps.Component, null, null, 33, () => unref(routeKey)), 1);
               return _n02;
-            })(), true);
+            })(), 1);
             return _n2;
           });
           return _n0;
         })();
       }
       return (() => {
-        const _n0 = createComponent(FirstPageComponent, null, null, true);
+        const _n0 = createComponent(FirstPageComponent, null, null, 1);
         return _n0;
       })();
     }
     function renderTabBar() {
       if (__UNI_FEATURE_TABBAR__) {
         return (() => {
-          const _n0 = createComponent(TabBar, null, null, true);
+          const _n0 = createComponent(TabBar, null, null, 1);
           applyVShow(_n0, () => unref(showTabBar2));
           return _n0;
         })();
@@ -10666,10 +10672,9 @@ const LayoutComponent = /* @__PURE__ */ defineSystemComponent({
               const _n2 = _t0$c();
               renderEffect(() => setStyle(_n2, layoutState.topWindowStyle));
               setInsertionState(_n2);
-              const _n1 = createComponent(TopWindow, {
-                "navigation-bar-title-text": () => layoutState.navigationBarTitleText,
-                $: [() => windowState.value]
-              });
+              const _n1 = createComponent(TopWindow, () => mergeProps({
+                "navigation-bar-title-text": layoutState.navigationBarTitleText
+              }, windowState.value), null, 8);
               const _n3 = _t1$6();
               renderEffect(() => {
                 _setTemplateRef(_n1, topWindowRef);
@@ -10678,7 +10683,7 @@ const LayoutComponent = /* @__PURE__ */ defineSystemComponent({
                 });
               });
               return [_n2, _n3];
-            }, true);
+            }, 1);
             applyVShow(_n02, () => layoutState.showTopWindow || layoutState.apiShowTopWindow);
             return _n02;
           })());
@@ -10691,10 +10696,10 @@ const LayoutComponent = /* @__PURE__ */ defineSystemComponent({
             }));
             const _n4 = createNodes(() => __UNI_FEATURE_LEFTWINDOW__ && LeftWindow && (() => {
               const _setTemplateRef = createTemplateRefSetter();
-              const _n02 = createPlainElement("uni-left-window", {
-                "data-show": () => layoutState.apiShowLeftWindow || void 0,
-                style: () => layoutState.leftWindowStyle
-              }, () => {
+              const _n02 = createPlainElement("uni-left-window", () => ({
+                "data-show": layoutState.apiShowLeftWindow || void 0,
+                style: layoutState.leftWindowStyle
+              }), () => {
                 const _n1 = createIf(() => layoutState.apiShowLeftWindow ? 0 : 1, (_branch) => {
                   if (_branch) {
                     const _n5 = createNodes(null);
@@ -10707,20 +10712,18 @@ const LayoutComponent = /* @__PURE__ */ defineSystemComponent({
                 }, 10, 0, 2);
                 const _n7 = _t3$3();
                 setInsertionState(_n7);
-                const _n62 = createComponent(LeftWindow, {
-                  $: [() => windowState.value]
-                });
+                const _n62 = createComponent(LeftWindow, () => windowState.value, null, 8);
                 renderEffect(() => _setTemplateRef(_n62, leftWindowRef));
                 return [_n1, _n7];
-              }, true);
+              }, 1);
               applyVShow(_n02, () => layoutState.showLeftWindow || layoutState.apiShowLeftWindow);
               return _n02;
             })(), () => __UNI_FEATURE_RIGHTWINDOW__ && RightWindow && (() => {
               const _setTemplateRef = createTemplateRefSetter();
-              const _n02 = createPlainElement("uni-right-window", {
-                "data-show": () => layoutState.apiShowRightWindow || void 0,
-                style: () => layoutState.rightWindowStyle
-              }, () => {
+              const _n02 = createPlainElement("uni-right-window", () => ({
+                "data-show": layoutState.apiShowRightWindow || void 0,
+                style: layoutState.rightWindowStyle
+              }), () => {
                 const _n1 = createIf(() => layoutState.apiShowRightWindow ? 0 : 1, (_branch2) => {
                   if (_branch2) {
                     const _n5 = createNodes(null);
@@ -10733,12 +10736,10 @@ const LayoutComponent = /* @__PURE__ */ defineSystemComponent({
                 }, 10, 0, 2);
                 const _n7 = _t4$3();
                 setInsertionState(_n7);
-                const _n62 = createComponent(RightWindow, {
-                  $: [() => windowState.value]
-                });
+                const _n62 = createComponent(RightWindow, () => windowState.value, null, 8);
                 renderEffect(() => _setTemplateRef(_n62, rightWindowRef));
                 return [_n1, _n7];
-              }, true);
+              }, 1);
               applyVShow(_n02, () => layoutState.showRightWindow || layoutState.apiShowRightWindow);
               return _n02;
             })());
@@ -10754,14 +10755,14 @@ const LayoutComponent = /* @__PURE__ */ defineSystemComponent({
     }
     return () => (() => {
       const _setTemplateRef = createTemplateRefSetter();
-      const _n1 = createPlainElement("uni-app", {
-        class: () => clazz.value
-      }, extend$1(() => {
+      const _n1 = createPlainElement("uni-app", () => ({
+        class: clazz.value
+      }), extend$1(() => {
         const _n0 = createNodes(() => renderLayout());
         return _n0;
       }, {
         _: 1
-      }), true);
+      }), 1);
       renderEffect(() => _setTemplateRef(_n1, rootRef));
       return _n1;
     })();
@@ -11345,7 +11346,13 @@ function setupApp(comp) {
       comp2.mpType = "app";
       const { setup } = comp2;
       const render = () => {
-        return createComponent$1(LayoutComponent, null, null, true);
+        return createComponent$1(
+          LayoutComponent,
+          null,
+          null,
+          1
+          /* SINGLE_ROOT */
+        );
       };
       comp2.setup = (props2, ctx) => {
         const res = setup && setup(props2, ctx);
@@ -11662,33 +11669,31 @@ const PageHead = /* @__PURE__ */ defineSystemComponent({
           setInsertionState(_n8, 1);
           createIf(() => navigationBar.searchInput.disabled ? 0 : 1, (_branch3) => {
             if (_branch3) {
-              const _n7 = createComponent(__syscom_0$2, {
-                [listenerGetters]: true,
-                focus: () => navigationBar.searchInput.autoFocus,
-                style: () => ({
+              const _n7 = createComponent(__syscom_0$2, () => ({
+                focus: navigationBar.searchInput.autoFocus,
+                style: {
                   color: navigationBar.searchInput.color
-                }),
-                "placeholder-style": () => "color: " + navigationBar.searchInput.placeholderColor,
+                },
+                "placeholder-style": "color: " + navigationBar.searchInput.placeholderColor,
                 class: "uni-page-head-search-input",
                 "confirm-type": "search",
-                onConfirm: () => searchOnConfirm,
-                onInput: () => searchOnInput,
-                onBlur: () => searchOnBlur,
-                onFocus: () => searchOnFocus
-              });
+                onConfirm: searchOnConfirm,
+                onInput: searchOnInput,
+                onBlur: searchOnBlur,
+                onFocus: searchOnFocus
+              }));
               return _n7;
             } else {
-              const _n5 = createComponent(__syscom_0$2, {
-                [listenerGetters]: true,
+              const _n5 = createComponent(__syscom_0$2, () => ({
                 disabled: true,
-                style: () => ({
+                style: {
                   color: navigationBar.searchInput.color
-                }),
-                "placeholder-style": () => "color: " + navigationBar.searchInput.placeholderColor,
+                },
+                "placeholder-style": "color: " + navigationBar.searchInput.placeholderColor,
                 class: "uni-page-head-search-input",
                 "confirm-type": "search",
-                onClick: () => searchOnClick
-              });
+                onClick: searchOnClick
+              }));
               return _n5;
             }
           }, 10);
@@ -11699,9 +11704,9 @@ const PageHead = /* @__PURE__ */ defineSystemComponent({
     }
     return () => (() => {
       const _setTemplateRef = createTemplateRefSetter();
-      const _n5 = createPlainElement("uni-page-head", {
-        "uni-page-head-type": () => navigationBar.type || "default"
-      }, () => {
+      const _n5 = createPlainElement("uni-page-head", () => ({
+        "uni-page-head-type": navigationBar.type || "default"
+      }), () => {
         const _n3 = _t4$2();
         const _n0 = child(_n3);
         const _n1 = next(_n0, true);
@@ -11839,7 +11844,7 @@ const PageHead = /* @__PURE__ */ defineSystemComponent({
           _setTemplateRef(_n3, headRef);
         });
         return [_n3, _n4];
-      }, true);
+      }, 1);
       return _n5;
     })();
   }
@@ -12372,9 +12377,16 @@ function usePageBody(meta, renderPage, options = {}) {
   const pageRefresh = ref(null);
   watch(() => pageMeta == null ? void 0 : pageMeta.enablePullDownRefresh, () => {
     pageRefresh.value = (pageMeta == null ? void 0 : pageMeta.enablePullDownRefresh) ? _pageRefresh : null;
-  }, { immediate: true });
+  }, {
+    immediate: true
+  });
   function resize() {
-    const { top, left, right, bottom } = getSafeAreaInsets(bodyRef.value);
+    const {
+      top,
+      left,
+      right,
+      bottom
+    } = getSafeAreaInsets(bodyRef.value);
     const vars = {
       "--uni-safe-area-inset-top": `${top}px`,
       "--uni-safe-area-inset-left": `${left}px`,
@@ -12389,38 +12401,31 @@ function usePageBody(meta, renderPage, options = {}) {
     const _setTemplateRef = createTemplateRefSetter();
     const _n0 = createNodes(() => __UNI_FEATURE_PULL_DOWN_REFRESH__ && !!pageMeta && !!pageMeta.enablePullDownRefresh && (() => {
       const _setTemplateRef2 = createTemplateRefSetter();
-      const _n02 = createComponent(_sfc_main$A, {
-        "data-type": () => {
-          var _a;
-          return (_a = options.attrs) == null ? void 0 : _a["data-type"];
-        },
-        style: () => {
-          var _a;
-          return ((_a = options.attrs) == null ? void 0 : _a["data-type"]) ? options.attrs.style : void 0;
-        }
-      }, null, true);
+      const _n02 = createComponent(_sfc_main$A, () => {
+        var _a, _b;
+        return {
+          "data-type": (_a = options.attrs) == null ? void 0 : _a["data-type"],
+          style: ((_b = options.attrs) == null ? void 0 : _b["data-type"]) ? options.attrs.style : void 0
+        };
+      }, null, 1);
       renderEffect(() => _setTemplateRef2(_n02, refreshRef));
       return _n02;
     })());
-    const _n2 = createPlainElement("uni-page-body", { $: [
-      () => options.attrs,
-      {
-        "data-page": () => meta.route,
-        "data-page-id": () => meta.id,
-        style: () => {
-          var _a;
-          return [
-            (_a = options.attrs) == null ? void 0 : _a.style,
-            options.style,
-            { overflowY: meta.disableScroll ? "hidden" : void 0 }
-          ];
-        }
-      },
-      () => pageRefresh.value
-    ] }, extend$1(() => {
+    const _n2 = createPlainElement("uni-page-body", () => {
+      var _a;
+      return mergeProps(options.attrs, {
+        "data-page": meta.route,
+        "data-page-id": meta.id,
+        style: [(_a = options.attrs) == null ? void 0 : _a.style, options.style, {
+          overflowY: meta.disableScroll ? "hidden" : void 0
+        }]
+      }, pageRefresh.value);
+    }, extend$1(() => {
       const _n1 = createNodes(() => renderPage());
       return _n1;
-    }, { _: 1 }));
+    }, {
+      _: 1
+    }), 8);
     renderEffect(() => _setTemplateRef(_n2, setBodyRef));
     return [_n0, _n2];
   })();
@@ -12493,7 +12498,7 @@ const PageComponent = /* @__PURE__ */ defineSystemComponent({
     }
     const renderPageBody = usePageBody(pageMeta, () => (() => {
       const _setTemplateRef = createTemplateRefSetter();
-      const _n0 = createComponent(PageComponent2, { $: [() => pageProps] }, null, true);
+      const _n0 = createComponent(PageComponent2, () => pageProps, null, 9);
       _setTemplateRef(_n0, "page");
       return _n0;
     })(), {
@@ -12507,7 +12512,7 @@ const PageComponent = /* @__PURE__ */ defineSystemComponent({
       const _n0 = createNodes(() => __UNI_FEATURE_NAVIGATIONBAR__ && (() => {
         const _setTemplateRef = createTemplateRefSetter();
         const _n02 = createIf(() => !isDialogPageInstance(currentInstance) && navigationBar.style !== "custom", () => {
-          const _n2 = createComponent(PageHead, null, null, true);
+          const _n2 = createComponent(PageHead, null, null, 1);
           _setTemplateRef(_n2, "pageHead");
           return _n2;
         });
@@ -13849,6 +13854,7 @@ function normalizeAttrs(tagName, attrs2) {
   });
   return normalizedAttrs;
 }
+const createText = /* @__PURE__ */ template(" ");
 function nodeType(node) {
   if (!isPlainObject(node))
     return "";
@@ -13960,12 +13966,12 @@ function nodeList2Block(source, scopeId, triggerItemClick, namespace = () => Nam
         if (!name)
           return [];
         if (name === "#text") {
-          const text2 = createTextNode();
+          const text2 = createText();
           renderEffect(() => setText(text2, decodeEntities(item.value.text)));
           return text2;
         }
         const ns = name === "svg" ? Namespaces.SVG : name === "math" ? Namespaces.MATH_ML : namespace();
-        const element = createPlainElement(name, null, null, false, false, ns);
+        const element = createPlainElement(name, null, null, 0, false, ns);
         let childScope;
         let children;
         renderEffect(() => {
@@ -14007,8 +14013,9 @@ function nodeList2Block(source, scopeId, triggerItemClick, namespace = () => Nam
             insert(children, element);
           }
         });
-        if (element.tagName === "SELECT")
-          syncSelectValue(element);
+        if (element.tagName === "SELECT" && "_value" in element) {
+          setValue$1(element, element._value);
+        }
         return element;
       }
     ),
@@ -14022,9 +14029,9 @@ function renderRichText(props2, rootRef, triggerItemClick) {
   );
   const root = createPlainElement(
     "div",
-    {
-      selectable: () => props2.userSelect || props2.selectable ? true : null
-    },
+    () => ({
+      selectable: props2.userSelect || props2.selectable ? true : null
+    }),
     {
       default: () => createPlainElement("div", null, {
         default: () => (
@@ -14037,7 +14044,8 @@ function renderRichText(props2, rootRef, triggerItemClick) {
         )
       })
     },
-    true
+    1
+    /* SINGLE_ROOT */
   );
   root.setAttribute("uni-rich-text", "");
   root.setAttribute("uni-view", "");
@@ -14948,12 +14956,12 @@ const _sfc_main$z = /* @__PURE__ */ defineVaporComponent({
             setAttr(n2, "data-mouse-hover", unref(mouseHoverEnabled));
           });
           setInsertionState(n2, n6);
-          withComponentId("0ed9fc4c", () => createComponentWithFallback(_component_loading, { class: () => ["uni-button-loading-icon", unref(classes)(
+          withComponentId("0ed9fc4c", () => createComponentWithFallback(_component_loading, () => ({ class: ["uni-button-loading-icon", unref(classes)(
             [unref(buttonType) == "default", "uni-loading-default"],
             [__props.plain && unref(buttonType) == "primary", "uni-loading-plain-primary"],
             [__props.plain && unref(buttonType) == "warn", "uni-loading-plain-warn"],
             __props.loadingClass || "uni-button-loading-color-inherit"
-          )] }));
+          )] })));
           renderEffect(() => {
             setClass(n5, ["uni-button-loading-text", __props.loadingTextClass || ""]);
             setStyle(n5, unref(loadingTextStyle));
@@ -16373,28 +16381,34 @@ const _sfc_main$s = /* @__PURE__ */ defineVaporComponent({
       sectionMap.clear();
     });
     __expose({ renderRange, updateList, updateListIds, updateRenderInfo });
-    const n9 = withComponentId("34459316", () => createComponent$1(__syscom_1, { onScroll }, {
-      "refresher": markNonStableSlot((_slotProps, _uniTextMode) => {
-        const n7 = createSlot("refresher", null, null, 4 | (_uniTextMode ? 256 : 0));
-        return n7;
-      }),
-      "default": () => {
-        const n1 = t0$s();
-        setInsertionState(n1);
-        createSlot("header");
-        const n4 = t1$g();
-        const n2 = child(n4);
-        setStaticTemplateRef(n1, headerElement, "headerElement");
-        setStaticTemplateRef(n2, placeholderElement, "placeholderElement");
-        setInsertionState(n4, 1);
-        createSlot();
-        const n6 = t0$s();
-        setStaticTemplateRef(n4, bodyElement, "bodyElement");
-        setInsertionState(n6);
-        createSlot("footer");
-        return [n1, n4, n6];
-      }
-    }, true));
+    const n9 = withComponentId("34459316", () => createComponent$1(
+      __syscom_1,
+      { onScroll },
+      {
+        "refresher": markNonStableSlot((_slotProps, _uniTextMode) => {
+          const n7 = createSlot("refresher", null, null, 4 | (_uniTextMode ? 256 : 0));
+          return n7;
+        }),
+        "default": () => {
+          const n1 = t0$s();
+          setInsertionState(n1);
+          createSlot("header");
+          const n4 = t1$g();
+          const n2 = child(n4);
+          setStaticTemplateRef(n1, headerElement, "headerElement");
+          setStaticTemplateRef(n2, placeholderElement, "placeholderElement");
+          setInsertionState(n4, 1);
+          createSlot();
+          const n6 = t0$s();
+          setStaticTemplateRef(n4, bodyElement, "bodyElement");
+          setInsertionState(n6);
+          createSlot("footer");
+          return [n1, n4, n6];
+        }
+      },
+      1
+      /* SINGLE_ROOT */
+    ));
     setStaticTemplateRef(n9, scrollElement, "scrollElement");
     const _uniListViewRoot = getBlockFirstNode(n9);
     if (_uniListViewRoot && _uniListViewRoot.nodeType === 1) {
@@ -19068,8 +19082,9 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
         setText(x13, normalizeUniText(toDisplayString(unref(confirmText))));
       });
       setInsertionState(n58);
+      const _p = { "flex": "1" };
       withComponentId("3bf71967", () => createComponentWithFallback(_component_picker_view, () => ({
-        style: { "flex": "1" },
+        style: _p,
         onChange: handleChange,
         "mask-top-style": unref(maskTopStyle),
         "mask-bottom-style": unref(maskBottomStyle),
@@ -19131,8 +19146,8 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
                 return n28;
               },
               (item, multiIdx) => multiIdx,
-              34
-              /* IS_COMPONENT, SLOT_ROOT */
+              162
+              /* IS_COMPONENT, SLOT_ROOT, SHARED_SCOPE */
             );
             return n23;
           },
@@ -19580,14 +19595,14 @@ const _sfc_main$i = /* @__PURE__ */ defineVaporComponent({
     const n6 = next(n5);
     initUniElement(n0, _uniPickerViewColumnElement);
     setInsertionState(n0, n7);
-    const n3 = withComponentId("8e57cce2", () => createComponent$1(__syscom_1, {
+    const n3 = withComponentId("8e57cce2", () => createComponent$1(__syscom_1, () => ({
       class: "picker-view-scroll",
       direction: "vertical",
       "show-scrollbar": false,
-      "scroll-with-animation": () => unref(scrollWithAnimation),
+      "scroll-with-animation": unref(scrollWithAnimation),
       onScrollend: onScrollEnd,
       onScroll
-    }, () => {
+    }), () => {
       const n2 = t0$i();
       renderEffect(() => {
         const _containerPaddingPx = unref(containerPaddingPx);
@@ -22685,27 +22700,33 @@ const _sfc_main$8 = /* @__PURE__ */ defineVaporComponent({
       itemInstanceMap.clear();
     });
     __expose({ renderRange, updateList, updateListIds, updateRenderInfo });
-    const n8 = withComponentId("2edab972", () => createComponent$1(__syscom_1, {
-      onScroll,
-      onScrollend: onScrollEnd
-    }, {
-      "refresher": markNonStableSlot((_slotProps, _uniTextMode) => {
-        const n4 = createSlot("refresher", null, null, 4 | (_uniTextMode ? 256 : 0));
-        return n4;
-      }),
-      "default": () => {
-        const n3 = t0$8();
-        const n2 = child(n3);
-        const n1 = next(n2);
-        setInsertionState(n3, n2);
-        createSlot();
-        const n7 = t1$6();
-        setStaticTemplateRef(n1, placeholderElement, "placeholderElement");
-        setInsertionState(n7);
-        createSlot("load-more");
-        return [n3, n7];
-      }
-    }, true));
+    const n8 = withComponentId("2edab972", () => createComponent$1(
+      __syscom_1,
+      {
+        onScroll,
+        onScrollend: onScrollEnd
+      },
+      {
+        "refresher": markNonStableSlot((_slotProps, _uniTextMode) => {
+          const n4 = createSlot("refresher", null, null, 4 | (_uniTextMode ? 256 : 0));
+          return n4;
+        }),
+        "default": () => {
+          const n3 = t0$8();
+          const n2 = child(n3);
+          const n1 = next(n2);
+          setInsertionState(n3, n2);
+          createSlot();
+          const n7 = t1$6();
+          setStaticTemplateRef(n1, placeholderElement, "placeholderElement");
+          setInsertionState(n7);
+          createSlot("load-more");
+          return [n3, n7];
+        }
+      },
+      1
+      /* SINGLE_ROOT */
+    ));
     setStaticTemplateRef(n8, scrollElement, "scrollElement");
     const _uniWaterflowRoot = getBlockFirstNode(n8);
     if (_uniWaterflowRoot && _uniWaterflowRoot.nodeType === 1) {
@@ -25569,16 +25590,15 @@ const MapLocation = /* @__PURE__ */ defineSystemComponent({
       onUnmounted(() => removeMapChidlContext(context));
     }
     const renderMarker = () => (() => {
-      const _n0 = createComponent(MapMarker, {
+      const _n0 = createComponent(MapMarker, () => mergeProps({
         anchor: {
           x: 0.5,
           y: 0.5
         },
         width: "44",
         height: "44",
-        iconPath: () => ICON_PATH_ORIGIN,
-        $: [() => state]
-      }, null, true);
+        iconPath: ICON_PATH_ORIGIN
+      }, state), null, 9);
       return _n0;
     })();
     return createIf(() => hasLocation.value, renderMarker);
@@ -26188,11 +26208,9 @@ function renderOverlays(component, source, {
   getKey,
   trigger
 } = {}) {
-  return createFor(source, (item) => createComponent$1(component, {
-    $: trigger ? [() => item.value, {
-      trigger: () => trigger
-    }] : [() => item.value]
-  }), getKey, 2);
+  return createFor(source, (item) => createComponent$1(component, () => trigger ? Object.assign({}, item.value, {
+    trigger
+  }) : item.value, null, 8), getKey, 2);
 }
 const __syscom_0 = /* @__PURE__ */ defineBuiltInComponent({
   name: "Map",
@@ -26222,7 +26240,7 @@ const __syscom_0 = /* @__PURE__ */ defineBuiltInComponent({
       }), () => renderOverlays(MapPolyline, () => props2.polyline), () => renderOverlays(MapCircle, () => props2.circles), () => renderOverlays(MapControl, () => props2.controls, {
         trigger
       }), () => props2.showLocation && (() => {
-        const _n02 = createComponent(MapLocation, null, null, false);
+        const _n02 = createComponent(MapLocation, null, null, 0);
         return _n02;
       })(), () => renderOverlays(MapPolygon, () => props2.polygons));
       const _x2 = txt(_n2);
@@ -29100,9 +29118,17 @@ function useKeyboard() {
 }
 function createRootApp(component, rootState, callback) {
   rootState.onClose = (...args) => (rootState.visible = false, callback.apply(null, args));
-  return createVaporApp(component, {
-    $: [() => rootState]
-  });
+  return createVaporApp(
+    defineVaporComponent({
+      setup: () => createComponent$1(
+        component,
+        () => rootState,
+        null,
+        8
+        /* DYNAMIC_PROPS */
+      )
+    })
+  );
 }
 function ensureRoot(id2) {
   let rootEl = document.getElementById(id2);
@@ -29189,9 +29215,9 @@ const Toast = /* @__PURE__ */ defineToast({
         const _n22 = createComponent(ToastTransition, {
           name: "uni-fade"
         }, () => {
-          const _n0 = createPlainElement("uni-toast", {
-            "data-duration": () => props2.duration
-          }, extend$1(() => {
+          const _n0 = createPlainElement("uni-toast", () => ({
+            "data-duration": props2.duration
+          }), extend$1(() => {
             const _n1 = createIf(() => props2.mask && !props2.position ? 0 : 1, (_branch) => {
               if (_branch) {
                 const _n5 = createNodes("");
@@ -29247,7 +29273,7 @@ const Toast = /* @__PURE__ */ defineToast({
           }));
           applyVShow(_n0, () => visible.value);
           return _n0;
-        }, true);
+        }, 1);
         return _n22;
       })();
     };
@@ -30205,11 +30231,14 @@ function renderDialogPages(currentInstance) {
   }
   return createFor(
     () => getDialogPages(),
-    (dialogPage) => createDynamicComponent(() => dialogPage.value.component, {
-      style: () => dialogPage.value.style,
-      "data-type": () => dialogPage.value.type,
-      route: () => dialogPage.value.route
-    }),
+    (dialogPage) => createDynamicComponent(
+      () => dialogPage.value.component,
+      () => ({
+        style: dialogPage.value.style,
+        "data-type": dialogPage.value.type,
+        route: dialogPage.value.route
+      })
+    ),
     (dialogPage) => dialogPage.route,
     18
     /* IS_COMPONENT | IS_FRAGMENT：沿用原列表的卸载、插入和按 key 复用行为。 */
@@ -30749,6 +30778,8 @@ const t4$1 = template('<span uni-text data-v-212d40c7 class="uni-choose-location
 const t5 = template("<div uni-view data-v-212d40c7><div uni-view data-v-212d40c7><div uni-view data-v-212d40c7><span uni-text data-v-212d40c7> </div><div uni-view data-v-212d40c7><span uni-text data-v-212d40c7> </div></div><!><div uni-view data-v-212d40c7>");
 const t6 = template("<div uni-view data-v-212d40c7><div uni-view data-v-212d40c7><div uni-view data-v-212d40c7><span uni-text data-v-212d40c7> </div>");
 const t7 = template('<div uni-view data-v-212d40c7><div uni-view data-v-212d40c7><!><div uni-view data-v-212d40c7 class=uni-choose-location-map-target><span uni-text data-v-212d40c7 class="uni-choose-location-icons uni-choose-location-map-target-icon"> </div><div uni-view data-v-212d40c7><span uni-text data-v-212d40c7> </div></div><div uni-view data-v-212d40c7 class=uni-choose-location-nav><div uni-view data-v-212d40c7><span uni-text data-v-212d40c7 class="uni-choose-location-nav-text uni-choose-location-nav-back-text"> </div><div uni-view data-v-212d40c7><span uni-text data-v-212d40c7 class="uni-choose-location-nav-text uni-choose-location-nav-confirm-text"> </div></div>', 1);
+const k0$3 = ["id", "latitude", "longitude", "layer-style"];
+const k1 = ["modelValue", "placeholder"];
 enableScopeId();
 const _sfc_main$6 = /* @__PURE__ */ defineVaporComponent({
   __name: "chooseLocation",
@@ -31357,12 +31388,12 @@ const _sfc_main$6 = /* @__PURE__ */ defineVaporComponent({
       setStyle(n6, mapBoxStyleCom.value);
     });
     setInsertionState(n6, n5);
-    withComponentId("67643bf8", () => createComponent$1(__syscom_0, {
+    withComponentId("67643bf8", () => createComponent$1(__syscom_0, extend$1(() => ({
       class: "uni-choose-location-map",
-      id: () => mapId.value,
-      latitude: () => latitude.value,
-      longitude: () => longitude.value,
-      "layer-style": () => theme.value == "dark" ? "2" : "1",
+      id: mapId.value,
+      latitude: latitude.value,
+      longitude: longitude.value,
+      "layer-style": theme.value == "dark" ? "2" : "1",
       "show-compass": false,
       "enable-zoom": true,
       "enable-scroll": true,
@@ -31370,7 +31401,7 @@ const _sfc_main$6 = /* @__PURE__ */ defineVaporComponent({
       "enable-poi": true,
       "show-location": true,
       onRegionchange: regionchange
-    }));
+    }), { _d: k0$3 })));
     const x1 = txt(n1);
     setStaticTemplateRef(n2, mapTargetRef, "mapTargetRef");
     const x3 = txt(n3);
@@ -31418,16 +31449,19 @@ const _sfc_main$6 = /* @__PURE__ */ defineVaporComponent({
         setText(x14, normalizeUniText(toDisplayString(icon.search)));
       });
       setInsertionState(n16, 1);
-      withComponentId("f5b8b00e", () => createComponentWithFallback(_component_input, {
-        modelValue: () => searchValue.value,
-        "onUpdate:modelValue": (_value) => searchValue.value = _value,
+      const _on_update_modelValue = (_value) => searchValue.value = _value;
+      const _on_focus = () => isFocus.value = true;
+      const _on_confirm = () => poiSearch("poiSearch");
+      withComponentId("f5b8b00e", () => createComponentWithFallback(_component_input, extend$1(() => ({
+        modelValue: searchValue.value,
+        "onUpdate:modelValue": _on_update_modelValue,
         type: "text",
-        placeholder: () => languageCom.value["search"],
-        class: () => ["uni-choose-location-poi-search-input uni-choose-location-icons", [darkClassCom.value]],
-        onFocus: () => isFocus.value = true,
-        onConfirm: () => poiSearch("poiSearch"),
+        placeholder: languageCom.value["search"],
+        class: ["uni-choose-location-poi-search-input uni-choose-location-icons", [darkClassCom.value]],
+        onFocus: _on_focus,
+        onConfirm: _on_confirm,
         onInput: searchValueChange
-      }));
+      }), { _d: k1 })));
       setInsertionState(n20, 1);
       createIf(() => isFocus.value || searchValue.value != "", () => {
         const n19 = t0$6();
@@ -31437,14 +31471,14 @@ const _sfc_main$6 = /* @__PURE__ */ defineVaporComponent({
         return n19;
       });
       setInsertionState(n50, 1);
-      const n49 = withComponentId("f5b890fe", () => createComponentWithFallback(_component_scroll_view, {
+      const n49 = withComponentId("f5b890fe", () => createComponentWithFallback(_component_scroll_view, () => ({
         "scroll-with-animation": false,
         direction: "vertical",
-        "scroll-top": () => scrollTop.value,
+        "scroll-top": scrollTop.value,
         "lower-threshold": 50,
         onScrolltolower: scrolltolower,
         class: "uni-choose-location-poi-list"
-      }, markNonStableSlot(() => {
+      }), markNonStableSlot(() => {
         const n21 = createIf(
           () => errMsg.value != "" ? 0 : locationLoading.value ? 1 : searchLoading.value && pageIndex.value == 1 ? 2 : 3,
           (_i) => {
@@ -31472,7 +31506,7 @@ const _sfc_main$6 = /* @__PURE__ */ defineVaporComponent({
               case 2: {
                 const n31 = t3$1();
                 setInsertionState(n31);
-                withComponentId("f5b7b83c", () => createComponentWithFallback(_component_loading, { class: () => ["uni-choose-location-poi-search-loading-item", [darkClassCom.value]] }));
+                withComponentId("f5b7b83c", () => createComponentWithFallback(_component_loading, () => ({ class: ["uni-choose-location-poi-search-loading-item", [darkClassCom.value]] })));
                 return n31;
               }
               default: {
@@ -31524,7 +31558,7 @@ const _sfc_main$6 = /* @__PURE__ */ defineVaporComponent({
           () => {
             const n48 = t3$1();
             setInsertionState(n48);
-            withComponentId("f5b6cdd6", () => createComponentWithFallback(_component_loading, { class: () => ["uni-choose-location-poi-search-loading-item", [darkClassCom.value]] }));
+            withComponentId("f5b6cdd6", () => createComponentWithFallback(_component_loading, () => ({ class: ["uni-choose-location-poi-search-loading-item", [darkClassCom.value]] })));
             return n48;
           },
           4
@@ -31953,6 +31987,7 @@ const t1$3 = template("<span uni-text data-v-212d40c7 class=uni-modal-dialog__me
 const t2$2 = template('<div uni-view data-v-212d40c7 class="uni-modal-dialog__action uni-modal-dialog__action--cancel" hover-class=uni-modal-dialog__action--hover><span uni-text data-v-212d40c7 class=uni-modal-dialog__action-text> ');
 const t3 = template("<div uni-view data-v-212d40c7 class=uni-modal-dialog__split>", 2);
 const t4 = template('<div uni-view data-v-212d40c7><div uni-view data-v-212d40c7><div uni-view data-v-212d40c7 class=uni-modal-dialog__inner><div uni-view data-v-212d40c7 class=uni-modal-dialog__title__container></div><div uni-view data-v-212d40c7></div><div uni-view data-v-212d40c7 class=uni-modal-dialog__divider></div><div uni-view data-v-212d40c7 class=uni-modal-dialog__actions><!><!><div uni-view data-v-212d40c7 class="uni-modal-dialog__action uni-modal-dialog__action--confirm" hover-class=uni-modal-dialog__action--hover><span uni-text data-v-212d40c7 class="uni-modal-dialog__action-text uni-modal-dialog__action-text--confirm"> ', 1);
+const k0$2 = ["modelValue", "auto-height", "placeholder"];
 enableScopeId();
 const _sfc_main$5 = /* @__PURE__ */ defineVaporComponent({
   __name: "uniModal",
@@ -32211,24 +32246,25 @@ const _sfc_main$5 = /* @__PURE__ */ defineVaporComponent({
       () => editable.value ? 0 : content.value.length > 0 ? 1 : -3,
       (_i) => {
         if (_i === 0) {
-          const n6 = withComponentId("876dd6da", () => createComponentWithFallback(_component_textarea, {
-            modelValue: () => content.value,
-            "onUpdate:modelValue": (_value) => content.value = _value,
+          const _on_update_modelValue = (_value) => content.value = _value;
+          const n6 = withComponentId("876dd6da", () => createComponentWithFallback(_component_textarea, extend$1(() => ({
+            modelValue: content.value,
+            "onUpdate:modelValue": _on_update_modelValue,
             class: "uni-modal-dialog__textarea",
             "placeholder-class": "uni-modal-dialog__textarea-placeholder",
             focus: true,
             "adjust-position": false,
             onBlur: onInputBlur,
             onKeyboardheightchange: onInputKeyboardChange,
-            "auto-height": () => isAutoHeight.value,
-            placeholder: () => placeholderText.value
-          }));
+            "auto-height": isAutoHeight.value,
+            placeholder: placeholderText.value
+          }), { _d: k0$2 })));
           return n6;
         }
-        const n9 = withComponentId("876dbf60", () => createComponentWithFallback(_component_scroll_view, {
+        const n9 = withComponentId("876dbf60", () => createComponentWithFallback(_component_scroll_view, () => ({
           class: "uni-modal-dialog__scroll",
-          style: () => ({ maxHeight: maxScrollHeight.value })
-        }, () => {
+          style: { maxHeight: maxScrollHeight.value }
+        }), () => {
           const n8 = t1$3();
           const x8 = txt(n8);
           renderEffect(() => setText(x8, normalizeUniText(toDisplayString(content.value))));
@@ -32471,10 +32507,10 @@ const _sfc_main$4 = /* @__PURE__ */ defineVaporComponent({
       setClass(n4, _showAnim ? "uni-loading-dialog uni-loading-dialog--show" : "uni-loading-dialog", false, true);
     });
     setInsertionState(n4);
-    withComponentId("9a8ccad6", () => createComponent$1(_sfc_main$r, {
+    withComponentId("9a8ccad6", () => createComponent$1(_sfc_main$r, () => ({
       class: "uni-loading-dialog__spinner",
-      "ios-spinner": () => iosSpinner.value
-    }));
+      "ios-spinner": iosSpinner.value
+    })));
     setInsertionState(n4, 1);
     createIf(() => title.value, () => {
       const n3 = t0$4();
@@ -33494,6 +33530,7 @@ const UniPreviewImageItem = /* @__PURE__ */ _export_sfc(_sfc_main$3, [["styles",
 const t0$2 = template("<div uni-view data-v-212d40c7 class=uni-preview-image-number-indicator-layout><span uni-text data-v-212d40c7 class=uni-preview-image-number-indicator> ");
 const t1 = template("<div uni-view data-v-212d40c7>");
 const t2 = template("<div uni-view data-v-212d40c7 class=uni-preview-image-default-indicator-layout>");
+const k0$1 = ["circular", "current", "disable-touch"];
 enableScopeId();
 const _sfc_main$2 = /* @__PURE__ */ defineVaporComponent({
   __name: "previewImage",
@@ -33746,16 +33783,17 @@ const _sfc_main$2 = /* @__PURE__ */ defineVaporComponent({
     });
     initUniPageHooks();
     const _component_swiper_item = _sfc_main$a;
-    const n8 = withComponentId("c275e6b6", () => createComponent$1(_sfc_main$b, {
+    const _p = { "flex": "1", "background-color": "black" };
+    const n8 = withComponentId("c275e6b6", () => createComponent$1(_sfc_main$b, extend$1(() => ({
       class: "uni-preview-image-swiper",
-      style: { "flex": "1", "background-color": "black" },
+      style: _p,
       "indicator-dots": false,
-      circular: () => unref(swiperCircular),
-      current: () => unref(swiperCurrent),
+      circular: unref(swiperCircular),
+      current: unref(swiperCurrent),
       onChange: onPreviewImageChanged,
       onAnimationfinish: onPreviewImageFinish,
-      "disable-touch": () => unref(disableTouch)
-    }, markNonStableSlot(() => {
+      "disable-touch": unref(disableTouch)
+    }), { _d: k0$1 }), markNonStableSlot(() => {
       const n0 = createIf(
         () => unref(urls) != null,
         () => {
@@ -33768,17 +33806,20 @@ const _sfc_main$2 = /* @__PURE__ */ defineVaporComponent({
                   () => {
                     const n6 = withComponentId("01b46f7d-" + _for_item0.value.slot, () => createComponent$1(
                       UniPreviewImageItem,
-                      {
-                        index: () => _for_item0.value.index,
-                        src: () => _for_item0.value.src,
-                        longPressAction: () => unref(longPressAction),
-                        tips: () => unref(tips),
-                        reset: () => _for_item0.value.index == unref(resetCurrent),
-                        resetOnSrcChange: true
+                      () => {
+                        const _item = _for_item0.value;
+                        return {
+                          index: _item.index,
+                          src: _item.src,
+                          longPressAction: unref(longPressAction),
+                          tips: unref(tips),
+                          reset: _item.index == unref(resetCurrent),
+                          resetOnSrcChange: true
+                        };
                       },
                       null,
-                      2
-                      /* SLOT */
+                      4
+                      /* SLOT_SINGLE_ROOT */
                     ));
                     return n6;
                   },
@@ -33790,8 +33831,8 @@ const _sfc_main$2 = /* @__PURE__ */ defineVaporComponent({
               return n7;
             },
             (item) => item.slot,
-            34
-            /* IS_COMPONENT, SLOT_ROOT */
+            162
+            /* IS_COMPONENT, SLOT_ROOT, SHARED_SCOPE */
           );
           return n2;
         },
@@ -34002,6 +34043,7 @@ const _style_0$1 = "\n.back-circle {\n    width: 28px;\n    height: 28px;\n    b
 const UniBackArrowCircle = /* @__PURE__ */ _export_sfc(_sfc_main$1, [["styles", [_style_0$1]]]);
 const targetPath = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAAXNSR0IArs4c6QAABGtJREFUeF7tm0tPFEEQx7uHd8DAXsTEg8sNSSBixOgBWKImCx8Aglx2P4EeuQE3bsZPsMsBkS/AYoxhgYMmGB9EAzf2YoSLQJDIc1prZ5fXzky/agYSexJCNlMz0/Xr6n9V9/RQEuKxGY9FiWUnLEJvMWZHnUfTKCEsR6mVg1+2TScis9lsWM2iQT+o6DRlZETiWTlKaTYMGIEBAMcpPU4RQmMSjpeYUkrTQYIIBMBmX9eoZI9zGTFKxiIzC6NcQ0kDVABYve7jQ44xqycym83rBcaBBsBx3p4jhBTEDaN5rvdAhYAGYKu3c053vEsgyzVkFpok7D1NUQCE7LyTPClN18/MJ3UhaANQFbzKJ70nbbc3fhJ7Yz3/J3NgCKM2gK3eLibaaHC66mmCWI03XC85Wv5MDt+9IfBfEIa2HmgB2O7rTjHGEjwA5W138o6Xt7XzTPPnAcCfF+NCEHSHgjKAguqv8TwC52vHX/LMXM8DhIO3Gd61EAVJ1fJZA0BnglKa8mudjvPF++4kB7iRoKMFygBElP9aatpzvPO6tXgetGB3+BkHAss2ZBZ7RO951k4DgL/4VQ8lSdUQVx6E2rw/mSZ7k77BplwXKAHYjPPDv35mXsg5ESMQxd3h576mhRJZehodCABIcxD+mAdPCxhjycjsYlr2mWoAOLM9zPAvOsTLCKpCqASAl/+DAMDTAdV6QAkAr/y9DAChRsCVBBCqBnCyAEYBdFHMoBY4Wv7iqXHhiqCz+OFbBmMUQWeLIcgCfgdjVpPKSpGSBkBDeLNATB3gCSC0pyGzoOSL0kUOAP8VIKgFYBLkNfUVzddQCvN6XzUDQBuUAWzGY7HCGqCnLxhRwBv78HDVKlALgEgUgI0OBF7x45BXnwhpAxCZExQhVDyOSw0HkZ53el+tBC6GrfIQgBvIvAeA1FjxKJ5fFfLTBVgA2X+V5q4BYPS+dgScQvBPiRdFAmCUt7YTer3x5NTxt68ya4FO8CumvrPt0YqA4o1Eh4Ko8ovY6QgfOoB8JATwPtALhO64DwRAWBAwnUfRgIu9VBgOsBcA+x2h1uqvVzShaEApBGcnCN4rcr1c76cpgQA4FcdY1LLYiMjLE7dGFjZHjKlMckSENJAh4Pbg/DYZchyzLKubAyMH+4UYpfNBbIZwhSxKCtPOfUktuDC/tCHg9WA3ADozOp3OCVQDDAAPAiYCXF6rmyGAtOVFVg+MBsgSw7A3GmA0oHRvkRFBI4I4Gx9lNcpkAVliGPYmC5gsYLJAyRZbkwZNGjRpEOUDCNksZeoAWWIY9v91HTD1oDl6t7b+fWNl1bnPRjYO9tc/7W4/HPywivZJnEhnhT4EXne0pFrr6hI3q6vPte/H3h75/nsn27+0orTtXcTZK/FeYLrj9lpNWVm0xrLOtefX4SH8zg0sraB8DicKJPQImL7fMvpvX4vrh9SUsGT/0qr0jm9RZ69EBEAjpu41x8ooHWGFN8iM0Cxj9sTgx1Xp/f46zsO1fwF2PaBfXH1iLwAAAABJRU5ErkJggg==";
 const t0 = template('<div uni-view data-v-212d40c7 class=uni-open-location><div uni-view data-v-212d40c7 class=uni-open-location-map-box><!><div uni-view data-v-212d40c7><span uni-text data-v-212d40c7> </div></div><div uni-view data-v-212d40c7 class=uni-open-location-nav><div uni-view data-v-212d40c7></div></div><div uni-view data-v-212d40c7><div uni-view data-v-212d40c7 class=uni-open-location-address><span uni-text data-v-212d40c7> </span><span uni-text data-v-212d40c7> </div><div uni-view data-v-212d40c7 class=uni-open-location-footer-icon-btns><div uni-view data-v-212d40c7 class=uni-open-location-footer-icon-btns-item><div uni-view data-v-212d40c7><span uni-text data-v-212d40c7 class="uni-open-location-icons uni-open-location-navigation"> </div><span uni-text data-v-212d40c7> ', 1);
+const k0 = ["id", "latitude", "longitude", "scale", "markers", "layer-style"];
 enableScopeId();
 const _sfc_main = /* @__PURE__ */ defineVaporComponent({
   __name: "openLocation",
@@ -34212,21 +34254,21 @@ const _sfc_main = /* @__PURE__ */ defineVaporComponent({
     const n10 = child(n11);
     const n12 = next(n11);
     setInsertionState(n4, n3);
-    withComponentId("777d2cb6", () => createComponent$1(__syscom_0, {
+    withComponentId("777d2cb6", () => createComponent$1(__syscom_0, extend$1(() => ({
       class: "uni-open-location-map",
-      id: () => unref(mapId),
-      latitude: () => unref(latitude),
-      longitude: () => unref(longitude),
-      scale: () => unref(openLocationOptions).scale,
-      markers: () => unref(markers),
-      "layer-style": () => unref(theme) == "dark" ? "2" : "1",
+      id: unref(mapId),
+      latitude: unref(latitude),
+      longitude: unref(longitude),
+      scale: unref(openLocationOptions).scale,
+      markers: unref(markers),
+      "layer-style": unref(theme) == "dark" ? "2" : "1",
       "show-compass": false,
       "enable-zoom": true,
       "enable-scroll": true,
       "enable-rotate": false,
       "enable-poi": true,
       "show-location": true
-    }));
+    }), { _d: k0 })));
     const x1 = txt(n1);
     on$1(n2, "click", mapReset);
     renderEffect(() => {
@@ -34241,11 +34283,11 @@ const _sfc_main = /* @__PURE__ */ defineVaporComponent({
       setStyle(n6, _safeArea_top > 0 ? "top: " + _safeArea_top + "px;" : "");
     });
     setInsertionState(n6);
-    withComponentId("782862e0", () => createComponent$1(UniBackArrowCircle, {
-      class: () => ["uni-open-location-back-circle", [unref(darkClassCom)]],
+    withComponentId("782862e0", () => createComponent$1(UniBackArrowCircle, () => ({
+      class: ["uni-open-location-back-circle", [unref(darkClassCom)]],
       "auto-back": false,
       onClick: back
-    }));
+    })));
     const x8 = txt(n8);
     const x9 = txt(n9);
     const x10 = txt(n10);
