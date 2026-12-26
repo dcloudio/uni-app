@@ -1,5 +1,5 @@
 import { inject, onUnmounted, watch } from 'vue'
-import { isFunction } from '@vue/shared'
+import { extend, isFunction } from '@vue/shared'
 import { getRealPath } from '@dcloudio/uni-platform'
 import {
   defineSystemComponent,
@@ -8,6 +8,8 @@ import {
 import type { Callout, CalloutOptions, LatLng, Map, Maps } from './maps'
 import {
   MapType,
+  getBMapLocation,
+  getBMapPoint,
   getIsAMap,
   getIsBMap,
   getMapInfo,
@@ -177,7 +179,18 @@ export default /*#__PURE__*/ defineSystemComponent({
     const onMapReady: OnMapReady = inject('onMapReady') as OnMapReady
     const updateMarkerLabelStyle = useMarkerLabelStyle(id)
     let marker: Marker
+    let bmap: any
     function removeMarker() {
+      if (marker && getIsBMap()) {
+        if (marker.label) {
+          bmap.removeOverlay(marker.label)
+        }
+        if (marker.callout) {
+          removeMarkerCallout(marker.callout)
+        }
+        bmap.removeOverlay(marker)
+        return
+      }
       if (marker) {
         if (marker.label && 'setMap' in marker.label) {
           ;(marker.label as QLabel).setMap(null)
@@ -191,11 +204,16 @@ export default /*#__PURE__*/ defineSystemComponent({
     function removeMarkerCallout(callout: Marker['callout']) {
       if (getIsAMap()) {
         callout!.removeAMapText()
+      } else if (getIsBMap()) {
+        callout!.removeBMapText()
       } else {
         callout!.setMap(null)
       }
     }
     onMapReady((map, maps, trigger) => {
+      if (getIsBMap()) {
+        bmap = map
+      }
       function updateMarker(option: Props) {
         const title = option.title
         let position: any
@@ -205,8 +223,7 @@ export default /*#__PURE__*/ defineSystemComponent({
             option.latitude
           )
         } else if (getIsBMap()) {
-          // @ts-expect-error
-          position = new maps.Point(option.longitude, option.latitude)
+          position = getBMapPoint(maps, option.latitude, option.longitude)
         } else {
           position = new (maps as QQMaps | GoogleMaps).LatLng(
             option.latitude,
@@ -232,7 +249,13 @@ export default /*#__PURE__*/ defineSystemComponent({
           }
           imgHeight = h
           top = h - (h - y * h)
-          if ('MarkerImage' in maps) {
+          if (getIsBMap()) {
+            const BMap = maps as any
+            icon = new BMap.Icon(img.src, new BMap.Size(w, h), {
+              anchor: new BMap.Size(x * w, y * h),
+              imageSize: new BMap.Size(w, h),
+            })
+          } else if ('MarkerImage' in maps) {
             icon = new maps.MarkerImage(
               img.src,
               null,
@@ -256,10 +279,17 @@ export default /*#__PURE__*/ defineSystemComponent({
             }
           }
           if (getIsBMap()) {
-            // @ts-expect-error
-            marker = new maps.Marker(new maps.Point(position.lng, position.lat))
-            // @ts-expect-error
-            map.addOverlay(marker)
+            if (marker) {
+              marker.setPosition(position)
+              marker.setIcon(icon as any)
+            } else {
+              // @ts-expect-error
+              marker = new maps.Marker(position, { icon })
+              // @ts-expect-error
+              marker.addEventListener('click', onMarkerClick)
+              // @ts-expect-error
+              map.addOverlay(marker)
+            }
           } else {
             marker.setPosition(position as any)
             marker.setIcon(icon as any)
@@ -269,7 +299,12 @@ export default /*#__PURE__*/ defineSystemComponent({
           }
           const labelOpt = option.label || {}
           if ('label' in marker) {
-            ;(marker.label as QLabel).setMap(null)
+            if (getIsBMap()) {
+              // @ts-expect-error
+              map.removeOverlay(marker.label)
+            } else {
+              ;(marker.label as QLabel).setMap(null)
+            }
             delete marker.label
           }
           let label
@@ -286,7 +321,30 @@ export default /*#__PURE__*/ defineSystemComponent({
               marginLeft: (Number(labelOpt.anchorX || labelOpt.x) || 0) + 'px',
               marginTop: (Number(labelOpt.anchorY || labelOpt.y) || 0) + 'px',
             }
-            if ('Label' in maps) {
+            if (getIsBMap()) {
+              // 百度 Label 的 offset 相对于坐标点，对应 anchorX/anchorY
+              const BMap = maps as any
+              label = new BMap.Label(labelOpt.content, {
+                position,
+                offset: new BMap.Size(
+                  Number(labelOpt.anchorX || labelOpt.x) || 0,
+                  Number(labelOpt.anchorY || labelOpt.y) || 0
+                ),
+              })
+              ;(label as any).setStyle(
+                extend({}, labelStyle, {
+                  borderStyle: 'solid',
+                  borderColor: labelStyle.borderColor || 'transparent',
+                  backgroundColor: labelStyle.backgroundColor || 'transparent',
+                  color: labelStyle.color || '#000',
+                  marginLeft: '0',
+                  marginTop: '0',
+                })
+              )
+              // @ts-expect-error
+              map.addOverlay(label)
+              marker.label = label
+            } else if ('Label' in maps) {
               label = new maps.Label({
                 position: position as QLatLng,
                 map: map as QMap,
@@ -413,6 +471,42 @@ export default /*#__PURE__*/ defineSystemComponent({
           console.error('Marker.iconPath is required.')
         }
       }
+      function onMarkerClick() {
+        const callout = marker.callout
+        if (callout && !callout.alwaysVisible) {
+          if (getIsAMap()) {
+            callout.visible = !callout.visible
+            if (callout.visible) {
+              marker.callout!.createAMapText()
+            } else {
+              marker.callout!.removeAMapText()
+            }
+          } else if (getIsBMap()) {
+            callout.visible = !callout.visible
+            if (callout.visible) {
+              callout.createBMapText()
+            } else {
+              callout.removeBMapText()
+            }
+          } else {
+            callout.set('visible', !callout.visible)
+            if (callout.visible) {
+              const div = callout.div!
+              const parent = div.parentNode!
+              parent.removeChild(div)
+              parent.appendChild(div)
+            }
+          }
+        }
+
+        if (id) {
+          trigger('markertap', {} as Event, {
+            markerId: Number(id),
+            latitude: props.latitude,
+            longitude: props.longitude,
+          })
+        }
+      }
       function addMarker(props: Props) {
         if (!getIsBMap()) {
           marker = new maps.Marker({
@@ -424,38 +518,9 @@ export default /*#__PURE__*/ defineSystemComponent({
         updateMarker(props)
         const MapsEvent =
           (maps as QQMaps | GoogleMaps).event || (maps as AMap.NameSpace).Event
-        if (getIsBMap()) {
-          // todo add bmap event
-        } else {
-          MapsEvent.addListener(marker, 'click', () => {
-            const callout = marker.callout
-            if (callout && !callout.alwaysVisible) {
-              if (getIsAMap()) {
-                callout.visible = !callout.visible
-                if (callout.visible) {
-                  marker.callout!.createAMapText()
-                } else {
-                  marker.callout!.removeAMapText()
-                }
-              } else {
-                callout.set('visible', !callout.visible)
-                if (callout.visible) {
-                  const div = callout.div!
-                  const parent = div.parentNode!
-                  parent.removeChild(div)
-                  parent.appendChild(div)
-                }
-              }
-            }
-
-            if (id) {
-              trigger('markertap', {} as Event, {
-                markerId: Number(id),
-                latitude: props.latitude,
-                longitude: props.longitude,
-              })
-            }
-          })
+        // 百度的 marker 在 updateMarker 里异步创建，点击事件在创建时绑定
+        if (!getIsBMap()) {
+          MapsEvent.addListener(marker, 'click', onMarkerClick)
         }
       }
       addMarker(props as Props)
@@ -472,6 +537,10 @@ export default /*#__PURE__*/ defineSystemComponent({
         id: id,
         translate(data: TranslateMarkerOptions) {
           onMapReady((map, maps, trigger) => {
+            if (getIsBMap()) {
+              translateBMapMarker(maps, data)
+              return
+            }
             const destination = data.destination
             const duration = data.duration
             const autoRotate = !!data.autoRotate
@@ -560,6 +629,57 @@ export default /*#__PURE__*/ defineSystemComponent({
       }
       addMapChidlContext(context)
       onUnmounted(() => removeMapChidlContext(context))
+    }
+    function setBMapMarkerPosition(position: any) {
+      marker.setPosition(position)
+      const label = marker.label
+      if (label) {
+        ;(label as any).setPosition(position)
+      }
+      const callout = marker.callout
+      if (callout) {
+        callout.option.position = position
+        const overlay = callout.BText
+        overlay && overlay.setPoint(position, true)
+      }
+    }
+    function translateBMapMarker(maps: Maps, data: TranslateMarkerOptions) {
+      const destination = data.destination
+      const duration = typeof data.duration === 'number' ? data.duration : 1000
+      const from = getBMapLocation(marker.getPosition() as any)
+      const to = destination
+      let rotate = Number(data.rotate) || 0
+      if (data.autoRotate) {
+        // 以正北为 0 顺时针的方位角
+        const dx =
+          (to.longitude - from.longitude) *
+          Math.cos((from.latitude * Math.PI) / 180)
+        const dy = to.latitude - from.latitude
+        rotate = (Math.atan2(dx, dy) * 180) / Math.PI
+        ;(marker as any).setRotation(rotate)
+      } else if (rotate) {
+        ;(marker as any).setRotation(
+          ((marker as any).getRotation() || 0) + rotate
+        )
+      }
+      const start = Date.now()
+      const step = () => {
+        const t =
+          duration > 0 ? Math.min((Date.now() - start) / duration, 1) : 1
+        setBMapMarkerPosition(
+          getBMapPoint(
+            maps,
+            from.latitude + (to.latitude - from.latitude) * t,
+            from.longitude + (to.longitude - from.longitude) * t
+          )
+        )
+        if (t < 1) {
+          requestAnimationFrame(step)
+        } else if (isFunction(data.animationEnd)) {
+          data.animationEnd()
+        }
+      }
+      step()
     }
     onUnmounted(removeMarker)
     //#if _X_VAPOR_
