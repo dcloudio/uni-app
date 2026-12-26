@@ -1,4 +1,4 @@
-import { isDirectiveNode } from '@dcloudio/uni-cli-shared'
+import { isDirectiveNode, isPlainElementNode } from '@dcloudio/uni-cli-shared'
 import {
   type DirectiveNode,
   type DirectiveTransform,
@@ -279,11 +279,20 @@ export function wrapperVOn(
   if (keys.length === 0) {
     keys.push(`, "${eventHashId}"`)
   }
+  const isAlipayPicker =
+    context.isX &&
+    process.env.UNI_PLATFORM === 'mp-alipay' &&
+    node.tag === 'picker' &&
+    isPlainElementNode(node)
+  if (isAlipayPicker) {
+    keys.push(`, ${isOnce}, true`)
+  } else if (isOnce) {
+    keys.push(', true')
+  }
   const newExpr = createCompoundExpression([
     `${context.helperString(V_ON)}(`,
     value,
     ...keys,
-    isOnce ? ', true' : '',
     `)`,
   ])
   // 保存原始事件表达式
