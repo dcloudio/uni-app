@@ -12,6 +12,7 @@ import {
 import { transformExpression } from './transforms/transformExpression'
 import { transformIdentifier } from './transforms/transformIdentifier'
 import { transformIf } from './transforms/vIf'
+import { transformGroupVModel } from './transforms/transformGroupVModel'
 import { transformFor } from './transforms/vFor'
 import { generate as genTemplate } from './template/codegen'
 import { transformOn } from './transforms/vOn'
@@ -50,6 +51,7 @@ export function getBaseTransformPreset({
     transformIf,
     transformFor,
     transformSlot,
+    transformGroupVModel,
   ]
   if (!skipTransformIdentifier) {
     nodeTransforms.push(transformIdentifier)

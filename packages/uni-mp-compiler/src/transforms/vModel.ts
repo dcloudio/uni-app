@@ -83,6 +83,13 @@ export const transformModel: DirectiveTransform = (
       binding
     ) as unknown as DirectiveTransformResult
   }
+  if (context.isX && (tag === 'radio-group' || tag === 'checkbox-group')) {
+    const { props } = transformElementVModel(baseResult.props, node, context, [
+      'change',
+    ])
+    // group 在子项上绑定 checked，自身只保留 change 监听。
+    return { props: props.slice(1) } as unknown as DirectiveTransformResult
+  }
   if (tag === 'input' || tag === 'textarea' || tag === 'slider') {
     checkDuplicatedValue()
   } else {
