@@ -1,21 +1,19 @@
 .uni-picker-trigger {
-  min-height: var(--uni-field-min-height, 32px);
+  min-height: var(--uni-field-min-height);
   align-content: center;
   justify-content: center;
+}
+
+.uni-picker-trigger.uni-picker-trigger--disabled {
+  color: var(--uni-disabled-text);
+  background-color: var(--uni-disabled-bg);
+
+  cursor: not-allowed;
 }
 
 .uni-picker-trigger {
   font-size: 14px;
   cursor: pointer;
-}
-
-.uni-picker-trigger[aria-disabled='true'] {
-  cursor: not-allowed;
-}
-
-/* 插槽可直接放文字，也可用 view 包裹。背景只绘制一层，避免半透明色叠加。 */
-.uni-picker-trigger[aria-disabled='true'] > :deep(*) {
-  background-color: var(--uni-disabled-bg);
 }
 
 .uni-picker-trigger[aria-disabled='false']:focus-visible {

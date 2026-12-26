@@ -1,4 +1,4 @@
-export class UniPickerElement extends UniViewElementImpl {
+export class UniPickerElement extends UniTextElement {
   override tagName : string = 'PICKER'
   override nodeName : string = 'PICKER'
 
