@@ -17,18 +17,15 @@
 }
 
 .uni-picker-trigger[aria-disabled='false']:focus-visible {
-  outline: 1px solid var(--uni-primary-focus);
+  outline: none;
 }
 
-/* 单个插槽元素的外边距不属于控件。多元素或纯文本插槽仍使用整体焦点框。 */
-@supports selector(:has(> :only-child)) {
-  .uni-picker-trigger[aria-disabled='false']:focus-visible:has(> :only-child) {
-    outline: none;
-  }
-
-  .uni-picker-trigger[aria-disabled='false']:focus-visible
-    > :deep(:only-child) {
-    outline: 1px solid var(--uni-primary-focus);
-    outline-offset: -1px;
-  }
+/* 在插槽内容上方绘制内边框，避免父容器裁剪或插槽背景遮挡。 */
+.uni-picker-trigger[aria-disabled='false']:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--uni-primary-focus);
+  border-radius: inherit;
+  pointer-events: none;
 }
