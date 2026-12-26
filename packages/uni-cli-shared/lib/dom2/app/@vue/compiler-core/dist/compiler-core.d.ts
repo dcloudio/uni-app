@@ -1104,7 +1104,7 @@ export declare const isStaticPropertyKey: (node: Node$1, parent: Node$1) => bool
 export declare const TS_NODE_TYPES: string[];
 export declare function unwrapTSNode(node: Node$1): Node$1;
 export declare function isStaticNode(node: Node$1): boolean;
-export declare function isConstantNode(node: Node$1, bindings: BindingMetadata): boolean;
+export declare function isConstantNode(node: Node$1, bindings: BindingMetadata, isLocal?: (name: string) => boolean): boolean;
 export declare const transformModel: DirectiveTransform;
 export declare const transformOn: DirectiveTransform;
 export declare const transformBind: DirectiveTransform;

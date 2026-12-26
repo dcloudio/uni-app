@@ -18,7 +18,7 @@ type RawSlots = {
   $stable?: boolean;
 };
 declare enum SchedulerJobFlags {
-  QUEUED = 1,
+  QUEUED = 4096,
   /**
    * Indicates whether the effect is allowed to recursively trigger itself
    * when managed by the scheduler.
@@ -34,18 +34,18 @@ declare enum SchedulerJobFlags {
    * responsibility to perform recursive state mutation that eventually
    * stabilizes (#1727).
    */
-  ALLOW_RECURSE = 2,
-  DISPOSED = 4,
+  ALLOW_RECURSE = 8192,
+  DISPOSED = 16384,
   /**
    * Requeue a Suspense effect if its pending branch is discarded.
    * @internal
    */
-  REQUEUE_ON_SUSPENSE_DISCARD = 8,
+  REQUEUE_ON_SUSPENSE_DISCARD = 32768,
   /**
    * A post job buffered by a suspense boundary is queued as soon as that
    * boundary resolves.
    */
-  FLUSH_ON_SUSPENSE_RESOLVE = 16
+  FLUSH_ON_SUSPENSE_RESOLVE = 65536
 }
 export interface SchedulerJob extends Function {
   order?: number;
@@ -143,16 +143,9 @@ type PublicOptionalKeys<T> = Exclude<keyof T, PublicRequiredKeys<T>>;
  * passed to component.
  */
 export type ExtractPublicPropTypes<O> = { [K in keyof Pick<O, PublicRequiredKeys<O>>]: InferPropType<O[K]>; } & { [K in keyof Pick<O, PublicOptionalKeys<O>>]?: InferPropType<O[K]>; };
-declare enum BooleanFlags {
-  shouldCast = 0,
-  shouldCastTrue = 1,
-  externalClasses = 2
-}
 export type ExtractDefaultPropTypes<O> = O extends object ? { [K in keyof Pick<O, DefaultKeys<O>>]: InferPropType<O[K]>; } : {};
 type NormalizedProp = PropOptions & {
-  [BooleanFlags.shouldCast]?: boolean;
-  [BooleanFlags.shouldCastTrue]?: boolean;
-  [BooleanFlags.externalClasses]?: boolean;
+  [0]?: number;
 };
 /**
  * normalized value is a tuple of the actual normalized options
@@ -515,7 +508,6 @@ export interface SuspenseProps {
   suspensible?: boolean;
 }
 export declare let isSuspenseEnabled: boolean;
-export declare function withSuspenseEnabled<T>(value: T): T;
 declare const SuspenseImpl: {
   name: string;
   __isSuspense: boolean;
@@ -719,7 +711,6 @@ export interface KeepAliveContext extends ComponentRenderContext {
   getStorageContainer: () => RendererElement;
 }
 export declare let isKeepAliveEnabled: boolean;
-export declare function withKeepAliveEnabled<T>(value: T): T;
 export declare const KeepAlive: {
   __isKeepAlive: true;
   new (): {

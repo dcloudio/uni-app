@@ -1,5 +1,5 @@
 /**
-  * @vue/server-renderer v3.6.0-rc.20
+  * @vue/server-renderer v3.6.0-rc.21
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
@@ -387,7 +387,7 @@ function ssrCompile(template, instance) {
 	return compileCache[cacheKey] = Function("require", code)(fakeRequire);
 }
 // packages/server-renderer/src/render.ts
-const { createComponentInstance, setCurrentRenderingInstance, setupComponent, renderComponentRoot, isVNode: isVNode$2, normalizeVNode, pushWarningContext, popWarningContext, VaporSlot, rawVaporSlotKey, invokeSlotFallback, filterSingleRoot, setBlockTrackingState, setDeferElementSlots } = _vue_runtime_dom.ssrUtils;
+const { createComponentInstance, setCurrentRenderingInstance, setupComponent, renderComponentRoot, isVNode: isVNode$2, normalizeVNode, pushWarningContext, popWarningContext, VaporSlot, rawVaporSlotKey, invokeSlotFallback, filterSingleRoot, setBlockTrackingState, setDeferElementSlots, setVaporInteropEnabled } = _vue_runtime_dom.ssrUtils;
 function renderRoot(instance) {
 	const prev = setDeferElementSlots(true);
 	try {
@@ -487,7 +487,7 @@ function renderComponentVNode(vnode, parentComponent = null, slotScopeId) {
 		}
 		if (!ctx.appContext.vapor) {
 			ctx.appContext.vapor = vaporInterface;
-			(0, _vue_runtime_dom.setVaporInteropEnabled)();
+			setVaporInteropEnabled();
 		}
 	}
 	const instance = vnode.component = createComponentInstance(vnode, parentComponent, null);

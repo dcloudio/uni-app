@@ -9433,11 +9433,17 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent$2({
     const isStringSlot = ((_a = slots["default"]) == null ? void 0 : _a["returnType"]) === "string";
     return (_ctx, _push, _parent, _attrs) => {
       if (isStringSlot) {
-        _push(`<span${ssrRenderAttrs(mergeProps({ "uni-text": "" }, _attrs))}>`);
+        _push(`<span${ssrRenderAttrs(mergeProps({
+          "uni-text": "",
+          style: { "cursor": "pointer" }
+        }, _attrs))}>`);
         ssrRenderSlot(_ctx.$slots, "default", {}, null, _push, _parent, null, true);
         _push(`</span>`);
       } else {
-        _push(`<div${ssrRenderAttrs(mergeProps({ "uni-view": "" }, _attrs))}>`);
+        _push(`<div${ssrRenderAttrs(mergeProps({
+          "uni-view": "",
+          style: { "cursor": "pointer" }
+        }, _attrs))}>`);
         ssrRenderSlot(_ctx.$slots, "default", {}, null, _push, _parent);
         _push(`</div>`);
       }
@@ -10049,7 +10055,14 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent$2({
       }
     });
     return (_ctx, _push, _parent, _attrs) => {
-      _push(`<div${ssrRenderAttrs(mergeProps({ "uni-view": "" }, _attrs))}>`);
+      _push(`<div${ssrRenderAttrs(mergeProps({
+        "uni-view": "",
+        class: "uni-picker-trigger",
+        role: "button",
+        "aria-haspopup": "dialog",
+        "aria-disabled": __props.disabled,
+        tabindex: __props.disabled ? null : 0
+      }, _attrs))}>`);
       ssrRenderSlot(_ctx.$slots, "default", {}, null, _push, _parent);
       _push(`</div>`);
     };
@@ -10062,21 +10075,25 @@ _sfc_main$d.setup = (props2, ctx) => {
   return _sfc_setup$d ? _sfc_setup$d(props2, ctx) : void 0;
 };
 const POPUP_WIDTH = 300;
-const POPUP_EDGE = 6;
-function getPickerPopupStyle(popover, windowWidth, windowHeight, contentHeight) {
+const POPUP_EDGE = 8;
+const POPUP_GAP = 4;
+function getPickerPopupStyle(popover, windowWidth, windowHeight, contentHeight, matchTriggerWidth) {
   const availableWidth = Math.max(0, windowWidth - POPUP_EDGE * 2);
   const availableHeight = Math.max(0, windowHeight - POPUP_EDGE * 2);
-  const width = Math.min(POPUP_WIDTH, availableWidth);
+  const preferredWidth = matchTriggerWidth && popover != null && popover.width > 0 ? popover.width : POPUP_WIDTH;
+  const width = Math.min(preferredWidth, availableWidth);
   let height = Math.min(Math.max(0, contentHeight), availableHeight);
   let left = (windowWidth - width) / 2;
   let top = (windowHeight - height) / 2;
   if (popover != null) {
     left = Math.max(POPUP_EDGE, Math.min(windowWidth - width - POPUP_EDGE, popover.left));
-    const spaceAbove = Math.max(0, popover.top - POPUP_EDGE * 2);
-    const spaceBelow = Math.max(0, windowHeight - popover.top - popover.height - POPUP_EDGE * 2);
+    const aboveBottom = popover.top - POPUP_GAP;
+    const belowTop = popover.top + popover.height + POPUP_GAP;
+    const spaceAbove = Math.max(0, aboveBottom - POPUP_EDGE);
+    const spaceBelow = Math.max(0, windowHeight - belowTop - POPUP_EDGE);
     const above = spaceBelow < height && spaceAbove > spaceBelow;
     height = Math.min(height, above ? spaceAbove : spaceBelow);
-    top = above ? popover.top - height - POPUP_EDGE : popover.top + popover.height + POPUP_EDGE;
+    top = above ? aboveBottom - height : belowTop;
     top = Math.max(POPUP_EDGE, Math.min(windowHeight - height - POPUP_EDGE, top));
   }
   return {
@@ -10090,7 +10107,7 @@ function getPickerPopupStyle(popover, windowWidth, windowHeight, contentHeight) 
     }
   };
 }
-const indicatorStyle = "height: 50px; background-color: transparent; border-top-width: 1px; border-bottom-width: 1px;";
+const SELECT_MAX_HEIGHT = 200;
 const _sfc_main$c = /* @__PURE__ */ defineComponent$2({
   __name: "picker",
   __ssrInlineRender: true,
@@ -10170,22 +10187,35 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent$2({
       }
     };
     const language = ref("zh-Hans");
-    const instance = getCurrentInstance();
+    getCurrentInstance();
+    const wheelItemHeight = ref(44);
+    const mouseQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+    function updateWheelHeight() {
+      wheelItemHeight.value = mouseQuery.matches ? 32 : 44;
+    }
     const popover = ref(null);
     const selectorType = ref("select");
     const windowWidth = ref(0);
     const windowHeight = ref(0);
+    let trigger = document.activeElement;
     const containerRef = ref(null);
     const selectRef = ref(null);
+    const selectHeight = ref(SELECT_MAX_HEIGHT);
+    watch(selectRef, (list2) => {
+      if (list2)
+        selectHeight.value = Math.min(SELECT_MAX_HEIGHT, list2.scrollHeight);
+    }, { flush: "post" });
     let layoutFrame = null;
     let closing = false;
     const isDesktop = computed(() => windowWidth.value >= 500 && windowHeight.value >= 500);
-    const isSelect = computed(() => isDesktop.value && mode.value == "selector" && selectorType.value == "select");
+    const isYearOnly = computed(() => mode.value == "date" && fields.value == "year");
+    const isSelect = computed(() => isDesktop.value && selectorType.value == "select" && (mode.value == "selector" || isYearOnly.value));
+    const selectItems = computed(() => isYearOnly.value ? years.value : range.value);
     const popupStyle = computed(() => {
       if (!isDesktop.value)
         return { content: {} };
-      const contentHeight = isSelect.value ? Math.min(300, range.value.length * 34 + 12) : 300;
-      return getPickerPopupStyle(popover.value, windowWidth.value, windowHeight.value, contentHeight);
+      const contentHeight = isSelect.value ? selectHeight.value + 8 + 2 : 300;
+      return getPickerPopupStyle(popover.value, windowWidth.value, windowHeight.value, contentHeight, isSelect.value);
     });
     const updateLayout = () => {
       windowWidth.value = window.innerWidth;
@@ -10206,23 +10236,36 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent$2({
         return;
       scheduleLayout();
     };
-    const selectItem = (index2) => {
-      eventValue.value = [index2];
-      confirm();
-    };
+    function restoreFocus() {
+      var _a;
+      if (trigger instanceof Object && trigger.isConnected && trigger.tabIndex >= 0 && (document.activeElement === document.body || ((_a = containerRef.value) == null ? void 0 : _a.contains(document.activeElement)))) {
+        trigger.focus({ preventScroll: true });
+      }
+    }
     watch(isSelect, (select) => {
       if (!select)
         value.value = eventValue.value.slice();
     });
-    watch(() => [isSelect.value, eventValue.value[0], range.value.length, show.value], () => {
-      if (isSelect.value && show.value) {
-        nextTick(() => {
-          var _a;
-          return (_a = selectRef.value) == null ? void 0 : _a.scrollTo(0, Math.max(0, eventValue.value[0] ?? 0) * 34);
-        });
-      }
+    watch([show, isSelect], () => {
+      if (!show.value)
+        return;
+      nextTick(() => {
+        var _a;
+        const panel = (_a = containerRef.value) == null ? void 0 : _a.querySelector(".uni-picker__inner-box");
+        if (!panel || closing)
+          return;
+        let target = panel.querySelector(".picker-view-column");
+        if (isSelect.value) {
+          const items = panel.querySelectorAll(".uni-picker__select-item");
+          const index2 = Math.max(0, Math.min(eventValue.value[0] ?? 0, items.length - 1));
+          target = items[index2];
+          if (target && selectRef.value)
+            selectRef.value.scrollTop = target.offsetTop - items[0].offsetTop;
+        }
+        (target ?? panel).focus({ preventScroll: true });
+      });
     });
-    const selectedDate = computed(() => {
+    computed(() => {
       const { year, month, day } = selected;
       switch (fields.value) {
         case "year":
@@ -10242,6 +10285,7 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent$2({
     });
     const maskTopStyle = computed(() => `background-image: linear-gradient(to bottom, ${panelColor.value}, transparent);`);
     const maskBottomStyle = computed(() => `background-image: linear-gradient(to bottom, transparent, ${panelColor.value});`);
+    const indicatorStyle = computed(() => `height: ${wheelItemHeight.value}px; background-color: transparent; border-top-width: 1px; border-bottom-width: 1px;`);
     const cancelText = computed(() => {
       return i18nHandle("cancel", "取消");
     });
@@ -10267,41 +10311,6 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent$2({
       });
       return arr;
     });
-    const confirm = () => {
-      if (closing)
-        return;
-      const val = eventValue.value;
-      const modeValue = mode.value;
-      switch (modeValue) {
-        case "selector":
-          uni.$emit(selectorChangeEventName.value, val[0]);
-          break;
-        case "multiSelector":
-          uni.$emit(multiSelectorChangeEventName.value, val);
-          break;
-        case "time":
-          const h2 = hours.value[val[0]];
-          const m = minutes.value[val[1]];
-          uni.$emit(timeChangeEventName.value, `${h2}:${m}`);
-          break;
-        case "date":
-          uni.$emit(timeChangeEventName.value, selectedDate.value);
-          break;
-      }
-      closeDialog();
-    };
-    const closeDialog = () => {
-      closing = true;
-      show.value = false;
-      clearTimeout(timer.value);
-      timer.value = setTimeout(() => {
-        var _a;
-        const dialogPages = (_a = instance == null ? void 0 : instance.proxy) == null ? void 0 : _a.$page;
-        uni.closeDialogPage({
-          dialogPage: dialogPages
-        });
-      }, 250);
-    };
     const handleChange = (e) => {
       const val = e.detail.value;
       if (mode.value == "date") {
@@ -10625,6 +10634,8 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent$2({
         eventValue.value = value.value;
         calculateRanges();
       });
+      updateWheelHeight();
+      mouseQuery.addEventListener("change", updateWheelHeight);
       updateLayout();
       window.addEventListener("resize", scheduleLayout);
       document.addEventListener("scroll", handleScroll, true);
@@ -10635,6 +10646,8 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent$2({
       show.value = true;
     });
     onUnload(() => {
+      restoreFocus();
+      mouseQuery.removeEventListener("change", updateWheelHeight);
       window.removeEventListener("resize", scheduleLayout);
       document.removeEventListener("scroll", handleScroll, true);
       if (layoutFrame != null) {
@@ -10647,47 +10660,27 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent$2({
       }
     });
     return (_ctx, _push, _parent, _attrs) => {
-      const _component_scroll_view = __syscom_0;
       const _component_picker_view = _sfc_main$b;
       const _component_picker_view_column = _sfc_main$a;
       _push(`<div${ssrRenderAttrs(mergeProps({
         "uni-view": "",
         ref_key: "containerRef",
         ref: containerRef,
-        class: ["uni-picker__container", { "uni-picker__container--desktop": unref(isDesktop) }]
-      }, _attrs))}><div uni-view class="${ssrRenderClass([{ "picker__ani-show": unref(show) }, "uni-picker__mask"])}"></div><div uni-view class="${ssrRenderClass([[unref(show) ? "picker__ani-box-show" : "", { "uni-picker__inner-box--desktop": unref(isDesktop) }], "uni-picker__inner-box"])}" style="${ssrRenderStyle(unref(popupStyle).content)}">`);
+        class: ["uni-picker__container", { "uni-picker__container--desktop": unref(isDesktop) }],
+        style: { "--uni-picker-wheel-height": unref(wheelItemHeight) + "px" }
+      }, _attrs))}><div uni-view class="${ssrRenderClass([{ "picker__ani-show": unref(show) }, "uni-picker__mask"])}"></div><div uni-view class="${ssrRenderClass([[unref(show) ? "picker__ani-box-show" : "", { "uni-picker__inner-box--desktop": unref(isDesktop), "uni-picker__inner-box--select": unref(isSelect) }], "uni-picker__inner-box"])}" style="${ssrRenderStyle(unref(popupStyle).content)}" role="dialog" tabindex="-1">`);
       if (unref(isSelect)) {
-        _push(`<!--[0-->`);
-        _push(ssrRenderComponent(_component_scroll_view, {
-          ref_key: "selectRef",
-          ref: selectRef,
-          class: "uni-picker__select",
-          direction: "vertical",
-          "show-scrollbar": true
-        }, {
-          default: withCtx((_, _push2, _parent2, _scopeId, _slotAttrs) => {
-            if (_push2) {
-              _push2(`<!--[-->`);
-              ssrRenderList(unref(range), (item, selectorIdx) => {
-                _push2(`<span uni-text class="${ssrRenderClass([{ "uni-picker__select-item--selected": unref(eventValue)[0] == selectorIdx }, "uni-picker__select-item"])}"${_scopeId}>${ssrInterpolate(unref(rangeKey) ? item[unref(rangeKey)] : item, true)}</span>`);
-              });
-              _push2(`<!--]-->`);
-            } else {
-              return [
-                (openBlock(true), createBlock(Fragment, null, renderList(unref(range), (item, selectorIdx) => {
-                  return openBlock(), createBlock("span", {
-                    "uni-text": "",
-                    key: selectorIdx,
-                    class: ["uni-picker__select-item", { "uni-picker__select-item--selected": unref(eventValue)[0] == selectorIdx }],
-                    onClick: ($event) => selectItem(selectorIdx)
-                  }, toDisplayString(unref(rangeKey) ? item[unref(rangeKey)] : item), 11, ["onClick"]);
-                }), 128))
-              ];
-            }
-          }),
-          _: 1
-        }, _parent));
-        _push(`<!--]-->`);
+        _push(`<!--[0--><div uni-view class="uni-picker__select" role="listbox"><!--[-->`);
+        ssrRenderList(unref(selectItems), (item, selectorIdx) => {
+          _push(`<div uni-view class="uni-picker__select-item" role="option" tabindex="-1"${ssrRenderAttr("aria-selected", unref(eventValue)[0] == selectorIdx)}><span uni-text class="uni-picker__select-text">${ssrInterpolate(unref(isYearOnly) ? item + unref(yearText) : unref(rangeKey) ? item[unref(rangeKey)] : item, true)}</span>`);
+          if (unref(eventValue)[0] == selectorIdx) {
+            _push(`<span uni-text class="uni-picker__select-check" aria-hidden="true">${ssrInterpolate("", true)}</span>`);
+          } else {
+            _push(`<!---->`);
+          }
+          _push(`</div>`);
+        });
+        _push(`<!--]--></div><!--]-->`);
       } else {
         _push(`<!--[1--><div uni-view class="uni-picker__header-btn"><span uni-text class="uni-picker__header-btn-cancel">${ssrInterpolate(unref(cancelText), true)}</span><span uni-text class="uni-picker__header-btn-ok">${ssrInterpolate(unref(confirmText), true)}</span></div><div uni-view class="uni-picker__view">`);
         _push(ssrRenderComponent(_component_picker_view, {
@@ -10695,7 +10688,7 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent$2({
           onChange: handleChange,
           "mask-top-style": unref(maskTopStyle),
           "mask-bottom-style": unref(maskBottomStyle),
-          indicatorStyle,
+          indicatorStyle: unref(indicatorStyle),
           value: unref(value)
         }, {
           default: withCtx((_, _push2, _parent2, _scopeId, _slotAttrs) => {
@@ -11003,7 +10996,7 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent$2({
     };
   }
 });
-const _style_0 = "\n.uni-picker__container {\n		flex: 1;\n}\n.uni-picker__mask {\n		flex: 1;\n		background-color: var(--uni-sheet-overlay);\n		opacity: 0;\n		transition-property: opacity;\n		transition-duration: 0.3s;\n}\n.picker__ani-show {\n		opacity: 1;\n}\n.uni-picker__inner-box {\n		background-color: var(--uni-sheet-bg);\n		position: absolute;\n		bottom: 0;\n		left: 0;\n		right: 0;\n		height: 300px;\n		transform: translateY(100%);\n		transition-property: transform;\n		transition-duration: 0.2s;\n}\n.picker__ani-box-show {\n		transform: translateY(0%);\n}\n.uni-picker__header-btn {\n		flex-direction: row;\n		justify-content: space-between;\n		border-bottom: 1px solid var(--uni-separator);\n}\n.uni-picker__header-btn-cancel {\n		font-size: 14px;\n		padding: 15px;\n		background-color: transparent;\n}\n.uni-picker__header-btn-ok {\n		font-size: 14px;\n		padding: 15px;\n		color: var(--uni-primary-color);\n}\n.uni-picker__view {\n		position: relative;\n		flex: 1;\n}\n.uni-picker__view-item {\n		width: 100%;\n		text-align: center;\n		height: 50px;\n		line-height: 50px;\n}\n.uni-picker__mask {\n		/* 建立滚动容器，通过 CSS 阻止遮罩上的滚动传递到背景页面。 */\n		overflow: auto;\n		overscroll-behavior: none;\n		touch-action: none;\n}\n.uni-picker__container--desktop .uni-picker__mask {\n		background-color: transparent;\n}\n.uni-picker__inner-box--desktop {\n		background-color: var(--uni-dropdown-bg);\n		transform: none;\n		opacity: 0;\n		border-radius: var(--uni-dropdown-border-radius);\n		box-shadow: 0 0 20px 5px var(--uni-popover-shadow);\n		transition-property: opacity;\n}\n.uni-picker__inner-box--desktop.picker__ani-box-show {\n		transform: none;\n		opacity: 1;\n}\n.uni-picker__inner-box--desktop .uni-picker__header-btn {\n		flex-shrink: 0;\n}\n.uni-picker__inner-box--desktop .uni-picker__view {\n		min-height: 0;\n		overflow: hidden;\n		border-radius: 0 0 var(--uni-dropdown-border-radius) var(--uni-dropdown-border-radius);\n}\n.uni-picker__select {\n		height: 100%;\n		box-sizing: border-box;\n		padding: 6px 0;\n		border-radius: var(--uni-dropdown-border-radius);\n		overscroll-behavior: contain;\n}\n.uni-picker__select .uni-scroll-view {\n		overscroll-behavior: contain;\n}\n.uni-picker__select-item {\n		flex-shrink: 0;\n		height: 34px;\n		line-height: 34px;\n		padding: 0 10px;\n		text-align: center;\n		color: var(--uni-text);\n		white-space: nowrap;\n		text-overflow: ellipsis;\n		overflow: hidden;\n		cursor: pointer;\n}\n.uni-picker__select-item:hover {\n		background-color: var(--uni-hover-bg);\n}\n.uni-picker__select-item.uni-picker__select-item--selected {\n		color: var(--uni-primary-color);\n}\n\n";
+const _style_0 = "\n.uni-picker__container {\n		flex: 1;\n}\n.uni-picker__mask {\n		flex: 1;\n		background-color: var(--uni-sheet-overlay);\n		opacity: 0;\n		transition-property: opacity;\n		transition-duration: 0.3s;\n}\n.picker__ani-show {\n		opacity: 1;\n}\n.uni-picker__inner-box {\n		background-color: var(--uni-sheet-bg);\n		position: absolute;\n		bottom: 0;\n		left: 0;\n		right: 0;\n		height: 300px;\n		transform: translateY(100%);\n		transition-property: transform;\n		transition-duration: 0.2s;\n}\n.picker__ani-box-show {\n		transform: translateY(0%);\n}\n.uni-picker__header-btn {\n		flex-direction: row;\n		justify-content: space-between;\n		align-items: center;\n		height: var(--uni-picker-wheel-height, 44px);\n		flex-shrink: 0;\n		box-sizing: border-box;\n		border-bottom: 1px solid var(--uni-separator);\n}\n.uni-picker__header-btn-cancel,\n	.uni-picker__header-btn-ok {\n		font-size: 14px;\n		padding: 0 16px;\n		line-height: var(--uni-picker-wheel-height, 44px);\n		background-color: transparent;\n}\n.uni-picker__header-btn-ok {\n		color: var(--uni-primary-color);\n}\n.uni-picker__view {\n		position: relative;\n		flex: 1;\n}\n.uni-picker__view-item {\n		width: 100%;\n		text-align: center;\n		font-size: 14px;\n		height: var(--uni-picker-wheel-height, 44px);\n		line-height: var(--uni-picker-wheel-height, 44px);\n}\n.uni-picker__mask {\n		/* 建立滚动容器，通过 CSS 阻止遮罩上的滚动传递到背景页面。 */\n		overflow: auto;\n		overscroll-behavior: none;\n		touch-action: none;\n}\n.uni-picker__container--desktop .uni-picker__mask {\n		background-color: transparent;\n}\n.uni-picker__inner-box--desktop {\n		background-color: var(--uni-dropdown-bg);\n		transform: none;\n		opacity: 0;\n		border-radius: var(--uni-dropdown-border-radius);\n		box-shadow: 0 4px 12px var(--uni-popover-shadow);\n		transition-property: opacity;\n}\n.uni-picker__inner-box--desktop.picker__ani-box-show {\n		transform: none;\n		opacity: 1;\n}\n.uni-picker__header-btn-cancel,\n	.uni-picker__header-btn-ok,\n	.uni-picker__view-item {\n		cursor: pointer;\n}\n.uni-picker__inner-box--desktop .uni-picker__view {\n		min-height: 0;\n		overflow: hidden;\n		border-radius: 0 0 var(--uni-dropdown-border-radius) var(--uni-dropdown-border-radius);\n}\n.uni-picker__inner-box--select {\n		box-sizing: border-box;\n		border: 1px solid var(--uni-border);\n		padding: 4px 0;\n		overflow: hidden;\n}\n.uni-picker__select {\n		min-height: 0;\n		flex-shrink: 1;\n		overflow-y: auto;\n		overscroll-behavior: contain;\n}\n.uni-picker__select::-webkit-scrollbar {\n		width: 8px;\n}\n.uni-picker__select::-webkit-scrollbar-thumb {\n		background-color: var(--uni-disabled-text);\n		border-radius: 4px;\n}\n.uni-picker__select-item {\n		flex-direction: row;\n		flex-shrink: 0;\n		align-content: center;\n		align-items: center;\n		box-sizing: border-box;\n		width: 100%;\n		min-height: 32px;\n		font-size: 14px;\n		padding: 0 12px;\n		cursor: pointer;\n}\n.uni-picker__select-text {\n		flex: 1;\n		min-width: 0;\n		font-size: 14px;\n		line-height: 20px;\n		text-align: left;\n		color: var(--uni-text);\n		white-space: nowrap;\n		text-overflow: ellipsis;\n		overflow: hidden;\n}\n.uni-picker__select-check {\n		flex-shrink: 0;\n		width: 16px;\n		margin-left: 8px;\n		font-family: uni-icon;\n		font-size: 16px;\n		line-height: 20px;\n		color: var(--uni-primary-color);\n}\n.uni-picker__inner-box .picker-view-column:focus-visible {\n		outline: 1px solid var(--uni-primary-focus);\n		outline-offset: -1px;\n}\n.uni-picker__select-item:focus-visible,\n	.uni-picker__select-item:hover {\n		outline: none;\n		background-color: var(--uni-hover-bg);\n}\n.uni-picker__select-item:active {\n		background-color: var(--uni-pressed-bg);\n}\n\n";
 const _export_sfc = (sfc, props2) => {
   const target = sfc.__vccOpts || sfc;
   for (const [key, val] of props2) {
@@ -11098,6 +11091,8 @@ const _sfc_main$b = /* @__PURE__ */ defineComponent$2({
     }, { deep: true });
     watch(itemHeight, () => {
       setTimeout(() => {
+        if (pickViewRef.value)
+          offsetHeight.value = pickViewRef.value.offsetHeight;
         for (let i = 0; i < columns.length; i++) {
           const api2 = columns[i];
           api2.setScrollTop(api2.getIndex());
@@ -11153,6 +11148,7 @@ const _sfc_main$b = /* @__PURE__ */ defineComponent$2({
       indicatorStyle: () => props2.indicatorStyle,
       registerColumn,
       unregisterColumn,
+      getColumnIndex: (col) => innerValue.value[col] ?? 0,
       onColumnIndexChange
     });
     const formCtx = inject(FORM_KEY, null);
@@ -11220,7 +11216,7 @@ const _sfc_main$a = /* @__PURE__ */ defineComponent$2({
     const maskTopStyle = computed(() => (ctx == null ? void 0 : ctx.maskTopStyle()) ?? "");
     const maskBottomStyle = computed(() => (ctx == null ? void 0 : ctx.maskBottomStyle()) ?? "");
     const maskStyle = computed(() => (ctx == null ? void 0 : ctx.maskStyle()) ?? "");
-    const indicatorStyle2 = computed(() => (ctx == null ? void 0 : ctx.indicatorStyle()) ?? "");
+    const indicatorStyle = computed(() => (ctx == null ? void 0 : ctx.indicatorStyle()) ?? "");
     const selectedIndex = ref(0);
     const isScrolling = ref(false);
     const scrollViewRef = ref(null);
@@ -11325,7 +11321,7 @@ const _sfc_main$a = /* @__PURE__ */ defineComponent$2({
         }),
         _: 3
       }, _parent));
-      _push(`<div uni-view class="${ssrRenderClass([unref(maskClass), "uni-picker-view-mask uni-picker-view-mask-top"])}" style="${ssrRenderStyle([unref(maskStyle), unref(maskTopStyle)])}"></div><div uni-view class="${ssrRenderClass([unref(indicatorClass), "uni-picker-view-indicator"])}" style="${ssrRenderStyle(unref(indicatorStyle2))}"></div><div uni-view class="${ssrRenderClass([unref(maskClass), "uni-picker-view-mask uni-picker-view-mask-bottom"])}" style="${ssrRenderStyle([unref(maskStyle), unref(maskBottomStyle)])}"></div></div>`);
+      _push(`<div uni-view class="${ssrRenderClass([unref(maskClass), "uni-picker-view-mask uni-picker-view-mask-top"])}" style="${ssrRenderStyle([unref(maskStyle), unref(maskTopStyle)])}"></div><div uni-view class="${ssrRenderClass([unref(indicatorClass), "uni-picker-view-indicator"])}" style="${ssrRenderStyle(unref(indicatorStyle))}"></div><div uni-view class="${ssrRenderClass([unref(maskClass), "uni-picker-view-mask uni-picker-view-mask-bottom"])}" style="${ssrRenderStyle([unref(maskStyle), unref(maskBottomStyle)])}"></div></div>`);
     };
   }
 });

@@ -8904,8 +8904,8 @@ class UniNavigatorElement extends UniViewElement {
     return {};
   }
 }
-const t0$f = Vue.template("<span uni-navigator uni-text>", 1);
-const t1$9 = Vue.template("<div uni-navigator uni-view>", 1);
+const t0$f = Vue.template('<span uni-navigator uni-text style="cursor: pointer;">', 1);
+const t1$9 = Vue.template('<div uni-navigator uni-view style="cursor: pointer;">', 1);
 const _uniNavigatorElement = { value: "NAVIGATOR" };
 const _sfc_main$f = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
@@ -9397,7 +9397,7 @@ class UniPickerElement extends UniViewElement {
     } };
   }
 }
-const t0$d = Vue.template("<div uni-picker uni-view>", 1);
+const t0$d = Vue.template("<div uni-picker uni-view class=uni-picker-trigger role=button aria-haspopup=dialog>", 1);
 const _uniPickerElement = { value: "PICKER" };
 const OPEN_LOCK_DURATION = 300;
 const _sfc_main$d = /* @__PURE__ */ Vue.defineVaporComponent({
@@ -9474,6 +9474,15 @@ const _sfc_main$d = /* @__PURE__ */ Vue.defineVaporComponent({
         }
       });
     }
+    function handleKeydown(event) {
+      if (props2.disabled || event.target !== event.currentTarget || event.defaultPrevented || event.isComposing || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey)
+        return;
+      if (event.key !== "Enter" && event.key !== "ArrowDown")
+        return;
+      event.preventDefault();
+      if (!event.repeat)
+        handleClick();
+    }
     __expose({
       getPickerValue: () => {
         return innerValue.value;
@@ -9484,28 +9493,38 @@ const _sfc_main$d = /* @__PURE__ */ Vue.defineVaporComponent({
     });
     const n0 = t0$d();
     Vue.initUniElement(n0, _uniPickerElement);
+    Vue.renderEffect(() => {
+      const _disabled = __props.disabled;
+      Vue.setAttr(n0, "aria-disabled", _disabled);
+      Vue.setProp(n0, "tabindex", _disabled ? null : 0);
+    });
     Vue.setInsertionState(n0);
     Vue.createSlot();
     Vue.on(n0, "click", handleClick);
+    Vue.on(n0, "keydown", handleKeydown);
     return n0;
   }
 });
 const POPUP_WIDTH = 300;
-const POPUP_EDGE = 6;
-function getPickerPopupStyle(popover, windowWidth, windowHeight, contentHeight) {
+const POPUP_EDGE = 8;
+const POPUP_GAP = 4;
+function getPickerPopupStyle(popover, windowWidth, windowHeight, contentHeight, matchTriggerWidth) {
   const availableWidth = Math.max(0, windowWidth - POPUP_EDGE * 2);
   const availableHeight = Math.max(0, windowHeight - POPUP_EDGE * 2);
-  const width = Math.min(POPUP_WIDTH, availableWidth);
+  const preferredWidth = matchTriggerWidth && popover != null && popover.width > 0 ? popover.width : POPUP_WIDTH;
+  const width = Math.min(preferredWidth, availableWidth);
   let height = Math.min(Math.max(0, contentHeight), availableHeight);
   let left = (windowWidth - width) / 2;
   let top = (windowHeight - height) / 2;
   if (popover != null) {
     left = Math.max(POPUP_EDGE, Math.min(windowWidth - width - POPUP_EDGE, popover.left));
-    const spaceAbove = Math.max(0, popover.top - POPUP_EDGE * 2);
-    const spaceBelow = Math.max(0, windowHeight - popover.top - popover.height - POPUP_EDGE * 2);
+    const aboveBottom = popover.top - POPUP_GAP;
+    const belowTop = popover.top + popover.height + POPUP_GAP;
+    const spaceAbove = Math.max(0, aboveBottom - POPUP_EDGE);
+    const spaceBelow = Math.max(0, windowHeight - belowTop - POPUP_EDGE);
     const above = spaceBelow < height && spaceAbove > spaceBelow;
     height = Math.min(height, above ? spaceAbove : spaceBelow);
-    top = above ? popover.top - height - POPUP_EDGE : popover.top + popover.height + POPUP_EDGE;
+    top = above ? aboveBottom - height : belowTop;
     top = Math.max(POPUP_EDGE, Math.min(windowHeight - height - POPUP_EDGE, top));
   }
   return {
@@ -9519,13 +9538,15 @@ function getPickerPopupStyle(popover, windowWidth, windowHeight, contentHeight) 
     }
   };
 }
-const t0$c = Vue.template("<span uni-text data-v-212d40c7> ");
-const t1$7 = Vue.template("<div uni-view data-v-212d40c7 class=uni-picker__header-btn><span uni-text data-v-212d40c7 class=uni-picker__header-btn-cancel> </span><span uni-text data-v-212d40c7 class=uni-picker__header-btn-ok> ");
-const t2$1 = Vue.template("<span uni-text data-v-212d40c7 class=uni-picker__view-item> ");
-const t3 = Vue.template("<div uni-view data-v-212d40c7 class=uni-picker__view>");
-const t4 = Vue.template("<div uni-view data-v-212d40c7><div uni-view data-v-212d40c7></div><div uni-view data-v-212d40c7>", 1);
+const t0$c = Vue.template("<span uni-text data-v-212d40c7 class=uni-picker__select-check aria-hidden=true>");
+const t1$7 = Vue.template("<div uni-view data-v-212d40c7 class=uni-picker__select-item role=option tabindex=-1><span uni-text data-v-212d40c7 class=uni-picker__select-text> </span>");
+const t2$1 = Vue.template("<div uni-view data-v-212d40c7 class=uni-picker__select role=listbox>");
+const t3 = Vue.template("<div uni-view data-v-212d40c7 class=uni-picker__header-btn><span uni-text data-v-212d40c7 class=uni-picker__header-btn-cancel> </span><span uni-text data-v-212d40c7 class=uni-picker__header-btn-ok> ");
+const t4 = Vue.template("<span uni-text data-v-212d40c7 class=uni-picker__view-item> ");
+const t5 = Vue.template("<div uni-view data-v-212d40c7 class=uni-picker__view>");
+const t6 = Vue.template("<div uni-view data-v-212d40c7><div uni-view data-v-212d40c7></div><div uni-view data-v-212d40c7 role=dialog tabindex=-1>", 1);
 Vue.enableScopeId();
-const indicatorStyle = "height: 50px; background-color: transparent; border-top-width: 1px; border-bottom-width: 1px;";
+const SELECT_MAX_HEIGHT = 200;
 const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
   __name: "picker",
   setup(__props) {
@@ -9604,21 +9625,34 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
     };
     const language = Vue.ref("zh-Hans");
     const instance = Vue.getCurrentInstance();
+    const wheelItemHeight = Vue.ref(44);
+    const mouseQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+    function updateWheelHeight() {
+      wheelItemHeight.value = mouseQuery.matches ? 32 : 44;
+    }
     const popover = Vue.ref(null);
     const selectorType = Vue.ref("select");
     const windowWidth = Vue.ref(0);
     const windowHeight = Vue.ref(0);
+    let trigger = document.activeElement;
     const containerRef = Vue.ref(null);
     const selectRef = Vue.ref(null);
+    const selectHeight = Vue.ref(SELECT_MAX_HEIGHT);
+    Vue.watch(selectRef, (list) => {
+      if (list)
+        selectHeight.value = Math.min(SELECT_MAX_HEIGHT, list.scrollHeight);
+    }, { flush: "post" });
     let layoutFrame = null;
     let closing = false;
     const isDesktop = Vue.computed(() => windowWidth.value >= 500 && windowHeight.value >= 500);
-    const isSelect = Vue.computed(() => isDesktop.value && mode.value == "selector" && selectorType.value == "select");
+    const isYearOnly = Vue.computed(() => mode.value == "date" && fields.value == "year");
+    const isSelect = Vue.computed(() => isDesktop.value && selectorType.value == "select" && (mode.value == "selector" || isYearOnly.value));
+    const selectItems = Vue.computed(() => isYearOnly.value ? years.value : range.value);
     const popupStyle = Vue.computed(() => {
       if (!isDesktop.value)
         return { content: {} };
-      const contentHeight = isSelect.value ? Math.min(300, range.value.length * 34 + 12) : 300;
-      return getPickerPopupStyle(popover.value, windowWidth.value, windowHeight.value, contentHeight);
+      const contentHeight = isSelect.value ? selectHeight.value + 8 + 2 : 300;
+      return getPickerPopupStyle(popover.value, windowWidth.value, windowHeight.value, contentHeight, isSelect.value);
     });
     const updateLayout = () => {
       windowWidth.value = window.innerWidth;
@@ -9640,20 +9674,82 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
       scheduleLayout();
     };
     const selectItem = (index2) => {
+      if (isYearOnly.value)
+        selected.year = years.value[index2];
       eventValue.value = [index2];
       confirm();
     };
+    function restoreFocus() {
+      var _a;
+      if (trigger instanceof Object && trigger.isConnected && trigger.tabIndex >= 0 && (document.activeElement === document.body || ((_a = containerRef.value) == null ? void 0 : _a.contains(document.activeElement)))) {
+        trigger.focus({ preventScroll: true });
+      }
+    }
+    function handlePopupKeydown(event) {
+      if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey)
+        return;
+      const key = event.key;
+      if (key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+        close();
+        return;
+      }
+      if (closing || event.shiftKey && key !== "Tab")
+        return;
+      const select = isSelect.value;
+      const previous = select ? "ArrowUp" : "ArrowLeft";
+      const next = select ? "ArrowDown" : "ArrowRight";
+      if (key !== previous && key !== next && key !== "Enter" && key !== "Tab")
+        return;
+      const panel = event.currentTarget;
+      const items = Array.from(panel.querySelectorAll(select ? ".uni-picker__select-item" : ".picker-view-column"));
+      const index2 = items.indexOf(event.target);
+      const step = key === previous || event.shiftKey ? -1 : 1;
+      if (key === "Tab" && (select || !items[index2 + step])) {
+        restoreFocus();
+        trigger = null;
+        panel.inert = true;
+        close();
+        return;
+      }
+      event.preventDefault();
+      if (key === "Enter") {
+        if (event.repeat)
+          return;
+        if (!select)
+          confirm();
+        else if (index2 >= 0)
+          selectItem(index2);
+        return;
+      }
+      const target = items[index2 < 0 ? 0 : index2 + step];
+      target == null ? void 0 : target.focus({ preventScroll: true });
+      if (select)
+        target == null ? void 0 : target.scrollIntoView({ block: "nearest" });
+    }
     Vue.watch(isSelect, (select) => {
       if (!select)
         value.value = eventValue.value.slice();
     });
-    Vue.watch(() => [isSelect.value, eventValue.value[0], range.value.length, show.value], () => {
-      if (isSelect.value && show.value) {
-        Vue.nextTick(() => {
-          var _a;
-          return (_a = selectRef.value) == null ? void 0 : _a.scrollTo(0, Math.max(0, eventValue.value[0] ?? 0) * 34);
-        });
-      }
+    Vue.watch([show, isSelect], () => {
+      if (!show.value)
+        return;
+      Vue.nextTick(() => {
+        var _a;
+        const panel = (_a = containerRef.value) == null ? void 0 : _a.querySelector(".uni-picker__inner-box");
+        if (!panel || closing)
+          return;
+        let target = panel.querySelector(".picker-view-column");
+        if (isSelect.value) {
+          const items = panel.querySelectorAll(".uni-picker__select-item");
+          const index2 = Math.max(0, Math.min(eventValue.value[0] ?? 0, items.length - 1));
+          target = items[index2];
+          if (target && selectRef.value)
+            selectRef.value.scrollTop = target.offsetTop - items[0].offsetTop;
+        }
+        (target ?? panel).focus({ preventScroll: true });
+      });
     });
     const selectedDate = Vue.computed(() => {
       const { year, month, day } = selected;
@@ -9675,6 +9771,7 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
     });
     const maskTopStyle = Vue.computed(() => `background-image: linear-gradient(to bottom, ${panelColor.value}, transparent);`);
     const maskBottomStyle = Vue.computed(() => `background-image: linear-gradient(to bottom, transparent, ${panelColor.value});`);
+    const indicatorStyle = Vue.computed(() => `height: ${wheelItemHeight.value}px; background-color: transparent; border-top-width: 1px; border-bottom-width: 1px;`);
     const cancelText = Vue.computed(() => {
       return i18nHandle("cancel", "取消");
     });
@@ -10064,6 +10161,8 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
         eventValue.value = value.value;
         calculateRanges();
       });
+      updateWheelHeight();
+      mouseQuery.addEventListener("change", updateWheelHeight);
       updateLayout();
       window.addEventListener("resize", scheduleLayout);
       document.addEventListener("scroll", handleScroll, true);
@@ -10074,6 +10173,8 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
       show.value = true;
     });
     onUnload(() => {
+      restoreFocus();
+      mouseQuery.removeEventListener("change", updateWheelHeight);
       window.removeEventListener("resize", scheduleLayout);
       document.removeEventListener("scroll", handleScroll, true);
       if (layoutFrame != null) {
@@ -10087,234 +10188,236 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
     });
     Vue.initUniPageHooks();
     const _setTemplateRef = Vue.createTemplateRefSetter();
-    const _component_scroll_view = __syscom_0;
     const _component_picker_view_column = _sfc_main$a;
     const _component_picker_view = _sfc_main$b;
-    const n56 = t4();
-    const n0 = Vue.child(n56);
-    const n55 = Vue.next(n0);
+    const n60 = t6();
+    const n0 = Vue.child(n60);
+    const n59 = Vue.next(n0);
     Vue.on(n0, "click", close);
     Vue.renderEffect(() => {
       const _isDesktop = Vue.unref(isDesktop);
       const _show = Vue.unref(show);
-      Vue.setClass(n56, _isDesktop ? "uni-picker__container uni-picker__container--desktop" : "uni-picker__container", false, true);
+      Vue.setClass(n60, _isDesktop ? "uni-picker__container uni-picker__container--desktop" : "uni-picker__container", false, true);
+      Vue.setStyle(n60, { "--uni-picker-wheel-height": Vue.unref(wheelItemHeight) + "px" });
       Vue.setClass(n0, _show ? "uni-picker__mask picker__ani-show" : "uni-picker__mask", false, true);
-      Vue.setClass(n55, ["uni-picker__inner-box", [_show ? "picker__ani-box-show" : "", { "uni-picker__inner-box--desktop": _isDesktop }]]);
-      Vue.setStyle(n55, Vue.unref(popupStyle).content);
+      Vue.setClass(n59, ["uni-picker__inner-box", [_show ? "picker__ani-box-show" : "", { "uni-picker__inner-box--desktop": _isDesktop, "uni-picker__inner-box--select": Vue.unref(isSelect) }]]);
+      Vue.setStyle(n59, Vue.unref(popupStyle).content);
     });
-    Vue.setInsertionState(n55);
+    Vue.setInsertionState(n59);
     Vue.createIf(() => Vue.unref(isSelect) ? 0 : 1, (_i) => {
       if (_i === 0) {
-        const n6 = Vue.withComponentId("3e320fde", () => Vue.createComponentWithFallback(_component_scroll_view, {
-          class: "uni-picker__select",
-          direction: "vertical",
-          "show-scrollbar": true
-        }, Vue.markNonStableSlot(() => {
-          const n3 = Vue.createFor(
-            () => Vue.unref(range),
-            (_for_item0, _for_key0) => {
-              const n5 = t0$c();
-              const x5 = Vue.txt(n5);
-              Vue.on(n5, "click", () => selectItem(_for_key0.value));
-              Vue.renderEffect(() => {
-                const _rangeKey = Vue.unref(rangeKey);
-                const _item = _for_item0.value;
-                Vue.setClass(n5, Vue.unref(eventValue)[0] == _for_key0.value ? "uni-picker__select-item uni-picker__select-item--selected" : "uni-picker__select-item", false, true);
-                Vue.setText(x5, Vue.normalizeUniText(Vue.toDisplayString(_rangeKey ? _item[_rangeKey] : _item)));
-              });
-              return n5;
-            },
-            (item, selectorIdx) => selectorIdx,
-            40
-            /* IS_SINGLE_NODE, SLOT_ROOT */
-          );
-          return n3;
-        })));
-        _setTemplateRef(n6, selectRef, null, "selectRef");
-        return n6;
+        const n10 = t2$1();
+        Vue.setInsertionState(n10);
+        Vue.createFor(
+          () => Vue.unref(selectItems),
+          (_for_item0, _for_key0) => {
+            const n9 = t1$7();
+            const n5 = Vue.child(n9);
+            const x5 = Vue.txt(n5);
+            Vue.renderEffect(() => {
+              const _item = _for_item0.value;
+              const _rangeKey = Vue.unref(rangeKey);
+              Vue.setAttr(n9, "aria-selected", Vue.unref(eventValue)[0] == _for_key0.value);
+              Vue.setText(x5, Vue.normalizeUniText(Vue.toDisplayString(Vue.unref(isYearOnly) ? _item + Vue.unref(yearText) : _rangeKey ? _item[_rangeKey] : _item)));
+            });
+            Vue.setInsertionState(n9, 1);
+            Vue.createIf(() => Vue.unref(eventValue)[0] == _for_key0.value, () => {
+              const n8 = t0$c();
+              return n8;
+            });
+            Vue.on(n9, "click", () => selectItem(_for_key0.value));
+            return n9;
+          },
+          (item, selectorIdx) => selectorIdx,
+          9
+          /* FAST_REMOVE, IS_SINGLE_NODE */
+        );
+        _setTemplateRef(n10, selectRef, null, "selectRef");
+        return n10;
       }
-      const n10 = t1$7();
-      const n8 = Vue.child(n10);
-      const n9 = Vue.next(n8);
-      const n54 = t3();
-      const x8 = Vue.txt(n8);
-      Vue.on(n8, "click", close);
-      const x9 = Vue.txt(n9);
-      Vue.on(n9, "click", confirm);
-      Vue.on(n10, "click", Vue.withModifiers(() => {
+      const n14 = t3();
+      const n12 = Vue.child(n14);
+      const n13 = Vue.next(n12);
+      const n58 = t5();
+      const x12 = Vue.txt(n12);
+      Vue.on(n12, "click", close);
+      const x13 = Vue.txt(n13);
+      Vue.on(n13, "click", confirm);
+      Vue.on(n14, "click", Vue.withModifiers(() => {
       }, ["stop"]));
       Vue.renderEffect(() => {
-        Vue.setText(x8, Vue.normalizeUniText(Vue.toDisplayString(Vue.unref(cancelText))));
-        Vue.setText(x9, Vue.normalizeUniText(Vue.toDisplayString(Vue.unref(confirmText))));
+        Vue.setText(x12, Vue.normalizeUniText(Vue.toDisplayString(Vue.unref(cancelText))));
+        Vue.setText(x13, Vue.normalizeUniText(Vue.toDisplayString(Vue.unref(confirmText))));
       });
-      Vue.setInsertionState(n54);
-      Vue.withComponentId("3bf70b00", () => Vue.createComponentWithFallback(_component_picker_view, {
+      Vue.setInsertionState(n58);
+      Vue.withComponentId("3bf71967", () => Vue.createComponentWithFallback(_component_picker_view, {
         style: { "flex": "1" },
         onChange: handleChange,
         "mask-top-style": () => Vue.unref(maskTopStyle),
         "mask-bottom-style": () => Vue.unref(maskBottomStyle),
-        indicatorStyle: () => indicatorStyle,
+        indicatorStyle: () => Vue.unref(indicatorStyle),
         value: () => Vue.unref(value)
       }, Vue.markNonStableSlot(() => {
-        const n11 = Vue.createIf(
+        const n15 = Vue.createIf(
           () => Vue.unref(mode) == "selector",
           () => {
-            const n16 = Vue.withComponentId("3bf712bc", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
-              const n13 = Vue.createFor(
+            const n20 = Vue.withComponentId("3bf7210e", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
+              const n17 = Vue.createFor(
                 () => Vue.unref(range),
                 (_for_item0, _for_key0) => {
-                  const n15 = t2$1();
-                  const x15 = Vue.txt(n15);
+                  const n19 = t4();
+                  const x19 = Vue.txt(n19);
                   Vue.renderEffect(() => {
                     const _rangeKey = Vue.unref(rangeKey);
                     const _item = _for_item0.value;
-                    Vue.setText(x15, Vue.normalizeUniText(Vue.toDisplayString(_rangeKey ? _item[_rangeKey] : _item)));
+                    Vue.setText(x19, Vue.normalizeUniText(Vue.toDisplayString(_rangeKey ? _item[_rangeKey] : _item)));
                   });
-                  return n15;
+                  return n19;
                 },
                 (item, selectorIdx) => selectorIdx,
                 40
                 /* IS_SINGLE_NODE, SLOT_ROOT */
               );
-              return n13;
+              return n17;
             })));
-            return n16;
+            return n20;
           },
           4
           /* SLOT_ROOT */
         );
-        const n17 = Vue.createIf(
+        const n21 = Vue.createIf(
           () => Vue.unref(mode) == "multiSelector",
           () => {
-            const n19 = Vue.createFor(
+            const n23 = Vue.createFor(
               () => Vue.unref(range),
               (_for_item0, _for_key0) => {
-                const n24 = Vue.withComponentId("3bf72167-" + _for_key0.value, () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
-                  const n21 = Vue.createFor(
+                const n28 = Vue.withComponentId("3bf72d43-" + _for_key0.value, () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
+                  const n25 = Vue.createFor(
                     () => _for_item0.value,
                     (_for_item1, _for_key1) => {
-                      const n23 = t2$1();
-                      const x23 = Vue.txt(n23);
+                      const n27 = t4();
+                      const x27 = Vue.txt(n27);
                       Vue.renderEffect(() => {
                         const _rangeKey = Vue.unref(rangeKey);
                         const _column = _for_item1.value;
-                        Vue.setText(x23, Vue.normalizeUniText(Vue.toDisplayString(_rangeKey ? _column[_rangeKey] : _column)));
+                        Vue.setText(x27, Vue.normalizeUniText(Vue.toDisplayString(_rangeKey ? _column[_rangeKey] : _column)));
                       });
-                      return n23;
+                      return n27;
                     },
                     (column, colIdx) => colIdx,
                     40
                     /* IS_SINGLE_NODE, SLOT_ROOT */
                   );
-                  return n21;
+                  return n25;
                 })));
-                return n24;
+                return n28;
               },
               (item, multiIdx) => multiIdx,
               34
               /* IS_COMPONENT, SLOT_ROOT */
             );
-            return n19;
+            return n23;
           },
           4
           /* SLOT_ROOT */
         );
-        const n25 = Vue.createIf(() => Vue.unref(mode) == "time", () => {
-          const n30 = Vue.withComponentId("3bf72ce3", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
-            const n27 = Vue.createFor(
+        const n29 = Vue.createIf(() => Vue.unref(mode) == "time", () => {
+          const n34 = Vue.withComponentId("3bf78a0a", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
+            const n31 = Vue.createFor(
               () => Vue.unref(hours),
               (_for_item0, _for_key0) => {
-                const n29 = t2$1();
-                const x29 = Vue.txt(n29);
-                Vue.renderEffect(() => Vue.setText(x29, Vue.normalizeUniText(Vue.toDisplayString(_for_item0.value))));
-                return n29;
+                const n33 = t4();
+                const x33 = Vue.txt(n33);
+                Vue.renderEffect(() => Vue.setText(x33, Vue.normalizeUniText(Vue.toDisplayString(_for_item0.value))));
+                return n33;
               },
               (h, hIdx) => h,
               40
               /* IS_SINGLE_NODE, SLOT_ROOT */
             );
-            return n27;
+            return n31;
           })));
-          const n34 = Vue.withComponentId("3bf782a3", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
-            const n31 = Vue.createFor(
+          const n38 = Vue.withComponentId("3bf78e7f", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
+            const n35 = Vue.createFor(
               () => Vue.unref(minutes),
               (_for_item0, _for_key0) => {
-                const n33 = t2$1();
-                const x33 = Vue.txt(n33);
-                Vue.renderEffect(() => Vue.setText(x33, Vue.normalizeUniText(Vue.toDisplayString(_for_item0.value))));
-                return n33;
+                const n37 = t4();
+                const x37 = Vue.txt(n37);
+                Vue.renderEffect(() => Vue.setText(x37, Vue.normalizeUniText(Vue.toDisplayString(_for_item0.value))));
+                return n37;
               },
               (m, mIdx) => m,
               40
               /* IS_SINGLE_NODE, SLOT_ROOT */
             );
-            return n31;
+            return n35;
           })));
-          return [n30, n34];
+          return [n34, n38];
         }, 4, 0, 1);
-        const n35 = Vue.createIf(() => Vue.unref(mode) == "date", () => {
-          const n40 = Vue.withComponentId("3bf78a45", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
-            const n37 = Vue.createFor(
+        const n39 = Vue.createIf(() => Vue.unref(mode) == "date", () => {
+          const n44 = Vue.withComponentId("3bf79621", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
+            const n41 = Vue.createFor(
               () => Vue.unref(years),
               (_for_item0) => {
-                const n39 = t2$1();
-                const x39 = Vue.txt(n39);
-                Vue.renderEffect(() => Vue.setText(x39, Vue.normalizeUniText(Vue.toDisplayString(_for_item0.value) + Vue.toDisplayString(Vue.unref(yearText)))));
-                return n39;
+                const n43 = t4();
+                const x43 = Vue.txt(n43);
+                Vue.renderEffect(() => Vue.setText(x43, Vue.normalizeUniText(Vue.toDisplayString(_for_item0.value) + Vue.toDisplayString(Vue.unref(yearText)))));
+                return n43;
               },
               (year) => year,
               40
               /* IS_SINGLE_NODE, SLOT_ROOT */
             );
-            return n37;
+            return n41;
           })));
-          const n41 = Vue.createIf(() => Vue.unref(fields) != "year", () => {
-            const n46 = Vue.withComponentId("3bf78edd", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
-              const n43 = Vue.createFor(
+          const n45 = Vue.createIf(() => Vue.unref(fields) != "year", () => {
+            const n50 = Vue.withComponentId("3bf79d44", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
+              const n47 = Vue.createFor(
                 () => Vue.unref(monthsText),
                 (_for_item0) => {
-                  const n45 = t2$1();
-                  const x45 = Vue.txt(n45);
-                  Vue.renderEffect(() => Vue.setText(x45, Vue.normalizeUniText(Vue.toDisplayString(formatSingle(_for_item0.value)) + Vue.toDisplayString(Vue.unref(monthText)))));
-                  return n45;
+                  const n49 = t4();
+                  const x49 = Vue.txt(n49);
+                  Vue.renderEffect(() => Vue.setText(x49, Vue.normalizeUniText(Vue.toDisplayString(formatSingle(_for_item0.value)) + Vue.toDisplayString(Vue.unref(monthText)))));
+                  return n49;
                 },
                 (month) => month,
                 40
                 /* IS_SINGLE_NODE, SLOT_ROOT */
               );
-              return n43;
+              return n47;
             })));
-            return n46;
+            return n50;
           });
-          const n47 = Vue.createIf(() => Vue.unref(fields) == "day", () => {
-            const n52 = Vue.withComponentId("3bf7990e", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
-              const n49 = Vue.createFor(
+          const n51 = Vue.createIf(() => Vue.unref(fields) == "day", () => {
+            const n56 = Vue.withComponentId("3bf7f3bf", () => Vue.createComponentWithFallback(_component_picker_view_column, null, Vue.markNonStableSlot(() => {
+              const n53 = Vue.createFor(
                 () => Vue.unref(days),
                 (_for_item0) => {
-                  const n51 = t2$1();
-                  const x51 = Vue.txt(n51);
-                  Vue.renderEffect(() => Vue.setText(x51, Vue.normalizeUniText(Vue.toDisplayString(formatSingle(_for_item0.value)) + Vue.toDisplayString(Vue.unref(dayText)))));
-                  return n51;
+                  const n55 = t4();
+                  const x55 = Vue.txt(n55);
+                  Vue.renderEffect(() => Vue.setText(x55, Vue.normalizeUniText(Vue.toDisplayString(formatSingle(_for_item0.value)) + Vue.toDisplayString(Vue.unref(dayText)))));
+                  return n55;
                 },
                 (day) => day,
                 40
                 /* IS_SINGLE_NODE, SLOT_ROOT */
               );
-              return n49;
+              return n53;
             })));
-            return n52;
+            return n56;
           });
-          return [n40, n41, n47];
+          return [n44, n45, n51];
         }, 4, 0, 1);
-        return [n11, n17, n25, n35];
+        return [n15, n21, n29, n39];
       })));
-      return [n10, n54];
+      return [n14, n58];
     }, 10, 0, 2);
-    _setTemplateRef(n56, containerRef, null, "containerRef");
-    return n56;
+    Vue.on(n59, "keydown", handlePopupKeydown);
+    _setTemplateRef(n60, containerRef, null, "containerRef");
+    return n60;
   }
 });
-const _style_0 = "\n.uni-picker__container {\n		flex: 1;\n}\n.uni-picker__mask {\n		flex: 1;\n		background-color: var(--uni-sheet-overlay);\n		opacity: 0;\n		transition-property: opacity;\n		transition-duration: 0.3s;\n}\n.picker__ani-show {\n		opacity: 1;\n}\n.uni-picker__inner-box {\n		background-color: var(--uni-sheet-bg);\n		position: absolute;\n		bottom: 0;\n		left: 0;\n		right: 0;\n		height: 300px;\n		transform: translateY(100%);\n		transition-property: transform;\n		transition-duration: 0.2s;\n}\n.picker__ani-box-show {\n		transform: translateY(0%);\n}\n.uni-picker__header-btn {\n		flex-direction: row;\n		justify-content: space-between;\n		border-bottom: 1px solid var(--uni-separator);\n}\n.uni-picker__header-btn-cancel {\n		font-size: 14px;\n		padding: 15px;\n		background-color: transparent;\n}\n.uni-picker__header-btn-ok {\n		font-size: 14px;\n		padding: 15px;\n		color: var(--uni-primary-color);\n}\n.uni-picker__view {\n		position: relative;\n		flex: 1;\n}\n.uni-picker__view-item {\n		width: 100%;\n		text-align: center;\n		height: 50px;\n		line-height: 50px;\n}\n.uni-picker__mask {\n		/* 建立滚动容器，通过 CSS 阻止遮罩上的滚动传递到背景页面。 */\n		overflow: auto;\n		overscroll-behavior: none;\n		touch-action: none;\n}\n.uni-picker__container--desktop .uni-picker__mask {\n		background-color: transparent;\n}\n.uni-picker__inner-box--desktop {\n		background-color: var(--uni-dropdown-bg);\n		transform: none;\n		opacity: 0;\n		border-radius: var(--uni-dropdown-border-radius);\n		box-shadow: 0 0 20px 5px var(--uni-popover-shadow);\n		transition-property: opacity;\n}\n.uni-picker__inner-box--desktop.picker__ani-box-show {\n		transform: none;\n		opacity: 1;\n}\n.uni-picker__inner-box--desktop .uni-picker__header-btn {\n		flex-shrink: 0;\n}\n.uni-picker__inner-box--desktop .uni-picker__view {\n		min-height: 0;\n		overflow: hidden;\n		border-radius: 0 0 var(--uni-dropdown-border-radius) var(--uni-dropdown-border-radius);\n}\n.uni-picker__select {\n		height: 100%;\n		box-sizing: border-box;\n		padding: 6px 0;\n		border-radius: var(--uni-dropdown-border-radius);\n		overscroll-behavior: contain;\n}\n.uni-picker__select .uni-scroll-view {\n		overscroll-behavior: contain;\n}\n.uni-picker__select-item {\n		flex-shrink: 0;\n		height: 34px;\n		line-height: 34px;\n		padding: 0 10px;\n		text-align: center;\n		color: var(--uni-text);\n		white-space: nowrap;\n		text-overflow: ellipsis;\n		overflow: hidden;\n		cursor: pointer;\n}\n.uni-picker__select-item:hover {\n		background-color: var(--uni-hover-bg);\n}\n.uni-picker__select-item.uni-picker__select-item--selected {\n		color: var(--uni-primary-color);\n}\n\n";
+const _style_0 = "\n.uni-picker__container {\n		flex: 1;\n}\n.uni-picker__mask {\n		flex: 1;\n		background-color: var(--uni-sheet-overlay);\n		opacity: 0;\n		transition-property: opacity;\n		transition-duration: 0.3s;\n}\n.picker__ani-show {\n		opacity: 1;\n}\n.uni-picker__inner-box {\n		background-color: var(--uni-sheet-bg);\n		position: absolute;\n		bottom: 0;\n		left: 0;\n		right: 0;\n		height: 300px;\n		transform: translateY(100%);\n		transition-property: transform;\n		transition-duration: 0.2s;\n}\n.picker__ani-box-show {\n		transform: translateY(0%);\n}\n.uni-picker__header-btn {\n		flex-direction: row;\n		justify-content: space-between;\n		align-items: center;\n		height: var(--uni-picker-wheel-height, 44px);\n		flex-shrink: 0;\n		box-sizing: border-box;\n		border-bottom: 1px solid var(--uni-separator);\n}\n.uni-picker__header-btn-cancel,\n	.uni-picker__header-btn-ok {\n		font-size: 14px;\n		padding: 0 16px;\n		line-height: var(--uni-picker-wheel-height, 44px);\n		background-color: transparent;\n}\n.uni-picker__header-btn-ok {\n		color: var(--uni-primary-color);\n}\n.uni-picker__view {\n		position: relative;\n		flex: 1;\n}\n.uni-picker__view-item {\n		width: 100%;\n		text-align: center;\n		font-size: 14px;\n		height: var(--uni-picker-wheel-height, 44px);\n		line-height: var(--uni-picker-wheel-height, 44px);\n}\n.uni-picker__mask {\n		/* 建立滚动容器，通过 CSS 阻止遮罩上的滚动传递到背景页面。 */\n		overflow: auto;\n		overscroll-behavior: none;\n		touch-action: none;\n}\n.uni-picker__container--desktop .uni-picker__mask {\n		background-color: transparent;\n}\n.uni-picker__inner-box--desktop {\n		background-color: var(--uni-dropdown-bg);\n		transform: none;\n		opacity: 0;\n		border-radius: var(--uni-dropdown-border-radius);\n		box-shadow: 0 4px 12px var(--uni-popover-shadow);\n		transition-property: opacity;\n}\n.uni-picker__inner-box--desktop.picker__ani-box-show {\n		transform: none;\n		opacity: 1;\n}\n.uni-picker__header-btn-cancel,\n	.uni-picker__header-btn-ok,\n	.uni-picker__view-item {\n		cursor: pointer;\n}\n.uni-picker__inner-box--desktop .uni-picker__view {\n		min-height: 0;\n		overflow: hidden;\n		border-radius: 0 0 var(--uni-dropdown-border-radius) var(--uni-dropdown-border-radius);\n}\n.uni-picker__inner-box--select {\n		box-sizing: border-box;\n		border: 1px solid var(--uni-border);\n		padding: 4px 0;\n		overflow: hidden;\n}\n.uni-picker__select {\n		min-height: 0;\n		flex-shrink: 1;\n		overflow-y: auto;\n		overscroll-behavior: contain;\n}\n.uni-picker__select::-webkit-scrollbar {\n		width: 8px;\n}\n.uni-picker__select::-webkit-scrollbar-thumb {\n		background-color: var(--uni-disabled-text);\n		border-radius: 4px;\n}\n.uni-picker__select-item {\n		flex-direction: row;\n		flex-shrink: 0;\n		align-content: center;\n		align-items: center;\n		box-sizing: border-box;\n		width: 100%;\n		min-height: 32px;\n		font-size: 14px;\n		padding: 0 12px;\n		cursor: pointer;\n}\n.uni-picker__select-text {\n		flex: 1;\n		min-width: 0;\n		font-size: 14px;\n		line-height: 20px;\n		text-align: left;\n		color: var(--uni-text);\n		white-space: nowrap;\n		text-overflow: ellipsis;\n		overflow: hidden;\n}\n.uni-picker__select-check {\n		flex-shrink: 0;\n		width: 16px;\n		margin-left: 8px;\n		font-family: uni-icon;\n		font-size: 16px;\n		line-height: 20px;\n		color: var(--uni-primary-color);\n}\n.uni-picker__inner-box .picker-view-column:focus-visible {\n		outline: 1px solid var(--uni-primary-focus);\n		outline-offset: -1px;\n}\n.uni-picker__select-item:focus-visible,\n	.uni-picker__select-item:hover {\n		outline: none;\n		background-color: var(--uni-hover-bg);\n}\n.uni-picker__select-item:active {\n		background-color: var(--uni-pressed-bg);\n}\n\n";
 const _export_sfc = (sfc, props2) => {
   const target = sfc.__vccOpts || sfc;
   for (const [key, val] of props2) {
@@ -10406,6 +10509,8 @@ const _sfc_main$b = /* @__PURE__ */ Vue.defineVaporComponent({
     }, { deep: true });
     Vue.watch(itemHeight, () => {
       setTimeout(() => {
+        if (pickViewRef.value)
+          offsetHeight.value = pickViewRef.value.offsetHeight;
         for (let i = 0; i < columns.length; i++) {
           const api2 = columns[i];
           api2.setScrollTop(api2.getIndex());
@@ -10461,6 +10566,7 @@ const _sfc_main$b = /* @__PURE__ */ Vue.defineVaporComponent({
       indicatorStyle: () => props2.indicatorStyle,
       registerColumn,
       unregisterColumn,
+      getColumnIndex: (col) => innerValue.value[col] ?? 0,
       onColumnIndexChange
     });
     Vue.inject(FORM_KEY, null);
@@ -10500,7 +10606,7 @@ const _sfc_main$a = /* @__PURE__ */ Vue.defineVaporComponent({
     const maskTopStyle = Vue.computed(() => (ctx == null ? void 0 : ctx.maskTopStyle()) ?? "");
     const maskBottomStyle = Vue.computed(() => (ctx == null ? void 0 : ctx.maskBottomStyle()) ?? "");
     const maskStyle = Vue.computed(() => (ctx == null ? void 0 : ctx.maskStyle()) ?? "");
-    const indicatorStyle2 = Vue.computed(() => (ctx == null ? void 0 : ctx.indicatorStyle()) ?? "");
+    const indicatorStyle = Vue.computed(() => (ctx == null ? void 0 : ctx.indicatorStyle()) ?? "");
     const selectedIndex = Vue.ref(0);
     const isScrolling = Vue.ref(false);
     const scrollViewRef = Vue.ref(null);
@@ -10522,8 +10628,9 @@ const _sfc_main$a = /* @__PURE__ */ Vue.defineVaporComponent({
         return;
       }
       const step = event.key === "ArrowUp" ? -1 : 1;
-      const targetIndex = Math.max(0, Math.min(itemCount - 1, selectedIndex.value + step));
-      if (targetIndex === selectedIndex.value) {
+      const currentIndex = (ctx == null ? void 0 : ctx.getColumnIndex(columnIndex)) ?? selectedIndex.value;
+      const targetIndex = Math.max(0, Math.min(itemCount - 1, currentIndex + step));
+      if (targetIndex === currentIndex) {
         return;
       }
       keyboardTargetIndex = targetIndex;
@@ -10646,7 +10753,7 @@ const _sfc_main$a = /* @__PURE__ */ Vue.defineVaporComponent({
       Vue.setClass(n4, ["uni-picker-view-mask uni-picker-view-mask-top", _maskClass]);
       Vue.setStyle(n4, [_maskStyle, Vue.unref(maskTopStyle)]);
       Vue.setClass(n5, ["uni-picker-view-indicator", Vue.unref(indicatorClass)]);
-      Vue.setStyle(n5, Vue.unref(indicatorStyle2));
+      Vue.setStyle(n5, Vue.unref(indicatorStyle));
       Vue.setClass(n6, ["uni-picker-view-mask uni-picker-view-mask-bottom", _maskClass]);
       Vue.setStyle(n6, [_maskStyle, Vue.unref(maskBottomStyle)]);
     });

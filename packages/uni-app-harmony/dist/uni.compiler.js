@@ -319,9 +319,9 @@ async function buildWorkers() {
 }
 
 const isX = process.env.UNI_APP_X === 'true';
-const isDom2 = process.env.UNI_APP_X_DOM2 === 'true';
+const isVapor = process.env.UNI_APP_X_DOM2 === 'true';
 // TODO next仓库只需要设置一个external modules列表，apis由框架编译步骤同步过来
-const StandaloneExtApis = isDom2
+const StandaloneExtApis = isVapor
     ? ExternalModulesVapor
     : isX
         ? ExternalModulesX
@@ -723,7 +723,7 @@ function genAppHarmonyUniModules(context, inputDir, utsPlugins) {
         importIds.push('customElements');
     }
     importIds.push('uni');
-    importCodes.unshift(`import { ${importIds.join(', ')} } from '${uniCliShared.getHarmonyRuntimePackageName(isX, isDom2)}'`);
+    importCodes.unshift(`import { ${importIds.join(', ')} } from '${uniCliShared.getHarmonyRuntimePackageName(isX, isVapor)}'`);
     context.emitFile({
         type: 'asset',
         fileName: 'uni_modules/index.generated.ets',
@@ -741,7 +741,8 @@ function initUniExtApi() {
 }
 `,
     });
-    if (isX) {
+    if (isX &&
+        !(isVapor && process.env.UNI_APP_X_HARMONY_SCRIPT_ENGINE === 'jsvm')) {
         context.emitFile({
             type: 'asset',
             fileName: 'import/app-config.ets',

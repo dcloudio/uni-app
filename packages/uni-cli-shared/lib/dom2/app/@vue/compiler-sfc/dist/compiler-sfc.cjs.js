@@ -1,5 +1,5 @@
 /**
-  * @vue/compiler-sfc v3.6.0-rc.20
+  * @vue/compiler-sfc v3.6.0-rc.21
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
@@ -9312,7 +9312,7 @@ const processors = {
 	styl,
 	stylus: styl
 };
-// node_modules/.pnpm/postcss-modules@6.0.1_postcss@8.5.32/node_modules/postcss-modules/build/fs.js
+// node_modules/.pnpm/postcss-modules@6.0.1_postcss@8.5.34/node_modules/postcss-modules/build/fs.js
 var require_fs = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.getFileSystem = getFileSystem;
@@ -9333,7 +9333,7 @@ var require_fs = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return fileSystem;
 	}
 }));
-// node_modules/.pnpm/postcss-modules@6.0.1_postcss@8.5.32/node_modules/postcss-modules/build/unquote.js
+// node_modules/.pnpm/postcss-modules@6.0.1_postcss@8.5.34/node_modules/postcss-modules/build/unquote.js
 var require_unquote = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.default = unquote;
@@ -9345,7 +9345,7 @@ var require_unquote = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return str;
 	}
 }));
-// node_modules/.pnpm/icss-utils@5.1.0_postcss@8.5.32/node_modules/icss-utils/src/replaceValueSymbols.js
+// node_modules/.pnpm/icss-utils@5.1.0_postcss@8.5.34/node_modules/icss-utils/src/replaceValueSymbols.js
 var require_replaceValueSymbols = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const matchValueName = /[$]?[\w-]+/g;
 	const replaceValueSymbols = (value, replacements) => {
@@ -9361,7 +9361,7 @@ var require_replaceValueSymbols = /* @__PURE__ */ __commonJSMin(((exports, modul
 	};
 	module.exports = replaceValueSymbols;
 }));
-// node_modules/.pnpm/icss-utils@5.1.0_postcss@8.5.32/node_modules/icss-utils/src/replaceSymbols.js
+// node_modules/.pnpm/icss-utils@5.1.0_postcss@8.5.34/node_modules/icss-utils/src/replaceSymbols.js
 var require_replaceSymbols = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const replaceValueSymbols = require_replaceValueSymbols();
 	const replaceSymbols = (css, replacements) => {
@@ -9373,7 +9373,7 @@ var require_replaceSymbols = /* @__PURE__ */ __commonJSMin(((exports, module) =>
 	};
 	module.exports = replaceSymbols;
 }));
-// node_modules/.pnpm/icss-utils@5.1.0_postcss@8.5.32/node_modules/icss-utils/src/extractICSS.js
+// node_modules/.pnpm/icss-utils@5.1.0_postcss@8.5.34/node_modules/icss-utils/src/extractICSS.js
 var require_extractICSS = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const importPattern = /^:import\(("[^"]*"|'[^']*'|[^"']+)\)$/;
 	const balancedQuotes = /^("[^"]*"|'[^']*'|[^"']+)$/;
@@ -9426,7 +9426,7 @@ var require_extractICSS = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	};
 	module.exports = extractICSS;
 }));
-// node_modules/.pnpm/icss-utils@5.1.0_postcss@8.5.32/node_modules/icss-utils/src/createICSSRules.js
+// node_modules/.pnpm/icss-utils@5.1.0_postcss@8.5.34/node_modules/icss-utils/src/createICSSRules.js
 var require_createICSSRules = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const createImports = (imports, postcss, mode = "rule") => {
 		return Object.keys(imports).map((path) => {
@@ -9469,7 +9469,7 @@ var require_createICSSRules = /* @__PURE__ */ __commonJSMin(((exports, module) =
 	const createICSSRules = (imports, exports, postcss, mode) => [...createImports(imports, postcss, mode), ...createExports(exports, postcss, mode)];
 	module.exports = createICSSRules;
 }));
-// node_modules/.pnpm/icss-utils@5.1.0_postcss@8.5.32/node_modules/icss-utils/src/index.js
+// node_modules/.pnpm/icss-utils@5.1.0_postcss@8.5.34/node_modules/icss-utils/src/index.js
 var require_src$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = {
 		replaceValueSymbols: require_replaceValueSymbols(),
@@ -9478,7 +9478,7 @@ var require_src$4 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		createICSSRules: require_createICSSRules()
 	};
 }));
-// node_modules/.pnpm/postcss-modules@6.0.1_postcss@8.5.32/node_modules/postcss-modules/build/Parser.js
+// node_modules/.pnpm/postcss-modules@6.0.1_postcss@8.5.34/node_modules/postcss-modules/build/Parser.js
 var require_Parser = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.default = void 0;
@@ -9545,7 +9545,7 @@ var require_Parser = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.default = Parser;
 }));
-// node_modules/.pnpm/postcss-modules@6.0.1_postcss@8.5.32/node_modules/postcss-modules/build/saveJSON.js
+// node_modules/.pnpm/postcss-modules@6.0.1_postcss@8.5.34/node_modules/postcss-modules/build/saveJSON.js
 var require_saveJSON = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.default = saveJSON;
@@ -10224,7 +10224,7 @@ var require_lodash_camelcase = /* @__PURE__ */ __commonJSMin(((exports, module) 
 	}
 	module.exports = camelCase;
 }));
-// node_modules/.pnpm/postcss-modules@6.0.1_postcss@8.5.32/node_modules/postcss-modules/build/localsConvention.js
+// node_modules/.pnpm/postcss-modules@6.0.1_postcss@8.5.34/node_modules/postcss-modules/build/localsConvention.js
 var require_localsConvention = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.makeLocalsConventionReducer = makeLocalsConventionReducer;
@@ -10261,7 +10261,7 @@ var require_localsConvention = /* @__PURE__ */ __commonJSMin(((exports) => {
 		};
 	}
 }));
-// node_modules/.pnpm/postcss-modules@6.0.1_postcss@8.5.32/node_modules/postcss-modules/build/FileSystemLoader.js
+// node_modules/.pnpm/postcss-modules@6.0.1_postcss@8.5.34/node_modules/postcss-modules/build/FileSystemLoader.js
 var require_FileSystemLoader = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.default = void 0;
@@ -10345,7 +10345,7 @@ var require_FileSystemLoader = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 	exports.default = FileSystemLoader;
 }));
-// node_modules/.pnpm/postcss-modules-extract-imports@3.1.0_postcss@8.5.32/node_modules/postcss-modules-extract-imports/src/topologicalSort.js
+// node_modules/.pnpm/postcss-modules-extract-imports@3.1.0_postcss@8.5.34/node_modules/postcss-modules-extract-imports/src/topologicalSort.js
 var require_topologicalSort = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const PERMANENT_MARKER = 2;
 	const TEMPORARY_MARKER = 1;
@@ -10383,7 +10383,7 @@ var require_topologicalSort = /* @__PURE__ */ __commonJSMin(((exports, module) =
 	}
 	module.exports = topologicalSort;
 }));
-// node_modules/.pnpm/postcss-modules-extract-imports@3.1.0_postcss@8.5.32/node_modules/postcss-modules-extract-imports/src/index.js
+// node_modules/.pnpm/postcss-modules-extract-imports@3.1.0_postcss@8.5.34/node_modules/postcss-modules-extract-imports/src/index.js
 var require_src$3 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const topologicalSort = require_topologicalSort();
 	const matchImports = /^(.+?)\s+from\s+(?:"([^"]+)"|'([^']+)'|(global))$/;
@@ -11292,7 +11292,7 @@ var require_lib = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	ValueParser.stringify = stringify;
 	module.exports = ValueParser;
 }));
-// node_modules/.pnpm/postcss-modules-local-by-default@4.2.0_postcss@8.5.32/node_modules/postcss-modules-local-by-default/src/index.js
+// node_modules/.pnpm/postcss-modules-local-by-default@4.2.0_postcss@8.5.34/node_modules/postcss-modules-local-by-default/src/index.js
 var require_src$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const selectorParser = require_dist();
 	const valueParser = require_lib();
@@ -11688,7 +11688,7 @@ var require_src$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	};
 	module.exports.postcss = true;
 }));
-// node_modules/.pnpm/postcss-modules-scope@3.2.1_postcss@8.5.32/node_modules/postcss-modules-scope/src/index.js
+// node_modules/.pnpm/postcss-modules-scope@3.2.1_postcss@8.5.34/node_modules/postcss-modules-scope/src/index.js
 var require_src$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const selectorParser = require_dist();
 	const hasOwnProperty = Object.prototype.hasOwnProperty;
@@ -11863,7 +11863,7 @@ var require_string_hash = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	}
 	module.exports = hash;
 }));
-// node_modules/.pnpm/postcss-modules-values@4.0.0_postcss@8.5.32/node_modules/postcss-modules-values/src/index.js
+// node_modules/.pnpm/postcss-modules-values@4.0.0_postcss@8.5.34/node_modules/postcss-modules-values/src/index.js
 var require_src = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const ICSSUtils = require_src$4();
 	const matchImports = /^(.+?|\([\s\S]+?\))\s+from\s+("[^"]*"|'[^']*'|[\w-]+)$/;
@@ -11949,7 +11949,7 @@ var require_src = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	};
 	module.exports.postcss = true;
 }));
-// node_modules/.pnpm/postcss-modules@6.0.1_postcss@8.5.32/node_modules/postcss-modules/build/scoping.js
+// node_modules/.pnpm/postcss-modules@6.0.1_postcss@8.5.34/node_modules/postcss-modules/build/scoping.js
 var require_scoping = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.behaviours = void 0;
@@ -12010,7 +12010,7 @@ var require_scoping = /* @__PURE__ */ __commonJSMin(((exports) => {
 		});
 	}
 }));
-// node_modules/.pnpm/postcss-modules@6.0.1_postcss@8.5.32/node_modules/postcss-modules/build/pluginFactory.js
+// node_modules/.pnpm/postcss-modules@6.0.1_postcss@8.5.34/node_modules/postcss-modules/build/pluginFactory.js
 var require_pluginFactory = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.makePlugin = makePlugin;
@@ -16789,7 +16789,7 @@ function mergeSourceMaps(scriptMap, templateMap, templateLineOffset) {
 	return generator.toJSON();
 }
 // packages/compiler-sfc/src/index.ts
-const version = "3.6.0-rc.20";
+const version = "3.6.0-rc.21";
 const parseCache = parseCache$1;
 const errorMessages = {
 	..._vue_compiler_dom.errorMessages,

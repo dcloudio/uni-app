@@ -1358,7 +1358,7 @@ export declare abstract class VueElementBase<E = Element, C = Component, Def ext
   protected abstract _needsHydration(): boolean;
   protected abstract _mount(def: Def): void;
   protected abstract _update(): void;
-  protected abstract _unmount(): void;
+  protected _unmount(): void;
   constructor(def: Def, props: Record<string, any> | undefined, createAppFn: CreateAppFunction<E, C>);
   connectedCallback(): void;
   disconnectedCallback(): void;
@@ -1391,7 +1391,6 @@ export declare class VueElement extends VueElementBase<Element, Component, Inner
   protected _needsHydration(): boolean;
   protected _mount(def: InnerComponentDef): void;
   protected _update(): void;
-  protected _unmount(): void;
   private _createVNode;
 }
 export declare function useHost(caller?: string): VueElementBase | null;

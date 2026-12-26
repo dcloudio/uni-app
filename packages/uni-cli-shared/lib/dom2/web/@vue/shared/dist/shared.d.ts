@@ -198,6 +198,12 @@ export declare enum PatchFlags {
  * dev only flag -> name mapping
  */
 export declare const PatchFlagNames: Record<PatchFlags, string>;
+export declare enum PropFlags {
+  SHOULD_CAST = 1,
+  SHOULD_CAST_TRUE = 2,
+  HAS_DEFAULT = 4,
+  HAS_FACTORY = 8
+}
 export declare enum ShapeFlags {
   ELEMENT = 1,
   FUNCTIONAL_COMPONENT = 2,
@@ -389,7 +395,13 @@ export declare enum VaporVForFlags {
    * treats a leading `<!--[-->` as the row wrapper rather than as the row
    * content's own marker.
    */
-  WRAPPED_ROWS = 64
+  WRAPPED_ROWS = 64,
+  /**
+   * v-for item block is a single component with no extra row operations or
+   * effects, so the component can reuse the ForBlock as its EffectScope and
+   * let the list handle teardown directly.
+   */
+  SHARED_SCOPE = 128
 }
 /**
  * Bit layout for vapor `createIf` flags.
@@ -440,6 +452,7 @@ export declare enum VaporSlotFlags {
   NO_SLOTTED = 1,
   ONCE = 2,
   FORWARDED = 4,
+  DYNAMIC_PROPS = 8,
   TEXT_MODE = 256
 }
 export declare function isForwardedSlot(flags: number): boolean;
@@ -468,22 +481,19 @@ export declare function slotNotifiesBoundary(flags: number): boolean;
 export declare enum VaporSlotStability {
   NON_STABLE = 1
 }
-export declare enum VaporDynamicComponentFlags {
-  SINGLE_ROOT = 1,
-  ONCE = 2,
-  SLOT_ROOT = 4,
-  NS_SVG = 8,
-  NS_MATHML = 16,
-  SLOT_SINGLE_ROOT = 32,
-  SINGLE_ROOT_WITH_COMMENTS = 64
-}
 /**
- * `isSingleRoot` of a component creation call for the single root of a slot
- * body (`true` marks the single root of a component template). See
- * resolveFallthroughOwner in runtime-vapor.
+ * Bit layout for vapor component creation flags (`createComponent*`,
+ * `createPlainElement`, `createCustomElement`, `createDynamicComponent`),
+ * shared between the compiler and the runtime.
  */
-export declare enum VaporSingleRoot {
-  SLOT = 2,
-  WITH_COMMENTS = 3
+export declare enum VaporComponentFlags {
+  SINGLE_ROOT = 1,
+  WITH_COMMENTS = 2,
+  SLOT_SINGLE_ROOT = 4,
+  DYNAMIC_PROPS = 8,
+  ONCE = 16,
+  SLOT_ROOT = 32,
+  NS_SVG = 64,
+  NS_MATHML = 128
 }
 export {};

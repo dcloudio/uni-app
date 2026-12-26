@@ -17474,8 +17474,8 @@ class UniNavigatorElement extends UniViewElement {
     return {};
   }
 }
-const t0$n = template("<span uni-navigator uni-text>", 1);
-const t1$f = template("<div uni-navigator uni-view>", 1);
+const t0$n = template('<span uni-navigator uni-text style="cursor: pointer;">', 1);
+const t1$f = template('<div uni-navigator uni-view style="cursor: pointer;">', 1);
 const _uniNavigatorElement = { value: "NAVIGATOR" };
 const _sfc_main$n = /* @__PURE__ */ defineVaporComponent({
   ...{
@@ -17986,7 +17986,7 @@ class UniPickerElement extends UniViewElement {
     } };
   }
 }
-const t0$l = template("<div uni-picker uni-view>", 1);
+const t0$l = template("<div uni-picker uni-view class=uni-picker-trigger role=button aria-haspopup=dialog>", 1);
 const _uniPickerElement = { value: "PICKER" };
 const OPEN_LOCK_DURATION = 300;
 const DEFAULT_START_YEAR = 1970;
@@ -18088,6 +18088,15 @@ const _sfc_main$l = /* @__PURE__ */ defineVaporComponent({
           uni.$off(optionsEventName);
         }
       });
+    }
+    function handleKeydown(event) {
+      if (props2.disabled || event.target !== event.currentTarget || event.defaultPrevented || event.isComposing || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey)
+        return;
+      if (event.key !== "Enter" && event.key !== "ArrowDown")
+        return;
+      event.preventDefault();
+      if (!event.repeat)
+        handleClick();
     }
     function getPopover() {
       const element = proxy == null ? void 0 : proxy.$el;
@@ -18302,28 +18311,38 @@ const _sfc_main$l = /* @__PURE__ */ defineVaporComponent({
     });
     const n0 = t0$l();
     initUniElement(n0, _uniPickerElement);
+    renderEffect(() => {
+      const _disabled = __props.disabled;
+      setAttr(n0, "aria-disabled", _disabled);
+      setProp(n0, "tabindex", _disabled ? null : 0);
+    });
     setInsertionState(n0);
     createSlot();
     on$1(n0, "click", handleClick);
+    on$1(n0, "keydown", handleKeydown);
     return n0;
   }
 });
 const POPUP_WIDTH = 300;
-const POPUP_EDGE = 6;
-function getPickerPopupStyle(popover, windowWidth, windowHeight, contentHeight) {
+const POPUP_EDGE = 8;
+const POPUP_GAP = 4;
+function getPickerPopupStyle(popover, windowWidth, windowHeight, contentHeight, matchTriggerWidth) {
   const availableWidth = Math.max(0, windowWidth - POPUP_EDGE * 2);
   const availableHeight = Math.max(0, windowHeight - POPUP_EDGE * 2);
-  const width = Math.min(POPUP_WIDTH, availableWidth);
+  const preferredWidth = matchTriggerWidth && popover != null && popover.width > 0 ? popover.width : POPUP_WIDTH;
+  const width = Math.min(preferredWidth, availableWidth);
   let height = Math.min(Math.max(0, contentHeight), availableHeight);
   let left = (windowWidth - width) / 2;
   let top = (windowHeight - height) / 2;
   if (popover != null) {
     left = Math.max(POPUP_EDGE, Math.min(windowWidth - width - POPUP_EDGE, popover.left));
-    const spaceAbove = Math.max(0, popover.top - POPUP_EDGE * 2);
-    const spaceBelow = Math.max(0, windowHeight - popover.top - popover.height - POPUP_EDGE * 2);
+    const aboveBottom = popover.top - POPUP_GAP;
+    const belowTop = popover.top + popover.height + POPUP_GAP;
+    const spaceAbove = Math.max(0, aboveBottom - POPUP_EDGE);
+    const spaceBelow = Math.max(0, windowHeight - belowTop - POPUP_EDGE);
     const above = spaceBelow < height && spaceAbove > spaceBelow;
     height = Math.min(height, above ? spaceAbove : spaceBelow);
-    top = above ? popover.top - height - POPUP_EDGE : popover.top + popover.height + POPUP_EDGE;
+    top = above ? aboveBottom - height : belowTop;
     top = Math.max(POPUP_EDGE, Math.min(windowHeight - height - POPUP_EDGE, top));
   }
   return {
@@ -18337,13 +18356,15 @@ function getPickerPopupStyle(popover, windowWidth, windowHeight, contentHeight) 
     }
   };
 }
-const t0$k = template("<span uni-text data-v-212d40c7> ");
-const t1$d = template("<div uni-view data-v-212d40c7 class=uni-picker__header-btn><span uni-text data-v-212d40c7 class=uni-picker__header-btn-cancel> </span><span uni-text data-v-212d40c7 class=uni-picker__header-btn-ok> ");
-const t2$6 = template("<span uni-text data-v-212d40c7 class=uni-picker__view-item> ");
-const t3$3 = template("<div uni-view data-v-212d40c7 class=uni-picker__view>");
-const t4$3 = template("<div uni-view data-v-212d40c7><div uni-view data-v-212d40c7></div><div uni-view data-v-212d40c7>", 1);
+const t0$k = template("<span uni-text data-v-212d40c7 class=uni-picker__select-check aria-hidden=true>");
+const t1$d = template("<div uni-view data-v-212d40c7 class=uni-picker__select-item role=option tabindex=-1><span uni-text data-v-212d40c7 class=uni-picker__select-text> </span>");
+const t2$6 = template("<div uni-view data-v-212d40c7 class=uni-picker__select role=listbox>");
+const t3$3 = template("<div uni-view data-v-212d40c7 class=uni-picker__header-btn><span uni-text data-v-212d40c7 class=uni-picker__header-btn-cancel> </span><span uni-text data-v-212d40c7 class=uni-picker__header-btn-ok> ");
+const t4$3 = template("<span uni-text data-v-212d40c7 class=uni-picker__view-item> ");
+const t5$2 = template("<div uni-view data-v-212d40c7 class=uni-picker__view>");
+const t6$2 = template("<div uni-view data-v-212d40c7><div uni-view data-v-212d40c7></div><div uni-view data-v-212d40c7 role=dialog tabindex=-1>", 1);
 enableScopeId();
-const indicatorStyle = "height: 50px; background-color: transparent; border-top-width: 1px; border-bottom-width: 1px;";
+const SELECT_MAX_HEIGHT = 200;
 const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
   __name: "picker",
   setup(__props) {
@@ -18422,21 +18443,34 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
     };
     const language = ref("zh-Hans");
     const instance = getCurrentInstance();
+    const wheelItemHeight = ref(44);
+    const mouseQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+    function updateWheelHeight() {
+      wheelItemHeight.value = mouseQuery.matches ? 32 : 44;
+    }
     const popover = ref(null);
     const selectorType = ref("select");
     const windowWidth = ref(0);
     const windowHeight = ref(0);
+    let trigger = document.activeElement;
     const containerRef = ref(null);
     const selectRef = ref(null);
+    const selectHeight = ref(SELECT_MAX_HEIGHT);
+    watch(selectRef, (list2) => {
+      if (list2)
+        selectHeight.value = Math.min(SELECT_MAX_HEIGHT, list2.scrollHeight);
+    }, { flush: "post" });
     let layoutFrame = null;
     let closing = false;
     const isDesktop = computed(() => windowWidth.value >= 500 && windowHeight.value >= 500);
-    const isSelect = computed(() => isDesktop.value && mode.value == "selector" && selectorType.value == "select");
+    const isYearOnly = computed(() => mode.value == "date" && fields.value == "year");
+    const isSelect = computed(() => isDesktop.value && selectorType.value == "select" && (mode.value == "selector" || isYearOnly.value));
+    const selectItems = computed(() => isYearOnly.value ? years.value : range.value);
     const popupStyle = computed(() => {
       if (!isDesktop.value)
         return { content: {} };
-      const contentHeight = isSelect.value ? Math.min(300, range.value.length * 34 + 12) : 300;
-      return getPickerPopupStyle(popover.value, windowWidth.value, windowHeight.value, contentHeight);
+      const contentHeight = isSelect.value ? selectHeight.value + 8 + 2 : 300;
+      return getPickerPopupStyle(popover.value, windowWidth.value, windowHeight.value, contentHeight, isSelect.value);
     });
     const updateLayout = () => {
       windowWidth.value = window.innerWidth;
@@ -18458,20 +18492,82 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
       scheduleLayout();
     };
     const selectItem = (index2) => {
+      if (isYearOnly.value)
+        selected.year = years.value[index2];
       eventValue.value = [index2];
       confirm();
     };
+    function restoreFocus() {
+      var _a;
+      if (trigger instanceof HTMLElement && trigger.isConnected && trigger.tabIndex >= 0 && (document.activeElement === document.body || ((_a = containerRef.value) == null ? void 0 : _a.contains(document.activeElement)))) {
+        trigger.focus({ preventScroll: true });
+      }
+    }
+    function handlePopupKeydown(event) {
+      if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey)
+        return;
+      const key = event.key;
+      if (key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+        close();
+        return;
+      }
+      if (closing || event.shiftKey && key !== "Tab")
+        return;
+      const select = isSelect.value;
+      const previous = select ? "ArrowUp" : "ArrowLeft";
+      const next2 = select ? "ArrowDown" : "ArrowRight";
+      if (key !== previous && key !== next2 && key !== "Enter" && key !== "Tab")
+        return;
+      const panel = event.currentTarget;
+      const items = Array.from(panel.querySelectorAll(select ? ".uni-picker__select-item" : ".picker-view-column"));
+      const index2 = items.indexOf(event.target);
+      const step = key === previous || event.shiftKey ? -1 : 1;
+      if (key === "Tab" && (select || !items[index2 + step])) {
+        restoreFocus();
+        trigger = null;
+        panel.inert = true;
+        close();
+        return;
+      }
+      event.preventDefault();
+      if (key === "Enter") {
+        if (event.repeat)
+          return;
+        if (!select)
+          confirm();
+        else if (index2 >= 0)
+          selectItem(index2);
+        return;
+      }
+      const target = items[index2 < 0 ? 0 : index2 + step];
+      target == null ? void 0 : target.focus({ preventScroll: true });
+      if (select)
+        target == null ? void 0 : target.scrollIntoView({ block: "nearest" });
+    }
     watch(isSelect, (select) => {
       if (!select)
         value.value = eventValue.value.slice();
     });
-    watch(() => [isSelect.value, eventValue.value[0], range.value.length, show.value], () => {
-      if (isSelect.value && show.value) {
-        nextTick(() => {
-          var _a;
-          return (_a = selectRef.value) == null ? void 0 : _a.scrollTo(0, Math.max(0, eventValue.value[0] ?? 0) * 34);
-        });
-      }
+    watch([show, isSelect], () => {
+      if (!show.value)
+        return;
+      nextTick(() => {
+        var _a;
+        const panel = (_a = containerRef.value) == null ? void 0 : _a.querySelector(".uni-picker__inner-box");
+        if (!panel || closing)
+          return;
+        let target = panel.querySelector(".picker-view-column");
+        if (isSelect.value) {
+          const items = panel.querySelectorAll(".uni-picker__select-item");
+          const index2 = Math.max(0, Math.min(eventValue.value[0] ?? 0, items.length - 1));
+          target = items[index2];
+          if (target && selectRef.value)
+            selectRef.value.scrollTop = target.offsetTop - items[0].offsetTop;
+        }
+        (target ?? panel).focus({ preventScroll: true });
+      });
     });
     const selectedDate = computed(() => {
       const { year, month, day } = selected;
@@ -18493,6 +18589,7 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
     });
     const maskTopStyle = computed(() => `background-image: linear-gradient(to bottom, ${panelColor.value}, transparent);`);
     const maskBottomStyle = computed(() => `background-image: linear-gradient(to bottom, transparent, ${panelColor.value});`);
+    const indicatorStyle = computed(() => `height: ${wheelItemHeight.value}px; background-color: transparent; border-top-width: 1px; border-bottom-width: 1px;`);
     const cancelText = computed(() => {
       return i18nHandle("cancel", "取消");
     });
@@ -18882,6 +18979,8 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
         eventValue.value = value.value;
         calculateRanges();
       });
+      updateWheelHeight();
+      mouseQuery.addEventListener("change", updateWheelHeight);
       updateLayout();
       window.addEventListener("resize", scheduleLayout);
       document.addEventListener("scroll", handleScroll, true);
@@ -18892,6 +18991,8 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
       show.value = true;
     });
     onUnload(() => {
+      restoreFocus();
+      mouseQuery.removeEventListener("change", updateWheelHeight);
       window.removeEventListener("resize", scheduleLayout);
       document.removeEventListener("scroll", handleScroll, true);
       if (layoutFrame != null) {
@@ -18905,234 +19006,236 @@ const _sfc_main$k = /* @__PURE__ */ defineVaporComponent({
     });
     initUniPageHooks();
     const _setTemplateRef = createTemplateRefSetter();
-    const _component_scroll_view = __syscom_1;
     const _component_picker_view_column = _sfc_main$i;
     const _component_picker_view = _sfc_main$j;
-    const n56 = t4$3();
-    const n0 = child(n56);
-    const n55 = next(n0);
+    const n60 = t6$2();
+    const n0 = child(n60);
+    const n59 = next(n0);
     on$1(n0, "click", close);
     renderEffect(() => {
       const _isDesktop = unref(isDesktop);
       const _show = unref(show);
-      setClass(n56, _isDesktop ? "uni-picker__container uni-picker__container--desktop" : "uni-picker__container", false, true);
+      setClass(n60, _isDesktop ? "uni-picker__container uni-picker__container--desktop" : "uni-picker__container", false, true);
+      setStyle(n60, { "--uni-picker-wheel-height": unref(wheelItemHeight) + "px" });
       setClass(n0, _show ? "uni-picker__mask picker__ani-show" : "uni-picker__mask", false, true);
-      setClass(n55, ["uni-picker__inner-box", [_show ? "picker__ani-box-show" : "", { "uni-picker__inner-box--desktop": _isDesktop }]]);
-      setStyle(n55, unref(popupStyle).content);
+      setClass(n59, ["uni-picker__inner-box", [_show ? "picker__ani-box-show" : "", { "uni-picker__inner-box--desktop": _isDesktop, "uni-picker__inner-box--select": unref(isSelect) }]]);
+      setStyle(n59, unref(popupStyle).content);
     });
-    setInsertionState(n55);
+    setInsertionState(n59);
     createIf(() => unref(isSelect) ? 0 : 1, (_i) => {
       if (_i === 0) {
-        const n6 = withComponentId("3e320fde", () => createComponentWithFallback(_component_scroll_view, {
-          class: "uni-picker__select",
-          direction: "vertical",
-          "show-scrollbar": true
-        }, markNonStableSlot(() => {
-          const n3 = createFor(
-            () => unref(range),
-            (_for_item0, _for_key0) => {
-              const n5 = t0$k();
-              const x5 = txt(n5);
-              on$1(n5, "click", () => selectItem(_for_key0.value));
-              renderEffect(() => {
-                const _rangeKey = unref(rangeKey);
-                const _item = _for_item0.value;
-                setClass(n5, unref(eventValue)[0] == _for_key0.value ? "uni-picker__select-item uni-picker__select-item--selected" : "uni-picker__select-item", false, true);
-                setText(x5, normalizeUniText(toDisplayString(_rangeKey ? _item[_rangeKey] : _item)));
-              });
-              return n5;
-            },
-            (item, selectorIdx) => selectorIdx,
-            40
-            /* IS_SINGLE_NODE, SLOT_ROOT */
-          );
-          return n3;
-        })));
-        _setTemplateRef(n6, selectRef, null, "selectRef");
-        return n6;
+        const n10 = t2$6();
+        setInsertionState(n10);
+        createFor(
+          () => unref(selectItems),
+          (_for_item0, _for_key0) => {
+            const n9 = t1$d();
+            const n5 = child(n9);
+            const x5 = txt(n5);
+            renderEffect(() => {
+              const _item = _for_item0.value;
+              const _rangeKey = unref(rangeKey);
+              setAttr(n9, "aria-selected", unref(eventValue)[0] == _for_key0.value);
+              setText(x5, normalizeUniText(toDisplayString(unref(isYearOnly) ? _item + unref(yearText) : _rangeKey ? _item[_rangeKey] : _item)));
+            });
+            setInsertionState(n9, 1);
+            createIf(() => unref(eventValue)[0] == _for_key0.value, () => {
+              const n8 = t0$k();
+              return n8;
+            });
+            on$1(n9, "click", () => selectItem(_for_key0.value));
+            return n9;
+          },
+          (item, selectorIdx) => selectorIdx,
+          9
+          /* FAST_REMOVE, IS_SINGLE_NODE */
+        );
+        _setTemplateRef(n10, selectRef, null, "selectRef");
+        return n10;
       }
-      const n10 = t1$d();
-      const n8 = child(n10);
-      const n9 = next(n8);
-      const n54 = t3$3();
-      const x8 = txt(n8);
-      on$1(n8, "click", close);
-      const x9 = txt(n9);
-      on$1(n9, "click", confirm);
-      on$1(n10, "click", withModifiers(() => {
+      const n14 = t3$3();
+      const n12 = child(n14);
+      const n13 = next(n12);
+      const n58 = t5$2();
+      const x12 = txt(n12);
+      on$1(n12, "click", close);
+      const x13 = txt(n13);
+      on$1(n13, "click", confirm);
+      on$1(n14, "click", withModifiers(() => {
       }, ["stop"]));
       renderEffect(() => {
-        setText(x8, normalizeUniText(toDisplayString(unref(cancelText))));
-        setText(x9, normalizeUniText(toDisplayString(unref(confirmText))));
+        setText(x12, normalizeUniText(toDisplayString(unref(cancelText))));
+        setText(x13, normalizeUniText(toDisplayString(unref(confirmText))));
       });
-      setInsertionState(n54);
-      withComponentId("3bf70b00", () => createComponentWithFallback(_component_picker_view, {
+      setInsertionState(n58);
+      withComponentId("3bf71967", () => createComponentWithFallback(_component_picker_view, {
         style: { "flex": "1" },
         onChange: handleChange,
         "mask-top-style": () => unref(maskTopStyle),
         "mask-bottom-style": () => unref(maskBottomStyle),
-        indicatorStyle: () => indicatorStyle,
+        indicatorStyle: () => unref(indicatorStyle),
         value: () => unref(value)
       }, markNonStableSlot(() => {
-        const n11 = createIf(
+        const n15 = createIf(
           () => unref(mode) == "selector",
           () => {
-            const n16 = withComponentId("3bf712bc", () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
-              const n13 = createFor(
+            const n20 = withComponentId("3bf7210e", () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
+              const n17 = createFor(
                 () => unref(range),
                 (_for_item0, _for_key0) => {
-                  const n15 = t2$6();
-                  const x15 = txt(n15);
+                  const n19 = t4$3();
+                  const x19 = txt(n19);
                   renderEffect(() => {
                     const _rangeKey = unref(rangeKey);
                     const _item = _for_item0.value;
-                    setText(x15, normalizeUniText(toDisplayString(_rangeKey ? _item[_rangeKey] : _item)));
+                    setText(x19, normalizeUniText(toDisplayString(_rangeKey ? _item[_rangeKey] : _item)));
                   });
-                  return n15;
+                  return n19;
                 },
                 (item, selectorIdx) => selectorIdx,
                 40
                 /* IS_SINGLE_NODE, SLOT_ROOT */
               );
-              return n13;
+              return n17;
             })));
-            return n16;
+            return n20;
           },
           4
           /* SLOT_ROOT */
         );
-        const n17 = createIf(
+        const n21 = createIf(
           () => unref(mode) == "multiSelector",
           () => {
-            const n19 = createFor(
+            const n23 = createFor(
               () => unref(range),
               (_for_item0, _for_key0) => {
-                const n24 = withComponentId("3bf72167-" + _for_key0.value, () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
-                  const n21 = createFor(
+                const n28 = withComponentId("3bf72d43-" + _for_key0.value, () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
+                  const n25 = createFor(
                     () => _for_item0.value,
                     (_for_item1, _for_key1) => {
-                      const n23 = t2$6();
-                      const x23 = txt(n23);
+                      const n27 = t4$3();
+                      const x27 = txt(n27);
                       renderEffect(() => {
                         const _rangeKey = unref(rangeKey);
                         const _column = _for_item1.value;
-                        setText(x23, normalizeUniText(toDisplayString(_rangeKey ? _column[_rangeKey] : _column)));
+                        setText(x27, normalizeUniText(toDisplayString(_rangeKey ? _column[_rangeKey] : _column)));
                       });
-                      return n23;
+                      return n27;
                     },
                     (column, colIdx) => colIdx,
                     40
                     /* IS_SINGLE_NODE, SLOT_ROOT */
                   );
-                  return n21;
+                  return n25;
                 })));
-                return n24;
+                return n28;
               },
               (item, multiIdx) => multiIdx,
               34
               /* IS_COMPONENT, SLOT_ROOT */
             );
-            return n19;
+            return n23;
           },
           4
           /* SLOT_ROOT */
         );
-        const n25 = createIf(() => unref(mode) == "time", () => {
-          const n30 = withComponentId("3bf72ce3", () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
-            const n27 = createFor(
+        const n29 = createIf(() => unref(mode) == "time", () => {
+          const n34 = withComponentId("3bf78a0a", () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
+            const n31 = createFor(
               () => unref(hours),
               (_for_item0, _for_key0) => {
-                const n29 = t2$6();
-                const x29 = txt(n29);
-                renderEffect(() => setText(x29, normalizeUniText(toDisplayString(_for_item0.value))));
-                return n29;
+                const n33 = t4$3();
+                const x33 = txt(n33);
+                renderEffect(() => setText(x33, normalizeUniText(toDisplayString(_for_item0.value))));
+                return n33;
               },
               (h, hIdx) => h,
               40
               /* IS_SINGLE_NODE, SLOT_ROOT */
             );
-            return n27;
+            return n31;
           })));
-          const n34 = withComponentId("3bf782a3", () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
-            const n31 = createFor(
+          const n38 = withComponentId("3bf78e7f", () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
+            const n35 = createFor(
               () => unref(minutes),
               (_for_item0, _for_key0) => {
-                const n33 = t2$6();
-                const x33 = txt(n33);
-                renderEffect(() => setText(x33, normalizeUniText(toDisplayString(_for_item0.value))));
-                return n33;
+                const n37 = t4$3();
+                const x37 = txt(n37);
+                renderEffect(() => setText(x37, normalizeUniText(toDisplayString(_for_item0.value))));
+                return n37;
               },
               (m, mIdx) => m,
               40
               /* IS_SINGLE_NODE, SLOT_ROOT */
             );
-            return n31;
+            return n35;
           })));
-          return [n30, n34];
+          return [n34, n38];
         }, 4, 0, 1);
-        const n35 = createIf(() => unref(mode) == "date", () => {
-          const n40 = withComponentId("3bf78a45", () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
-            const n37 = createFor(
+        const n39 = createIf(() => unref(mode) == "date", () => {
+          const n44 = withComponentId("3bf79621", () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
+            const n41 = createFor(
               () => unref(years),
               (_for_item0) => {
-                const n39 = t2$6();
-                const x39 = txt(n39);
-                renderEffect(() => setText(x39, normalizeUniText(toDisplayString(_for_item0.value) + toDisplayString(unref(yearText)))));
-                return n39;
+                const n43 = t4$3();
+                const x43 = txt(n43);
+                renderEffect(() => setText(x43, normalizeUniText(toDisplayString(_for_item0.value) + toDisplayString(unref(yearText)))));
+                return n43;
               },
               (year) => year,
               40
               /* IS_SINGLE_NODE, SLOT_ROOT */
             );
-            return n37;
+            return n41;
           })));
-          const n41 = createIf(() => unref(fields) != "year", () => {
-            const n46 = withComponentId("3bf78edd", () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
-              const n43 = createFor(
+          const n45 = createIf(() => unref(fields) != "year", () => {
+            const n50 = withComponentId("3bf79d44", () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
+              const n47 = createFor(
                 () => unref(monthsText),
                 (_for_item0) => {
-                  const n45 = t2$6();
-                  const x45 = txt(n45);
-                  renderEffect(() => setText(x45, normalizeUniText(toDisplayString(formatSingle(_for_item0.value)) + toDisplayString(unref(monthText)))));
-                  return n45;
+                  const n49 = t4$3();
+                  const x49 = txt(n49);
+                  renderEffect(() => setText(x49, normalizeUniText(toDisplayString(formatSingle(_for_item0.value)) + toDisplayString(unref(monthText)))));
+                  return n49;
                 },
                 (month) => month,
                 40
                 /* IS_SINGLE_NODE, SLOT_ROOT */
               );
-              return n43;
+              return n47;
             })));
-            return n46;
+            return n50;
           });
-          const n47 = createIf(() => unref(fields) == "day", () => {
-            const n52 = withComponentId("3bf7990e", () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
-              const n49 = createFor(
+          const n51 = createIf(() => unref(fields) == "day", () => {
+            const n56 = withComponentId("3bf7f3bf", () => createComponentWithFallback(_component_picker_view_column, null, markNonStableSlot(() => {
+              const n53 = createFor(
                 () => unref(days),
                 (_for_item0) => {
-                  const n51 = t2$6();
-                  const x51 = txt(n51);
-                  renderEffect(() => setText(x51, normalizeUniText(toDisplayString(formatSingle(_for_item0.value)) + toDisplayString(unref(dayText)))));
-                  return n51;
+                  const n55 = t4$3();
+                  const x55 = txt(n55);
+                  renderEffect(() => setText(x55, normalizeUniText(toDisplayString(formatSingle(_for_item0.value)) + toDisplayString(unref(dayText)))));
+                  return n55;
                 },
                 (day) => day,
                 40
                 /* IS_SINGLE_NODE, SLOT_ROOT */
               );
-              return n49;
+              return n53;
             })));
-            return n52;
+            return n56;
           });
-          return [n40, n41, n47];
+          return [n44, n45, n51];
         }, 4, 0, 1);
-        return [n11, n17, n25, n35];
+        return [n15, n21, n29, n39];
       })));
-      return [n10, n54];
+      return [n14, n58];
     }, 10, 0, 2);
-    _setTemplateRef(n56, containerRef, null, "containerRef");
-    return n56;
+    on$1(n59, "keydown", handlePopupKeydown);
+    _setTemplateRef(n60, containerRef, null, "containerRef");
+    return n60;
   }
 });
-const _style_0$8 = "\n.uni-picker__container {\n		flex: 1;\n}\n.uni-picker__mask {\n		flex: 1;\n		background-color: var(--uni-sheet-overlay);\n		opacity: 0;\n		transition-property: opacity;\n		transition-duration: 0.3s;\n}\n.picker__ani-show {\n		opacity: 1;\n}\n.uni-picker__inner-box {\n		background-color: var(--uni-sheet-bg);\n		position: absolute;\n		bottom: 0;\n		left: 0;\n		right: 0;\n		height: 300px;\n		transform: translateY(100%);\n		transition-property: transform;\n		transition-duration: 0.2s;\n}\n.picker__ani-box-show {\n		transform: translateY(0%);\n}\n.uni-picker__header-btn {\n		flex-direction: row;\n		justify-content: space-between;\n		border-bottom: 1px solid var(--uni-separator);\n}\n.uni-picker__header-btn-cancel {\n		font-size: 14px;\n		padding: 15px;\n		background-color: transparent;\n}\n.uni-picker__header-btn-ok {\n		font-size: 14px;\n		padding: 15px;\n		color: var(--uni-primary-color);\n}\n.uni-picker__view {\n		position: relative;\n		flex: 1;\n}\n.uni-picker__view-item {\n		width: 100%;\n		text-align: center;\n		height: 50px;\n		line-height: 50px;\n}\n.uni-picker__mask {\n		/* 建立滚动容器，通过 CSS 阻止遮罩上的滚动传递到背景页面。 */\n		overflow: auto;\n		overscroll-behavior: none;\n		touch-action: none;\n}\n.uni-picker__container--desktop .uni-picker__mask {\n		background-color: transparent;\n}\n.uni-picker__inner-box--desktop {\n		background-color: var(--uni-dropdown-bg);\n		transform: none;\n		opacity: 0;\n		border-radius: var(--uni-dropdown-border-radius);\n		box-shadow: 0 0 20px 5px var(--uni-popover-shadow);\n		transition-property: opacity;\n}\n.uni-picker__inner-box--desktop.picker__ani-box-show {\n		transform: none;\n		opacity: 1;\n}\n.uni-picker__inner-box--desktop .uni-picker__header-btn {\n		flex-shrink: 0;\n}\n.uni-picker__inner-box--desktop .uni-picker__view {\n		min-height: 0;\n		overflow: hidden;\n		border-radius: 0 0 var(--uni-dropdown-border-radius) var(--uni-dropdown-border-radius);\n}\n.uni-picker__select {\n		height: 100%;\n		box-sizing: border-box;\n		padding: 6px 0;\n		border-radius: var(--uni-dropdown-border-radius);\n		overscroll-behavior: contain;\n}\n.uni-picker__select .uni-scroll-view {\n		overscroll-behavior: contain;\n}\n.uni-picker__select-item {\n		flex-shrink: 0;\n		height: 34px;\n		line-height: 34px;\n		padding: 0 10px;\n		text-align: center;\n		color: var(--uni-text);\n		white-space: nowrap;\n		text-overflow: ellipsis;\n		overflow: hidden;\n		cursor: pointer;\n}\n.uni-picker__select-item:hover {\n		background-color: var(--uni-hover-bg);\n}\n.uni-picker__select-item.uni-picker__select-item--selected {\n		color: var(--uni-primary-color);\n}\n\n";
+const _style_0$8 = "\n.uni-picker__container {\n		flex: 1;\n}\n.uni-picker__mask {\n		flex: 1;\n		background-color: var(--uni-sheet-overlay);\n		opacity: 0;\n		transition-property: opacity;\n		transition-duration: 0.3s;\n}\n.picker__ani-show {\n		opacity: 1;\n}\n.uni-picker__inner-box {\n		background-color: var(--uni-sheet-bg);\n		position: absolute;\n		bottom: 0;\n		left: 0;\n		right: 0;\n		height: 300px;\n		transform: translateY(100%);\n		transition-property: transform;\n		transition-duration: 0.2s;\n}\n.picker__ani-box-show {\n		transform: translateY(0%);\n}\n.uni-picker__header-btn {\n		flex-direction: row;\n		justify-content: space-between;\n		align-items: center;\n		height: var(--uni-picker-wheel-height, 44px);\n		flex-shrink: 0;\n		box-sizing: border-box;\n		border-bottom: 1px solid var(--uni-separator);\n}\n.uni-picker__header-btn-cancel,\n	.uni-picker__header-btn-ok {\n		font-size: 14px;\n		padding: 0 16px;\n		line-height: var(--uni-picker-wheel-height, 44px);\n		background-color: transparent;\n}\n.uni-picker__header-btn-ok {\n		color: var(--uni-primary-color);\n}\n.uni-picker__view {\n		position: relative;\n		flex: 1;\n}\n.uni-picker__view-item {\n		width: 100%;\n		text-align: center;\n		font-size: 14px;\n		height: var(--uni-picker-wheel-height, 44px);\n		line-height: var(--uni-picker-wheel-height, 44px);\n}\n.uni-picker__mask {\n		/* 建立滚动容器，通过 CSS 阻止遮罩上的滚动传递到背景页面。 */\n		overflow: auto;\n		overscroll-behavior: none;\n		touch-action: none;\n}\n.uni-picker__container--desktop .uni-picker__mask {\n		background-color: transparent;\n}\n.uni-picker__inner-box--desktop {\n		background-color: var(--uni-dropdown-bg);\n		transform: none;\n		opacity: 0;\n		border-radius: var(--uni-dropdown-border-radius);\n		box-shadow: 0 4px 12px var(--uni-popover-shadow);\n		transition-property: opacity;\n}\n.uni-picker__inner-box--desktop.picker__ani-box-show {\n		transform: none;\n		opacity: 1;\n}\n.uni-picker__header-btn-cancel,\n	.uni-picker__header-btn-ok,\n	.uni-picker__view-item {\n		cursor: pointer;\n}\n.uni-picker__inner-box--desktop .uni-picker__view {\n		min-height: 0;\n		overflow: hidden;\n		border-radius: 0 0 var(--uni-dropdown-border-radius) var(--uni-dropdown-border-radius);\n}\n.uni-picker__inner-box--select {\n		box-sizing: border-box;\n		border: 1px solid var(--uni-border);\n		padding: 4px 0;\n		overflow: hidden;\n}\n.uni-picker__select {\n		min-height: 0;\n		flex-shrink: 1;\n		overflow-y: auto;\n		overscroll-behavior: contain;\n}\n.uni-picker__select::-webkit-scrollbar {\n		width: 8px;\n}\n.uni-picker__select::-webkit-scrollbar-thumb {\n		background-color: var(--uni-disabled-text);\n		border-radius: 4px;\n}\n.uni-picker__select-item {\n		flex-direction: row;\n		flex-shrink: 0;\n		align-content: center;\n		align-items: center;\n		box-sizing: border-box;\n		width: 100%;\n		min-height: 32px;\n		font-size: 14px;\n		padding: 0 12px;\n		cursor: pointer;\n}\n.uni-picker__select-text {\n		flex: 1;\n		min-width: 0;\n		font-size: 14px;\n		line-height: 20px;\n		text-align: left;\n		color: var(--uni-text);\n		white-space: nowrap;\n		text-overflow: ellipsis;\n		overflow: hidden;\n}\n.uni-picker__select-check {\n		flex-shrink: 0;\n		width: 16px;\n		margin-left: 8px;\n		font-family: uni-icon;\n		font-size: 16px;\n		line-height: 20px;\n		color: var(--uni-primary-color);\n}\n.uni-picker__inner-box .picker-view-column:focus-visible {\n		outline: 1px solid var(--uni-primary-focus);\n		outline-offset: -1px;\n}\n.uni-picker__select-item:focus-visible,\n	.uni-picker__select-item:hover {\n		outline: none;\n		background-color: var(--uni-hover-bg);\n}\n.uni-picker__select-item:active {\n		background-color: var(--uni-pressed-bg);\n}\n\n";
 const _export_sfc = (sfc, props2) => {
   const target = sfc.__vccOpts || sfc;
   for (const [key, val] of props2) {
@@ -19224,6 +19327,8 @@ const _sfc_main$j = /* @__PURE__ */ defineVaporComponent({
     }, { deep: true });
     watch(itemHeight, () => {
       setTimeout(() => {
+        if (pickViewRef.value)
+          offsetHeight.value = pickViewRef.value.offsetHeight;
         for (let i = 0; i < columns.length; i++) {
           const api2 = columns[i];
           api2.setScrollTop(api2.getIndex());
@@ -19279,6 +19384,7 @@ const _sfc_main$j = /* @__PURE__ */ defineVaporComponent({
       indicatorStyle: () => props2.indicatorStyle,
       registerColumn,
       unregisterColumn,
+      getColumnIndex: (col) => innerValue.value[col] ?? 0,
       onColumnIndexChange
     });
     const formCtx = inject(FORM_KEY, null);
@@ -19341,7 +19447,7 @@ const _sfc_main$i = /* @__PURE__ */ defineVaporComponent({
     const maskTopStyle = computed(() => (ctx == null ? void 0 : ctx.maskTopStyle()) ?? "");
     const maskBottomStyle = computed(() => (ctx == null ? void 0 : ctx.maskBottomStyle()) ?? "");
     const maskStyle = computed(() => (ctx == null ? void 0 : ctx.maskStyle()) ?? "");
-    const indicatorStyle2 = computed(() => (ctx == null ? void 0 : ctx.indicatorStyle()) ?? "");
+    const indicatorStyle = computed(() => (ctx == null ? void 0 : ctx.indicatorStyle()) ?? "");
     const selectedIndex = ref(0);
     const isScrolling = ref(false);
     const scrollViewRef = ref(null);
@@ -19363,8 +19469,9 @@ const _sfc_main$i = /* @__PURE__ */ defineVaporComponent({
         return;
       }
       const step = event.key === "ArrowUp" ? -1 : 1;
-      const targetIndex = Math.max(0, Math.min(itemCount - 1, selectedIndex.value + step));
-      if (targetIndex === selectedIndex.value) {
+      const currentIndex = (ctx == null ? void 0 : ctx.getColumnIndex(columnIndex)) ?? selectedIndex.value;
+      const targetIndex = Math.max(0, Math.min(itemCount - 1, currentIndex + step));
+      if (targetIndex === currentIndex) {
         return;
       }
       keyboardTargetIndex = targetIndex;
@@ -19504,7 +19611,7 @@ const _sfc_main$i = /* @__PURE__ */ defineVaporComponent({
       setClass(n4, ["uni-picker-view-mask uni-picker-view-mask-top", _maskClass]);
       setStyle(n4, [_maskStyle, unref(maskTopStyle)]);
       setClass(n5, ["uni-picker-view-indicator", unref(indicatorClass)]);
-      setStyle(n5, unref(indicatorStyle2));
+      setStyle(n5, unref(indicatorStyle));
       setClass(n6, ["uni-picker-view-mask uni-picker-view-mask-bottom", _maskClass]);
       setStyle(n6, [_maskStyle, unref(maskBottomStyle)]);
     });
@@ -30529,7 +30636,7 @@ const _sfc_main$7 = /* @__PURE__ */ defineVaporComponent({
     return n25;
   }
 });
-const _style_0$7 = "\n.uni-action-sheet_dialog__mask {\n    position: fixed;\n    z-index: 999;\n    top: 0;\n    right: 0;\n    left: 0;\n    bottom: 0;\n    opacity: 0;\n\n    background-color: var(--uni-sheet-overlay);\n}\n.uni-action-sheet_dialog__mask__hide {\n    animation: uni-action-sheet-mask-fade-out 0.15s ease-in forwards;\n}\n.uni-action-sheet_dialog__mask__show {\n    animation: uni-action-sheet-mask-fade-in 0.15s ease-out forwards;\n}\n.uni-action-sheet_dialog__container {\n    position: fixed;\n    width: 100%;\n    left: 0;\n    bottom: 0;\n    z-index: 999;\n    transform: translate(0, 100%);\n\n\n\n\n    background-color: #f7f7f7;\n    border-top-left-radius: 12px;\n    border-top-right-radius: 12px;\n}\n.uni-action-sheet_dialog__menu {\n    border-top-left-radius: 12px;\n    border-top-right-radius: 12px;\n    overflow: hidden;\n}\n.uni-action-sheet_dialog__container.uni-action-sheet_dialog__show {\n    animation: uni-action-sheet-slide-in 0.15s ease-out forwards;\n}\n.uni-action-sheet_dialog__container.uni-action-sheet_dialog__hide {\n    animation: uni-action-sheet-slide-out 0.15s ease-in forwards;\n}\n.uni-action-sheet_dialog__title,\n  .uni-action-sheet_dialog__cell,\n  .uni-action-sheet_dialog__action {\n    padding: 16px;\n}\n.uni-action-sheet_dialog__title__text,\n  .uni-action-sheet_dialog__cell__text,\n  .uni-action-sheet_dialog__action__text {\n    line-height: 1.4;\n    text-align: center;\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n.uni-action-sheet_dialog__action {\n    margin-top: 8px;\n}\n.uni-action-sheet_dialog__title__text {\n    color: #666666;\n}\n.uni-action-sheet_dialog__cell__text,\n  .uni-action-sheet_dialog__action__text {\n\n    color: var(--uni-text);\n}\n.uni-action-sheet_dialog__menu,\n  .uni-action-sheet_dialog__action,\n  .uni-action-sheet_dialog__safe-area {\n\n    background-color: var(--uni-sheet-bg);\n}\n.uni-action-sheet_dialog__cell__container {\n    max-height: 330px;\n\n    display: block;\n    overflow-y: auto;\n    scrollbar-width: none;\n}\n.uni-action-sheet_dialog__hover {\n		background-color: #efefef;\n}\n.divider{\n    height: 1px;\n\n    background-color: var(--uni-separator);\n\n\n\n\n    transform: scaleY(0.5);\n}\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n  /* landscape mode */\n.uni-action-sheet_dialog__container.uni-action-sheet_landscape__mode {\n    width: 300px;\n    position: fixed;\n    left: 50%;\n    right: auto;\n    top: 50%;\n    bottom: auto;\n    z-index: 999;\n    transform: translate(-50%, -50%);\n    border-top-left-radius: 5px;\n    border-top-right-radius: 5px;\n    border-bottom-left-radius: 5px;\n    border-bottom-right-radius: 5px;\n\n    animation: none;\n}\n.uni-action-sheet_dialog__menu.uni-action-sheet_landscape__mode {\n    border-top-left-radius: 5px;\n    border-top-right-radius: 5px;\n    border-bottom-left-radius: 5px;\n    border-bottom-right-radius: 5px;\n    box-shadow: 0 0 20px 5px rgba(0, 0, 0, 0.3);\n}\n.uni-action-sheet_dialog__action.uni-action-sheet_landscape__mode {\n    display: none;\n}\n.uni-action-sheet_dialog__cell__container.uni-action-sheet_landscape__mode {\n    max-height: 260px;\n}\n.uni-action-sheet_dialog__title.uni-action-sheet_landscape__mode,\n  .uni-action-sheet_dialog__cell.uni-action-sheet_landscape__mode,\n  .uni-action-sheet_dialog__action.uni-action-sheet_landscape__mode {\n    padding: 10px 6px;\n}\n.uni-action-sheet_dialog__menu {\n    display: block;\n}\n.uni-action-sheet_dialog__title,\n  .uni-action-sheet_dialog__cell,\n  .uni-action-sheet_dialog__action {\n    display: block;\n    text-align: center;\n    line-height: 1.4;\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n.uni-action-sheet_dialog__cell,\n  .uni-action-sheet_dialog__action {\n    cursor: pointer;\n}\n.uni-action-sheet_dialog__triangle {\n    position: absolute;\n    width: 0;\n    height: 0;\n    margin-left: -6px;\n    border-style: solid;\n}\n.uni-action-sheet_dialog__triangle--bottom {\n    bottom: -6px;\n    border-width: 6px 6px 0;\n    border-color: #fcfcfd transparent transparent transparent;\n}\n.uni-action-sheet_dialog__triangle--top {\n    top: -6px;\n    border-width: 0 6px 6px;\n    border-color: transparent transparent #fcfcfd transparent;\n}\n  /* web wide screen */\n@media screen and (min-width: 500px) and (min-height: 500px) {\n.uni-action-sheet_dialog__mask {\n      background: none;\n}\n.uni-action-sheet_dialog__container {\n      width: 300px;\n      position: fixed;\n      left: 50%;\n      right: auto;\n      top: 50%;\n      bottom: auto;\n      z-index: 999;\n      border-radius: 5px;\n      transform: translate(-50%, -50%);\n      box-shadow: 0 0 20px 5px rgba(0, 0, 0, 0.3);\n}\n.uni-action-sheet_dialog__container.uni-action-sheet_dialog__show,\n    .uni-action-sheet_dialog__container.uni-action-sheet_dialog__hide {\n      transform: translate(-50%, -50%);\n      animation: none;\n}\n.uni-action-sheet_dialog__show {\n      transform: translate(-50%, -50%) !important;\n}\n.uni-action-sheet_dialog__menu {\n      display: flex;\n      flex-direction: column;\n      max-height: var(--uni-action-sheet-popover-height, none);\n      border-radius: 5px;\n}\n.uni-action-sheet_dialog__cell__container {\n      flex-shrink: 1;\n      min-height: 0;\n      max-height: 260px;\n}\n.uni-action-sheet_dialog__action {\n      display: none;\n}\n.uni-action-sheet_dialog__title {\n      font-size: 15px;\n}\n.uni-action-sheet_dialog__title,\n    .uni-action-sheet_dialog__menu > .divider {\n      flex-shrink: 0;\n}\n.uni-action-sheet_dialog__title,\n    .uni-action-sheet_dialog__cell,\n    .uni-action-sheet_dialog__action {\n      padding: 10px 6px;\n}\n}\n@media (prefers-color-scheme: dark) {\n.uni-action-sheet_dialog__container {\n      background-color: #1D1E1E;\n}\n.uni-action-sheet_dialog__title__text {\n      color: var(--uni-system-gray);\n}\n.uni-action-sheet_dialog__hover {\n      background-color: #414141;\n}\n.uni-action-sheet_dialog__triangle--bottom {\n      border-color: var(--uni-sheet-bg) transparent transparent transparent;\n}\n.uni-action-sheet_dialog__triangle--top {\n      border-color: transparent transparent var(--uni-sheet-bg) transparent;\n}\n}\n@keyframes uni-action-sheet-mask-fade-in {\nfrom {\n      opacity: 0;\n}\nto {\n      opacity: 1;\n}\n}\n@keyframes uni-action-sheet-mask-fade-out {\nfrom {\n      opacity: 1;\n}\nto {\n      opacity: 0;\n}\n}\n@keyframes uni-action-sheet-slide-in {\nfrom {\n      transform: translate(0, 100%);\n}\nto {\n      transform: translate(0, 0);\n}\n}\n@keyframes uni-action-sheet-slide-out {\nfrom {\n      transform: translate(0, 0);\n}\nto {\n      transform: translate(0, 100%);\n}\n}\n\n";
+const _style_0$7 = "\n.uni-action-sheet_dialog__mask {\n    position: fixed;\n    z-index: 999;\n    top: 0;\n    right: 0;\n    left: 0;\n    bottom: 0;\n    opacity: 0;\n\n    background-color: var(--uni-sheet-overlay);\n}\n.uni-action-sheet_dialog__mask__hide {\n    animation: uni-action-sheet-mask-fade-out 0.15s ease-in forwards;\n}\n.uni-action-sheet_dialog__mask__show {\n    animation: uni-action-sheet-mask-fade-in 0.15s ease-out forwards;\n}\n.uni-action-sheet_dialog__container {\n    position: fixed;\n    width: 100%;\n    left: 0;\n    bottom: 0;\n    z-index: 999;\n    transform: translate(0, 100%);\n\n\n\n\n    background-color: #f7f7f7;\n    border-top-left-radius: 12px;\n    border-top-right-radius: 12px;\n}\n.uni-action-sheet_dialog__menu {\n    border-top-left-radius: 12px;\n    border-top-right-radius: 12px;\n    overflow: hidden;\n}\n.uni-action-sheet_dialog__container.uni-action-sheet_dialog__show {\n    animation: uni-action-sheet-slide-in 0.15s ease-out forwards;\n}\n.uni-action-sheet_dialog__container.uni-action-sheet_dialog__hide {\n    animation: uni-action-sheet-slide-out 0.15s ease-in forwards;\n}\n.uni-action-sheet_dialog__title,\n  .uni-action-sheet_dialog__cell,\n  .uni-action-sheet_dialog__action {\n    padding: 16px;\n}\n.uni-action-sheet_dialog__title__text,\n  .uni-action-sheet_dialog__cell__text,\n  .uni-action-sheet_dialog__action__text {\n    line-height: 1.4;\n    text-align: center;\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n.uni-action-sheet_dialog__action {\n    margin-top: 8px;\n}\n.uni-action-sheet_dialog__title__text {\n    color: #666666;\n}\n.uni-action-sheet_dialog__cell__text,\n  .uni-action-sheet_dialog__action__text {\n\n    color: var(--uni-text);\n}\n.uni-action-sheet_dialog__menu,\n  .uni-action-sheet_dialog__action,\n  .uni-action-sheet_dialog__safe-area {\n\n    background-color: var(--uni-sheet-bg);\n}\n.uni-action-sheet_dialog__cell__container {\n    max-height: 330px;\n\n    display: block;\n    overflow-y: auto;\n    scrollbar-width: none;\n}\n.uni-action-sheet_dialog__hover {\n		background-color: #efefef;\n}\n.divider{\n    height: 1px;\n\n    background-color: var(--uni-separator);\n}\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n  /* landscape mode */\n.uni-action-sheet_dialog__container.uni-action-sheet_landscape__mode {\n    width: 300px;\n    position: fixed;\n    left: 50%;\n    right: auto;\n    top: 50%;\n    bottom: auto;\n    z-index: 999;\n    transform: translate(-50%, -50%);\n    border-top-left-radius: 5px;\n    border-top-right-radius: 5px;\n    border-bottom-left-radius: 5px;\n    border-bottom-right-radius: 5px;\n\n    animation: none;\n}\n.uni-action-sheet_dialog__menu.uni-action-sheet_landscape__mode {\n    border-top-left-radius: 5px;\n    border-top-right-radius: 5px;\n    border-bottom-left-radius: 5px;\n    border-bottom-right-radius: 5px;\n    box-shadow: 0 0 20px 5px rgba(0, 0, 0, 0.3);\n}\n.uni-action-sheet_dialog__action.uni-action-sheet_landscape__mode {\n    display: none;\n}\n.uni-action-sheet_dialog__cell__container.uni-action-sheet_landscape__mode {\n    max-height: 260px;\n}\n.uni-action-sheet_dialog__title.uni-action-sheet_landscape__mode,\n  .uni-action-sheet_dialog__cell.uni-action-sheet_landscape__mode,\n  .uni-action-sheet_dialog__action.uni-action-sheet_landscape__mode {\n    padding: 10px 6px;\n}\n.uni-action-sheet_dialog__menu {\n    display: block;\n}\n.uni-action-sheet_dialog__title,\n  .uni-action-sheet_dialog__cell,\n  .uni-action-sheet_dialog__action {\n    display: block;\n    text-align: center;\n    line-height: 1.4;\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n.uni-action-sheet_dialog__cell,\n  .uni-action-sheet_dialog__action {\n    cursor: pointer;\n}\n.uni-action-sheet_dialog__triangle {\n    position: absolute;\n    width: 0;\n    height: 0;\n    margin-left: -6px;\n    border-style: solid;\n}\n.uni-action-sheet_dialog__triangle--bottom {\n    bottom: -6px;\n    border-width: 6px 6px 0;\n    border-color: #fcfcfd transparent transparent transparent;\n}\n.uni-action-sheet_dialog__triangle--top {\n    top: -6px;\n    border-width: 0 6px 6px;\n    border-color: transparent transparent #fcfcfd transparent;\n}\n  /* web wide screen */\n@media screen and (min-width: 500px) and (min-height: 500px) {\n.uni-action-sheet_dialog__mask {\n      background: none;\n}\n.uni-action-sheet_dialog__container {\n      width: 300px;\n      position: fixed;\n      left: 50%;\n      right: auto;\n      top: 50%;\n      bottom: auto;\n      z-index: 999;\n      border-radius: 5px;\n      transform: translate(-50%, -50%);\n      box-shadow: 0 0 20px 5px rgba(0, 0, 0, 0.3);\n}\n.uni-action-sheet_dialog__container.uni-action-sheet_dialog__show,\n    .uni-action-sheet_dialog__container.uni-action-sheet_dialog__hide {\n      transform: translate(-50%, -50%);\n      animation: none;\n}\n.uni-action-sheet_dialog__show {\n      transform: translate(-50%, -50%) !important;\n}\n.uni-action-sheet_dialog__menu {\n      display: flex;\n      flex-direction: column;\n      max-height: var(--uni-action-sheet-popover-height, none);\n      border-radius: 5px;\n}\n.uni-action-sheet_dialog__cell__container {\n      flex-shrink: 1;\n      min-height: 0;\n      max-height: 260px;\n}\n.uni-action-sheet_dialog__action {\n      display: none;\n}\n.uni-action-sheet_dialog__title {\n      font-size: 15px;\n}\n.uni-action-sheet_dialog__title,\n    .uni-action-sheet_dialog__menu > .divider {\n      flex-shrink: 0;\n}\n.uni-action-sheet_dialog__title,\n    .uni-action-sheet_dialog__cell,\n    .uni-action-sheet_dialog__action {\n      padding: 10px 6px;\n}\n}\n@media (prefers-color-scheme: dark) {\n.uni-action-sheet_dialog__container {\n      background-color: #1D1E1E;\n}\n.uni-action-sheet_dialog__title__text {\n      color: var(--uni-system-gray);\n}\n.uni-action-sheet_dialog__hover {\n      background-color: #414141;\n}\n.uni-action-sheet_dialog__triangle--bottom {\n      border-color: var(--uni-sheet-bg) transparent transparent transparent;\n}\n.uni-action-sheet_dialog__triangle--top {\n      border-color: transparent transparent var(--uni-sheet-bg) transparent;\n}\n}\n@keyframes uni-action-sheet-mask-fade-in {\nfrom {\n      opacity: 0;\n}\nto {\n      opacity: 1;\n}\n}\n@keyframes uni-action-sheet-mask-fade-out {\nfrom {\n      opacity: 1;\n}\nto {\n      opacity: 0;\n}\n}\n@keyframes uni-action-sheet-slide-in {\nfrom {\n      transform: translate(0, 100%);\n}\nto {\n      transform: translate(0, 0);\n}\n}\n@keyframes uni-action-sheet-slide-out {\nfrom {\n      transform: translate(0, 0);\n}\nto {\n      transform: translate(0, 100%);\n}\n}\n\n";
 const UniActionSheetPage = /* @__PURE__ */ _export_sfc(_sfc_main$7, [["styles", [_style_0$7]]]);
 class ShowActionSheetSuccessImpl {
   constructor(tapIndex, errMsg = "showActionSheet:ok") {

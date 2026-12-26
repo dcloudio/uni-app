@@ -1,6 +1,6 @@
 import { AllowedComponentProps, App, AsyncComponentInternalOptions, AsyncComponentLoader, AsyncComponentOptions, BaseTransitionProps, Component, ComponentCustomElementInterface, ComponentCustomProps, ComponentInternalOptions, ComponentObjectPropsOptions, ComponentPropsOptions, ComponentTypeEmits, ConcreteComponent, CreateAppFunction, CustomElementOptions, DirectiveModifiers, EffectScope, EmitFn, EmitsOptions, EmitsToProps, ExtractDefaultPropTypes, ExtractPropTypes, GenericAppContext, GenericComponentInstance, KeepAliveProps, LifecycleHook, MoveType, NULL_DYNAMIC_COMPONENT, NormalizedPropsOptions, ObjectEmitsOptions, Plugin, ReservedProps, SchedulerJob, ShallowUnwrapRef, SuspenseBoundary, TeleportProps, TransitionGroupProps, TransitionHooks, TransitionProps, TransitionState, TypeEmitsToOptions, VNode, VueElementBase } from "@vue/runtime-dom";
 import { EffectScope as EffectScope$1, ReactiveEffect, Ref, ShallowRef } from "@vue/reactivity";
-import { IsKeyValues, Namespace, NormalizedStyle, Prettify, VaporSingleRoot, VaporSlotStability, extend } from "@vue/shared";
+import { IsKeyValues, Namespace, NormalizedStyle, Prettify, VaporSlotStability, extend } from "@vue/shared";
 type NodeRef = string | Ref | ((ref: Node | Record<string, any> | null, refs: Record<string, any>) => void);
 type RefEl = Element | VaporComponentInstance | DynamicFragment | VaporFragment;
 type setRefFn = (el: RefEl, ref: NodeRef, refFor?: boolean, refKey?: string) => void;
@@ -12,7 +12,7 @@ export declare function createTemplateRefSetter(): setRefFn;
  * machinery tree-shakable when unused.
  */
 export declare function setStaticTemplateRef(el: RefEl, ref: string | Ref, refKey?: string): void;
-export declare function setTemplateRefBinding(el: RefEl, getter: () => any, refFor?: boolean, refKey?: string): void;
+export declare function setTemplateRefBinding(el: RefEl, getter: () => any, refKey?: string): void;
 export declare const VaporDefaultTransition: FunctionalVaporComponent<TransitionProps>;
 export declare const VaporTransition: FunctionalVaporComponent<TransitionProps>;
 interface KeyContext {
@@ -181,7 +181,6 @@ export declare class ForBlock extends EffectScope$1 {
   keyRef: ShallowRef<any> | undefined;
   indexRef: ShallowRef<number | undefined> | undefined;
   constructor(nodes: Block, item: ShallowRef<any>, key: ShallowRef<any> | undefined, index: ShallowRef<number | undefined> | undefined, renderKey: any);
-  get scope(): EffectScope$1;
 }
 export declare class DynamicFragment extends RenderContextFragment {
   anchor: Node;
@@ -229,6 +228,14 @@ export declare function resolveFragmentAnchor(adopt?: Node | null, anchorLabel?:
  */
 export declare function finishBlockCreation(block: Block, anchor: Node | undefined, cursor: HydrationCursor, insertionParent: ParentNode | undefined, insertionAnchor: Node | null | undefined, force?: boolean): void;
 export declare function isFragment(val: unknown): val is VaporFragment;
+export declare function isSlotOutletFragment(val: unknown): boolean;
+/**
+ * A slot outlet, vapor or vdom-fed, at a root position of a Vapor
+ * Transition's content, which vdom flattens into the Transition's child.
+ */
+export declare function isFlattenedSlotFragment(val: unknown): boolean;
+export declare function isDynamicFragment(val: unknown): val is DynamicFragment;
+export declare function isForFragment(val: unknown): val is ForFragment;
 interface VaporTransitionState extends TransitionState {
   props?: BaseTransitionProps<Element>;
   root?: Block;
@@ -283,6 +290,7 @@ export declare function findBlockBoundary(block: Block): {
   parentNode: Node | null;
   nextNode: Node | null;
 };
+type RawSlotProps = Record<string, unknown> | (() => Record<string, unknown> | null | undefined);
 type RawSlots = Record<string, VaporSlot> & {
   $?: DynamicSlotSource[];
 };
@@ -304,21 +312,23 @@ type DynamicSlotFn = () => DynamicSlot | DynamicSlotMap;
 type DynamicSlotSource = StaticSlots | DynamicSlotFn;
 export declare function createDynamicSlots(slots: DynamicSlotSource[]): DynamicSlotSource[];
 export declare function markNonStableSlot<T extends VaporSlot>(fn: T): T;
-export declare function createDynamicSlot(name: string | (() => string), rawProps?: RawProps | null, fallback?: VaporSlot, flags?: number): Block;
-export declare function createSlotProps(rawProps: RawProps): RawProps;
-export declare function createDynamicSlotProps(source: () => Record<string, unknown>): RawProps;
+export declare function createDynamicSlot(name: string | (() => string), rawProps?: RawSlotProps | null, fallback?: VaporSlot, flags?: number): Block;
 export declare const createRefSlot: typeof createSlot;
-export declare function createSlot(name?: string | (() => string), rawProps?: RawProps | null, fallback?: VaporSlot, flags?: number): Block;
+export declare function createSlot(name?: string | (() => string), rawProps?: RawSlotProps | null, fallback?: VaporSlot, flags?: number): Block;
+declare class BaseRenderEffect extends ReactiveEffect {
+  i: VaporComponentInstance | null;
+  ctx: RenderContext | null;
+  order: number;
+  subOrder: number;
+  constructor(fn?: () => void);
+  notify(): void;
+  flush(): void;
+}
+export declare function renderEffect(fn: () => void): void;
 declare const interopKey: unique symbol;
-declare const fallthroughOnlyKey: unique symbol;
-export declare const listenerGetters: unique symbol;
-type RawProps = Record<string, unknown> & {
-  $?: DynamicPropsSource[];
-  [listenerGetters]?: boolean;
+type RawProps = (Record<string, unknown> | (() => Record<string, unknown>)) & {
   [interopKey]?: boolean;
-  [fallthroughOnlyKey]?: boolean;
 };
-type DynamicPropsSource = (() => Record<string, unknown>) | Record<string, unknown>;
 /**
  * What the props and attrs proxies of an instance wrap. Not the instance
  * itself: a proxy checks every enumeration against all the own keys of its
@@ -328,28 +338,18 @@ interface PropsProxyTarget {
   i: VaporComponentInstance;
 }
 type PropsProxyHandlers = [props: ProxyHandler<PropsProxyTarget> | null, attrs: ProxyHandler<PropsProxyTarget>];
+type NormalizedVaporPropsOptions = Exclude<NormalizedPropsOptions, []>;
 declare const enum FallthroughKind {
   NONE = 0,
-  STATIC = 1,
-  DYNAMIC = 2
+  REACTIVE = 1,
+  EMPTY = 2,
+  PLAIN = 3
 }
-declare class RenderEffect extends ReactiveEffect {
-  i: VaporComponentInstance | null;
-  ctx: RenderContext | null;
-  job?: SchedulerJob;
-  updateJob?: SchedulerJob;
-  render: () => void;
-  order: number;
-  constructor(render: () => void, noLifecycle?: boolean);
+declare class PropsEffect extends BaseRenderEffect {
+  child: VaporComponentInstance;
+  constructor(instance: VaporComponentInstance);
   fn(): void;
-  notify(): void;
 }
-export declare function renderEffect(fn: () => void, noLifecycle?: boolean): void;
-type SelectElement = Element & {
-  $selectUpdate?: (SchedulerJob & (() => void)) | undefined;
-  $selectSync?: (() => void) | undefined;
-};
-export declare function queueSelectUpdate(el: SelectElement): void;
 type EventHandler = ((...args: any[]) => any) & {
   __wwe?: boolean;
 };
@@ -363,7 +363,6 @@ interface Invoker {
   attrs?: MaybeEventHandlerValue;
   handlers: EventHandler[];
   listener?: (e: Event) => void;
-  fired?: boolean;
 }
 /**
  * A dynamic listener keeps one native listener per key across effect re-runs,
@@ -379,7 +378,6 @@ export declare const delegateEvents: (...names: string[]) => void;
 export declare function getEventOwner(): GenericComponentInstance | null;
 export declare function withVaporModifiers<T extends (event: Event, ...args: unknown[]) => any>(fn: T | null | undefined, modifiers: string[], native?: boolean): T;
 export declare function withVaporKeys<T extends (event: KeyboardEvent) => any>(fn: T | null | undefined, modifiers: string[], native?: boolean): T;
-export declare function createInvoker(handler: MaybeEventHandlerValue, native?: boolean): EventHandler;
 type RootMeta = {
   readonly cls?: string;
   readonly sty?: NormalizedStyle;
@@ -415,8 +413,6 @@ type TargetElement = ExternalClassElement & {
   $sty?: NormalizedStyle | string | undefined;
   value?: string;
   _value?: any;
-  $valueBound?: boolean;
-  $syncSelect?: (el: TargetElement, key?: string, props?: Record<string, any>) => void;
   $dprops?: Record<string, any>;
 };
 export declare const shouldSkipFallthroughKey: (el: TargetElement, key: string) => boolean;
@@ -427,7 +423,11 @@ export declare function setClass(el: TargetElement, value: any, isSVG?: boolean,
 export declare function setClassName(el: TargetElement, flags: number, cls: string | string[], prefix?: string, suffix?: string): void;
 export declare function setTextMaxLines(el: HTMLElement & TargetElement, value: unknown): void;
 export declare function setStyle(el: TargetElement, value: any): void;
-export declare function setSelectValue(el: TargetElement, value: any, local?: boolean): void;
+/**
+ * A select's `value` is matched against its options: applied here once they
+ * have rendered, and again whenever they change.
+ */
+export declare function syncSelectValue(el: TargetElement): void;
 export declare function setValue(el: TargetElement, value: any, forceHydrate?: boolean): void;
 /**
  * Only called on text nodes!
@@ -452,9 +452,8 @@ export declare function setElementText(el: Node & {
 }, value: unknown, forceHydrate?: boolean): void;
 export declare function setHtml(el: TargetElement, value: any, forceHydrate?: boolean): void;
 export declare function setDynamicProps(el: any, args: any[], staticKeys?: string[], isSVG?: boolean): void;
-export declare function syncSelectValue(el: TargetElement, staticKeys?: string[]): void;
 export declare function setDynamicEvents(el: HTMLElement, events: Record<string, EventHandlerValue>): void;
-export declare function patchDynamicProps(el: any, props: Record<string, any>, isSVG?: boolean, staticKeys?: string[]): void;
+export declare function patchDynamicProps(el: any, props: Record<string, any>, isSVG?: boolean, staticKeys?: string[] | boolean | 0): void;
 export type VaporPublicProps = ReservedProps & AllowedComponentProps & ComponentCustomProps;
 export type VaporRenderResult<T = Block> = VNode | T | VaporRenderResult<T>[];
 type VaporComponentInstanceConstructor<T extends VaporComponentInstance> = {
@@ -532,7 +531,7 @@ interface SharedInternalOptions {
    * In vapor mode there are no mixins so normalized options can be cached
    * directly on the component
    */
-  __propsOptions?: NormalizedPropsOptions;
+  __propsOptions?: NormalizedVaporPropsOptions;
   /**
    * Cached normalized props proxy handlers, and the reader of the attrs as a
    * plain object.
@@ -550,14 +549,14 @@ interface FallthroughOwner {
   hasFallthrough?: FallthroughKind;
   instance?: GenericComponentInstance | null;
 }
-export declare function createComponent(component: VaporComponent, rawProps?: RawProps | null, rawSlots?: LooseRawSlots | null, isSingleRoot?: boolean | VaporSingleRoot, once?: boolean, appContext?: GenericAppContext, managedMount?: boolean, ce?: (instance: VaporComponentInstance) => void): VaporComponentInstance | VaporFragment;
-type FallthroughResolver = (root: Element, fixedKeys: RawProps | undefined) => typeof patchDynamicProps | undefined;
+export declare function createComponent(component: VaporComponent, rawProps?: RawProps | null, rawSlots?: LooseRawSlots | null, flags?: number, once?: boolean, appContext?: GenericAppContext, managedMount?: boolean, ce?: (instance: VaporComponentInstance) => void): VaporComponentInstance | VaporFragment;
+type FallthroughResolver = (root: Element, fixedKeys: Record<string, unknown> | undefined) => typeof patchDynamicProps | undefined;
 export declare function setFallthroughResolver(resolve: FallthroughResolver): void;
 export declare class VaporComponentInstance<Props extends Record<string, any> = {}, Emits extends EmitsOptions = {}, Slots extends StaticSlots = StaticSlots, Exposed extends Record<string, any> = Record<string, any>, TypeBlock extends Block = Block, TypeRefs extends Record<string, any> = Record<string, any>> implements GenericComponentInstance {
   vapor: true;
   propsValues: Record<string, any>;
   rawValues: Record<string, any>;
-  inputEffect?: RenderEffect;
+  inputEffect?: PropsEffect;
   vf: number;
   uid: number;
   type: VaporComponent;
@@ -585,10 +584,12 @@ export declare class VaporComponentInstance<Props extends Record<string, any> = 
   applyCssVars?: (nodes: Block, outlet?: VaporFragment) => void;
   cssVarOutlets?: VaporFragment[];
   interopVNode?: VNode;
-  rawSlotsRef?: ShallowRef<any>;
-  emit: EmitFn<Emits>;
+  private _emit?;
+  get emit(): EmitFn<Emits>;
+  set emit(value: EmitFn<Emits>);
   emitted: Record<string, boolean> | null;
-  expose: (<T extends Record<string, any> = Exposed>(exposed?: T) => void) & string[];
+  private _expose?;
+  get expose(): (<T extends Record<string, any> = Exposed>(exposed?: T) => void) & string[];
   exposed: Exposed | null;
   exposeProxy: Prettify<ShallowUnwrapRef<Exposed>> | null;
   refs: TypeRefs;
@@ -633,7 +634,7 @@ export declare class VaporComponentInstance<Props extends Record<string, any> = 
   hmrReload?: (newComp: VaporComponent) => void;
   propsOptions?: NormalizedPropsOptions;
   emitsOptions?: ObjectEmitsOptions | null;
-  isSingleRoot?: boolean | VaporSingleRoot;
+  componentFlags?: number;
   renderScope?: EffectScope;
   hmrRootHooks?: ((block: Block) => void)[];
   /**
@@ -646,7 +647,7 @@ export declare class VaporComponentInstance<Props extends Record<string, any> = 
    * @deprecated only used for JSX to detect props types.
    */
   $props: Props;
-  constructor(comp: VaporComponent, rawProps?: RawProps | null, rawSlots?: LooseRawSlots | null, appContext?: GenericAppContext, ce?: (instance: VaporComponentInstance) => void);
+  constructor(comp: VaporComponent, rawProps?: RawProps | null, rawSlots?: LooseRawSlots | null, appContext?: GenericAppContext, ce?: (instance: VaporComponentInstance) => void, scope?: EffectScope);
   rawKeys(): string[];
   rootEls(roots: Element[]): void;
   hydrating(): boolean;
@@ -657,17 +658,17 @@ export declare function isVaporComponent(value: unknown): value is VaporComponen
  * a string passed directly to `createComponentWithFallback` is plain element
  * fallback, not a component name.
  */
-export declare function createAssetComponent(name: string, rawProps?: RawProps | null, rawSlots?: LooseRawSlots | null, isSingleRoot?: boolean | VaporSingleRoot, once?: boolean, maybeSelfReference?: boolean, ns?: Namespace, appContext?: GenericAppContext): Node | VaporComponentInstance | VaporFragment;
+export declare function createAssetComponent(name: string, rawProps?: RawProps | null, rawSlots?: LooseRawSlots | null, flags?: number, once?: boolean, maybeSelfReference?: boolean, ns?: Namespace): Node | VaporComponentInstance | VaporFragment;
 /**
  * Used when a component cannot be resolved at compile time
  * and needs rely on runtime resolution - where it might fallback to a plain
  * element if the resolution fails.
  */
-export declare function createComponentWithFallback(comp: VaporComponent | typeof NULL_DYNAMIC_COMPONENT | string, rawProps?: RawProps | null, rawSlots?: LooseRawSlots | null, isSingleRoot?: boolean | VaporSingleRoot, once?: boolean, ns?: Namespace, appContext?: GenericAppContext): Node | VaporComponentInstance | VaporFragment;
-export declare function createCustomElement(comp: string, rawProps?: RawProps | null, rawSlots?: LooseRawSlots | null, isSingleRoot?: boolean | VaporSingleRoot, once?: boolean, ns?: Namespace): Element;
-export declare function createPlainElement(comp: string, rawProps?: RawProps | null, rawSlots?: LooseRawSlots | null, isSingleRoot?: boolean | VaporSingleRoot, once?: boolean, ns?: Namespace): Element;
+export declare function createComponentWithFallback(comp: VaporComponent | typeof NULL_DYNAMIC_COMPONENT | string, rawProps?: RawProps | null, rawSlots?: LooseRawSlots | null, flags?: number, once?: boolean, ns?: Namespace): Node | VaporComponentInstance | VaporFragment;
+export declare function createCustomElement(comp: string, rawProps?: RawProps | null, rawSlots?: LooseRawSlots | null, flags?: number, once?: boolean, ns?: Namespace): Element;
+export declare function createPlainElement(comp: string, rawProps?: RawProps | null, rawSlots?: LooseRawSlots | null, flags?: number, once?: boolean, ns?: Namespace): Element;
 interface DeferredRootUpdates {
-  effects: SchedulerJob[];
+  effects: BaseRenderEffect[];
   owners: VaporComponentInstance[];
   pendingRoot?: VaporComponentInstance;
   flushJob: SchedulerJob;
@@ -740,7 +741,6 @@ export declare class VaporElement extends VueElementBase<ParentNode, VaporCompon
   protected _needsHydration(): boolean;
   protected _mount(def: VaporInnerComponentDef): void;
   protected _update(): void;
-  protected _unmount(): void;
   private _createComponent;
   /**
    * Only called when shadowRoot is false. The light DOM children parsed on
@@ -778,7 +778,6 @@ type SlotText = Text & {
 };
 export declare function slotTextTemplate(raw: string, flags?: number, ns?: Namespace): (textMode: boolean) => Node;
 export declare function setSlotText(node: SlotText, value: string): void;
-export declare function createTextNode(value?: string): Text;
 export declare function createComment(data: string): Comment;
 export declare function txt(node: ParentNode): Node;
 export declare function child(node: InsertionParent, isText?: boolean): Node;
@@ -853,9 +852,7 @@ type VaporModelDirective<T extends HTMLElement = HTMLInputElement | HTMLTextArea
 export declare const applyTextModel: VaporModelDirective<HTMLInputElement | HTMLTextAreaElement, "trim" | "number" | "lazy">;
 export declare const applyCheckboxModel: VaporModelDirective<HTMLInputElement>;
 export declare const applyRadioModel: VaporModelDirective<HTMLInputElement>;
-export declare function applySelectModel(el: HTMLSelectElement, get: () => any, set: (v: any) => void, modifiers?: {
-  number?: true;
-}, local?: boolean): void;
+export declare const applySelectModel: VaporModelDirective<HTMLSelectElement, "number">;
 export declare const applyDynamicModel: VaporModelDirective;
 export declare function setTagNs(rawProps: RawProps, ns: Namespace, tag?: string): RawProps;
 export declare const VaporStaticTransitionGroup: DefineVaporComponent<{}, string, TransitionGroupProps>;

@@ -1,5 +1,15 @@
 <template>
-    <view @click="handleClick">
+    <view class="uni-picker-trigger" @click="handleClick"
+        <!-- #ifdef APP -->
+        :class="{ 'uni-picker-trigger--disabled': disabled }"
+        <!-- #endif -->
+        <!-- #ifdef WEB -->
+        role="button" aria-haspopup="dialog"
+        :aria-disabled="disabled"
+        :tabindex="disabled ? null : 0"
+        @keydown="handleKeydown"
+        <!-- #endif -->
+    >
         <slot></slot>
     </view>
 </template>
@@ -317,6 +327,14 @@
     }
 
     // #ifdef WEB
+    function handleKeydown(event: KeyboardEvent) {
+        if (props.disabled || event.target !== event.currentTarget || event.defaultPrevented ||
+            event.isComposing || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return
+        if (event.key !== 'Enter' && event.key !== 'ArrowDown') return
+        event.preventDefault()
+        if (!event.repeat) handleClick()
+    }
+
     function getPopover(): PickerPopover | null {
         const element = proxy?.$el
         if (element == null) return null
@@ -571,3 +589,49 @@
         }
     })
 </script>
+
+<style>
+    .uni-picker-trigger {
+        min-height: var(--uni-field-min-height, 32px);
+        align-content: center;
+        justify-content: center;
+    }
+
+    /* #ifdef APP */
+    .uni-picker-trigger--disabled {
+        background-color: var(--uni-disabled-bg);
+    }
+    /* #endif */
+
+    /* #ifdef WEB */
+    .uni-picker-trigger {
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+    .uni-picker-trigger[aria-disabled="true"] {
+        cursor: not-allowed;
+    }
+
+    /* 插槽可直接放文字，也可用 view 包裹。背景只绘制一层，避免半透明色叠加。 */
+    .uni-picker-trigger[aria-disabled="true"] > :deep(*) {
+        background-color: var(--uni-disabled-bg);
+    }
+
+    .uni-picker-trigger[aria-disabled="false"]:focus-visible {
+        outline: 1px solid var(--uni-primary-focus);
+    }
+
+    /* 单个插槽元素的外边距不属于控件。多元素或纯文本插槽仍使用整体焦点框。 */
+    @supports selector(:has(> :only-child)) {
+        .uni-picker-trigger[aria-disabled="false"]:focus-visible:has(> :only-child) {
+            outline: none;
+        }
+
+        .uni-picker-trigger[aria-disabled="false"]:focus-visible > :deep(:only-child) {
+            outline: 1px solid var(--uni-primary-focus);
+            outline-offset: -1px;
+        }
+    }
+    /* #endif */
+</style>

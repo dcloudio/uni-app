@@ -198,6 +198,12 @@ export declare enum PatchFlags {
  * dev only flag -> name mapping
  */
 export declare const PatchFlagNames: Record<PatchFlags, string>;
+export declare enum PropFlags {
+  SHOULD_CAST = 1,
+  SHOULD_CAST_TRUE = 2,
+  HAS_DEFAULT = 4,
+  HAS_FACTORY = 8
+}
 export declare enum ShapeFlags {
   ELEMENT = 1,
   FUNCTIONAL_COMPONENT = 2,
@@ -392,7 +398,11 @@ export declare enum VaporVForFlags {
    * treats a leading `<!--[-->` as the row wrapper rather than as the row
    * content's own marker.
    */
-  WRAPPED_ROWS = 64
+  WRAPPED_ROWS = 64,
+  /**
+   * v-for item block is a single component with no extra row operations or effects.
+   */
+  SHARED_SCOPE = 128
 }
 export declare enum VaporBlockShape {
   EMPTY = 0,
@@ -470,7 +480,8 @@ export declare enum TemplateFlags {
 export declare enum VaporSlotFlags {
   NO_SLOTTED = 1,
   ONCE = 2,
-  FORWARDED = 4
+  FORWARDED = 4,
+  DYNAMIC_PROPS = 8
 }
 export declare function isForwardedSlot(flags: number): boolean;
 /**
@@ -517,5 +528,18 @@ export declare enum VaporDynamicComponentFlags {
 export declare enum VaporSingleRoot {
   SLOT = 2,
   WITH_COMMENTS = 3
+}
+/**
+ * Flags used by standard Vapor component creation paths.
+ */
+export declare enum VaporComponentFlags {
+  SINGLE_ROOT = 1,
+  WITH_COMMENTS = 2,
+  SLOT_SINGLE_ROOT = 4,
+  DYNAMIC_PROPS = 8,
+  ONCE = 16,
+  SLOT_ROOT = 32,
+  NS_SVG = 64,
+  NS_MATHML = 128
 }
 export {};

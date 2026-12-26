@@ -1,5 +1,5 @@
 /**
-  * @vue/shared v3.6.0-rc.20
+  * @vue/shared v3.6.0-rc.21
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
@@ -216,6 +216,17 @@ const PatchFlagNames = {
 	[2048]: `DEV_ROOT_FRAGMENT`,
 	[-1]: `CACHED`,
 	[-2]: `BAIL`
+};
+// packages/shared/src/propFlags.ts
+const PropFlags = {
+	"SHOULD_CAST": 1,
+	"1": "SHOULD_CAST",
+	"SHOULD_CAST_TRUE": 2,
+	"2": "SHOULD_CAST_TRUE",
+	"HAS_DEFAULT": 4,
+	"4": "HAS_DEFAULT",
+	"HAS_FACTORY": 8,
+	"8": "HAS_FACTORY"
 };
 // packages/shared/src/shapeFlags.ts
 const ShapeFlags = {
@@ -696,7 +707,9 @@ const VaporVForFlags = {
 	"SLOT_ROOT": 32,
 	"32": "SLOT_ROOT",
 	"WRAPPED_ROWS": 64,
-	"64": "WRAPPED_ROWS"
+	"64": "WRAPPED_ROWS",
+	"SHARED_SCOPE": 128,
+	"128": "SHARED_SCOPE"
 };
 /**
 * Bit layout for vapor `createIf` flags.
@@ -741,6 +754,8 @@ const VaporSlotFlags = {
 	"2": "ONCE",
 	"FORWARDED": 4,
 	"4": "FORWARDED",
+	"DYNAMIC_PROPS": 8,
+	"8": "DYNAMIC_PROPS",
 	"TEXT_MODE": 256,
 	"256": "TEXT_MODE"
 };
@@ -786,31 +801,27 @@ const VaporSlotStability = {
 	"NON_STABLE": 1,
 	"1": "NON_STABLE"
 };
-const VaporDynamicComponentFlags = {
+/**
+* Bit layout for vapor component creation flags (`createComponent*`,
+* `createPlainElement`, `createCustomElement`, `createDynamicComponent`),
+* shared between the compiler and the runtime.
+*/
+const VaporComponentFlags = {
 	"SINGLE_ROOT": 1,
 	"1": "SINGLE_ROOT",
-	"ONCE": 2,
-	"2": "ONCE",
-	"SLOT_ROOT": 4,
-	"4": "SLOT_ROOT",
-	"NS_SVG": 8,
-	"8": "NS_SVG",
-	"NS_MATHML": 16,
-	"16": "NS_MATHML",
-	"SLOT_SINGLE_ROOT": 32,
-	"32": "SLOT_SINGLE_ROOT",
-	"SINGLE_ROOT_WITH_COMMENTS": 64,
-	"64": "SINGLE_ROOT_WITH_COMMENTS"
+	"WITH_COMMENTS": 2,
+	"2": "WITH_COMMENTS",
+	"SLOT_SINGLE_ROOT": 4,
+	"4": "SLOT_SINGLE_ROOT",
+	"DYNAMIC_PROPS": 8,
+	"8": "DYNAMIC_PROPS",
+	"ONCE": 16,
+	"16": "ONCE",
+	"SLOT_ROOT": 32,
+	"32": "SLOT_ROOT",
+	"NS_SVG": 64,
+	"64": "NS_SVG",
+	"NS_MATHML": 128,
+	"128": "NS_MATHML"
 };
-/**
-* `isSingleRoot` of a component creation call for the single root of a slot
-* body (`true` marks the single root of a component template). See
-* resolveFallthroughOwner in runtime-vapor.
-*/
-const VaporSingleRoot = {
-	"SLOT": 2,
-	"2": "SLOT",
-	"WITH_COMMENTS": 3,
-	"3": "WITH_COMMENTS"
-};
-export { EMPTY_ARR, EMPTY_OBJ, NO, NOOP, Namespaces, PatchFlagNames, PatchFlags, ShapeFlags, SlotFlags, TemplateFlags, UNI_APP_SCOPE_ID, VaporDynamicComponentFlags, VaporIfFlags, VaporSingleRoot, VaporSlotFlags, VaporSlotStability, VaporVForFlags, YES, camelize, canSetValueDirectly, capitalize, cssVarNameEscapeSymbolsRE, def, escapeHtml, escapeHtmlComment, extend, genCacheKey, genPropsAccessExp, generateCodeFrame, getEscapedCssVarName, getGlobalThis, getModifierPropName, getSequence, hasChanged, hasOwn, hyphenate, includeBooleanAttr, invokeArrayFns, isAlwaysCloseTag, isArray, isBooleanAttr, isBuiltInDirective, isBuiltInTag, isDate, isFormattingTag, isForwardedSlot, isFunction, isGloballyAllowed, isGloballyWhitelisted, isHTMLTag, isHydrationRangeStart, isIntegerKey, isKnownHtmlAttr, isKnownMathMLAttr, isKnownSvgAttr, isMap, isMathMLTag, isModelListener, isNativeOn, isObject, isOn, isPlainObject, isPromise, isRegExp, isRenderableAttrValue, isReservedProp, isSSRSafeAttrName, isSVGTag, isSet, isSpecialBooleanAttr, isString, isSymbol, isVaporBranchStart, isVaporRangeStart, isVoidTag, looseEqual, looseIndexOf, looseToNumber, makeMap, normalizeClass, normalizeCssVarValue, normalizeProps, normalizeStyle, normalizeUniText, objectToString, parseStringStyle, propsToAttrMap, remove, shouldSetAsAttr, slotFlagsText, slotNotifiesBoundary, stringifyStyle, toDisplayString, toHandlerKey, toNumber, toRawType, toTypeString };
+export { EMPTY_ARR, EMPTY_OBJ, NO, NOOP, Namespaces, PatchFlagNames, PatchFlags, PropFlags, ShapeFlags, SlotFlags, TemplateFlags, UNI_APP_SCOPE_ID, VaporComponentFlags, VaporIfFlags, VaporSlotFlags, VaporSlotStability, VaporVForFlags, YES, camelize, canSetValueDirectly, capitalize, cssVarNameEscapeSymbolsRE, def, escapeHtml, escapeHtmlComment, extend, genCacheKey, genPropsAccessExp, generateCodeFrame, getEscapedCssVarName, getGlobalThis, getModifierPropName, getSequence, hasChanged, hasOwn, hyphenate, includeBooleanAttr, invokeArrayFns, isAlwaysCloseTag, isArray, isBooleanAttr, isBuiltInDirective, isBuiltInTag, isDate, isFormattingTag, isForwardedSlot, isFunction, isGloballyAllowed, isGloballyWhitelisted, isHTMLTag, isHydrationRangeStart, isIntegerKey, isKnownHtmlAttr, isKnownMathMLAttr, isKnownSvgAttr, isMap, isMathMLTag, isModelListener, isNativeOn, isObject, isOn, isPlainObject, isPromise, isRegExp, isRenderableAttrValue, isReservedProp, isSSRSafeAttrName, isSVGTag, isSet, isSpecialBooleanAttr, isString, isSymbol, isVaporBranchStart, isVaporRangeStart, isVoidTag, looseEqual, looseIndexOf, looseToNumber, makeMap, normalizeClass, normalizeCssVarValue, normalizeProps, normalizeStyle, normalizeUniText, objectToString, parseStringStyle, propsToAttrMap, remove, shouldSetAsAttr, slotFlagsText, slotNotifiesBoundary, stringifyStyle, toDisplayString, toHandlerKey, toNumber, toRawType, toTypeString };

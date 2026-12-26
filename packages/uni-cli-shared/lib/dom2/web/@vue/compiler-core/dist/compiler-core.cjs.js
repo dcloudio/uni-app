@@ -1,5 +1,5 @@
 /**
-  * @vue/compiler-core v3.6.0-rc.20
+  * @vue/compiler-core v3.6.0-rc.21
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
@@ -2082,21 +2082,21 @@ function isStaticNode(node) {
 	}
 	return false;
 }
-function isConstantNode(node, bindings) {
+function isConstantNode(node, bindings, isLocal) {
 	if (isStaticNode(node)) return true;
 	node = unwrapTSNode(node);
 	switch (node.type) {
-		case "Identifier": return bindings[node.name] === "literal-const";
+		case "Identifier": return bindings[node.name] === "literal-const" && !(isLocal && isLocal(node.name));
 		case "RegExpLiteral": return true;
 		case "ObjectExpression": return node.properties.every((prop) => {
 			if (prop.type === "ObjectMethod") return false;
-			if (prop.type === "SpreadElement") return isConstantNode(prop.argument, bindings);
-			return (!prop.computed || isConstantNode(prop.key, bindings)) && isConstantNode(prop.value, bindings);
+			if (prop.type === "SpreadElement") return isConstantNode(prop.argument, bindings, isLocal);
+			return (!prop.computed || isConstantNode(prop.key, bindings, isLocal)) && isConstantNode(prop.value, bindings, isLocal);
 		});
 		case "ArrayExpression": return node.elements.every((element) => {
 			if (element === null) return true;
-			if (element.type === "SpreadElement") return isConstantNode(element.argument, bindings);
-			return isConstantNode(element, bindings);
+			if (element.type === "SpreadElement") return isConstantNode(element.argument, bindings, isLocal);
+			return isConstantNode(element, bindings, isLocal);
 		});
 	}
 	return false;

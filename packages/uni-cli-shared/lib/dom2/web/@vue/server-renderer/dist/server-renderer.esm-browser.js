@@ -1,5 +1,5 @@
 /**
-  * @vue/server-renderer v3.6.0-rc.20
+  * @vue/server-renderer v3.6.0-rc.21
   * (c) 2018-present Yuxi (Evan) You and Vue contributors
   * @license MIT
   **/
@@ -549,14 +549,16 @@ function unlink(link, sub = link.sub) {
 	if (nextSub !== void 0) nextSub.prevSub = prevSub;
 	else dep.subsTail = prevSub;
 	if (prevSub !== void 0) prevSub.nextSub = nextSub;
-	else if ((dep.subs = nextSub) === void 0 && dep.flags & 1) {
-		let toRemove = dep.deps;
-		if (toRemove !== void 0) {
-			do
-				toRemove = unlink(toRemove, dep);
-			while (toRemove !== void 0);
-			dep.flags |= 16;
-		}
+	else if ((dep.subs = nextSub) === void 0 && dep.flags & 65) {
+		if (dep.flags & 1) {
+			let toRemove = dep.deps;
+			if (toRemove !== void 0) {
+				do
+					toRemove = unlink(toRemove, dep);
+				while (toRemove !== void 0);
+				dep.flags |= 16;
+			}
+		} else dep.map.delete(dep.key);
 	}
 	return nextDep;
 }
@@ -811,16 +813,9 @@ var Dep = class {
 	constructor(map, key) {
 		this.map = map;
 		this.key = key;
-		this._subs = void 0;
+		this.subs = void 0;
 		this.subsTail = void 0;
-		this.flags = 0;
-	}
-	get subs() {
-		return this._subs;
-	}
-	set subs(value) {
-		this._subs = value;
-		if (value === void 0 && this.map) this.map.delete(this.key);
+		this.flags = map ? 64 : 0;
 	}
 };
 const targetMap = /* @__PURE__ */ new WeakMap();
@@ -2160,26 +2155,26 @@ function warnInvalidSource(s, onWarn) {
 }
 function traverse(value, depth = 1e400, seen) {
 	if (depth <= 0 || !isObject(value) || value["__v_skip"]) return value;
+	const raw = /* @__PURE__ */ toRaw(value);
 	seen = seen || /* @__PURE__ */ new Map();
 	if ((seen.get(value) || 0) >= depth) return value;
 	seen.set(value, depth);
 	depth--;
-	if (/* @__PURE__ */ isRef(value)) traverse(value.value, depth, seen);
-	else if (isArray(value)) {
+	if (/* @__PURE__ */ isRef(raw)) traverse(value.value, depth, seen);
+	else if (isArray(raw)) {
 		if (/* @__PURE__ */ isReactive(value) && !/* @__PURE__ */ isReadonly(value) && !/* @__PURE__ */ isShallow(value)) {
-			const raw = /* @__PURE__ */ toRaw(value);
 			track(raw, "iterate", ARRAY_ITERATE_KEY);
 			for (let i = 0; i < raw.length; i++) {
 				const item = raw[i];
 				traverse(/* @__PURE__ */ isRef(item) ? item : toReactive(item), depth, seen);
 			}
 		} else for (let i = 0; i < value.length; i++) traverse(value[i], depth, seen);
-	} else if (isSet(value) || isMap(value)) value.forEach((v) => {
+	} else if (isSet(raw) || isMap(raw)) value.forEach((v) => {
 		traverse(v, depth, seen);
 	});
-	else if (isPlainObject(value)) {
-		for (const key in value) traverse(value[key], depth, seen);
-		const raw = /* @__PURE__ */ toRaw(value);
+	else if (isPlainObject(raw)) {
+		if (raw !== value && (!/* @__PURE__ */ isReadonly(value) || /* @__PURE__ */ isReactive(value))) track(raw, "iterate", ITERATE_KEY);
+		for (const key in raw) traverse(value[key], depth, seen);
 		for (const key of Object.getOwnPropertySymbols(raw)) if (Object.prototype.propertyIsEnumerable.call(raw, key)) traverse(value[key], depth, seen);
 	}
 	return value;
@@ -2388,6 +2383,7 @@ function logError(err, type, instance, throwInDev = true, throwInProd = false) {
 // packages/runtime-core/src/scheduler.ts
 const jobs = [];
 let postJobs = [];
+let earlyPostJobs = [];
 let activePostJobs = null;
 let currentFlushPromise = null;
 let jobsLength = 0;
@@ -2422,8 +2418,8 @@ function queueJob(job, id, isPre = false, subOrder = 0) {
 }
 function queueJobWorker(job, order, queue, length, flushIndex, subOrder = 0) {
 	const flags = job.flags;
-	if (!(flags & 1)) {
-		job.flags = flags | 1;
+	if (!(flags & 4096)) {
+		job.flags = flags | 4096;
 		job.order = order;
 		if (subOrder) job.subOrder = subOrder;
 		if (flushIndex === length || sortsAtOrAfter(order, subOrder, queue[length - 1])) queue[length] = job;
@@ -2437,7 +2433,7 @@ const doFlushJobs = () => {
 		flushJobs();
 	} catch (e) {
 		currentFlushPromise = null;
-		if (jobsLength || postJobs.length) queueFlush();
+		if (jobsLength || postJobs.length || earlyPostJobs.length) queueFlush();
 		throw e;
 	}
 };
@@ -2445,10 +2441,11 @@ function queueFlush() {
 	if (!currentFlushPromise) currentFlushPromise = resolvedPromise.then(doFlushJobs);
 }
 function queuePostFlushCb(jobs, id = 1e400) {
+	const queue = id < 0 ? earlyPostJobs : postJobs;
 	if (!isArray(jobs)) {
 		if (activePostJobs && id === -1) activePostJobs.splice(postFlushIndex, 0, jobs);
-		else queueJobWorker(jobs, id, postJobs, postJobs.length, 0);
-	} else for (let i = 0; i < jobs.length; i++) queueJobWorker(jobs[i], id, postJobs, postJobs.length, 0);
+		else queueJobWorker(jobs, id, queue, queue.length, 0);
+	} else for (let i = 0; i < jobs.length; i++) queueJobWorker(jobs[i], id, queue, queue.length, 0);
 	queueFlush();
 }
 function flushPreFlushCbs(instance, minUid, seen) {
@@ -2461,27 +2458,26 @@ function flushPreFlushCbs(instance, minUid, seen) {
 		jobs.splice(i, 1);
 		i = instance ? i - 1 : flushIndex - 1;
 		jobsLength--;
-		if (cb.flags & 2) cb.flags &= -2;
+		if (cb.flags & 8192) cb.flags &= -4097;
 		try {
 			cb();
 		} finally {
-			if (!(cb.flags & 2)) cb.flags &= -2;
+			if (!(cb.flags & 8192)) cb.flags &= -4097;
 		}
 	}
 }
 function flushPostFlushCbs(seen, skip, minUid = 0) {
-	if (postJobs.length) {
-		let cbs = postJobs;
+	if (postJobs.length || earlyPostJobs.length) {
+		let cbs;
 		if (skip) {
 			cbs = [];
-			let kept = 0;
-			for (let i = 0; i < postJobs.length; i++) {
-				const cb = postJobs[i];
-				if (cb.i !== void 0 ? !cb.i || cb.i.uid < minUid : skip.has(cb)) postJobs[kept++] = cb;
-				else cbs.push(cb);
-			}
-			postJobs.length = kept;
-		} else postJobs = [];
+			takePostJobs(earlyPostJobs, cbs, skip, minUid);
+			takePostJobs(postJobs, cbs, skip, minUid);
+		} else {
+			cbs = earlyPostJobs.length ? earlyPostJobs.concat(postJobs) : postJobs;
+			earlyPostJobs = [];
+			postJobs = [];
+		}
 		if (activePostJobs) {
 			for (let i = 0; i < cbs.length; i++) activePostJobs.push(cbs[i]);
 			return;
@@ -2492,19 +2488,28 @@ function flushPostFlushCbs(seen, skip, minUid = 0) {
 			while (postFlushIndex < activePostJobs.length) {
 				const cb = activePostJobs[postFlushIndex++];
 				if (checkRecursiveUpdates(seen, cb)) continue;
-				if (cb.flags & 2) cb.flags &= -2;
-				if (!(cb.flags & 4)) try {
+				if (cb.flags & 8192) cb.flags &= -4097;
+				if (!(cb.flags & 16384)) try {
 					cb();
 				} finally {
-					if (!(cb.flags & 2)) cb.flags &= -2;
+					if (!(cb.flags & 8192)) cb.flags &= -4097;
 				}
 			}
 		} finally {
-			while (postFlushIndex < activePostJobs.length) activePostJobs[postFlushIndex++].flags &= -2;
+			while (postFlushIndex < activePostJobs.length) activePostJobs[postFlushIndex++].flags &= -4097;
 			activePostJobs = null;
 			postFlushIndex = 0;
 		}
 	}
+}
+function takePostJobs(queue, cbs, skip, minUid) {
+	let kept = 0;
+	for (let i = 0; i < queue.length; i++) {
+		const cb = queue[i];
+		if (cb.i !== void 0 ? !cb.i || cb.i.uid < minUid : skip.has(cb)) queue[kept++] = cb;
+		else cbs.push(cb);
+	}
+	queue.length = kept;
 }
 let isFlushing = false;
 /**
@@ -2522,7 +2527,11 @@ function flushOnAppMount(fn, minUid) {
 		fn();
 		return;
 	}
-	const queued = minUid === void 0 ? void 0 : new Set(postJobs);
+	let queued;
+	if (minUid !== void 0) {
+		queued = new Set(postJobs);
+		for (let i = 0; i < earlyPostJobs.length; i++) queued.add(earlyPostJobs[i]);
+	}
 	fn();
 	isFlushing = true;
 	try {
@@ -2538,28 +2547,28 @@ function flushJobs(seen) {
 		while (flushIndex < jobsLength) {
 			const job = jobs[flushIndex];
 			jobs[flushIndex++] = void 0;
-			if (!(job.flags & 4)) {
+			if (!(job.flags & 16384)) {
 				if (checkRecursiveUpdates(seen, job)) continue;
-				if (job.flags & 2) job.flags &= -2;
+				if (job.flags & 8192) job.flags &= -4097;
 				try {
-					job();
+					isFunction(job) ? job() : job.flush();
 				} catch (err) {
 					handleError(err, job.i, job.i ? 15 : 14);
 				} finally {
-					if (!(job.flags & 2)) job.flags &= -2;
+					if (!(job.flags & 8192)) job.flags &= -4097;
 				}
 			}
 		}
 	} finally {
 		while (flushIndex < jobsLength) {
-			jobs[flushIndex].flags &= -2;
+			jobs[flushIndex].flags &= -4097;
 			jobs[flushIndex++] = void 0;
 		}
 		flushIndex = 0;
 		jobsLength = 0;
 		jobs.length = 0;
 		flushPostFlushCbs(seen);
-		if (jobsLength || postJobs.length) flushJobs(seen);
+		if (jobsLength || postJobs.length || earlyPostJobs.length) flushJobs(seen);
 		else currentFlushPromise = null;
 	}
 }
@@ -2971,7 +2980,7 @@ var RenderWatcherEffect = class extends WatcherEffect {
 		};
 		if (cb) {
 			this.flags |= 128;
-			job.flags |= 2;
+			job.flags |= 8192;
 		}
 		job.i = instance;
 		this.job = job;
@@ -2987,8 +2996,10 @@ var RenderWatcherEffect = class extends WatcherEffect {
 		if (!(this.flags & 256)) {
 			const flush = this.flush;
 			const job = this.job;
-			if (flush === "post") queuePostRenderEffect(job, void 0, job.i ? job.i.suspense : null);
-			else if (flush === "pre") queueJob(job, job.i ? job.i.uid : void 0, true);
+			if (flush === "post") {
+				job.flags |= 32768;
+				queuePostRenderEffect(job, void 0, job.i ? job.i.suspense : null);
+			} else if (flush === "pre") queueJob(job, job.i ? job.i.uid : void 0, true);
 			else job();
 		}
 	}
@@ -3144,7 +3155,7 @@ function isRootHook(name) {
 * plugin, so bundlers drop the vapor-in-vdom branches of the renderer.
 */
 let isVaporInteropEnabled = false;
-function setVaporInteropEnabled() {
+function setVaporInteropEnabled$1() {
 	isVaporInteropEnabled = true;
 }
 // packages/runtime-core/src/components/Teleport.ts
@@ -3334,7 +3345,7 @@ function createCanSetSetupRefChecker(setupState, refs) {
 function invalidatePendingSetRef(rawRef) {
 	const pendingSetRef = pendingSetRefMap.get(rawRef);
 	if (pendingSetRef) {
-		pendingSetRef.flags |= 4;
+		pendingSetRef.flags |= 16384;
 		pendingSetRefMap.delete(rawRef);
 	}
 }
@@ -3370,7 +3381,7 @@ function registerKeepAliveHook(hook, type, target = getCurrentGenericInstance())
 function injectToKeepAliveRoot(hook, type, target, keepAliveRoot) {
 	const injected = injectHook(type, hook, keepAliveRoot, true);
 	const removal = injectHook("um", () => remove(keepAliveRoot[type], injected), target);
-	removal.flags = 8;
+	removal.flags = 32768;
 }
 function invokeKeepAliveHooks(hooks) {
 	for (let i = 0; i < hooks.length; i++) {
@@ -4516,7 +4527,7 @@ function setFullProps(instance, rawProps, props, attrs) {
 		const value = rawProps[key];
 		let camelKey;
 		if (options && hasOwn(options, camelKey = camelize(key))) {
-			if (!needCastKeys || !needCastKeys.includes(camelKey)) props[camelKey] = value;
+			if (!options[camelKey][0]) props[camelKey] = value;
 			else (rawCastValues || (rawCastValues = {}))[camelKey] = value;
 		} else if (!isEmitListener(instance.emitsOptions, key)) {
 			if (!(key in attrs) || value !== attrs[key]) {
@@ -4539,20 +4550,19 @@ function setFullProps(instance, rawProps, props, attrs) {
 */
 function resolvePropValue(options, key, value, instance, resolveDefault, isAbsent = false) {
 	const opt = options[key];
-	if (opt != null) {
-		const hasDefault = hasOwn(opt, "default");
-		if (hasDefault && value === void 0) {
-			const defaultValue = opt.default;
-			if (opt.type !== Function && !opt.skipFactory && isFunction(defaultValue)) {
+	const flags = opt && opt[0];
+	if (flags) {
+		if (flags & 4 && value === void 0) {
+			if (flags & 8) {
 				const cachedDefaults = instance.propsDefaults || (instance.propsDefaults = {});
 				if (hasOwn(cachedDefaults, key)) value = cachedDefaults[key];
-				else value = cachedDefaults[key] = resolveDefault(defaultValue, instance, key);
-			} else value = defaultValue;
+				else value = cachedDefaults[key] = resolveDefault(opt.default, instance, key);
+			} else value = opt.default;
 			if (instance.ce) instance.ce._setProp(key, value);
 		}
-		if (opt[0]) {
-			if (isAbsent && !hasDefault) value = false;
-			else if (opt[1] && (value === "" || value === hyphenate(key))) value = true;
+		if (flags & 1) {
+			if (isAbsent && !(flags & 4)) value = false;
+			else if (flags & 2 && isString(value) && (value === "" || value === hyphenate(key))) value = true;
 		}
 	}
 	return value;
@@ -4625,12 +4635,16 @@ function baseNormalizePropsOptions(raw, normalized, needCastKeys) {
 					} else if (typeName === "String") shouldCastTrue = false;
 				}
 				else shouldCast = isFunction(propType) && propType.name === "Boolean";
-				prop[0] = shouldCast;
-				prop[1] = shouldCastTrue;
-				if (shouldCast || hasOwn(prop, "default")) needCastKeys.push(normalizedKey);
+				let castFlags = shouldCast ? shouldCastTrue ? 3 : 1 : 0;
+				if (hasOwn(prop, "default")) castFlags |= propType !== Function && !prop.skipFactory && isFunction(prop.default) ? 12 : 4;
+				if (castFlags) {
+					prop[0] = castFlags;
+					needCastKeys.push(normalizedKey);
+				}
 			}
 		}
 	}
+	for (let i = needCastKeys.length - 1; i >= 0; i--) if (!normalized[needCastKeys[i]][0]) needCastKeys.splice(i, 1);
 }
 function validatePropName(key) {
 	if (key[0] !== "$" && !isReservedProp(key)) return true;
@@ -4903,13 +4917,11 @@ function baseCreateRenderer(options, createHydrationFns) {
 			case Fragment:
 				processFragment(n1, n2, container, anchor, parentComponent, parentSuspense, namespace, slotScopeIds, optimized);
 				break;
-			case VaporSlot$1:
-				if (isVaporInteropEnabled) getVaporInterface(parentComponent, n2).slot(n1, n2, container, anchor, parentComponent, parentSuspense, slotScopeIds);
-				break;
 			default: if (shapeFlag & 1) processElement(n1, n2, container, anchor, parentComponent, parentSuspense, namespace, slotScopeIds, optimized);
 			else if (shapeFlag & 6) processComponent(n1, n2, container, anchor, parentComponent, parentSuspense, namespace, slotScopeIds, optimized);
 			else if (shapeFlag & 64) type.process(n1, n2, container, anchor, parentComponent, parentSuspense, namespace, slotScopeIds, optimized, internals);
 			else if (shapeFlag & 128) type.process(n1, n2, container, anchor, parentComponent, parentSuspense, namespace, slotScopeIds, optimized, internals);
+			else if (isVaporInteropEnabled && type === VaporSlot$1) getVaporInterface(parentComponent, n2).slot(n1, n2, container, anchor, parentComponent, parentSuspense, slotScopeIds);
 			else warn$1("Invalid VNode type:", type, `(${typeof type})`);
 		}
 		if (ref != null && parentComponent) setRef(ref, n1 && n1.ref, parentSuspense, n2 || n1, !n2);
@@ -5275,7 +5287,7 @@ function baseCreateRenderer(options, createHydrationFns) {
 								if (parentSuspense && parentSuspense.pendingBranch) queuePostRenderEffect(retry, void 0, parentSuspense);
 								else instance.update();
 							};
-							retry.flags = 24;
+							retry.flags = 98304;
 							queuePostRenderEffect(retry, void 0, parentSuspense);
 						});
 						return;
@@ -5488,7 +5500,7 @@ function baseCreateRenderer(options, createHydrationFns) {
 			if (moveType === 0) performTransitionEnter(el, transition, () => hostInsert(el, container, anchor), parentSuspense, true);
 			else performTransitionLeave(el, transition, () => {
 				if (vnode.ctx.isUnmounted) hostRemove(el);
-				else hostInsert(el, container, anchor);
+				else if (!isVaporInteropEnabled || !anchor || hostParentNode(anchor) === container) hostInsert(el, container, anchor);
 			}, true, true);
 		} else hostInsert(el, container, anchor);
 	};
@@ -5588,7 +5600,7 @@ function baseCreateRenderer(options, createHydrationFns) {
 		}
 		if (um) queuePostRenderEffect(um, void 0, parentSuspense);
 		const markUnmounted = () => instance.isUnmounted = true;
-		markUnmounted.flags = 8;
+		markUnmounted.flags = 32768;
 		queuePostRenderEffect(markUnmounted, void 0, parentSuspense);
 		devtoolsComponentRemoved(instance);
 	};
@@ -5661,10 +5673,10 @@ function toggleRecurse({ effect, job, vapor }, allowed) {
 	if (!isVaporInteropEnabled || !vapor) {
 		if (allowed) {
 			effect.flags |= 128;
-			job.flags |= 2;
+			job.flags |= 8192;
 		} else {
 			effect.flags &= -129;
-			job.flags &= -3;
+			job.flags &= -8193;
 		}
 	}
 }
@@ -5716,7 +5728,7 @@ function locateUnresolvedAsyncRoot(instance) {
 	}
 }
 function invalidateMount(hooks) {
-	if (hooks) for (let i = 0; i < hooks.length; i++) hooks[i].flags |= 4;
+	if (hooks) for (let i = 0; i < hooks.length; i++) hooks[i].flags |= 16384;
 }
 function performTransitionEnter(el, transition, insert, parentSuspense, force = false) {
 	if (force && transition.persisted && !el[leaveCbKey]) {
@@ -5796,7 +5808,7 @@ const Fragment = Symbol.for("v-fgt");
 const Text = Symbol.for("v-txt");
 const Comment = Symbol.for("v-cmt");
 const Static = Symbol.for("v-stc");
-const VaporSlot$1 = Symbol.for("v-vps");
+const VaporSlot$1 = /*@__PURE__*/ Symbol.for("v-vps");
 const blockStack = [];
 let currentBlock = null;
 /**
@@ -5980,7 +5992,7 @@ function _createVNode(type, props = null, children = null, patchFlag = 0, dynami
 }
 function guardReactiveProps(props) {
 	if (!props) return null;
-	if (/* @__PURE__ */ isProxy(props)) return extend({}, props);
+	if (/* @__PURE__ */ isProxy(props) || props["__v_isReactive"]) return extend({}, props);
 	return isInternalObject(props) ? extend({}, props[rawAttrsKey] || props) : props;
 }
 function cloneVNode(vnode, extraProps, mergeRef = false, cloneTransition = false) {
@@ -6188,7 +6200,7 @@ let simpleSetCurrentInstance;
 		setters.push(setter);
 		return (v) => {
 			if (setters.length > 1) setters.forEach((set) => set(v));
-			else setters[0](v);
+			else setter(v);
 		};
 	};
 	simpleSetCurrentInstance = registerGlobalSetter(`__VUE_INSTANCE_SETTERS__`, (v) => currentInstance = v);
@@ -6499,7 +6511,7 @@ const computed = (getterOrOptions, debugOptions) => {
 	return /* @__PURE__ */ computed$1(getterOrOptions, debugOptions, isInSSRComponentSetup);
 };
 // packages/runtime-core/src/index.ts
-const version = "3.6.0-rc.20";
+const version = "3.6.0-rc.21";
 const warn = warn$1;
 /**
 * SSR utils for \@vue/server-renderer. Only exposed in ssr-possible builds.
@@ -6521,7 +6533,8 @@ const ssrUtils = {
 	invokeSlotFallback: invokeSlotFallback$1,
 	filterSingleRoot: filterSingleRoot$1,
 	setBlockTrackingState: setBlockTrackingState$1,
-	setDeferElementSlots: setDeferElementSlots$1
+	setDeferElementSlots: setDeferElementSlots$1,
+	setVaporInteropEnabled: setVaporInteropEnabled$1
 };
 // packages/runtime-dom/src/nodeOps.ts
 let policy = void 0;
@@ -7518,7 +7531,7 @@ function ssrCompile(template, instance) {
 	throw new Error("On-the-fly template compilation is not supported in the ESM build of @vue/server-renderer. All templates must be pre-compiled into render functions.");
 }
 // packages/server-renderer/src/render.ts
-const { createComponentInstance, setCurrentRenderingInstance, setupComponent, renderComponentRoot, isVNode: isVNode$2, normalizeVNode, pushWarningContext, popWarningContext, VaporSlot, rawVaporSlotKey, invokeSlotFallback, filterSingleRoot, setBlockTrackingState, setDeferElementSlots } = ssrUtils;
+const { createComponentInstance, setCurrentRenderingInstance, setupComponent, renderComponentRoot, isVNode: isVNode$2, normalizeVNode, pushWarningContext, popWarningContext, VaporSlot, rawVaporSlotKey, invokeSlotFallback, filterSingleRoot, setBlockTrackingState, setDeferElementSlots, setVaporInteropEnabled } = ssrUtils;
 function renderRoot(instance) {
 	const prev = setDeferElementSlots(true);
 	try {
