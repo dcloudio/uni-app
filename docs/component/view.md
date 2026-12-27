@@ -33,6 +33,10 @@ view组件是 uni-app x 最基本的视图容器，它的作用类似于HTML中�
 - ios/harmony 暂不支持透传属性 `hover-stop-propagation`、`hover-start-time`、`hover-stay-time`
 - 微信小程序/支付宝小程序 暂不支持透传
 
+设置hover-class，默认效果是按下时延迟50ms启动，松手后维持时间400ms消失，这会导致延迟感比较明显。
+这些默认值保持了与小程序相同，但推荐开发者手动设置hover-start-time、hover-stay-time。
+以Button组件为例，这两个值分别是 hover-start-time="20"、hover-stay-time="70"。
+
 
 
 
