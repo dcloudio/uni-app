@@ -51,6 +51,7 @@
     "--uni-border-obvious": "#d1d1d1",
     "--uni-danger-bg": "#cf5148",
     "--uni-text-on-primary": "#ffffff",
+    "--uni-pressed-bg": "rgba(0, 0, 0, 0.08)",
     "--uni-field-min-height": "32px",
     "--uni-field-padding-left": "8px",
     "--uni-field-border-radius": "5px",
@@ -103,6 +104,7 @@
     "--uni-system-gray-4": "#484848",
     "--uni-system-gray-5": "#353535",
     "--uni-system-gray-6": "#252525",
-    "--uni-border-obvious": "#656565"
+    "--uni-border-obvious": "#656565",
+    "--uni-pressed-bg": "rgba(255, 255, 255, 0.1)"
   }
 }

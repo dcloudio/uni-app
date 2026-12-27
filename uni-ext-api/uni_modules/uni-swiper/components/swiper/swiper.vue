@@ -5,7 +5,14 @@
 		@touchstart="onTouchStart"
 		@touchmove="onTouchMove"
 		@touchend="onTouchEnd"
-		@touchcancel="onTouchEnd">
+		@touchcancel="onTouchEnd"
+		<!-- #ifdef WEB -->
+		@pointerdown="onPointerDown"
+		@pointermove="onPointerMove"
+		@pointerup="onPointerUp"
+		@pointercancel="onPointerUp"
+		<!-- #endif -->
+		>
 		<view
 			class="uni-swiper-container"
 			:class="vertical ? 'uni-swiper-container_vertical' : 'uni-swiper-container_horizontal'">
@@ -34,6 +41,14 @@
 					@touchmove="(e: TouchEvent) => {e.stopPropagation();e.preventDefault()}"
 					@touchend="(e: TouchEvent) => {e.stopPropagation();}"
 					@touchcancel="(e: TouchEvent) => {e.stopPropagation();}"
+					<!-- #ifdef WEB -->
+					@pointerdown="stopPointerEvent"
+					@pointermove="stopPointerMoveEvent"
+					@pointerup="stopPointerEvent"
+					@pointercancel="stopPointerEvent"
+					tabindex="0"
+					@keydown="onIndicatorKeydown"
+					<!-- #endif -->
 					@click="handleIndicatorClick(i - 1)">
 				</view>
 			</template>
@@ -499,6 +514,17 @@ const mergeStyle = (isActive : boolean) : string => {
 	return style
 }
 
+type SwipePoint = {
+	id: number
+	pageX: number
+	pageY: number
+}
+
+type SwipeEvent = {
+	stopPropagation: () => void
+	preventDefault: () => void
+}
+
 function findTouchByIdentifier(touches : Touch[], identifier : number) : Touch | null {
 	for (let i = 0; i < touches.length; i++) {
 		const touch = touches[i]
@@ -530,8 +556,8 @@ function getActiveTouch(e : TouchEvent) : Touch | null {
 	return findTouchByIdentifier(e.touches, activeTouchId)
 }
 
-function handoffActiveTouch(touch : Touch) {
-	activeTouchId = touch.identifier
+function handoffActiveTouch(touch : SwipePoint) {
+	activeTouchId = touch.id
 	touchStartX = touch.pageX
 	touchStartY = touch.pageY
 	touchStartTranslate = translate_value
@@ -1366,17 +1392,7 @@ function init(){
 	startAutoPlay()
 }
 
-const onTouchStart = (e : TouchEvent) => {
-	if (destroyFlag) return
-  if (props.disableTouch) return
-	e.stopPropagation()
-
-	const startTouch = getStartTouch(e)
-	if (startTouch == null) return
-	if (dragging && activeTouchId >= 0 && findTouchByIdentifier(e.touches, activeTouchId) != null) {
-		return
-	}
-
+const handleSwipeStart = (startTouch : SwipePoint) => {
 	// 停止自动播放
 	stopAutoPlay()
 
@@ -1422,15 +1438,25 @@ const onTouchStart = (e : TouchEvent) => {
 	}
 }
 
-const onTouchMove = (e : TouchEvent) => {
+const onTouchStart = (e : TouchEvent) => {
 	if (destroyFlag) return
-  if (props.disableTouch) return
+	if (props.disableTouch) return
 	e.stopPropagation()
-	if (!dragging) return
 
-	const t = getActiveTouch(e)
-	if (t == null) return
+	const startTouch = getStartTouch(e)
+	if (startTouch == null) return
+	if (dragging && activeTouchId >= 0 && findTouchByIdentifier(e.touches, activeTouchId) != null) {
+		return
+	}
 
+	handleSwipeStart({
+		id: startTouch.identifier,
+		pageX: startTouch.pageX,
+		pageY: startTouch.pageY
+	})
+}
+
+const handleSwipeMove = (e : SwipeEvent, t : SwipePoint) => {
 	touchMoving = true
 	const dx = t.pageX - touchStartX
 	const dy = t.pageY - touchStartY
@@ -1575,19 +1601,25 @@ const onTouchMove = (e : TouchEvent) => {
 	updateContainerTransform()
 }
 
-const onTouchEnd = (e : TouchEvent) => {
+const onTouchMove = (e : TouchEvent) => {
 	if (destroyFlag) return
-  if (props.disableTouch) return
+	if (props.disableTouch) return
 	e.stopPropagation()
 	if (!dragging) return
 
-	const activeChangedTouch = activeTouchId >= 0 ? findTouchByIdentifier(e.changedTouches, activeTouchId) : null
-	if (activeChangedTouch == null) {
-		return
-	}
+	const t = getActiveTouch(e)
+	if (t == null) return
 
-	if (e.touches.length > 0) {
-		handoffActiveTouch(e.touches[0])
+	handleSwipeMove(e, {
+		id: t.identifier,
+		pageX: t.pageX,
+		pageY: t.pageY
+	})
+}
+
+const handleSwipeEnd = (remaining : SwipePoint | null) => {
+	if (remaining != null) {
+		handoffActiveTouch(remaining)
 		return
 	}
 
@@ -1667,6 +1699,149 @@ const onTouchEnd = (e : TouchEvent) => {
 
 	startAutoPlay()
 }
+
+const onTouchEnd = (e : TouchEvent) => {
+	if (destroyFlag) return
+	if (props.disableTouch) return
+	e.stopPropagation()
+	if (!dragging) return
+
+	const activeChangedTouch = activeTouchId >= 0 ? findTouchByIdentifier(e.changedTouches, activeTouchId) : null
+	if (activeChangedTouch == null) {
+		return
+	}
+
+	let remaining : SwipePoint | null = null
+	if (e.touches.length > 0) {
+		const touch = e.touches[0]
+		remaining = {
+			id: touch.identifier,
+			pageX: touch.pageX,
+			pageY: touch.pageY
+		}
+	}
+	handleSwipeEnd(remaining)
+}
+
+// #ifdef WEB
+type WebPointerEvent = SwipeEvent & {
+	pointerId: number
+	pointerType: string
+	button: number
+	pageX: number
+	pageY: number
+	currentTarget: any
+}
+
+const activePointers = new Map<number, SwipePoint>()
+
+function capturePointer(e : WebPointerEvent) {
+	const target = e.currentTarget
+	if (target != null && typeof target.setPointerCapture === 'function') {
+		try {
+			target.setPointerCapture(e.pointerId)
+		} catch (err) {}
+	}
+}
+
+type WebKeyboardEvent = SwipeEvent & {
+	key: string
+}
+
+const onIndicatorKeydown = (e : WebKeyboardEvent) => {
+	if (destroyFlag) return
+
+	let targetIndex = -1
+	if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+		targetIndex = currentIndex.value - 1
+		if (targetIndex < 0 && props.circular) {
+			targetIndex = sliderCount.value - 1
+		}
+	} else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+		targetIndex = currentIndex.value + 1
+		if (targetIndex >= sliderCount.value && props.circular) {
+			targetIndex = 0
+		}
+	} else {
+		return
+	}
+
+	e.preventDefault()
+	e.stopPropagation()
+	if (targetIndex < 0 || targetIndex >= sliderCount.value || targetIndex == currentIndex.value) return
+	const direction = getSlideDirection(targetIndex)
+	slideTo(targetIndex, 'keyboard', direction)
+}
+
+const stopPointerEvent = (e : SwipeEvent) => {
+	e.stopPropagation()
+}
+
+const stopPointerMoveEvent = (e : SwipeEvent) => {
+	e.stopPropagation()
+	e.preventDefault()
+}
+
+const onPointerDown = (e : WebPointerEvent) => {
+	if (destroyFlag) return
+	if (props.disableTouch) return
+	if (e.pointerType === 'touch') return
+	if (e.pointerType === 'mouse' && e.button !== 0) return
+	e.stopPropagation()
+
+	const point : SwipePoint = {
+		id: e.pointerId,
+		pageX: e.pageX,
+		pageY: e.pageY
+	}
+	activePointers.set(e.pointerId, point)
+
+	if (dragging && activeTouchId >= 0 && activePointers.has(activeTouchId)) {
+		return
+	}
+
+	capturePointer(e)
+	handleSwipeStart(point)
+}
+
+const onPointerMove = (e : WebPointerEvent) => {
+	if (destroyFlag) return
+	if (props.disableTouch) return
+	if (e.pointerType === 'touch') return
+	e.stopPropagation()
+
+	const point = activePointers.get(e.pointerId)
+	if (point != null) {
+		point.pageX = e.pageX
+		point.pageY = e.pageY
+	}
+	if (!dragging || e.pointerId !== activeTouchId) return
+
+	handleSwipeMove(e, {
+		id: e.pointerId,
+		pageX: e.pageX,
+		pageY: e.pageY
+	})
+}
+
+const onPointerUp = (e : WebPointerEvent) => {
+	if (destroyFlag) return
+	if (props.disableTouch) return
+	if (e.pointerType === 'touch') return
+	e.stopPropagation()
+
+	activePointers.delete(e.pointerId)
+	if (!dragging) return
+	if (activeTouchId < 0 || e.pointerId !== activeTouchId) return
+
+	let remaining : SwipePoint | null = null
+	for (const point of activePointers.values()) {
+		remaining = point
+		break
+	}
+	handleSwipeEnd(remaining)
+}
+// #endif
 
 const handleSwiperItemMounted = () => {
 	if (initd && !destroyFlag) {

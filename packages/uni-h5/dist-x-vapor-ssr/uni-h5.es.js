@@ -13330,7 +13330,7 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent$2({
             __props.indicatorClass,
             { active: unref(currentIndex) == i - 1 },
             { [__props.indicatorActiveClass]: unref(currentIndex) == i - 1 }
-          ], "uni-swiper-indicator-item"])}" style="${ssrRenderStyle(mergeStyle(unref(currentIndex) == i - 1))}"></div>`);
+          ], "uni-swiper-indicator-item"])}" style="${ssrRenderStyle(mergeStyle(unref(currentIndex) == i - 1))}" tabindex="0"></div>`);
         });
         _push(`<!--]-->`);
       } else {

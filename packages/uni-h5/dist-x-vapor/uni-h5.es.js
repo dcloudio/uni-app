@@ -20991,7 +20991,7 @@ class UniSwiperElement extends UniViewElement {
     return {};
   }
 }
-const t0$b = template("<div uni-view>");
+const t0$b = template("<div uni-view tabindex=0>");
 const t1$8 = template("<div uni-swiper uni-view class=uni-swiper-wrapper><div uni-view></div><div uni-view>", 1);
 const _uniSwiperElement = { value: "SWIPER" };
 const DIRECTION_LOCK_THRESHOLD = 5;
@@ -21130,7 +21130,7 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
       return findTouchByIdentifier(e.touches, activeTouchId);
     }
     function handoffActiveTouch(touch) {
-      activeTouchId = touch.identifier;
+      activeTouchId = touch.id;
       touchStartX = touch.pageX;
       touchStartY = touch.pageY;
       touchStartTranslate = translate_value;
@@ -21806,18 +21806,7 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
       updateWrapperHeight(currentIndex.value);
       startAutoPlay();
     }
-    const onTouchStart = (e) => {
-      if (destroyFlag)
-        return;
-      if (props2.disableTouch)
-        return;
-      e.stopPropagation();
-      const startTouch = getStartTouch(e);
-      if (startTouch == null)
-        return;
-      if (dragging && activeTouchId >= 0 && findTouchByIdentifier(e.touches, activeTouchId) != null) {
-        return;
-      }
+    const handleSwipeStart = (startTouch) => {
       stopAutoPlay();
       const wasAnimating = animating.value;
       touchInterruptedAnimation = wasAnimating;
@@ -21850,17 +21839,25 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
         sequenceStartTranslate += translateDelta;
       }
     };
-    const onTouchMove = (e) => {
+    const onTouchStart = (e) => {
       if (destroyFlag)
         return;
       if (props2.disableTouch)
         return;
       e.stopPropagation();
-      if (!dragging)
+      const startTouch = getStartTouch(e);
+      if (startTouch == null)
         return;
-      const t = getActiveTouch(e);
-      if (t == null)
+      if (dragging && activeTouchId >= 0 && findTouchByIdentifier(e.touches, activeTouchId) != null) {
         return;
+      }
+      handleSwipeStart({
+        id: startTouch.identifier,
+        pageX: startTouch.pageX,
+        pageY: startTouch.pageY
+      });
+    };
+    const handleSwipeMove = (e, t) => {
       touchMoving = true;
       const dx = t.pageX - touchStartX;
       const dy = t.pageY - touchStartY;
@@ -21957,7 +21954,7 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
       translate_value = currentTranslate;
       updateContainerTransform();
     };
-    const onTouchEnd = (e) => {
+    const onTouchMove = (e) => {
       if (destroyFlag)
         return;
       if (props2.disableTouch)
@@ -21965,12 +21962,18 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
       e.stopPropagation();
       if (!dragging)
         return;
-      const activeChangedTouch = activeTouchId >= 0 ? findTouchByIdentifier(e.changedTouches, activeTouchId) : null;
-      if (activeChangedTouch == null) {
+      const t = getActiveTouch(e);
+      if (t == null)
         return;
-      }
-      if (e.touches.length > 0) {
-        handoffActiveTouch(e.touches[0]);
+      handleSwipeMove(e, {
+        id: t.identifier,
+        pageX: t.pageX,
+        pageY: t.pageY
+      });
+    };
+    const handleSwipeEnd = (remaining) => {
+      if (remaining != null) {
+        handoffActiveTouch(remaining);
         return;
       }
       dragging = false;
@@ -22033,6 +22036,133 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
       }
       slideTo(nextIndex, source, direction2);
       startAutoPlay();
+    };
+    const onTouchEnd = (e) => {
+      if (destroyFlag)
+        return;
+      if (props2.disableTouch)
+        return;
+      e.stopPropagation();
+      if (!dragging)
+        return;
+      const activeChangedTouch = activeTouchId >= 0 ? findTouchByIdentifier(e.changedTouches, activeTouchId) : null;
+      if (activeChangedTouch == null) {
+        return;
+      }
+      let remaining = null;
+      if (e.touches.length > 0) {
+        const touch = e.touches[0];
+        remaining = {
+          id: touch.identifier,
+          pageX: touch.pageX,
+          pageY: touch.pageY
+        };
+      }
+      handleSwipeEnd(remaining);
+    };
+    const activePointers = /* @__PURE__ */ new Map();
+    function capturePointer(e) {
+      const target = e.currentTarget;
+      if (target != null && typeof target.setPointerCapture === "function") {
+        try {
+          target.setPointerCapture(e.pointerId);
+        } catch (err) {
+        }
+      }
+    }
+    const onIndicatorKeydown = (e) => {
+      if (destroyFlag)
+        return;
+      let targetIndex = -1;
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        targetIndex = currentIndex.value - 1;
+        if (targetIndex < 0 && props2.circular) {
+          targetIndex = sliderCount.value - 1;
+        }
+      } else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        targetIndex = currentIndex.value + 1;
+        if (targetIndex >= sliderCount.value && props2.circular) {
+          targetIndex = 0;
+        }
+      } else {
+        return;
+      }
+      e.preventDefault();
+      e.stopPropagation();
+      if (targetIndex < 0 || targetIndex >= sliderCount.value || targetIndex == currentIndex.value)
+        return;
+      const direction2 = getSlideDirection(targetIndex);
+      slideTo(targetIndex, "keyboard", direction2);
+    };
+    const stopPointerEvent = (e) => {
+      e.stopPropagation();
+    };
+    const stopPointerMoveEvent = (e) => {
+      e.stopPropagation();
+      e.preventDefault();
+    };
+    const onPointerDown = (e) => {
+      if (destroyFlag)
+        return;
+      if (props2.disableTouch)
+        return;
+      if (e.pointerType === "touch")
+        return;
+      if (e.pointerType === "mouse" && e.button !== 0)
+        return;
+      e.stopPropagation();
+      const point = {
+        id: e.pointerId,
+        pageX: e.pageX,
+        pageY: e.pageY
+      };
+      activePointers.set(e.pointerId, point);
+      if (dragging && activeTouchId >= 0 && activePointers.has(activeTouchId)) {
+        return;
+      }
+      capturePointer(e);
+      handleSwipeStart(point);
+    };
+    const onPointerMove = (e) => {
+      if (destroyFlag)
+        return;
+      if (props2.disableTouch)
+        return;
+      if (e.pointerType === "touch")
+        return;
+      e.stopPropagation();
+      const point = activePointers.get(e.pointerId);
+      if (point != null) {
+        point.pageX = e.pageX;
+        point.pageY = e.pageY;
+      }
+      if (!dragging || e.pointerId !== activeTouchId)
+        return;
+      handleSwipeMove(e, {
+        id: e.pointerId,
+        pageX: e.pageX,
+        pageY: e.pageY
+      });
+    };
+    const onPointerUp = (e) => {
+      if (destroyFlag)
+        return;
+      if (props2.disableTouch)
+        return;
+      if (e.pointerType === "touch")
+        return;
+      e.stopPropagation();
+      activePointers.delete(e.pointerId);
+      if (!dragging)
+        return;
+      if (activeTouchId < 0 || e.pointerId !== activeTouchId)
+        return;
+      let remaining = null;
+      for (const point of activePointers.values()) {
+        remaining = point;
+        break;
+      }
+      handleSwipeEnd(remaining);
     };
     const handleSwiperItemMounted = () => {
       if (initd && !destroyFlag) {
@@ -22149,6 +22279,11 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
           on$1(n8, "touchcancel", (e) => {
             e.stopPropagation();
           });
+          on$1(n8, "pointerdown", stopPointerEvent);
+          on$1(n8, "pointermove", stopPointerMoveEvent);
+          on$1(n8, "pointerup", stopPointerEvent);
+          on$1(n8, "pointercancel", stopPointerEvent);
+          on$1(n8, "keydown", onIndicatorKeydown);
           on$1(n8, "click", () => handleIndicatorClick(_for_item0.value - 1));
           renderEffect(() => {
             const _currentIndex = unref(currentIndex);
@@ -22172,6 +22307,10 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
     on$1(n0, "touchmove", onTouchMove);
     on$1(n0, "touchend", onTouchEnd);
     on$1(n0, "touchcancel", onTouchEnd);
+    on$1(n0, "pointerdown", onPointerDown);
+    on$1(n0, "pointermove", onPointerMove);
+    on$1(n0, "pointerup", onPointerUp);
+    on$1(n0, "pointercancel", onPointerUp);
     _setTemplateRef(n0, wrapper, null, "wrapper");
     return n0;
   }
