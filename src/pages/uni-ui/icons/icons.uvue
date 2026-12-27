@@ -17,16 +17,17 @@
 				v-for="(item, index) in group.icons"
 				:key="item.font_class"
 				class="icon-item"
-				@click="switchActive(groupIndex * 1000 + index, item)"
-				<!-- #ifdef WEB -->
-				:tabindex="'0'"
-				@keydown="onItemKeydown($event, groupIndex * 1000 + index, item)"
-				<!-- #endif -->
 			>
 				<uni-icons
 					:type="item.font_class"
-					class="icon-glyph"
-					:class="{ 'icon-glyph-active': data.activeIndex == groupIndex * 1000 + index }"
+					class="uni-icon-normal"
+					:class="{ 'uni-icon-normal-active': data.activeIndex == groupIndex * 1000 + index }"
+					@click="switchActive(groupIndex * 1000 + index, item)"
+					hover-class="uni-press-bg" hover-stay-time="70" hover-start-time="20"
+					<!-- #ifdef WEB -->
+					:tabindex="'0'"
+					@keydown="onItemKeydown($event, groupIndex * 1000 + index, item)"
+					<!-- #endif -->
 				/>
 				<text
 					class="icon-label"
@@ -116,7 +117,36 @@
 
 <style>
   @import '../../../common/uni-ui-common.css';
-.display-toolbar {
+	.uni-press-bg{
+		background-color: var(--uni-pressed-bg);
+		border-radius: 50%;
+	}
+	.uni-icon-normal {
+		width: 44px;
+		height: 44px;
+		align-content: center;
+		text-align: center;
+		font-size: 24px;
+		box-sizing: content-box;
+		/* #ifdef WEB */
+		cursor: pointer;
+		outline: none;
+		/* #endif */
+	}
+	/* #ifdef WEB */
+	.uni-icon-normal:hover {
+		background-color: var(--uni-hover-bg);
+		border-radius: 50%;
+	}
+	.uni-icon-normal:focus-visible {
+		box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
+	}
+	/* #endif */
+
+	.uni-icon-normal-active {
+		color: var(--uni-primary-color);
+	}
+	.display-toolbar {
 		flex-wrap: wrap;
 		margin-top: 10px;
 		flex-direction: row;
@@ -151,60 +181,24 @@
 		flex-direction: row;
 		flex-wrap: wrap;
 		align-items: flex-start;
+		gap: 4px;
 	}
 
 	.icon-item {
-		width: 25%;
-		min-width: 0;
-		flex-shrink: 0;
-		padding: 12px 4px 10px;
-		box-sizing: border-box;
-		flex-direction: column;
-		align-items: stretch;
-		justify-content: flex-start;
-		/* #ifdef WEB */
-		cursor: pointer;
-		outline: none;
-		/* #endif */
+		width: 64px;
+		align-items: center;
+		justify-content: center;
+
 	}
-
-	/* #ifdef WEB */
-
-	.icon-item:focus-visible {
-		box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
-	}
-
-
-	/* #endif */
 
 	.icon-label {
-		width: 100%;
-		min-width: 0;
-		white-space: normal;
 		word-break: break-all;
-		margin-top: 8px;
 		font-size: 12px;
-		line-height: 16px;
 		text-align: center;
 		color: var(--uni-secondary-text);
 	}
 
 	.icon-label-active {
-		color: var(--uni-primary-color);
-	}
-
-	.icon-glyph {
-		width: 30px;
-		height: 30px;
-		line-height: 30px;
-		text-align: center;
-		align-self: center;
-		flex-shrink: 0;
-		color: var(--uni-text);
-		font-size: 30px;
-	}
-
-	.icon-glyph-active {
 		color: var(--uni-primary-color);
 	}
 
