@@ -1258,10 +1258,12 @@ web平台的inputmode的浏览器兼容性如下： Chrome >= 66、Edge >= 79、
 ## 默认样式和自定义样式
 - input组件默认 width （宽度）为 100%；字号默认16px；默认无边框。
 - HBuilder 5.36+，App 平台蒸汽模式下，input 组件支持通过 CSS `caret-color` 自定义光标颜色，例如 `style="caret-color: red"`，也可在 `class` 中设置，并支持 CSS 变量和媒体查询。若同时设置 `cursor-color` 组件属性，则优先使用 `cursor-color` 的值。
-- HBuilder 5.36 的 Web平台 和 App平台蒸汽模式下，input 组件默认设置了背景色：light主题下，文字颜色为 `#000000`；dark主题下，默认文字颜色为 `#ffffff`。此问题仅存在于该版本，5.37起恢复了背景色透明。
+- Web 和 App 平台蒸汽模式下，input 默认背景透明。仅 HBuilder 5.36 默认设置了背景色：明亮主题为 `#ffffff`，暗黑主题为 `#3b3b3b`。5.37 起恢复透明。
+- Web 和 App 平台蒸汽模式下，input 在暗黑主题中启用时，默认文字颜色从 HBuilder 5.36 的 `#ffffff` 调整为 5.37 的 `#d1d1d1`，5.41 起改为 `#e5e5e5`。
 
 ### placeholder-style和placeholder-class说明
-- HBuilder 5.37+，全平台统一，light主题下文字颜色为#808080、dark主题下文字颜色为#5f5f5f。HBuilder 5.37前，各平台input默认place-holder文字颜色未统一，建议显式设置文字颜色。
+- HBuilder 5.37 版本中，Web 和 App 平台蒸汽模式下，light主题下文字颜色为#808080、dark主题下文字颜色为#5f5f5f。HBuilder 5.37前，各平台input默认place-holder文字颜色未统一，建议显式设置文字颜色。
+- HBuilder 5.41+，Web 和 App 平台蒸汽模式下，占位文字的默认颜色改为使用[预置 CSS 变量](../css/common/function.md#var-color) `--uni-placeholder-text`，light 主题下为 `rgba(60, 60, 67, 0.5)`，dark 主题下为 `rgba(255, 255, 255, 0.4)`。禁用时占位文字颜色不变。
 - placeholder-style支持的css和普通文字css相同。
 
 App平台 VDOM模式 特殊说明：place-holder支持的css有限：`color`、`font-size`、`font-weight`、`font-family`、`font-style`、`text-align`，其中`text-align`仅App-Android平台支持，App-iOS平台的placeholder位置取决于input的`text-align`。`font-size`样式不支持rpx单位。）

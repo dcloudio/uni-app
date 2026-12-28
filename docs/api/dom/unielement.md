@@ -2297,7 +2297,7 @@ if (view != null && view instanceof WKWebView) {
 
 ::: warning 注意
 - 鸿蒙平台VDOM模式不支持返回动画实例监听事件或操作动画状态，仅支持调用后按传入参数执行动画
-- 鸿蒙平台蒸汽模式拍平元素（设置flatten为true）暂不支持动画，调用后无效
+- 从 HBuilderX 4.51 起，鸿蒙平台蒸汽模式支持为拍平元素（`flatten` 设置为 `true`）添加动画。
 :::
 
 ##### animate 兼容性 <Help /> 

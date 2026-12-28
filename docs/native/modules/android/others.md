@@ -1396,6 +1396,20 @@ dependencies {
   <tr><td>本地依赖库</td><td>uni-zstd-decompress-release.aar</td></tr>
 </table>
 
+### uni-createIntersectionObserver
+
+<table>
+  <tr><th>属性</th><th>内容</th></tr>
+  <tr><td>本地依赖库</td><td>uni-createIntersectionObserver-release.aar</td></tr>
+</table>
+
+### uni-movable
+
+<table>
+  <tr><th>属性</th><th>内容</th></tr>
+  <tr><td>本地依赖库</td><td>uni-movable-release.aar</td></tr>
+</table>
+
 <!--
 ### uni-uasm
 
