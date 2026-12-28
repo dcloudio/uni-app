@@ -13386,6 +13386,10 @@ function markNonStableSlot(fn) {
 	fn._ = 1;
 	return fn;
 }
+function markTextSlot(fn) {
+	fn.returnType = "string";
+	return fn;
+}
 function createDynamicSlot(name, rawProps, fallback, flags = 0) {
 	enableSlotFragment();
 	return createSlot(name, rawProps, fallback, flags);
@@ -13421,6 +13425,7 @@ function getSlot(slots, key, resolveDynamicSource) {
 	if (!wrapped) {
 		const slot = (0, _vue_shared.isFunction)(entry) ? entry : entry.fn;
 		wrapped = ((...args) => withSlotOwner(slots, () => slot(...args)));
+		wrapped.returnType = slot.returnType;
 		wrapped._ = slot._;
 		wrappers.set(entry, wrapped);
 	}
@@ -24346,6 +24351,7 @@ exports.logMismatchError = logMismatchError;
 exports.markAsyncBoundary = markAsyncBoundary;
 exports.markNonStableSlot = markNonStableSlot;
 exports.markRaw = markRaw;
+exports.markTextSlot = markTextSlot;
 exports.matches = matches;
 exports.mergeDefaults = mergeDefaults;
 exports.mergeModels = mergeModels;

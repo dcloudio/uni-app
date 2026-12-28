@@ -22100,9 +22100,13 @@ function genSlotBlockWithProps(oper, context, emitNonStableFlag = true, usedSlot
 		return result;
 	}, idMap);
 	if (needsNonStableMark) blockFn = genCall(context.helper("markNonStableSlot"), blockFn);
+	if (isOnlyTextNode(oper.node)) blockFn = genCall(context.helper("markTextSlot"), blockFn);
 	exitSlotBlock();
 	exitScope && exitScope();
 	return blockFn;
+}
+function isOnlyTextNode(node) {
+	return node.type === 1 && node.children.every((child) => child.type === 2 || child.type === 5);
 }
 // packages/compiler-vapor/src/generators/text.ts
 function genSetText(oper, context, once = false) {
