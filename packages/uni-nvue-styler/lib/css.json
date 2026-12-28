@@ -3,6 +3,7 @@
   "properties": [
     {
       "name": "caret-color",
+      "description": "设置文本插入光标的颜色。插入光标指示新输入的文本将插入的位置。",
       "syntax": "auto | <color>",
       "restrictions": [
         "color"
@@ -38,6 +39,7 @@
       "values": [
         {
           "name": "auto",
+          "description": "由运行环境决定插入光标的颜色。",
           "uniPlatform": {
             "app": {
               "android": {
@@ -62,7 +64,8 @@
             }
           }
         }
-      ]
+      ],
+      "defaultValue": "auto"
     },
     {
       "name": "backdrop-filter",
@@ -11137,7 +11140,7 @@
             "unixVaporVer": "5.11"
           },
           "harmony": {
-            "unixVaporVer": "x"
+            "unixVaporVer": "5.41"
           }
         }
       }
@@ -11858,7 +11861,7 @@
             "unixVaporVer": "5.11"
           },
           "harmony": {
-            "unixVaporVer": "x"
+            "unixVaporVer": "5.41"
           }
         }
       },
@@ -11906,7 +11909,7 @@
             "unixVaporVer": "5.11"
           },
           "harmony": {
-            "unixVaporVer": "x"
+            "unixVaporVer": "5.41"
           }
         }
       },
@@ -12108,7 +12111,7 @@
             "unixVaporVer": "5.11"
           },
           "harmony": {
-            "unixVaporVer": "x"
+            "unixVaporVer": "5.41"
           }
         }
       },
@@ -12152,7 +12155,7 @@
             "unixVaporVer": "5.11"
           },
           "harmony": {
-            "unixVaporVer": "x"
+            "unixVaporVer": "5.41"
           }
         }
       },
