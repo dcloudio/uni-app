@@ -79,9 +79,9 @@ HBuilder 4.36+版本开始uts插件支持添加自定义仓储服务器，详情
 - iOS SDK: 27.2  
 - pod仓库：https://mirrors.tuna.tsinghua.edu.cn/git/CocoaPods/Specs.git  
 
-**HBuilder 5.38及以下版本云端打包机环境升级为Xcode27.2**
+**HBuilder 5.38及以下版本云端打包机环境升级为Xcode26.6**
 - Xcode: 26.6  
 - iOS SDK: 26.5  
 - pod仓库：https://mirrors.tuna.tsinghua.edu.cn/git/CocoaPods/Specs.git  
 
-**更新XCode26.6后最低支持iOS15系统**
+**更新Xcode26.6后最低支持iOS15系统**
