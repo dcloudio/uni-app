@@ -43,6 +43,7 @@ uni-app x 的内置组件 和 uni-ui x 扩展组件，均全面地支持跨平�
 Vue API 和第三方插件的兼容性，参见[蒸汽模式兼容性注意事项](../vue/README.md#vapor-compatibility)。
 
 - 页面、App 和自定义组件中的业务脚本需使用 `<script setup>` 组合式写法，不支持选项式 API 和 mixin。原有 `data`、`methods`、`computed`、`watch` 等选项需改为对应的组合式写法；纯模板组件无需额外添加脚本。
+- Web Vapor 不支持使用 JSX/TSX 编写页面和组件，请使用 `<template>` 编写视图。
 - 第三方组件和插件需要确认是否兼容 Vapor。仅声明支持 Vue 3，不代表支持 Vapor；依赖 `render()`、`h()`、VNode 或 Vue 实例内部结构的实现需要单独适配。
 - Web 蒸汽模式目前暂不支持服务端渲染（SSR）。
 

@@ -374,7 +374,7 @@ vue3新增的组合式API，是纯编程的，解决了选项式不够灵活的�
 
 ### JSX/TSX
 
-uni-app x 除web平台外，其他平台不支持使用 JSX/TSX 编写页面和组件，请使用 Vue 的 `template` 模板语法。
+uni-app x 仅 Web VDOM 模式支持使用 JSX/TSX 编写页面和组件。App 平台和 Web Vapor 模式不支持使用 JSX/TSX 编写页面和组件，请使用 Vue 的 `template` 模板语法。
 
 在 App 端蒸汽模式下，视图层代码，即 Vue 文件中 `template` 和 `style` 内的代码，会在编译期进行静态分析，并直接编译为高度优化的机器码或字节码，它的运行速度远快于arkts、kotlin及k/n。
 
