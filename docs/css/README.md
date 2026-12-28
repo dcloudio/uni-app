@@ -468,11 +468,6 @@ app平台由于暂不支持::before、::after伪元素，字体图标需使用un
 | [text-decoration-color](text-decoration-color.md) | Vapor: Android: x; iOS: 5.41; HarmonyOS: 5.41 |
 | [text-decoration-style](text-decoration-style.md) | Vapor: Android: x; iOS: x; HarmonyOS: x |
 | [text-decoration-thickness](text-decoration-thickness.md) | Vapor: Android: x; iOS: x; HarmonyOS: x |
-| [transition](transition.md) | Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: x |
-| [transition-delay](transition-delay.md) | Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: x |
-| [transition-duration](transition-duration.md) | Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: x |
-| [transition-property](transition-property.md) | Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: x |
-| [transition-timing-function](transition-timing-function.md) | Vapor: Android: 5.21; iOS: 5.11; HarmonyOS: x |
 | [z-index](z-index.md) | Vapor: Android: x; iOS: x; HarmonyOS: x |
 
 
