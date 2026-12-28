@@ -320,18 +320,19 @@ if (process.env.UNI_USING_NATIVE || process.env.UNI_USING_V3_NATIVE) {
     if (!fs.existsSync(nativeTemplatePath)) { // 兼容旧版本
       nativeTemplatePath = path.resolve(templateDir, 'v8')
     }
+    // 带 globOptions 时，插件会把 from 当作匹配模式，目录中的方括号等字符应按原样处理。
     patterns.push({
-      from: nativeTemplatePath,
-      to: process.env.UNI_OUTPUT_DIR
+      from: nativeTemplatePath
     }, {
-      from: path.resolve(templateDir, 'common'),
-      to: process.env.UNI_OUTPUT_DIR,
+      context: path.resolve(templateDir, 'common'),
+      from: '**/*',
       globOptions: {
+        dot: true,
         ignore: [
-          '*.js',
-          '*.json',
-          '__uniapppicker.html',
-          '__uniappview.html'
+          '**/*.js',
+          '**/*.json',
+          '**/__uniapppicker.html',
+          '**/__uniappview.html'
         ]
       }
     })

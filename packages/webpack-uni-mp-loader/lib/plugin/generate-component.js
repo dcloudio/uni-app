@@ -24,43 +24,34 @@ const EMPTY_COMPONENT_LEN = 'Component({})'.length
 
 const uniPath = normalizePath(require('@dcloudio/uni-cli-shared/lib/platform').getMPRuntimePath())
 
-function findModule (modules, resource, altResource) {
-  return modules.find(
-    module => {
-      let moduleResource = module.resource
-      if (
-        !moduleResource ||
-        (
-          moduleResource.indexOf('.vue') === -1 &&
-          moduleResource.indexOf('.nvue') === -1
-        )
-      ) {
-        return
-      }
-      moduleResource = removeExt(module.resource)
-      return moduleResource === resource || moduleResource === altResource
+function createComponentModuleResolver (compilation, modules) {
+  const index = new Map()
+  function add (module, owner) {
+    const file = module.resource
+    if (!file || !/\.n?vue/.test(file) || file.includes('?vue&type=')) return
+    const key = removeExt(file)
+    if (index.has(key)) return
+    const id = getModuleId(compilation, owner)
+    if (id != null) index.set(key, { id, order: index.size })
+  }
+
+  // 每次编译只建一次索引，保留普通模块优先和同类模块的原始顺序。
+  for (const module of modules) add(module, module)
+  for (const owner of modules) {
+    const children = owner.modules
+    if (children) {
+      for (const child of children) add(child, owner)
     }
-  )
-}
+  }
 
-function findModuleId (compilation, modules, resource, altResource) {
-  const module = findModule(modules, resource, altResource)
-  return module && getModuleId(compilation, module)
-}
-
-function findModuleIdFromConcatenatedModules (compilation, modules, resource, altResource) {
-  const module = modules.find(module => {
-    return findModule(module.modules, resource, altResource)
-  })
-  return module && getModuleId(compilation, module)
-}
-
-function findComponentModuleId (compilation, modules, concatenatedModules, resource, altResource, realResource) {
-  return findModuleId(compilation, modules, resource, altResource) ||
-    findModuleIdFromConcatenatedModules(compilation, concatenatedModules, resource, altResource) ||
-    (realResource && (findModuleId(compilation, modules, realResource) ||
-      findModuleIdFromConcatenatedModules(compilation, concatenatedModules, realResource))) ||
-    resource
+  return (resource, altResource, realResource) => {
+    const primary = index.get(resource)
+    const alt = index.get(altResource)
+    if (alt && (!primary || alt.order < primary.order)) return alt.id
+    // 映射目录和项目目录均未命中时，兼容符号链接解析后的实际安装目录。
+    const match = primary || index.get(realResource)
+    return match ? match.id : resource
+  }
 }
 
 let lastComponents = []
@@ -72,7 +63,7 @@ module.exports = function generateComponent (compilation, jsonpFunction = 'webpa
   if (components.size) {
     const modules = Array.from(compilation.modules)
 
-    const concatenatedModules = modules.filter(module => module.modules)
+    const findComponentModuleId = createComponentModuleResolver(compilation, modules)
     let uniModule = modules.find(module => module.resource && normalizePath(module.resource) === uniPath)
     if (!uniModule && webpack.version[0] > 4) {
       uniModule = modules.find(module => module.rootModule && module.rootModule.resource && normalizePath(module.rootModule.resource) === uniPath)
@@ -109,10 +100,10 @@ module.exports = function generateComponent (compilation, jsonpFunction = 'webpa
             }
           }
 
-          moduleId = findComponentModuleId(compilation, modules, concatenatedModules, resource, altResource, realResource)
+          moduleId = findComponentModuleId(resource, altResource, realResource)
         } else {
           const resource = removeExt(path.resolve(process.env.UNI_INPUT_DIR, name))
-          moduleId = findComponentModuleId(compilation, modules, concatenatedModules, resource)
+          moduleId = findComponentModuleId(resource)
         }
 
         const origSource = asset.source.source()
