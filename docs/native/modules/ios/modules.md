@@ -45,6 +45,7 @@
 | uni-virtualPayment | uni-virtualPayment-index.swift <br> uni-virtualPayment-ProductService.swift <br> uni-virtualPayment-PurchaseService.swift <br> uni-virtualPayment-Types.swift <br> uni-virtualPayment-UniProduct.swift <br> uni-virtualPayment-UniPurchase.swift <br> uni-virtualPayment-UniStoreKit+Closure.swift <br> uni-virtualPayment-UniStoreKit.swift | | StoreKit |
 | uni-location-system | ~~uni-location-system-index.swift~~ <br> ~~uni-location-index.swift~~ <br>(4.61+使用) <br> uni-location-index.swift <br> uni-location-system-index <br> | | |
 | uni-location-tencent | ~~uni-location-tencent-index.swift~~ <br> ~~uni-location-index.swift~~ <br> (4.61+使用) <br> uni-location-tencent-index.swift <br> uni-location-index.swift | TencentLBS.framework | libz.1.2.5.tbd |
+| uni-location-amap(5.41+) | uni-location-amap-index.swift <br> uni-location-index.swift | AMapLocationKit.xcframework <br> AMapFoundationKit.xcframework | CoreLocation <br> SystemConfiguration |
 | ~~uni-video~~(5.08之前使用) | ~~uni-video-index.swift~~ | ~~DCUniVideo.xcframework~~、~~IJKMediaFrameworkWithSSL.xcframework~~、~~UniDCSVProgressHUD.xcframework~~ | |
 | uni-video(5.08+) | uni-video-index.swift <br> uni-video-VideoPlayer-Core-UniVideoPlayerActor.swift <br> uni-video-VideoPlayer-Managers-BrightnessHandler.swift <br> uni-video-VideoPlayer-Managers-CacheManager.swift <br> uni-video-VideoPlayer-Managers-DRMContentKeyDelegate.swift <br> uni-video-VideoPlayer-Managers-DRMManager.swift <br> uni-video-VideoPlayer-Managers-GestureManager.swift <br> uni-video-VideoPlayer-Managers-LocalM3U8Handler.swift <br> uni-video-VideoPlayer-Managers-PIPManager.swift <br> uni-video-VideoPlayer-Managers-UniVideoPlayerManager.swift <br> uni-video-VideoPlayer-Managers-VolumeHandler.swift <br> uni-video-VideoPlayer-Models-UniVideoPlayerConfiguration.swift <br> uni-video-VideoPlayer-Models-UniVideoPlayerEvent.swift <br> uni-video-VideoPlayer-Models-UniVideoPlayerState.swift <br> uni-video-VideoPlayer-Protocols-M3U8ResourceLoaderDelegate.swift <br> uni-video-VideoPlayer-Protocols-UniVideoPlayerDelegate.swift <br> uni-video-VideoPlayer-UniVideoPlayerInstance.swift <br> uni-video-VideoPlayer-UniVideoPlayerView.swift | KTVHTTPCache.xcframework | |
 | uni-push | uni-push-index.swift | GTCommonSDK.xcframework <br> GTSDK.xcframework <br> ZXSDK.framework | c++ <br> resolv <br> z <br> sqlite3 <br> MobileCoreServices <br> Security <br> SystemConfiguration <br> CoreTelephony <br> AVFoundation <br> UserNotifications <br> AdSupport |
@@ -93,7 +94,6 @@
 | uni-oauth-apple(5.21+) | uni-oauth-weixin-index.swift <br> uni-oauth-index.swift <br> uni-oauth-apple-AppleLoginNativeManager.swift |  | AuthenticationServices.framework <br> Security.framework <br> LocalAuthentication.framework |
 | uni-bluetooth(5.36+) | uni-bluetooth-index.swift <br> uni-bluetooth-BluetoothUTSAdapterBridge.swift <br> uni-bluetooth-BLENative-NativeCapability-Capabilities-AdapterLifecycleCapability.swift <br> uni-bluetooth-BLENative-NativeCapability-Capabilities-CharacteristicIOCapability.swift <br> uni-bluetooth-BLENative-NativeCapability-Capabilities-ConnectionCapability.swift <br> uni-bluetooth-BLENative-NativeCapability-Capabilities-DiscoveryCapability.swift <br> uni-bluetooth-BLENative-NativeCapability-Capabilities-GATTProfileCapability.swift <br> uni-bluetooth-BLENative-NativeCapability-Capabilities-LinkMetricsCapability.swift <br> uni-bluetooth-BLENative-NativeCapability-Capabilities-MTUCapability.swift <br> uni-bluetooth-BLENative-NativeCapability-Capabilities-SubscriptionCapability.swift <br> uni-bluetooth-BLENative-NativeCapability-Errors-BluetoothErrorDiagnostics.swift <br> uni-bluetooth-BLENative-NativeCapability-Events-BluetoothEventHub.swift <br> uni-bluetooth-BLENative-NativeCapability-Models-BluetoothModels.swift <br> uni-bluetooth-BLENative-NativeCapability-Models-BluetoothOperationIdentifiers.swift <br> uni-bluetooth-BLENative-NativeCapability-Operations-PendingOperationRegistry.swift <br> uni-bluetooth-BLENative-NativeCapability-Resources-BluetoothPorts.swift <br> uni-bluetooth-BLENative-NativeCapability-Resources-CoreBluetoothCentralResource.swift <br> uni-bluetooth-BLENative-NativeCapability-Runtime-BluetoothClock.swift <br> uni-bluetooth-BLENative-NativeCapability-Runtime-BluetoothQueries.swift <br> uni-bluetooth-BLENative-NativeCapability-Runtime-BluetoothRuntime.swift <br> uni-bluetooth-BLENative-NativeCapability-Runtime-BluetoothSnapshotMapping.swift <br> uni-bluetooth-BLENative-NativeCapability-Session-DeviceSessionStore.swift <br> uni-bluetooth-BLENative-Public-BluetoothCharacteristicProperties.swift <br> uni-bluetooth-BLENative-Public-BluetoothClient.swift <br> uni-bluetooth-BLENative-Public-BluetoothErrors.swift <br> uni-bluetooth-BLENative-Public-BluetoothIdentifiers.swift <br> uni-bluetooth-BLENative-Public-BluetoothListenerToken.swift <br> uni-bluetooth-BLENative-Public-BluetoothSnapshots.swift | | CoreBluetooth.framework |
 | uni-progress`VDOM, 蒸汽不需要` | uni-progress-index.swift | | |
-
 
 ### 配置uts-config.json(可选)
 
@@ -330,6 +330,17 @@
 	}]
 }
 ``` 
+
+`uni-location-amap`模块需要添加如下配置
+  ```
+{
+	"providers": [{
+		"name":"amap",
+		"service":"location",
+		"class":"UTSSDKModulesDCloudUniLocationAmapUniLocationAmapProviderImpl"
+	}]
+}
+```
 
 `uni-map-tencent`模块需要添加如下配置
 
@@ -646,6 +657,35 @@ xcodebuild -create-xcframework -framework 真机路径/DCloudUTSExtAPI.framework
     <key>TencentLBSAPIKey</key>
     <string>此处填写腾讯定位的ApiKey</string>
     ```
+
+## uni-location-amap
+
+### 添加依赖库以及资源文件
+| 依赖库 |
+|---|
+| AMapLocationKit.xcframework <br> AMapFoundationKit.xcframework <br> DCloudPermissionLocation.xcframework |
+
+### Info.plist
+1. 添加 `AMapAPIKey` 配置项。Key 需要在[高德开放平台](https://lbs.amap.com/)为当前应用的 Bundle ID 申请，且需要完成商业授权。
+    ```
+    <key>AMapAPIKey</key>
+    <string>此处填写高德开放平台申请的iOS Key</string>
+    ```
+
+2. 添加定位权限描述 `NSLocationWhenInUseUsageDescription`、`NSLocationAlwaysUsageDescription`、`NSLocationAlwaysAndWhenInUseUsageDescription`。
+    ```
+    <dict>
+        <key>NSLocationWhenInUseUsageDescription</key>
+        <string>需要您的同意，才能在仅运行期间获取位置信息</string>
+        <key>NSLocationAlwaysUsageDescription</key>
+        <string>需要您的同意，才能持续获取位置信息</string>
+        <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+        <string>需要您的同意，才能持续获取位置信息</string>
+    </dict>
+    ```
+
+### Capability
+调用 `uni.startLocationUpdateBackground` 时，需在 `Target -> Signing & Capabilities` 中添加 `Background Modes`，并勾选 `Location updates`。
 
 
 ## uni-map-tencent

@@ -346,7 +346,7 @@ function onBlur(value : string) {
 ```css
 .form-card {
  padding: 12px;
- background-color: var(--uni-card-group-bg, #ffffff);
+ background-color: var(--uni-card-bg, #ffffff);
 }
 
 .name-label {
@@ -1088,7 +1088,7 @@ function onBlur(value : string) {
 ```css
 .form-card {
  padding: 12px;
- background-color: var(--uni-card-group-bg, #ffffff);
+ background-color: var(--uni-card-bg, #ffffff);
 }
 
 .name-label {
