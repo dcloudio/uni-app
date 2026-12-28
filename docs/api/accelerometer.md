@@ -236,22 +236,18 @@
 >示例
 ```vue
 <template>
-	<!-- #ifdef APP -->
-	<scroll-view style="flex: 1;padding: 6px;">
-	<!-- #endif -->
 		<text class="uni-h2">加速度计</text>
 		<text>开始监听后可实时查看设备在 X、Y、Z 轴上的加速度数据。</text>
 		<text class="margin-v">当前状态：{{ statusText }}</text>
 
 		<text class="uni-h3">采样频率</text>
-		<radio-group class="option-group" @change="handleIntervalChange">
-			<view class="option-item" v-for="item in intervalOptions" :key="item.value">
-				<view class="option-content">
-					<radio :value="item.value" :checked="activeInterval == item.value" />
-					<text class="option-text">{{ item.label }}</text>
-				</view>
-			</view>
-		</radio-group>
+		<enum-data-checkbox
+			class="margin-v"
+			v-model="activeInterval"
+			:items="intervalOptions"
+			mode="default"
+			:show-toast="false"
+		/>
 		<button class="margin-v" type="primary" @tap="startListen">开始监听</button>
 		<button class="margin-v" @tap="stopListen">停止监听</button>
 		<button class="margin-v" @tap="navigateToShake">跳转摇一摇</button>
@@ -261,9 +257,6 @@
 			<text class="log-item" v-for="item in axisItems" :key="item.key">{{ item.key }}：{{ item.value }}</text>
 		</view>
 
-	<!-- #ifdef APP -->
-	</scroll-view>
-	<!-- #endif -->
 </template>
 
 <script setup lang="ts">
@@ -307,10 +300,6 @@
 		axisZ.value = formatAxisValue(result.z)
 	}
 
-	function handleIntervalChange(event : UniRadioGroupChangeEvent) : void {
-		activeInterval.value = event.detail.value as PageAccelerometerInterval
-	}
-
 	function startListen() : void {
 		uni.onAccelerometerChange(accelerometerListener)
 		uni.startAccelerometer({
@@ -346,6 +335,10 @@
 </script>
 
 <style>
+	page {
+		padding: 6px;
+	}
+
 	.margin-v {
 		margin: 5px 0;
 	}

@@ -140,22 +140,22 @@ close
 > appRedirect https://hellouniappx.dcloud.net.cn/appredirect.html?path=pages/API/connect-event-source/connect-event-source
 ```uvue
 <template>
-  <page-head :title="data.title"></page-head>
+	<page-head :title="data.title"></page-head>
 	<button class="button" type="primary" @click="connect">连接</button>
 	<button class="button" type="primary" @click="close">关闭</button>
-  <view>
-    <text style="width: 100%; text-align: center; margin-bottom: 5px;">
+	<view>
+		<text style="width: 100%; text-align: center; margin-bottom: 5px;">
       显示简易操作日志(可滚动查看)
     </text>
-    <button size="mini" @click="data.logList = []">清空日志</button>
-    <view style="margin-top: 10px;">
-      <view v-for="(item, index) in data.logList" :key="index">
-        <text style="margin-left: 20px; margin-right: 20px;">
-          {{ item }}
-        </text>
-      </view>
-    </view>
-  </view>
+		<button size="mini" @click="data.logList = []">清空日志</button>
+		<view style="margin-top: 10px;">
+			<view v-for="(item, index) in data.logList" :key="index">
+				<text style="margin-left: 20px; margin-right: 20px;">
+					{{ item }}
+				</text>
+			</view>
+		</view>
+	</view>
 </template>
 
 <script setup lang="ts">
@@ -223,9 +223,9 @@ close
 	}
 
 	defineExpose({
-    data,
+		data,
 		connect,
-    close
+		close
 	})
 </script>
 
@@ -252,22 +252,22 @@ close
 > appRedirect https://hellouniappx.dcloud.net.cn/appredirect.html?path=pages/API/connect-event-source/connect-event-source
 ```uvue
 <template>
-  <page-head :title="data.title"></page-head>
+	<page-head :title="data.title"></page-head>
 	<button class="button" type="primary" @click="connect">连接</button>
 	<button class="button" type="primary" @click="close">关闭</button>
-  <view>
-    <text style="width: 100%; text-align: center; margin-bottom: 5px;">
+	<view>
+		<text style="width: 100%; text-align: center; margin-bottom: 5px;">
       显示简易操作日志(可滚动查看)
     </text>
-    <button size="mini" @click="data.logList = []">清空日志</button>
-    <view style="margin-top: 10px;">
-      <view v-for="(item, index) in data.logList" :key="index">
-        <text style="margin-left: 20px; margin-right: 20px;">
-          {{ item }}
-        </text>
-      </view>
-    </view>
-  </view>
+		<button size="mini" @click="data.logList = []">清空日志</button>
+		<view style="margin-top: 10px;">
+			<view v-for="(item, index) in data.logList" :key="index">
+				<text style="margin-left: 20px; margin-right: 20px;">
+					{{ item }}
+				</text>
+			</view>
+		</view>
+	</view>
 </template>
 
 <script setup lang="ts">
@@ -335,9 +335,9 @@ close
 	}
 
 	defineExpose({
-    data,
+		data,
 		connect,
-    close
+		close
 	})
 </script>
 

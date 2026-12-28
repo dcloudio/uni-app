@@ -280,7 +280,7 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-tab-bar
 	tabContentStyle = 'flex: 1; min-height: 0px;'
 	// #endif
 
-	  // 当前激活的索引
+		// 当前激活的索引
 	const activeIndex = ref<number>(0)
 	const showBackToTop = ref<boolean>(false)
 	const apiTabBadgeText = ref<string>('99+')
@@ -356,6 +356,10 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-tab-bar
 </script>
 
 <style>
+	@import '../../../common/uni-ui-common.css';
+	page{
+		padding: 0px;
+	}
 	.api-tab-badge-custom {
 		background-color: #1f6feb;
 		color: #ffffff;
@@ -423,16 +427,15 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-tab-bar
 	}
 
 	.tab-arrow-icon-active {
-		color: #007aff;
+		color: var(--uni-primary-color, #007aff);
 	}
 
 	.tab-label {
 		font-size: 10px;
-		color: rgb(122, 126, 131);
 	}
 
 	.tab-label-active {
-		color: #007aff;
+		color: var(--uni-primary-color, #007aff);
 	}
 
 	.blue-dot{
@@ -565,8 +568,10 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-tab-bar
 </script>
 
 	<style>
+	@import '../../../common/uni-ui-common.css';
 		page {
 			background-color: #0f172a;
+			padding: 0px;
 		}
 
 	.first-tab-button {
@@ -683,7 +688,7 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-tab-bar
 >示例
 ```vue
 <template>
-	<uni-tab style="flex: 1; --uni-tab-bar-height: 40px" :active-index="activeIndex" @change="handleChange">
+	<uni-tab style="flex: 1; --uni-tabbar-height: 40px" :active-index="activeIndex" @change="handleChange">
 		<uni-tab-content>
 			<view class="custom-panel custom-panel-emerald">
 				<text class="custom-panel-kicker">自定义 tab-bar</text>
@@ -779,8 +784,10 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-tab-bar
 </script>
 
 	<style>
+	@import '../../../common/uni-ui-common.css';
 		page {
 			background-color: #dff3e8;
+			padding: 0px;
 		}
 
 	.custom-panel {
@@ -880,7 +887,8 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-tab-bar
 >示例
 ```vue
 <template>
-	<uni-tab style="flex: 1; --uni-tab-bar-height: 64px" :active-index="activeIndex" :tab-content-height-full="tabContentHeightFull" @change="handleChange">
+	<uni-tab style="flex: 1; --uni-tabbar-height: 64px" :active-index="activeIndex"
+		:tab-content-height-full="tabContentHeightFull" @change="handleChange">
 		<uni-tab-content :style="tabContentStyle">
 			<scroll-view class="blur-scroll blur-scene-morning" direction="vertical">
 				<view class="blur-content-inner">
@@ -977,7 +985,7 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-tab-bar
 						</view>
 						<view class="blur-card blur-card-blue">
 							<text class="blur-card-title">动态宽度</text>
-							<text class="blur-card-desc">通过窗口宽度计算 px，避免在鸿蒙端依赖 calc。</text>
+							<text class="blur-card-desc">使用 calc(100% - 48px) 计算宽度，窗口变化时自动跟随。</text>
 						</view>
 						<view class="blur-card blur-card-coral">
 							<text class="blur-card-title">真实内容</text>
@@ -1008,7 +1016,7 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-tab-bar
 			</scroll-view>
 		</uni-tab-content>
 
-		<uni-tab-bar class="blur-tab-list" :style="tabBarStyle">
+		<uni-tab-bar class="blur-tab-list">
 			<uni-tab-item class="blur-tab-item">
 				<text class="blur-tab-label" :class="activeIndex == 0 ? 'blur-tab-label-active' : ''">精选</text>
 			</uni-tab-item>
@@ -1023,35 +1031,18 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-tab-bar
 </template>
 
 <script setup lang="ts">
-	const TAB_BAR_MARGIN = 24
+	// const TAB_BAR_MARGIN = 24
 	const TAB_BAR_BOTTOM = 40
 
-	function buildTabBarStyle() : string {
-		const windowInfo = uni.getWindowInfo()
-		const tabBarWidth = Math.max(0, windowInfo.windowWidth - TAB_BAR_MARGIN * 2)
-		return 'left: ' + TAB_BAR_MARGIN + 'px; bottom: ' + TAB_BAR_BOTTOM + 'px; width: ' + tabBarWidth + 'px; padding-bottom: 0px; align-items: center; border-radius: 22px; overflow: hidden; border-top-width: 0px; background-color: rgba(255, 255, 255, 0.12);'
-	}
+	// const tabBarStyle = 'left: ' + TAB_BAR_MARGIN + 'px; bottom: ' + TAB_BAR_BOTTOM + 'px; width: calc(100% - ' + TAB_BAR_MARGIN * 2 + 'px); '
 
 	const activeIndex = ref<number>(0)
-	const tabBarStyle = ref<string>(buildTabBarStyle())
 	let tabContentHeightFull = true
 	let tabContentStyle = ''
 	// #ifdef MP-ALIPAY
 	tabContentHeightFull = false
 	tabContentStyle = 'flex: 1; min-height: 0px;'
 	// #endif
-
-	function syncTabBarStyle() : void {
-		tabBarStyle.value = buildTabBarStyle()
-	}
-
-	function isDarkTheme() : boolean {
-		// #ifdef APP
-		const systemInfo = uni.getSystemInfoSync()
-		return systemInfo.appTheme == 'dark' || (systemInfo.appTheme == 'auto' && systemInfo.osTheme == 'dark')
-		// #endif
-		return false
-	}
 
 	function syncNavigationBar(index : number) : void {
 		const dark = isDarkTheme()
@@ -1086,23 +1077,16 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-tab-bar
 	}
 
 	onLoad(() => {
-		syncTabBarStyle()
-		syncNavigationBar(activeIndex.value)
-	})
-
-	onReady(() => {
-		syncTabBarStyle()
-	})
-
-	onShow(() => {
 		syncNavigationBar(activeIndex.value)
 	})
 </script>
 
-	<style>
-		page {
-			background-color: #f4f8ff;
-		}
+<style>
+	@import '../../../common/uni-ui-common.css';
+	page {
+		background-color: #f4f8ff;
+		padding: 0px;
+	}
 
 	.blur-scroll {
 		position: relative;
@@ -1194,12 +1178,31 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-tab-bar
 	.blur-tab-list {
 		backdrop-filter: blur(5px);
 		box-shadow: 0px 8px 24px rgba(31, 41, 55, 0.10);
+		padding-bottom: 0px;
+		align-items: center;
+		border-radius: 22px;
+		overflow: hidden;
+		border-top-width: 0px;
+		background-color: rgba(255, 255, 255, 0.12);
+		width: 80%;
+		bottom: v-bind("TAB_BAR_BOTTOM + 'px'");
+		/* 通过left和translate组合让绝对定位元素居中 */
+		left: 50%;
+		transform: translateX(-50%);
+		/*
+		left: 0;
+		right: 0;
+		margin: 0 auto; */
+		/* TODO 以上CSS写法目前APP平台无法居中 */
+		/*width: v-bind("'calc(100% - ' + TAB_BAR_MARGIN * 2 + 'px'" ); */
+		/* TODO v-bind和calc组合使用app平台不生效 */
 	}
 
 	/* #ifdef WEB */
 	.blur-tab-list {
 		-webkit-backdrop-filter: blur(5px);
 	}
+
 	/* #endif */
 
 	.blur-tab-item {
@@ -1388,8 +1391,13 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-tab-bar
 			</uni-tab-item>
 			<uni-tab-midbutton :width="60" :height="60">
 				<view class="mid-button-shell">
-					<view class="mid-button-core" hover-class="mid-button-core-hover" :hover-stop-propagation="true"
-						@click="handleMidButtonClick">
+					<view class="mid-button-core" hover-class="mid-button-core-hover" :hover-stop-propagation="true" hover-stay-time="70" hover-start-time="20"
+						@click="handleMidButtonClick"
+						<!-- #ifdef WEB -->
+						:tabindex="'0'"
+						@keydown="onMidButtonKeydown"
+						<!-- #endif -->
+					>
 						<text class="mid-button-plus">+</text>
 						<text class="mid-button-label">发布</text>
 					</view>
@@ -1449,9 +1457,22 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-tab-bar
 			icon: 'none'
 		})
 	}
+
+	// #ifdef WEB
+	function onMidButtonKeydown(event : KeyboardEvent) : void {
+		const key = event.key as string
+		if (key == 'Enter' || key == ' ') {
+			event.preventDefault()
+			handleMidButtonClick()
+		}
+	}
+	// #endif
 </script>
 
 <style>
+	page{
+		padding: 0px;
+	}
 	.tab-icon-image {
 		width: 24px;
 		height: 24px;
@@ -1484,6 +1505,9 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-tab-bar
 		justify-content: center;
 		align-items: center;
 		/* box-shadow: 0px 6px 16px rgba(255, 122, 24, 0.22); */
+		/* #ifdef WEB */
+		cursor: pointer;
+		/* #endif */
 	}
 
 	.mid-button-core-hover {
@@ -1543,7 +1567,12 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-tab-bar
 				<text class="tab-label" :class="activeIndex == 1 ? 'tab-label-active' : ''">消息</text>
 			</uni-tab-item>
 			<uni-tab-midbutton :width="106" :height="94">
-				<view class="floating-ball" hover-class="floating-ball-hover" :hover-stop-propagation="true" @click="handleMidButtonClick">
+				<view class="floating-ball" hover-class="floating-ball-hover" :hover-stop-propagation="true" hover-stay-time="70" hover-start-time="20" @click="handleMidButtonClick"
+					<!-- #ifdef WEB -->
+					:tabindex="'0'"
+					@keydown="onMidButtonKeydown"
+					<!-- #endif -->
+				>
 					<view flatten class="floating-ball-plus" style="position: absolute;"></view>
 					<view flatten class="floating-ball-plus" style="position: absolute;transform: rotate(90deg);"></view>
 				</view>
@@ -1572,13 +1601,12 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-tab-bar
 
 	const activeIndex = ref<number>(0)
 	const midButtonClickCount = ref<number>(0)
-	let tabBarStyle = 'border-top: 0px;background-color: rgba(0, 0, 0, 0);'
+	const tabBarStyle = 'border-top: 0px;background-color: rgba(0, 0, 0, 0);'
 	let tabContentHeightFull = true
 	let tabContentStyle = ''
 	// #ifdef MP-ALIPAY
 	tabContentHeightFull = false
 	tabContentStyle = 'flex: 1; min-height: 0px;'
-    tabBarStyle = 'border-top: 0px;background-color: #f5f5f5;'
 	// #endif
 
 	function handleChange(index : number) : void {
@@ -1606,9 +1634,23 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-tab-bar
 			icon: 'none'
 		})
 	}
+
+	// #ifdef WEB
+	function onMidButtonKeydown(event : KeyboardEvent) : void {
+		const key = event.key as string
+		if (key == 'Enter' || key == ' ') {
+			event.preventDefault()
+			handleMidButtonClick()
+		}
+	}
+	// #endif
 </script>
 
 <style>
+	page{
+		padding: 0px;
+	}
+
 	.tab-icon-image {
 		width: 24px;
 		height: 24px;
@@ -1653,7 +1695,7 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-tab-bar
 		left: 0;
 		right: 0;
 		bottom: 0;
-		z-index: 9;
+		z-index: 11;
 	}
 	/* #endif */
 
@@ -1689,6 +1731,9 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-tab-bar
 		border-style: solid;
 		border-color: #ffffff;
 		box-shadow: 0px 4px 10px rgba(28, 98, 183, 0.16);
+		/* #ifdef WEB */
+		cursor: pointer;
+		/* #endif */
 	}
 
 	.floating-ball-hover {
@@ -1702,6 +1747,14 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-tab-bar
 		width: 40%;
 		height: 2px;
 	}
+	@media (prefers-color-scheme: dark) {
+		.floating-ball {
+			border-width: 0px;
+			border-style: none;
+			/* border-color: #ffffff; */
+		}
+	}
+
 </style>
 
 ```

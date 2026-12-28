@@ -121,79 +121,43 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-number-bo
 >示例
 ```vue
 <template>
-	<!-- #ifdef APP -->
-	<scroll-view class="uni-theme-root" style="flex: 1; padding: 15px;">
-	<!-- #endif -->
-	<!-- #ifndef APP -->
-	<view class="uni-theme-root" style="padding: 15px;">
-	<!-- #endif -->
-		<text class="page-title">NumberBox 数字输入框</text>
+	<text class="uni-h4">基础用法</text>
+	<uni-number-box v-model="data.value1" @change="onChange" />
+	<text class="uni-log">当前值：{{ data.value1 }}</text>
 
-		<!-- 基础用法 -->
-		<view style="margin-bottom: 20px;">
-			<text class="label">基础用法：</text>
-			<uni-number-box v-model="data.value1" @change="onChange" />
-			<text class="hint">当前值：{{ data.value1 }}</text>
-		</view>
+	<text class="uni-h4">数值范围：5–20</text>
+	<uni-number-box v-model="data.value2" :min="5" :max="20" />
+	<text class="uni-log">当前值：{{ data.value2 }}</text>
 
-		<!-- 设置最小值和最大值 -->
-		<view style="margin-bottom: 20px;">
-			<text class="label">设置范围 (min=5, max=20)：</text>
-			<uni-number-box v-model="data.value2" :min="5" :max="20" />
-			<text class="hint">当前值：{{ data.value2 }}</text>
-		</view>
+	<text class="uni-h4">整数步长：5</text>
+	<uni-number-box v-model="data.value3" :step="5" />
+	<text class="uni-log">当前值：{{ data.value3 }}</text>
 
-		<!-- 设置步长 -->
-		<view style="margin-bottom: 20px;">
-			<text class="label">步长为5 (step=5)：</text>
-			<uni-number-box v-model="data.value3" :step="5" />
-			<text class="hint">当前值：{{ data.value3 }}</text>
-		</view>
+	<text class="uni-h4">小数步长：0.1</text>
+	<uni-number-box v-model="data.value4" :step="0.1" :min="0" :max="10" />
+	<text class="uni-log">当前值：{{ data.value4 }}</text>
 
-		<!-- 小数步长 -->
-		<view style="margin-bottom: 20px;">
-			<text class="label">小数步长 (step=0.1)：</text>
-			<uni-number-box v-model="data.value4" :step="0.1" :min="0" :max="10" />
-			<text class="hint">当前值：{{ data.value4 }}</text>
-		</view>
+	<text class="uni-h4">禁用状态</text>
+	<uni-number-box :value="5" :disabled="true" />
 
-		<!-- 禁用状态 -->
-		<view style="margin-bottom: 20px;">
-			<text class="label">禁用状态：</text>
-			<uni-number-box :value="5" :disabled="true" />
-		</view>
+	<text class="uni-h4">样式定制：32px 高度</text>
+	<uni-number-box :value="5" btn-class="uni-number-box-big-btn" input-class="uni-number-box-big-input"/>
 
-		<!-- 自定义样式 btn-class -->
-		<view style="margin-bottom: 20px;">
-			<text class="label">自定义按钮样式 (btn-class)：</text>
-			<uni-number-box v-model="data.value5" btn-class="custom-btn" />
-		</view>
+	<text class="uni-h4">样式定制：边框与透明按钮</text>
+	<uni-number-box :value="5" class="uni-number-box-plain" btn-class="uni-number-box-plain-btn"/>
 
-		<!-- 自定义样式 input-class -->
-		<view style="margin-bottom: 20px;">
-			<text class="label">自定义输入框样式 (input-class)：</text>
-			<uni-number-box v-model="data.value6" input-class="custom-input" />
-		</view>
+	<text class="uni-h4">样式定制：按钮背景</text>
+	<uni-number-box v-model="data.value5" btn-class="custom-btn" />
 
-		<!-- 自定义样式组合 -->
-		<view style="margin-bottom: 20px;">
-			<text class="label">自定义样式组合 (蓝色主题)：</text>
-			<uni-number-box v-model="data.value7" btn-class="blue-btn" input-class="blue-input" icon-class="blue-icon" />
-		</view>
+	<text class="uni-h4">样式定制：输入区宽度</text>
+	<uni-number-box v-model="data.value6" input-class="custom-input" />
 
-		<!-- 暗黑模式外观演示：此区域固定展示深色外观，不跟随系统主题 -->
-		<view style="margin-bottom: 20px; background-color: #1a1a1a; padding: 15px; border-radius: 8px;">
-			<text style="color: #fff; margin-bottom: 10px;">暗黑模式：</text>
-			<uni-number-box v-model="data.value8" btn-class="dark-btn" input-class="dark-input" icon-class="dark-icon" />
-			<text style="color: #999; margin-top: 5px;">当前值：{{ data.value8 }}</text>
-		</view>
+	<text class="uni-h4">样式定制：主色数值与图标</text>
+	<uni-number-box v-model="data.value7" btn-class="blue-btn" input-class="blue-input" icon-class="blue-icon" />
 
-	<!-- #ifdef APP -->
-	</scroll-view>
-	<!-- #endif -->
-	<!-- #ifndef APP -->
-	</view>
-	<!-- #endif -->
+	<text class="uni-h4">事件：focus / blur</text>
+	<uni-number-box v-model="data.value8" @focus="onFocus" @blur="onBlur" />
+	<text class="uni-log">最近一次事件：{{ data.eventLog }}</text>
 </template>
 
 <script setup lang="ts">
@@ -206,6 +170,7 @@ type Data = {
 	value6 : number
 	value7 : number
 	value8 : number
+	eventLog : string
 }
 
 const data = reactive<Data>({
@@ -216,11 +181,20 @@ const data = reactive<Data>({
 	value5: 1,
 	value6: 1,
 	value7: 1,
-	value8: 1
+	value8: 1,
+	eventLog: '无'
 })
 
 const onChange = (value : number) : void => {
 	console.log('number-box change:', value)
+}
+
+const onFocus = (event : UniInputFocusEvent) : void => {
+	data.eventLog = 'focus: ' + event.detail.value
+}
+
+const onBlur = (event : UniInputBlurEvent) : void => {
+	data.eventLog = 'blur: ' + event.detail.value
 }
 
 defineExpose({
@@ -229,59 +203,105 @@ defineExpose({
 </script>
 
 <style>
-.page-title {
-	font-size: 18px;
-	font-weight: bold;
-	color: var(--text-color, #333333);
-	margin-bottom: 20px;
+	@import '../../../common/uni-ui-common.css';
+.uni-number-box-big-btn {
+	height: 32px;
+	width: 32px;
 }
 
-.label {
-	color: var(--text-color, #333333);
-	opacity: 0.75;
-	margin-bottom: 10px;
+.uni-number-box-big-input {
+	height: 32px;
 }
 
-.hint {
-	color: var(--text-color, #333333);
-	opacity: 0.6;
-	margin-top: 5px;
+.uni-number-box-plain{
+	border: 1px solid var(--uni-border);
+	border-radius: 5px;
 }
 
-.custom-btn {
-	background-color: #28a745;
+.uni-number-box-plain-btn {
+	background-color: transparent;
+}
+
+.custom-btn,
+.blue-btn,
+.custom-input,
+.blue-input {
+	/* #ifdef uniVersion <5.41 */
+	background-color: #f2f2f7;
+	/* #endif */
+	/* #ifdef uniVersion >=5.41 */
+	background-color: var(--uni-secondary-bg, #f2f2f7);
+	/* #endif */
 }
 
 .custom-input {
-	background-color: #fff3cd;
-	color: #856404;
+	/* #ifdef uniVersion <5.41 */
+	color: #000000;
+	/* #endif */
+	/* #ifdef uniVersion >=5.41 */
+	color: var(--uni-text, #000000);
+	/* #endif */
 	width: 80px;
 }
 
-.dark-btn {
-	background-color: #333;
-}
-
-.dark-input {
-	background-color: #333;
-	color: #fff;
-}
-
-.dark-icon {
-	background-color: #fff;
-}
-
-.blue-btn {
-	background-color: #007aff;
-}
-
 .blue-input {
-	background-color: #e8f4ff;
+	/* #ifdef uniVersion <5.41 */
 	color: #007aff;
+	/* #endif */
+	/* #ifdef uniVersion >=5.41 */
+	color: var(--uni-primary-color, #007aff);
+	/* #endif */
 }
 
 .blue-icon {
-	background-color: #fff;
+	/* #ifdef uniVersion <5.41 */
+	background-color: #007aff;
+	/* #endif */
+	/* #ifdef uniVersion >=5.41 */
+	background-color: var(--uni-primary-color, #007aff);
+	/* #endif */
+}
+
+@media (prefers-color-scheme: dark) {
+
+	.custom-btn,
+	.blue-btn,
+	.custom-input,
+	.blue-input {
+		/* #ifdef uniVersion <5.41 */
+		background-color: #222222;
+		/* #endif */
+		/* #ifdef uniVersion >=5.41 */
+		background-color: var(--uni-secondary-bg, #222222);
+		/* #endif */
+	}
+
+	.custom-input {
+		/* #ifdef uniVersion <5.41 */
+		color: #d1d1d1;
+		/* #endif */
+		/* #ifdef uniVersion >=5.41 */
+		color: var(--uni-text, #d1d1d1);
+		/* #endif */
+	}
+
+	.blue-input {
+		/* #ifdef uniVersion <5.41 */
+		color: #409cff;
+		/* #endif */
+		/* #ifdef uniVersion >=5.41 */
+		color: var(--uni-primary-color, #409cff);
+		/* #endif */
+	}
+
+	.blue-icon {
+		/* #ifdef uniVersion <5.41 */
+		background-color: #409cff;
+		/* #endif */
+		/* #ifdef uniVersion >=5.41 */
+		background-color: var(--uni-primary-color, #409cff);
+		/* #endif */
+	}
 }
 </style>
 

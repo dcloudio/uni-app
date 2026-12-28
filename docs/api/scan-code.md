@@ -62,7 +62,6 @@
 > appRedirect https://hellouniappx.dcloud.net.cn/appredirect.html?path=pages/API/scan-code/scan-code
 ```uvue
 <template>
-	<view>
 		<page-head :title="title"></page-head>
 		<view class="uni-padding-wrap uni-common-mt">
 			<view class="uni-title">扫码结果：</view>
@@ -73,7 +72,6 @@
 				<button type="primary" @click="scan">扫一扫</button>
 			</view>
 		</view>
-	</view>
 </template>
 <script setup lang="ts">
 	const title = ref('scanCode')
@@ -81,11 +79,11 @@
 	const scan = () => {
 		uni.scanCode({
 			success: (res: ScanCodeSuccess) => {
-        console.log('res: ',res);
+				console.log('res: ',res);
 				result.value = res.result
 			},
 			fail: (err: ScanCodeFail) => {
-        console.log('err: ',err);
+				console.log('err: ',err);
 				// 需要注意的是小程序扫码不需要申请相机权限
 			}
 		});

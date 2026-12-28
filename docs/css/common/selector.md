@@ -137,7 +137,190 @@ Web 和小程序同样受上述使用位置限制。支持的样式和媒体查�
 - **点击态（`:active`）**：使用 `:active` 容易误触发点击态，且滚动或滑动时点击态不会消失。小程序平台的 `view` 组件提供了 [hover-class](../../component/view.md#hover-class) 属性。为兼顾跨平台兼容性和交互体验，应使用该属性实现 `view` 的点击态。
 - **按子元素的位置设置样式（`:first-child`、`:last-child`、`:nth-child()`）**：App 平台需根据子元素的位置动态绑定 class。详见[动态边框示例](https://gitcode.com/dcloud/hello-uni-app-x/blob/alpha/pages/CSS/border/dynamic-border.uvue)。
 
-<!-- EXAMPLEJSON.css.selection: 读取文件失败 /Users/uni/project/hello-uni-app-x/prod_alpha/pages/CSS/selector/selection.uvue -->
+### 示例：CSS 选区样式
+
+示例源码 [pages/CSS/selector/selection.uvue](https://gitcode.com/dcloud/hello-uni-app-x/blob/prod_alpha/pages/CSS/selector/selection.uvue)
+
+```uvue
+<template>
+	<view class="uni-padding-wrap uni-common-mt uni-common-mb">
+		<text class="uni-title-text">::selection 选区样式</text>
+		<text class="uni-comment uni-theme-text">通过 color 和 background-color 设置选中文字的前景色和背景色。切换样式后，长按或拖动选择文字，也可以点击 input、textarea 的标题全选内容，观察选区颜色。</text>
+		<enum-data-checkbox :items="selectionStyleItems" :model-value="selectionStyleIndex" :show-toast="false"
+			title="选区样式" :compact="true" @change="onSelectionStyleChange"></enum-data-checkbox>
+
+		<view class="uni-common-mt">
+			<text id="selection-input-title" class="uni-title-text" @click="selectContent(inputData)">input（点击选中内容）</text>
+			<input id="selection-input" class="selection-content selection-input" :class="selectionClass"
+				v-model="inputData.text" :focus="inputData.focus" :selection-start="inputData.selectionStart"
+				:selection-end="inputData.selectionEnd" @focus="inputData.focus = true" @blur="onContentBlur(inputData)" />
+		</view>
+
+		<view class="uni-common-mt">
+			<text id="selection-textarea-title" class="uni-title-text" @click="selectContent(textareaData)">textarea（点击选中内容）</text>
+			<textarea id="selection-textarea" class="selection-content selection-textarea" :class="selectionClass"
+				v-model="textareaData.text" :focus="textareaData.focus" :selection-start="textareaData.selectionStart"
+				:selection-end="textareaData.selectionEnd" @focus="textareaData.focus = true" @blur="onContentBlur(textareaData)" />
+		</view>
+
+		<view class="uni-common-mt">
+			<text class="uni-title-text">rich-text（web 渲染）</text>
+			<rich-text id="selection-rich-text" class="selection-content selection-rich-text" :class="selectionClass"
+				<!-- #ifdef APP -->
+        mode="web"
+        <!-- #endif -->
+        :user-select="true" :nodes="richText"></rich-text>
+		</view>
+
+		<view class="uni-common-mt">
+			<text class="uni-title-text">rich-text（native 渲染）</text>
+			<!-- #ifdef APP -->
+			<rich-text id="selection-rich-text-native" class="selection-content selection-rich-text" :class="selectionClass"
+				mode="native" :user-select="true" :nodes="richText"></rich-text>
+			<!-- #endif -->
+			<!-- #ifdef WEB -->
+			<text id="selection-rich-text-native" class="selection-content selection-rich-text">Web 不支持 rich-text 的 native 模式。</text>
+			<!-- #endif -->
+		</view>
+
+		<view class="uni-common-mt">
+			<text class="uni-title-text">editor</text>
+			<editor id="selection-editor" class="selection-content selection-editor" :class="selectionClass"
+				@ready="onEditorReady"></editor>
+		</view>
+
+		<view class="uni-common-mt">
+			<text class="uni-title-text">text</text>
+			<!-- #ifdef WEB -->
+			<text id="selection-text" class="selection-content selection-text" :class="selectionClass" user-select>拖动选择 text 中的文字，观察选区颜色。</text>
+			<!-- #endif -->
+			<!-- #ifdef APP -->
+			<text id="selection-text" class="selection-content selection-text">App 的 text 不支持通过 ::selection 设置选区颜色。</text>
+			<!-- #endif -->
+		</view>
+	</view>
+</template>
+
+<script setup lang="ts">
+	import { ItemType } from '@/components/enum-data-checkbox/enum-data-checkbox-types'
+
+	const selectionStyleItems: ItemType[] = [
+		{ value: 0, text: '系统默认' },
+		{ value: 1, text: '红字黄底' },
+		{ value: 2, text: 'CSS 变量：黄字绿底' }
+	]
+	const selectionStyleIndex = ref(1)
+	const selectionClass = computed((): string => {
+		return selectionStyleIndex.value == 1 ? 'selection-static' : (selectionStyleIndex.value == 2 ? 'selection-variable' : '')
+	})
+
+	type SelectableTextData = {
+		text: string
+		focus: boolean
+		selectionStart: number
+		selectionEnd: number
+	}
+
+	const inputData = reactive<SelectableTextData>({
+		text: '长按选中 input 中的文字',
+		focus: false,
+		selectionStart: -1,
+		selectionEnd: -1
+	})
+	const textareaData = reactive<SelectableTextData>({
+		text: '长按选中 textarea 中的文字。\n试试跨行选择多段文字。',
+		focus: false,
+		selectionStart: -1,
+		selectionEnd: -1
+	})
+	const richText = '<p>长按选中 rich-text 中的文字，<strong>加粗文字</strong>和普通文字均可选择。</p>'
+
+	async function selectContent(data: SelectableTextData) {
+		// 已经聚焦时重新聚焦，使重复点击也能选中内容。
+		if (data.focus) {
+			data.focus = false
+			await nextTick()
+		}
+		data.selectionStart = 0
+		data.selectionEnd = data.text.length
+		data.focus = true
+	}
+
+	function onContentBlur(data: SelectableTextData) {
+		data.focus = false
+		data.selectionStart = -1
+		data.selectionEnd = -1
+	}
+
+	function onSelectionStyleChange(value: number) {
+		selectionStyleIndex.value = value
+	}
+
+	function onEditorReady() {
+		const options: CreateEditorContextAsyncOptions = {
+			id: 'selection-editor',
+			success: (context: EditorContext) => {
+				context.setContents({
+					html: '<p>长按选中 editor 中的文字，<strong>加粗文字</strong>和普通文字均可选择。</p>'
+				})
+			},
+			fail: (error: UniError) => {
+				console.log('createEditorContextAsync fail', error)
+			}
+		}
+		uni.createEditorContextAsync(options)
+	}
+</script>
+
+<style>
+	.selection-content {
+		width: 100%;
+		margin-top: 8px;
+		padding: 10px;
+		border: 1px solid var(--border-color);
+		border-radius: 4px;
+		background-color: var(--list-background-color);
+		color: var(--text-color);
+		font-size: 16px;
+	}
+
+	.selection-input {
+		height: 44px;
+	}
+
+	.selection-textarea {
+		height: 88px;
+	}
+
+	.selection-rich-text,
+	.selection-text {
+		height: 88px;
+	}
+
+	.selection-editor {
+		height: 108px;
+		min-height: 0px;
+	}
+
+	/* 直接设置选区的文字颜色和背景颜色 */
+	.selection-static::selection {
+		color: #ff0000;
+		background-color: #ffff00;
+	}
+
+	/* 通过 CSS 变量设置选区样式 */
+	.selection-variable {
+		--selection-color: #ffff00;
+		--selection-background: #008000;
+	}
+
+	.selection-variable::selection {
+		color: var(--selection-color);
+		background-color: var(--selection-background);
+	}
+</style>
+
+```
 
 ## 关系选择器
 
@@ -196,47 +379,47 @@ App 蒸汽模式和 VDOM 模式均支持分组选择器（`.a, .b`）。以下�
 >示例
 ```vue
 <template>
-  <view>
+	<view>
     默认通过page选择器设置padding: 16px
     <text class="uni-subtitle-text">预期：page 内边距 16px、背景随主题变化；点按钮后变 20px</text>
-    <!-- WEB 和 MP-WEIXIN 暂不支持动态修改 page 的 style，因此不展示切换按钮 -->
-    <!-- #ifndef WEB || MP-WEIXIN -->
-    <button id="setPagePaddingButton" @tap="setPagePadding">切换page padding为20px</button>
-    <!-- #endif -->
+		<!-- WEB 和 MP-WEIXIN 暂不支持动态修改 page 的 style，因此不展示切换按钮 -->
+		<!-- #ifndef WEB || MP-WEIXIN -->
+		<button id="setPagePaddingButton" @tap="setPagePadding">切换page padding为20px</button>
+		<!-- #endif -->
 
-    <!-- 类选择器 -->
-    <view class="uni-common-mt">
-      <text class="uni-title-text">类选择器 .class {}</text>
-      <text class="uni-subtitle-text">预期：盒子边框蓝色、背景浅蓝</text>
-      <view class="selector-demo selector-class" id="selector-class">
-        <text>.selector-class 生效</text>
-      </view>
-    </view>
+		<!-- 类选择器 -->
+		<view class="uni-common-mt">
+			<text class="uni-title-text">类选择器 .class {}</text>
+			<text class="uni-subtitle-text">预期：盒子边框蓝色、背景浅蓝</text>
+			<view class="selector-demo selector-class" id="selector-class">
+				<text>.selector-class 生效</text>
+			</view>
+		</view>
 
-    <!-- 多类名（复合）选择器 -->
-    <view class="uni-common-mt">
-      <text class="uni-title-text">多类名（复合）选择器 .a.b {}</text>
-      <text class="uni-subtitle-text">预期：仅 .selector-base 边框青色；再加 .selector-active 时背景和边框绿色</text>
-      <view class="selector-demo selector-base" id="selector-base">
-        <text>仅 .selector-base</text>
-      </view>
-      <view class="selector-demo selector-base selector-active" id="selector-compound">
-        <text>.selector-base.selector-active 生效</text>
-      </view>
-    </view>
+		<!-- 多类名（复合）选择器 -->
+		<view class="uni-common-mt">
+			<text class="uni-title-text">多类名（复合）选择器 .a.b {}</text>
+			<text class="uni-subtitle-text">预期：仅 .selector-base 边框青色；再加 .selector-active 时背景和边框绿色</text>
+			<view class="selector-demo selector-base" id="selector-base">
+				<text>仅 .selector-base</text>
+			</view>
+			<view class="selector-demo selector-base selector-active" id="selector-compound">
+				<text>.selector-base.selector-active 生效</text>
+			</view>
+		</view>
 
-    <!-- 分组选择器 -->
-    <view class="uni-common-mt">
-      <text class="uni-title-text">分组选择器 .a, .b {}</text>
-      <text class="uni-subtitle-text">预期：两个盒子边框均为红色</text>
-      <view class="selector-demo selector-group-a" id="selector-group-a">
-        <text>.selector-group-a</text>
-      </view>
-      <view class="selector-demo selector-group-b" id="selector-group-b">
-        <text>.selector-group-b</text>
-      </view>
-    </view>
-  </view>
+		<!-- 分组选择器 -->
+		<view class="uni-common-mt">
+			<text class="uni-title-text">分组选择器 .a, .b {}</text>
+			<text class="uni-subtitle-text">预期：两个盒子边框均为红色</text>
+			<view class="selector-demo selector-group-a" id="selector-group-a">
+				<text>.selector-group-a</text>
+			</view>
+			<view class="selector-demo selector-group-b" id="selector-group-b">
+				<text>.selector-group-b</text>
+			</view>
+		</view>
+	</view>
 </template>
 
 <script setup lang="ts">
@@ -244,58 +427,58 @@ App 蒸汽模式和 VDOM 模式均支持分组选择器（`.a, .b`）。以下�
 const currentPage = getCurrentInstance()!.proxy!.$page
 
 const getPageBackgroundColorContent = () : string => {
-  return currentPage.getPageStyle()['backgroundColorContent'] as string
+	return currentPage.getPageStyle()['backgroundColorContent'] as string
 }
 
 defineExpose({
-  getPageBackgroundColorContent,
+	getPageBackgroundColorContent,
 })
 // #endif
 
 // #ifndef WEB || MP-WEIXIN
 const setPagePadding = () => {
-  const pages = getCurrentPages()
-  pages[pages.length - 1].querySelector('page')?.style.setProperty('padding', 'var(--page-padding-change)')
+	const pages = getCurrentPages()
+	pages[pages.length - 1].querySelector('page')?.style.setProperty('padding', 'var(--page-padding-change)')
 }
 // #endif
 </script>
 
 <style>
-  page {
-    --page-padding-change: 20px;
-    padding: var(--page-padding);
-    background-color: var(--selector-page-background);
-  }
+	page {
+		--page-padding-change: 20px;
+		padding: var(--page-padding);
+		background-color: var(--selector-page-background);
+	}
 
-  .selector-demo {
-    width: 300px;
-    padding: 10px;
-    margin-top: 8px;
-    border:#bcbcbc solid 2px;
-    background-color: #fcbf6f;
-  }
+	.selector-demo {
+		width: 300px;
+		padding: 10px;
+		margin-top: 8px;
+		border:#bcbcbc solid 2px;
+		background-color: #fcbf6f;
+	}
 
-  /* 类选择器 */
-  .selector-class {
-    border-color: blue;
-    background-color: #accaff;
-  }
+	/* 类选择器 */
+	.selector-class {
+		border-color: blue;
+		background-color: #accaff;
+	}
 
-  /* 多类名（复合）选择器：.selector-base.selector-active 优先级更高，覆盖单类样式 */
-  .selector-base {
-    border-color: #00fcf9;
-  }
+	/* 多类名（复合）选择器：.selector-base.selector-active 优先级更高，覆盖单类样式 */
+	.selector-base {
+		border-color: #00fcf9;
+	}
 
-  .selector-base.selector-active {
-    border-color: green;
-    background-color: #97d664;
-  }
+	.selector-base.selector-active {
+		border-color: green;
+		background-color: #97d664;
+	}
 
-  /* 分组选择器 */
-  .selector-group-a,
-  .selector-group-b {
-    border-color: red;
-  }
+	/* 分组选择器 */
+	.selector-group-a,
+	.selector-group-b {
+		border-color: red;
+	}
 </style>
 
 ```

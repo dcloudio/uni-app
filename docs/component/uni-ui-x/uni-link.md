@@ -117,124 +117,95 @@ uni-link 用于在页面中展示可点击的链接文字，点击后按配置�
 >示例
 ```vue
 <template>
-  <scroll-view class="page uni-theme-root">
-    <view class="section">
-      <text class="section-title">基础用法</text>
-      <view class="link-block">
-        <uni-link href="https://uniapp.dcloud.net.cn" @error="onError">https://uniapp.dcloud.net.cn</uni-link>
-      </view>
-    </view>
+	<text class="uni-info">链接可在内置 webview 或外部浏览器中打开；打开失败时按回退配置处理，error 事件显示在页面底部。</text>
 
-    <view class="section">
-      <text class="section-title">自定义样式</text>
-      <view class="link-block">
-        <uni-link href="https://doc.dcloud.net.cn/uni-app-x/" class="custom-link" @error="onError" >
-          查看 uni-app x 文档
-        </uni-link>
-      </view>
-    </view>
+		<text class="uni-h4">基础用法</text>
+		<uni-link href="https://uniapp.dcloud.net.cn" @error="onError">https://uniapp.dcloud.net.cn</uni-link>
 
-    <view class="section">
-      <text class="section-title">target="_self" (默认)</text>
-      <view class="link-block">
-        <uni-link href="https://uniapp.dcloud.net.cn" target="_self" @error="onError" >
-          在内置 webview 中打开
-        </uni-link>
-      </view>
-    </view>
+		<text class="uni-h4">样式定制：20px 文字</text>
+		<text class="uni-info">通过组件 class 定制文字大小，取消默认的颜色和下划线。</text>
+		<uni-link href="https://doc.dcloud.net.cn/uni-app-x/" class="custom-link" @error="onError">
+      查看 uni-app x 文档
+    </uni-link>
 
-    <view class="section">
-      <text class="section-title">target="_blank"</text>
-      <view class="link-block">
-        <uni-link href="https://uniapp.dcloud.net.cn" target="_blank" @error="onError" >
-          使用外部浏览器打开
-        </uni-link>
-      </view>
-      <text class="tip-text">APP 使用 openSchema 插件，小程序回退到内置 webview 打开，Web 打开新页签</text>
-    </view>
+		<text class="uni-h4">文字和uni-link嵌套整体换行</text>
+		<text class="uni-info">文本限宽换行，中间插入uni-link</text>
+		<text style="width: 200px;">
+			<text>请仔细阅读</text>
+			<uni-link href="https://doc.dcloud.net.cn/uni-app-x/">隐私协议</uni-link>
+			<text>、</text>
+			<uni-link href="https://doc.dcloud.net.cn/uni-app-x/">用户协议</uni-link>
+			<text>，确保您已充分理解并同意相关条款。</text>
+		</text>
 
-    <view class="section">
-      <text class="section-title">target="_blank" 且 失败回退策略为复制URL</text>
-      <view class="link-block">
-        <uni-link href="https://uniapp.dcloud.net.cn" target="_blank" blankFallback="copy-link-modal" @error="onError" >
-          使用外部浏览器打开
-        </uni-link>
-      </view>
-      <text class="tip-text">使用外部浏览器打开失败时，回退为复制URL到剪贴板且弹框提示用户手动粘贴URL到浏览器</text>
-    </view>
+		<text class="uni-h4">href</text>
+		<uni-link href="https://uniapp.dcloud.net.cn" @error="onError">点击打开 href 配置的地址</uni-link>
 
-    <view class="section">
-      <text class="section-title">失败示例</text>
-      <view class="link-block">
-        <uni-link href="" @error="onError" >
-          空链接（触发 error）
-        </uni-link>
-      </view>
-    </view>
+		<text class="uni-h4">target="_self"（默认）</text>
+		<uni-link href="https://uniapp.dcloud.net.cn" target="_self" @error="onError">
+      在内置 webview 中打开
+    </uni-link>
 
-    <view class="section">
-      <text class="section-title">最近事件</text>
-      <text class="log-text">{{ data.lastEvent }}</text>
-    </view>
-  </scroll-view>
+		<text class="uni-h4">target="_blank"</text>
+		<text class="uni-info">APP 使用 openSchema 插件，小程序回退到内置 webview 打开，Web 打开新页签</text>
+		<uni-link href="https://uniapp.dcloud.net.cn" target="_blank" @error="onError">
+      使用外部浏览器打开
+    </uni-link>
+
+		<text class="uni-h4">blank-fallback="copy-link-modal"</text>
+		<uni-link href="https://uniapp.dcloud.net.cn" target="_blank" blank-fallback="copy-link-modal" @error="onError">
+      打开失败时复制链接并弹框提示
+    </uni-link>
+
+		<text class="uni-h4">blank-fallback="none"</text>
+		<text class="uni-info">使用外部浏览器打开失败时不回退，直接触发 error 事件</text>
+		<uni-link href="https://uniapp.dcloud.net.cn" target="_blank" blank-fallback="none" @error="onError">
+      不回退，打开失败时触发 error 事件
+    </uni-link>
+
+		<text class="uni-h4">失败示例（error 事件）</text>
+		<text class="uni-info">空 href 会触发 error，不打开网页。Web 可用 Tab 置焦，按 Enter 或空格操作。</text>
+		<uni-link href="" @error="onError">空链接（触发 error）</uni-link>
+
+		<text class="uni-h4">最近事件</text>
+		<text class="uni-log">{{ data.lastEvent }}</text>
+
 </template>
 
 <script setup lang="ts">
-  type Data = {
-    lastEvent: string
-  }
+	type Data = {
+		lastEvent: string
+	}
 
-  const data = reactive<Data>({
-    lastEvent: '暂无事件'
-  })
+	const data = reactive<Data>({
+		lastEvent: '暂无事件'
+	})
 
-  function onError(message : string) {
-    data.lastEvent = `error: ${message}`
-    console.error(`[link] error: ${message}`)
-  }
+	function onError(message : string) {
+		data.lastEvent = `error: ${message}`
+		console.error(`[link] error: ${message}`)
+	}
 
-  defineExpose({
-    data,
-    onError
-  })
+	defineExpose({
+		data,
+		onError
+	})
 </script>
 
 <style>
-  .page {
-    flex: 1;
-    padding: 12px;
-  }
+	@import '../../../common/uni-ui-common.css';
+	.custom-link {
+		color: var(--uni-text,#000);
+		font-size: 20px;
+		text-decoration-line: none;
+	}
 
-  .section {
-    margin-bottom: 20px;
-  }
+	@media (prefers-color-scheme: dark) {
 
-  .section-title {
-    font-size: 16px;
-    color: var(--text-color, #333333);
-  }
-
-  .link-block {
-    margin-top: 8px;
-  }
-
-  .tip-text {
-    margin-top: 4px;
-    font-size: 12px;
-    color: var(--text-color, #333333);
-    opacity: 0.6;
-  }
-
-  .custom-link {
-    color: #007aff;
-    font-size: 20px;
-  }
-
-  .log-text {
-    margin-top: 8px;
-    font-size: 13px;
-    color: #007aff;
-  }
+		.custom-link {
+			color: var(--uni-text, #d1d1d1);
+		}
+	}
 </style>
 
 ```

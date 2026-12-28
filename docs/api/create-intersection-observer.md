@@ -145,6 +145,8 @@ disconnect
 示例为[hello uni-app x alpha分支](https://gitcode.com/dcloud/hello-uni-app-x/blob/prod_alpha/pages/API/create-intersection-observer/create-intersection-observer.uvue)，与最新HBuilderX Alpha版同步。与最新正式版同步的master分支示例[另见](https://gitcode.com/dcloud/hello-uni-app-x/blob/master//pages/API/create-intersection-observer/create-intersection-observer.uvue) 
 ::: preview https://hellouniappx.dcloud.net.cn/web/#/pages/API/create-intersection-observer/create-intersection-observer
 
+> appRedirect https://hellouniappx.dcloud.net.cn/appredirect.html?path=pages/API/create-intersection-observer/create-intersection-observer
+
 >示例
 ```vue
 <template>
@@ -154,53 +156,56 @@ disconnect
 			<view class="uni-title uni-common-mt">
 				{{data.appear ? '小球出现' : '小球消失'}}
 			</view>
-			<scroll-view class="scroll-view" :scrollTop="data.scrollTop">
+			<scroll-view class="scroll-view" :scroll-top="data.scrollTop">
 				<view class="scroll-area">
 					<text class="notice">向下滚动让小球出现</text>
 					<view class="ball"></view>
 				</view>
 			</scroll-view>
+			<navigator url="/pages/API/create-intersection-observer/intersection-observer-batch"><button class="uni-common-mt">批量监听多个元素</button></navigator>
+			<navigator url="/pages/API/create-intersection-observer/intersection-observer-multi-root"><button class="uni-common-mt">嵌套多根节点（嵌套滚动）</button></navigator>
 		</view>
 	</view>
 </template>
 <script setup lang="ts">
-  let observer: IntersectionObserver | null = null;
+	let observer: IntersectionObserver | null = null;
 
-  type DataType = {
-    appear: boolean;
-    title: string;
-    testRes: ObserveResult | null;
-    scrollTop: number;
-  }
+	type DataType = {
+		appear: boolean;
+		title: string;
+		testRes: ObserveResult | null;
+		scrollTop: number;
+	}
 
-  const data = reactive({
-    appear: false,
-    title: 'intersectionObserver',
-    testRes: null,
-    scrollTop: 0
-  } as DataType)
+	const initData: DataType = {
+		appear: false,
+		title: 'intersectionObserver',
+		testRes: null,
+		scrollTop: 0
+	}
+	const data = reactive(initData)
 
-  onReady(() => {
-    observer = uni.createIntersectionObserver(getCurrentInstance()!.proxy!, {});
-    observer.relativeTo('.scroll-view').observe('.ball', (res: ObserveResult) => {
-      data.testRes = res;
-      if (res.intersectionRatio > 0 && !data.appear) {
-        data.appear = true;
-      } else if (res.intersectionRatio <= 0 && data.appear) {
-        data.appear = false;
-      }
-    })
-  })
+	onReady(() => {
+		observer = uni.createIntersectionObserver(getCurrentInstance()!.proxy!, {});
+		observer.relativeTo('.scroll-view').observe('.ball', (res: ObserveResult) => {
+			data.testRes = res;
+			if (res.intersectionRatio > 0 && !data.appear) {
+				data.appear = true;
+			} else if (res.intersectionRatio <= 0 && data.appear) {
+				data.appear = false;
+			}
+		})
+	})
 
-  onUnload(() => {
-    if (observer) {
-      observer.disconnect()
-    }
-  })
+	onUnload(() => {
+		if (observer) {
+			observer.disconnect()
+		}
+	})
 
-  defineExpose({
-    data
-  })
+	defineExpose({
+		data
+	})
 </script>
 <style>
 	.scroll-view {

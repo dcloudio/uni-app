@@ -513,7 +513,6 @@ offWaiting
 > appRedirect https://hellouniappx.dcloud.net.cn/appredirect.html?path=pages/API/get-background-audio-manager/get-background-audio-manager
 ```uvue
 <template>
-	<view>
 		<page-head :title="title"></page-head>
 		<view class="uni-padding-wrap">
 			<text>
@@ -542,7 +541,6 @@ offWaiting
 				<view class="page-body-button"></view>
 			</view>
 		</view>
-	</view>
 </template>
 <script setup lang="ts">
 	const title = ref("backgroundAudio")
@@ -595,22 +593,22 @@ offWaiting
 		console.log('当前是否设置循环播放，loop= ', isLoop.value);
 	}
 
-  onUnload(()=>{
-    // #ifdef APP
-    bgAudioMannager.value?.offCanplay()
-    bgAudioMannager.value?.offEnded()
-    bgAudioMannager.value?.offError()
-    bgAudioMannager.value?.offNext()
-    bgAudioMannager.value?.offPause()
-    bgAudioMannager.value?.offPlay()
-    bgAudioMannager.value?.offPrev()
-    bgAudioMannager.value?.offSeeked()
-    bgAudioMannager.value?.offSeeking()
-    bgAudioMannager.value?.offStop()
-    bgAudioMannager.value?.offTimeUpdate()
-    bgAudioMannager.value?.offWaiting()
-    // #endif
-  })
+	onUnload(()=>{
+		// #ifdef APP
+		bgAudioMannager.value?.offCanplay()
+		bgAudioMannager.value?.offEnded()
+		bgAudioMannager.value?.offError()
+		bgAudioMannager.value?.offNext()
+		bgAudioMannager.value?.offPause()
+		bgAudioMannager.value?.offPlay()
+		bgAudioMannager.value?.offPrev()
+		bgAudioMannager.value?.offSeeked()
+		bgAudioMannager.value?.offSeeking()
+		bgAudioMannager.value?.offStop()
+		bgAudioMannager.value?.offTimeUpdate()
+		bgAudioMannager.value?.offWaiting()
+		// #endif
+	})
 
 	onLoad(() => {
 		let bgAudioMannagerInstance = uni.getBackgroundAudioManager();

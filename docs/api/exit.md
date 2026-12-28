@@ -92,30 +92,39 @@ iOS系统自身并没有退出应用的API。
 > appRedirect https://hellouniappx.dcloud.net.cn/appredirect.html?path=pages/API/exit/exit
 ```uvue
 <template>
-  <view>
-    <button @tap="exitAppClick">退出应用</button>
-    <button @tap="reLaunchPage">reLaunch 重启当前页面</button>
-    <text>注:iOS仅在uni-app x SDK模式中支持应用退出</text>
-  </view>
+		<button @tap="exitAppClick">退出应用</button>
+		<button @tap="reLaunchPage">reLaunch 重启当前页面</button>
+		<text>注:iOS仅在uni-app x SDK模式中支持应用退出</text>
 </template>
 
 <script setup lang="ts">
-  const exitAppClick = () => {
-    uni.exit({
-      success: function (res) {
-        console.log(res)
-      },
-      fail: function(error){
-        console.log(error)
-      }
-    })
-  }
+	const exitCallback = ref('')
 
-  const reLaunchPage = () => {
-    uni.reLaunch({
-      url: '/pages/API/exit/exit'
-    })
-  }
+	const exitAppClick = () => {
+		exitCallback.value = ''
+		uni.exit({
+			success: function (res) {
+				exitCallback.value = 'success'
+				console.log(res)
+			},
+			fail: function(error){
+				exitCallback.value = 'fail'
+				console.log(error)
+			}
+		})
+	}
+
+	const reLaunchPage = () => {
+		uni.reLaunch({
+			url: '/pages/API/exit/exit'
+		})
+	}
+
+	const getExitCallback = () : string => {
+		return exitCallback.value
+	}
+
+	defineExpose({ exitAppClick, getExitCallback })
 </script>
 
 <style>

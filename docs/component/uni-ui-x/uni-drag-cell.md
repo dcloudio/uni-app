@@ -379,151 +379,136 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 >示例
 ```vue
 <template>
-	<!-- #ifdef APP -->
-	<scroll-view class="page" style="padding: 15px;">
-	<!-- #endif -->
-		<!-- #ifndef APP -->
-		<view style="padding: 15px;">
-		<!-- #endif -->
-			<text class="page-title">drag-cell 拖拽排序组件</text>
-
-			<view class="section">
-				<text class="section-title">示例 1：标签拖拽排序</text>
-				<text class="section-desc">长按标签后可拖拽排序，点击标签可拿到 item 和 index</text>
-				<uni-drag-cell v-model="data.tagList" @change="onTagChange">
-					<template #default="{ item, index }">
-						<view class="tag-slot">
-							<view class="tag-item" @click="clickItem(item as string, index as number)">
-								<text class="tag-text">{{ item as string }}</text>
-							</view>
-						</view>
-					</template>
-				</uni-drag-cell>
-				<text class="result-text">当前顺序：{{ data.tagList.join(', ') }}</text>
+	<text class="uni-h4">示例 1：标签拖拽排序</text>
+	<text class="uni-info">长按标签后可拖拽排序，点击标签可拿到 item 和 index</text>
+	<uni-drag-cell v-model="data.tagList" @change="onTagChange">
+		<template #default="{ item, index }">
+			<view class="tag-slot">
+				<view class="tag-item" @click="clickItem(item as string, index as number)">
+					<text class="tag-text">{{ item as string }}</text>
+				</view>
 			</view>
+		</template>
+	</uni-drag-cell>
+	<text class="uni-log">当前顺序：{{ data.tagList.join(', ') }}</text>
 
-			<view class="section">
-				<text class="section-title">示例 2：宫格拖拽排序（3 列）</text>
-				<text class="section-desc">长按宫格项后可拖拽排序</text>
-				<uni-drag-cell v-model="data.gridList3" :column="3" @change="onGridChange">
-					<template #default="{ item }">
-						<view class="grid-slot">
-							<view class="grid-item">
-								<text class="grid-text">{{ (item as UTSJSONObject)['name'] }}</text>
-							</view>
-						</view>
-					</template>
-				</uni-drag-cell>
-				<text class="result-text">当前顺序：{{ getGridNames(data.gridList3) }}</text>
+	<text class="uni-h4">示例 2：宫格拖拽排序（3 列）</text>
+	<text class="uni-info">长按宫格项后可拖拽排序</text>
+	<uni-drag-cell v-model="data.gridList3" :column="3" @change="onGridChange">
+		<template #default="{ item }">
+			<view class="grid-slot">
+				<view class="grid-item">
+					<text class="grid-text">{{ (item as UTSJSONObject)['name'] }}</text>
+				</view>
 			</view>
+		</template>
+	</uni-drag-cell>
+	<text class="uni-log">当前顺序：{{ getGridNames(data.gridList3) }}</text>
 
-			<view class="section">
-				<text class="section-title">示例 3：列表拖拽排序（1 列）</text>
-				<text class="section-desc">长按列表项后可拖拽排序</text>
-				<uni-drag-cell v-model="data.gridList4" :column="1" @change="onGridChange">
-					<template #default="{ item }">
-						<view class="grid-slot-small">
-							<view class="grid-item-small">
-								<text class="grid-text-small">{{ (item as UTSJSONObject)['name'] }}</text>
-							</view>
-						</view>
-					</template>
-				</uni-drag-cell>
-				<text class="result-text">当前顺序：{{ getGridNames(data.gridList4) }}</text>
+	<text class="uni-h4">示例 3：列表拖拽排序（1 列）</text>
+	<text class="uni-info">长按列表项后可拖拽排序</text>
+	<uni-drag-cell v-model="data.gridList4" :column="1" @change="onGridChange">
+		<template #default="{ item }">
+			<view class="grid-slot-small">
+				<view class="grid-item-small">
+					<text class="grid-text-small">{{ (item as UTSJSONObject)['name'] }}</text>
+				</view>
 			</view>
+		</template>
+	</uni-drag-cell>
+	<text class="uni-log">当前顺序：{{ getGridNames(data.gridList4) }}</text>
 
-			<view class="section">
-				<text class="section-title">示例 4：可新增并删除的标签</text>
-				<text class="section-desc">长按标签可排序，拖到底部可删除，点击 + 可输入并新增标签</text>
-				<uni-drag-cell v-model="data.deleteList" :show-close="true" :show-append="true" @change="onDeleteChange">
-					<template #default="{ item }">
-						<view class="tag-slot">
-							<view class="tag-item-delete">
-								<text class="tag-text">{{ item as string }}</text>
-							</view>
-						</view>
-					</template>
-					<template #append>
-						<view class="tag-slot">
-							<view class="tag-item-add" @click="promptAddDeleteTag">
-								<text class="tag-plus-text">+</text>
-							</view>
-						</view>
-					</template>
-				</uni-drag-cell>
-				<text class="result-text">当前顺序：{{ data.deleteList.join(', ') }}</text>
-				<text class="result-text">剩余：{{ data.deleteList.length }} 项</text>
+	<text class="uni-h4">示例 4：可新增并删除的标签</text>
+	<text class="uni-info">长按标签可排序，拖到底部可删除，点击 + 可输入并新增标签</text>
+	<uni-drag-cell v-model="data.deleteList" :show-close="true" :show-append="true" @change="onDeleteChange">
+		<template #default="{ item }">
+			<view class="tag-slot">
+				<view class="tag-item-delete">
+					<text class="tag-text">{{ item as string }}</text>
+				</view>
 			</view>
-
-			<view class="section">
-				<text class="section-title">示例 5：带删除功能的图标宫格</text>
-				<text class="section-desc">长按后可拖动图标宫格项，并支持拖到底部删除</text>
-				<uni-drag-cell v-model="data.iconGridList" :column="3" :show-close="true" @change="onIconGridChange">
-					<template #default="{ item }">
-						<view class="icon-grid-slot">
-							<view class="icon-grid-item">
-								<view class="icon-box">
-									<text class="icon-emoji">{{ (item as UTSJSONObject)['icon'] }}</text>
-								</view>
-								<text class="icon-label">{{ (item as UTSJSONObject)['label'] }}</text>
-							</view>
-						</view>
-					</template>
-				</uni-drag-cell>
-				<text class="result-text">当前顺序：{{ getIconNames(data.iconGridList) }}</text>
+		</template>
+		<template #append>
+			<view class="tag-slot">
+				<view class="tag-item-add" @click="promptAddDeleteTag">
+					<text class="tag-plus-text">+</text>
+				</view>
 			</view>
+		</template>
+	</uni-drag-cell>
+	<text class="uni-log">当前顺序：{{ data.deleteList.join(', ') }}</text>
+	<text class="uni-log">剩余：{{ data.deleteList.length }} 项</text>
 
-			<view class="section">
-				<text class="section-title">示例 6：九宫格图片选择</text>
-				<text class="section-desc">点击 + 选择图片，支持拖拽排序，也支持拖到底部删除</text>
-				<uni-drag-cell v-model="data.imageList" :column="3" :show-close="true"
-					:show-append="data.imageList.length < maxImageCount" @change="onImageChange">
-					<template #default="{ item, index }">
-						<view class="image-grid-slot">
-							<view class="image-grid-item" @click="previewImages(index as number)">
-								<image class="image-grid-img" :src="item" mode="aspectFill"></image>
-							</view>
-						</view>
-					</template>
-					<template #append>
-						<view class="image-grid-slot">
-							<view class="image-grid-plus" @click="chooseImages">
-								<text class="image-grid-plus-icon">+</text>
-							</view>
-						</view>
-					</template>
-				</uni-drag-cell>
-				<text class="result-text">已选择：{{ data.imageList.length }}/{{ maxImageCount }}</text>
+	<text class="uni-h4">示例 5：带删除功能的图标宫格</text>
+	<text class="uni-info">长按后可拖动图标宫格项，并支持拖到底部删除</text>
+	<uni-drag-cell v-model="data.iconGridList" :column="3" :show-close="true" @change="onIconGridChange">
+		<template #default="{ item }">
+			<view class="icon-grid-slot">
+				<view class="icon-grid-item">
+					<view class="icon-box">
+						<text class="icon-emoji">{{ (item as UTSJSONObject)['icon'] }}</text>
+					</view>
+					<text class="icon-label">{{ (item as UTSJSONObject)['label'] }}</text>
+				</view>
 			</view>
+		</template>
+	</uni-drag-cell>
+	<text class="uni-log">当前顺序：{{ getIconNames(data.iconGridList) }}</text>
 
-			<view class="section">
-				<text class="section-title">示例 7：手柄拖拽排序</text>
-				<text class="section-desc">开启手柄模式后，不需要长按，只能拖动右侧手柄进行排序</text>
-				<uni-drag-cell v-model="data.handleList" :column="1" :handle-mode="true" @change="onHandleListChange">
-					<template #default="{ item, index }">
-						<view class="handle-demo-slot">
-							<view class="handle-demo-item">
-								<text class="handle-demo-index">{{ (index as number) + 1 }}</text>
-								<text class="handle-demo-text">{{ item as string }}</text>
-							</view>
-						</view>
-					</template>
-					<template #handle="{ item }">
-						<view class="handle-demo-grip">
-							<text class="handle-demo-grip-text">≡</text>
-						</view>
-					</template>
-				</uni-drag-cell>
-				<text class="result-text">当前顺序：{{ data.handleList.join(', ') }}</text>
+	<text class="uni-h4">示例 6：九宫格图片选择</text>
+	<text class="uni-info">点击 + 选择图片，支持拖拽排序，也支持拖到底部删除</text>
+	<uni-drag-cell v-model="data.imageList" :column="3" :show-close="true"
+		:show-append="data.imageList.length < maxImageCount" @change="onImageChange">
+		<template #default="{ item, index }">
+			<view class="image-grid-slot">
+				<view class="image-grid-item" @click="previewImages(index as number)">
+					<image class="image-grid-img" :src="item" mode="aspectFill"></image>
+				</view>
 			</view>
+		</template>
+		<template #append>
+			<view class="image-grid-slot">
+				<view class="image-grid-plus" @click="chooseImages">
+					<text class="image-grid-plus-icon">+</text>
+				</view>
+			</view>
+		</template>
+	</uni-drag-cell>
+	<text class="uni-log">已选择：{{ data.imageList.length }}/{{ maxImageCount }}</text>
 
-			<view style="height: 50px;"></view>
-	<!-- #ifdef APP -->
-	</scroll-view>
-	<!-- #endif -->
-	<!-- #ifndef APP -->
-	</view>
-	<!-- #endif -->
+	<text class="uni-h4">示例 7：手柄拖拽排序</text>
+	<text class="uni-info">开启手柄模式后，不需要长按，只能拖动右侧手柄进行排序</text>
+	<uni-drag-cell v-model="data.handleList" :column="1" :handle-mode="true" @change="onHandleListChange">
+		<template #default="{ item, index }">
+			<view class="handle-demo-slot">
+				<view class="handle-demo-item">
+					<text class="handle-demo-index">{{ (index as number) + 1 }}</text>
+					<text class="handle-demo-text">{{ item as string }}</text>
+				</view>
+			</view>
+		</template>
+		<template #handle="{ item }">
+			<view class="handle-demo-grip">
+				<text class="handle-demo-grip-text">≡</text>
+			</view>
+		</template>
+	</uni-drag-cell>
+	<text class="uni-log">当前顺序：{{ data.handleList.join(', ') }}</text>
+
+	<text class="uni-h4">示例 8：update:modelValue 事件</text>
+	<text class="uni-info">排序或删除后除 change 外也会触发 update:modelValue</text>
+	<uni-drag-cell v-model="data.updateModelList" @update:modelValue="onUpdateModelValue">
+		<template #default="{ item }">
+			<view class="tag-slot">
+				<view class="tag-item">
+					<text class="tag-text">{{ item as string }}</text>
+				</view>
+			</view>
+		</template>
+	</uni-drag-cell>
+	<text class="uni-log">update:modelValue 次数：{{ data.updateModelCount }}</text>
+
+	<view style="height: 50px;"></view>
 </template>
 
 <script setup lang="ts">
@@ -531,16 +516,22 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 
 	type Data = {
 		tagList: string[],
+		clickedTag: string,
+		clickedTagIndex: number,
 		gridList3: UTSJSONObject[],
 		gridList4: UTSJSONObject[],
 		deleteList: string[],
 		iconGridList: UTSJSONObject[],
 		imageList: string[],
-		handleList: string[]
+		handleList: string[],
+		updateModelList: string[],
+		updateModelCount: number
 	}
 
 	const data = reactive<Data>({
 		tagList: ['标签1', '标签2', '标签3', '标签4'],
+		clickedTag: '',
+		clickedTagIndex: -1,
 		gridList3: [
 			{ name: '宫格1' },
 			{ name: '宫格2' },
@@ -569,10 +560,14 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 			{ icon: 'Y', label: '音乐' }
 		],
 		imageList: [],
-		handleList: ['微信支付', '支付宝', 'Apple Pay']
+		handleList: ['微信支付', '支付宝', 'Apple Pay'],
+		updateModelList: ['苹果', '香蕉', '橙子'],
+		updateModelCount: 0
 	})
 
 	const clickItem = (item : string, index : number) => {
+		data.clickedTag = item
+		data.clickedTagIndex = index
 		uni.showToast({
 			title: '点击了第 ' + (index + 1) + ' 项：' + item,
 			icon: 'none'
@@ -601,6 +596,11 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 
 	const onHandleListChange = (list : string[]) => {
 		console.log('handle list changed:', list)
+	}
+
+	const onUpdateModelValue = (list : string[]) => {
+		data.updateModelCount += 1
+		console.log('update:modelValue:', list)
 	}
 
 	const promptAddDeleteTag = () => {
@@ -717,40 +717,8 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 </script>
 
 <style>
-	.page {
-		flex: 1;
-	}
-
-	.page-title {
-		font-size: 24px;
-		font-weight: bold;
-		color: var(--text-color, #333333);
-		margin-bottom: 20px;
-		text-align: center;
-	}
-
-	.section {
-		margin-bottom: 30px;
-		background-color: var(--list-background-color, #ffffff);
-		border-radius: 8px;
-		padding: 15px;
-	}
-
-	.section-title {
-		font-size: 16px;
-		font-weight: bold;
-		color: #007aff;
-		margin-bottom: 5px;
-	}
-
-	.section-desc {
-		font-size: 12px;
-		color: var(--text-color, #333333);
-		opacity: 0.7;
-		margin-bottom: 15px;
-	}
-
-	.tag-slot {
+	@import '../../../common/uni-ui-common.css';
+.tag-slot {
 		padding-right: 10px;
 		padding-bottom: 10px;
 	}
@@ -758,7 +726,7 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 	.tag-item {
 		display: flex;
 		flex-direction: column;
-		background-color: #007aff;
+		background-color: var(--uni-primary-color, #007aff);
 		border-radius: 4px;
 		padding: 8px 16px;
 	}
@@ -794,7 +762,7 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 	.tag-plus-text {
 		color: #ff6b6b;
 		font-size: 16px;
-		font-weight: bold;
+		font-weight: normal;
 	}
 
 	.grid-slot {
@@ -816,7 +784,6 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 	.grid-text {
 		color: #ffffff;
 		font-size: 14px;
-		font-weight: bold;
 	}
 
 	.grid-slot-small {
@@ -839,8 +806,7 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 
 	.grid-text-small {
 		color: #333333;
-		font-size: 16px;
-		font-weight: bold;
+		font-size: 14px;
 	}
 
 	.icon-grid-slot {
@@ -854,7 +820,8 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 		flex-direction: column;
 		align-items: center;
 		justify-content: center;
-		background-color: var(--active-background-color, #f8f9fa);
+		background-color: var(--uni-secondary-bg, #f2f2f7);
+		border: 1px solid var(--uni-border);
 		border-radius: 8px;
 		padding: 10px;
 	}
@@ -866,20 +833,20 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 		justify-content: center;
 		width: 50px;
 		height: 50px;
-		background-color: var(--list-background-color, #e9ecef);
+		background-color: var(--uni-tertiary-bg, #ffffff);
 		border-radius: 25px;
 		margin-bottom: 5px;
 	}
 
 	.icon-emoji {
+		color: var(--uni-primary-color, #007aff);
 		font-size: 24px;
 		font-weight: bold;
-		color: var(--text-color, #333333);
 	}
 
 	.icon-label {
+		color: var(--uni-text, #000000);
 		font-size: 12px;
-		color: var(--text-color, #333333);
 	}
 
 	.image-grid-slot {
@@ -894,7 +861,7 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 		align-items: center;
 		justify-content: center;
 		height: 104px;
-		background-color: var(--active-background-color, #f5f5f5);
+		background-color: var(--uni-secondary-bg, #f2f2f7);
 		border-radius: 12px;
 		overflow: hidden;
 	}
@@ -912,17 +879,17 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 		align-items: center;
 		justify-content: center;
 		height: 104px;
-		background-color: var(--active-background-color, #fafafa);
+		background-color: var(--uni-secondary-bg, #f2f2f7);
 		border-width: 1px;
 		border-style: dashed;
-		border-color: var(--border-color, #d9d9d9);
+		border-color: var(--uni-border, #e5e5e5);
 		border-radius: 12px;
 	}
 
 	.image-grid-plus-icon {
 		font-size: 36px;
-		font-weight: bold;
-		color: var(--arrow-color, #999999);
+		font-weight: normal;
+		color: var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
 	}
 
 	.handle-demo-slot {
@@ -934,10 +901,10 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 		display: flex;
 		flex-direction: row;
 		align-items: center;
-		background-color: var(--active-background-color, #f7f8fa);
+		background-color: var(--uni-secondary-bg, #f2f2f7);
 		border-width: 1px;
 		border-style: solid;
-		border-color: var(--border-color, #e5e6eb);
+		border-color: var(--uni-border, #e5e5e5);
 		border-radius: 10px;
 		padding: 16px 52px 16px 14px;
 	}
@@ -945,14 +912,14 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 	.handle-demo-index {
 		width: 24px;
 		margin-right: 12px;
-		color: #007aff;
+		color: var(--uni-primary-color, #007aff);
 		font-size: 15px;
 		font-weight: bold;
 		text-align: center;
 	}
 
 	.handle-demo-text {
-		color: var(--text-color, #333333);
+		color: var(--uni-text, #000000);
 		font-size: 14px;
 	}
 
@@ -966,17 +933,61 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-drag-cell
 	}
 
 	.handle-demo-grip-text {
-		color: var(--arrow-color, #999999);
+		color: var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
 		font-size: 24px;
 		font-weight: bold;
 	}
 
-	.result-text {
-		font-size: 12px;
-		color: var(--text-color, #333333);
-		opacity: 0.7;
-		margin-top: 10px;
+	@media (prefers-color-scheme: dark) {
+
+		.tag-item {
+			background-color: var(--uni-primary-color, #409cff);
+		}
+
+		.tag-item-add {
+			border-color: #ff6b6b;
+		}
+
+		.icon-emoji,
+		.handle-demo-index {
+			color: var(--uni-primary-color, #409cff);
+		}
+
+		.icon-grid-item,
+		.image-grid-item,
+		.image-grid-plus,
+		.handle-demo-item {
+			background-color: var(--uni-secondary-bg, #222222);
+		}
+
+		.icon-box {
+			background-color: var(--uni-tertiary-bg, #2c2c2c);
+		}
+
+		.icon-label,
+		.handle-demo-text {
+			color: var(--uni-text, #d1d1d1);
+		}
+
+		.image-grid-plus,
+		.handle-demo-item {
+			border-color: var(--uni-border, #383838);
+		}
+
+		.image-grid-plus-icon,
+		.handle-demo-grip-text {
+			color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6));
+		}
 	}
+
+	/* #ifdef WEB */
+	.tag-item,
+	.tag-item-add,
+	.image-grid-item,
+	.image-grid-plus {
+		cursor: pointer;
+	}
+	/* #endif */
 </style>
 
 ```
