@@ -86,9 +86,12 @@ uni-app div:where(.uni-button) {
 
 .uni-button.uni-button-disabled {
   border-color: rgba(0, 0, 0, 0.2);
+
+  cursor: not-allowed;
 }
 
-.uni-button-disabled {
+/* 保留根节点的鼠标命中，让禁用光标在插槽内容上也生效。 */
+.uni-button-disabled * {
   pointer-events: none;
 }
 

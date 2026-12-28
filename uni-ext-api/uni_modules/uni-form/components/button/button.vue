@@ -743,11 +743,22 @@
 
   .uni-button.uni-button-disabled {
     border-color: rgba(0, 0, 0, 0.2);
+    /* #ifdef WEB */
+    cursor: not-allowed;
+    /* #endif */
   }
 
+  /* #ifdef WEB */
+  /* 保留根节点的鼠标命中，让禁用光标在插槽内容上也生效。 */
+  .uni-button-disabled * {
+    pointer-events: none;
+  }
+  /* #endif */
+  /* #ifndef WEB */
   .uni-button-disabled {
     pointer-events: none;
   }
+  /* #endif */
 
   .uni-button-disabled.uni-button-type-default_view {
     color: rgba(0, 0, 0, .3);
