@@ -461,7 +461,7 @@ defineExpose({ validateForm, validateAsyncForm, runSafeParse })
 	.native-textarea {
 		background-color: var(--uni-field-fill, #232323);
 		border-color: var(--uni-border, #383838);
-		color: var(--uni-text, #d1d1d1);
+		color: var(--uni-text, #e5e5e5);
 	}
 
 	.choice-active {
@@ -471,7 +471,7 @@ defineExpose({ validateForm, validateAsyncForm, runSafeParse })
 	.code-text { color: var(--uni-primary-color, #409cff); }
 	.code-text { background-color: var(--uni-secondary-bg, #222222); }
 	.choice-item, .action-button.secondary-button { background-color: var(--uni-button-fill, #343434); }
-	.choice-text, .action-button.secondary-button { color: var(--uni-text, #d1d1d1); }
+	.choice-text, .action-button.secondary-button { color: var(--uni-text, #e5e5e5); }
 	.action-button { background-color: var(--uni-primary-color, #409cff); }
 }
 

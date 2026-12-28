@@ -41,7 +41,7 @@
 		</div>
 		<p class="desc">网页向应用发送消息。注意：小程序端应用会在此页面后退时接收到消息。</p>
 		<div class="btn-list">
-			<button class="btn btn-red" type="button" id="postMessage">postMessage</button>
+			<button class="btn btn-red" type="button" id="postMessage" data-action="postMessage">postMessage</button>
 		</div>
 		<p class="desc"></p>本地视频</p>
     <video id="videoLocal" src="../../static/test-video/10second-demo.mp4" controls playsinline webkit-playsinline style="width: 100%;"></video>
@@ -119,6 +119,9 @@
 						var action = target.getAttribute('data-action');
 						console.log(action);
 						switch (action) {
+							case 'postMessage':
+								postMessage('message');
+								break;
 							case 'switchTab':
 								uni.webView.switchTab({
 									url: '/pages/tabBar/API'
@@ -208,13 +211,6 @@
 				})
 			})
 			// });
-			document.querySelector("#postMessage").addEventListener('click', function() {
-				if (isWeb) {
-					alert('web端暂不支持此功能')
-					return
-				}
-				postMessage('message')
-			})
 
 			/* function getThemePreference() {
 				if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {

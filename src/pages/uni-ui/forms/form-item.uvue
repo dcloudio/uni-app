@@ -425,7 +425,7 @@
 		}
 
 	.sample-name, .value-text, .card-group { color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6)); }
-	.sample-default, .sample-14, .field, .action-button.secondary-button, .card-input { color: var(--uni-text, #d1d1d1); }
+	.sample-default, .sample-14, .field, .action-button.secondary-button, .card-input { color: var(--uni-text, #e5e5e5); }
 	.arrow-custom { border-top-color: var(--uni-primary-color, #409cff); }
 	.arrow-custom { border-right-color: var(--uni-primary-color, #409cff); }
 	.action-button { background-color: var(--uni-primary-color, #409cff); }

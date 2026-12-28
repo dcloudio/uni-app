@@ -711,7 +711,7 @@ defineExpose({
 .uni-data-checkbox__label--disabled {
 	cursor: default;
 }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
 	.uni-data-checkbox__label--list:not(.uni-data-checkbox__label--disabled):hover,
 	.uni-data-checkbox__label--tag:not(.uni-data-checkbox__label--selected):not(.uni-data-checkbox__label--disabled):hover,
 	.uni-data-checkbox__label--button:not(.uni-data-checkbox__label--selected):not(.uni-data-checkbox__label--disabled):hover {
@@ -755,7 +755,7 @@ defineExpose({
 	.uni-data-checkbox__label--button-selected:not(.uni-data-checkbox__label--disabled):focus-visible {
 		box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
 	}
-	@media (hover: hover) {
+	@media (hover: hover) and (pointer: fine) {
 		.uni-data-checkbox__label--list:not(.uni-data-checkbox__label--disabled):hover,
 		.uni-data-checkbox__label--tag:not(.uni-data-checkbox__label--selected):not(.uni-data-checkbox__label--disabled):hover,
 		.uni-data-checkbox__label--button:not(.uni-data-checkbox__label--selected):not(.uni-data-checkbox__label--disabled):hover {

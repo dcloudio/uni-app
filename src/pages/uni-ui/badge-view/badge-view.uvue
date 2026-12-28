@@ -111,7 +111,7 @@
 </script>
 
 <style>
-	@import '../../../common/uni-ui-common.css';
+  @import '../../../common/uni-ui-common.css';
 .demo-input {
 		width: 100%;
 		height: var(--uni-field-min-height, 32px);
@@ -163,7 +163,7 @@
 			background-color: var(--uni-field-fill, #232323);
 			border-color: var(--uni-border, #383838);
 			/* #ifdef uniVersion <5.36 */
-			color: var(--uni-text, #d1d1d1);
+			color: var(--uni-text, #e5e5e5);
 			/* #endif */
 		}
 		.custom-badge-purple { background-color: var(--uni-system-indigo, #818cff); }

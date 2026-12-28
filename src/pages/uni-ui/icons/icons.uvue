@@ -134,9 +134,11 @@
 		/* #endif */
 	}
 	/* #ifdef WEB */
-	.uni-icon-normal:hover {
-		background-color: var(--uni-hover-bg);
-		border-radius: 50%;
+	@media (hover: hover) and (pointer: fine) {
+		.uni-icon-normal:hover {
+			background-color: var(--uni-hover-bg);
+			border-radius: 50%;
+		}
 	}
 	.uni-icon-normal:focus-visible {
 		box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);

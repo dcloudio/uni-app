@@ -394,7 +394,7 @@
     cursor: pointer;
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     .uni-switch.transition-enabled {
       transition-property: background-color, box-shadow;
     }

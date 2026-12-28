@@ -32,7 +32,7 @@
 		</button>
 		<!-- #endif -->
 		<!-- #ifdef APP || WEB -->
-		<button class="uni-btn uni-common-mb" type="default" @tap="hideSystemToast" id="btn-toast-hide-all">关闭所有toast</button>
+    <button class="uni-btn uni-common-mb" type="default" @tap="hideSystemToast" id="btn-toast-hide-all">关闭所有toast</button>
 		<button class="uni-btn uni-common-mb" type="default" @tap="hideSingleTypeToast" id="btn-toast-hide-single">关闭toast（allType:false）</button>
 		<!-- #endif -->
 		<text>{{data.exeRet}}</text>
@@ -208,9 +208,9 @@
 		})
 	}
 
-	let text = 'uni-app x，是下一代 uni-app，是一个基于vue、js/ts/uts、css和原生渲染的跨平台开发框架。uni-app x 四年磨一剑，在2026年推出蒸汽模式后，终于实现了跨平台框架的终极愿景：即跨平台，又做到了比原生更快的渲染速度'
+	// #ifdef APP || WEB
+  let text = 'uni-app x，是下一代 uni-app，是一个基于vue、js/ts/uts、css和原生渲染的跨平台开发框架。uni-app x 四年磨一剑，在2026年推出蒸汽模式后，终于实现了跨平台框架的终极愿景：即跨平台，又做到了比原生更快的渲染速度'
 	let title1 = '页面toast' + text
-	// #ifdef APP-ANDROID || APP-HARMONY
 	let title2 = '系统toast' + text
 	// #ifdef APP-IOS || WEB
 	title2 = '应用toast；' + text

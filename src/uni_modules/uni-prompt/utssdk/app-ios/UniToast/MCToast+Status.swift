@@ -186,6 +186,7 @@ extension MCToast {
         label.textColor = .white
         label.text = text
         label.numberOfLines = 2
+        label.lineBreakMode = .byCharWrapping
         label.textAlignment = NSTextAlignment.center
         let labelWidth = kToastSize.width - 20
         let labelSize = label.sizeThatFits(CGSize(width: labelWidth, height: CGFloat.greatestFiniteMagnitude))

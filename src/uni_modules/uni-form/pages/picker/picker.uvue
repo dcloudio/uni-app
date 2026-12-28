@@ -986,10 +986,16 @@
 		outline-offset: -1px;
 	}
 
-	.uni-picker__select-item:focus-visible,
-	.uni-picker__select-item:hover {
+	.uni-picker__select-item:focus-visible {
 		outline: none;
 		background-color: var(--uni-hover-bg);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.uni-picker__select-item:hover {
+			outline: none;
+			background-color: var(--uni-hover-bg);
+		}
 	}
 
 	.uni-picker__select-item:active {

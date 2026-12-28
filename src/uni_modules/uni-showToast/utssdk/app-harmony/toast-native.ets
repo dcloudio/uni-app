@@ -226,15 +226,48 @@ export function showToast(uiContext: UIContext, options: ShowToastOptions) {
     )
     currentToast = toast
 
+    const closeCurrentToast = () => {
+        if (currentToast == toast) {
+            currentToast = null
+        }
+        if (currentTimer != null) {
+            clearTimeout(currentTimer)
+            currentTimer = null
+        }
+        promptAction.closeCustomDialog(toast)
+    }
+
     promptAction.openCustomDialog(toast, {
         alignment: DialogAlignment.Center,
         isModal: options.mask == undefined ? false : options.mask,
         maskColor: '#00000000',
         autoCancel: false,
         transition: TransitionEffect.IDENTITY,
+        focusable: false,
         onWillDismiss: (action: DismissDialogAction) => {
             if (action.reason === DismissReason.PRESS_BACK) {
-                promptAction.closeCustomDialog(toast)
+                try {
+                    if ((globalThis as ESObject).uni && typeof (globalThis as ESObject).uni.navigateBack === 'function') {
+                        (globalThis as ESObject).uni.navigateBack({
+                            from: "backbutton",
+                            success:() => {
+                                closeCurrentToast()
+                            }
+                        });
+                    } else {
+                        closeCurrentToast()
+                        if (typeof (globalThis as ESObject).getUniApp === 'function' &&
+                            (globalThis as ESObject).getUniApp()?._emitter &&
+                            typeof (globalThis as ESObject).getUniApp()?._emitter.emit === 'function'
+                        ) {
+                            setTimeout(() => {
+                                (globalThis as ESObject).getUniApp()?._emitter.emit('onBackButton')
+                            }, 0)
+                        }
+                    }
+                } catch (err) {
+                    closeCurrentToast()
+                }
             }
             return false
         }

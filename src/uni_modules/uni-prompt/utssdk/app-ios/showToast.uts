@@ -1,5 +1,5 @@
 import { UTSiOS } from "DCloudUTSFoundation"
-import { UIScreen, UIImage } from 'UIKit'
+import { UIImage } from 'UIKit'
 import { ShowToastOptions, ShowLoadingOptions, ShowToastSuccess, ShowToastFail, ShowLoadingSuccess, ShowLoadingFail, HideToastOptions, HideToastSuccess } from '../interface.uts'
 import { PromptErrorImpl } from "../unierror.uts"
 
@@ -23,18 +23,9 @@ export function toShowToast(options : ShowToastOptions) {
 		MCToastConfig.shared.background.size = CGSize.init(width = 135, height = 120);
 		//position
 		if (options.position != null) {
-			const interval = Float(UIScreen.main.bounds.height * 0.25)
-			let centerPoint = 0.0 //正下 负上 
-			if (options.position == "top") {
-				centerPoint = 0 - interval
-			} else if (options.position == "center") {
-				centerPoint = 0.0
-			} else {
-				centerPoint = Number(interval)
-			}
 			UniApplicationToastPresenter.show(
 				text = options.title,
-				offset = CGFloat(centerPoint.toFloat()),
+				position = options.position!,
 				duration = CGFloat(duration.toFloat()),
 				mask = options.mask == true
 			)

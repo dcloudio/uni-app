@@ -1091,7 +1091,7 @@
 
 	@media (prefers-color-scheme: dark) {
 		.uni-forms-item__label-text {
-			color: var(--uni-text, #d1d1d1);
+			color: var(--uni-text, #e5e5e5);
 		}
 		.uni-forms-item__required,
 		.uni-forms-item__error-message {

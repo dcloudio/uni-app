@@ -35,7 +35,7 @@ function selectNext() {
 </script>
 
 <style>
-	@import '../../../common/uni-ui-common.css';
+  @import '../../../common/uni-ui-common.css';
 .third-party-control {
 	width: 100%;
 	min-width: 0;
@@ -81,7 +81,7 @@ function selectNext() {
 	}
 
 	.third-party-label {
-		color: var(--uni-text, #d1d1d1);
+		color: var(--uni-text, #e5e5e5);
 	}
 
 	.third-party-arrow {

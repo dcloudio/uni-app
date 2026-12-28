@@ -1810,6 +1810,9 @@ defineExpose({
 	box-sizing: border-box;
 }
 .year-month-picker {
+	/* #ifdef WEB */
+	display: flex;
+	/* #endif */
 	flex: 1;
 	min-width: 0;
 	align-items: center;

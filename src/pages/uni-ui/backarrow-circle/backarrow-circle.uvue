@@ -256,7 +256,7 @@ page {
 	@media (prefers-color-scheme: dark) {
 		.navigation-arrow-scrolled,
 		.navigation-title {
-			color: var(--uni-text, #d1d1d1);
+			color: var(--uni-text, #e5e5e5);
 		}
 		.navigation-back-scrolled {
 			background-color: #191919!important;

@@ -125,8 +125,10 @@
 	}
 
 	/* #ifdef WEB */
-	.fab:hover {
-		background-color: oklch(from var(--uni-primary-color) calc(l + 0.05) c h);
+	@media (hover: hover) and (pointer: fine) {
+		.fab:hover {
+			background-color: oklch(from var(--uni-primary-color) calc(l + 0.05) c h);
+		}
 	}
 
 	.fab:focus-visible {

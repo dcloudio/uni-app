@@ -1,9 +1,18 @@
 <template>
 	<view class="uni-numbox">
+		<!-- #ifdef APP -->
+		<view
+			class="uni-numbox__hit uni-numbox__hit--minus"
+			@click="onMinus"
+			@touchstart="startMinusHitPress"
+			@touchend="endMinusHitPress"
+			@touchcancel="endMinusHitPress"
+		></view>
+		<!-- #endif -->
 		<view
 			class="uni-numbox__btn uni-numbox__minus"
-			:class="[btnClass, minusDisabled ? 'uni-numbox__btn--disabled' : '']"
-			hover-class="uni-press-bg"
+			:class="[btnClass, minusDisabled ? 'uni-numbox__btn--disabled' : '', minusHitPressed ? 'uni-press-bg' : '']"
+			:hover-class="minusDisabled ? 'none' : 'uni-press-bg'"
 			hover-stay-time="70"
 			hover-start-time="20"
 		<!-- #ifdef WEB -->
@@ -19,38 +28,48 @@
 			<view flatten class="uni-numbox__icon-line" :class="[iconClass, minusDisabled ? 'uni-numbox__icon-line--disabled' : '']"></view>
 		</view>
 		<!-- #ifdef WEB -->
-		<view
+		<input
 			class="uni-numbox__input"
 			:class="[inputClass, disabled ? 'uni-numbox__input--disabled' : '', pointerFocus ? 'uni-numbox__input--pointer-focus' : '']"
+			:disabled="disabled"
+			:type="step < 1 ? 'digit' : 'number'"
+			v-model="inputValue"
 			@pointerdown="pointerFocus = !disabled"
 			@pointercancel="pointerFocus = false"
-			@focusout="pointerFocus = false"
-		>
-		<input
-			class="uni-numbox__native-input"
-			:disabled="disabled"
-			:type="step < 1 ? 'digit' : 'number'"
-			v-model="inputValue"
 			@focus="onFocus"
 			@blur="onBlur"
 		/>
-		</view>
 		<!-- #endif -->
 		<!-- #ifndef WEB -->
-		<input
-			class="uni-numbox__input"
-			:class="[inputClass, disabled ? 'uni-numbox__input--disabled' : '']"
-			:disabled="disabled"
-			:type="step < 1 ? 'digit' : 'number'"
-			v-model="inputValue"
-			@focus="onFocus"
-			@blur="onBlur"
-		/>
+		<view
+			class="uni-numbox__input-hit"
+			@click="onInputHit"
+		>
+			<input
+				class="uni-numbox__input"
+				:class="[inputClass, disabled ? 'uni-numbox__input--disabled' : '']"
+				:disabled="disabled"
+				:type="step < 1 ? 'digit' : 'number'"
+				:focus="inputFocus"
+				v-model="inputValue"
+				@focus="onFocus"
+				@blur="onBlur"
+			/>
+		</view>
+		<!-- #endif -->
+		<!-- #ifdef APP -->
+		<view
+			class="uni-numbox__hit uni-numbox__hit--plus"
+			@click="onPlus"
+			@touchstart="startPlusHitPress"
+			@touchend="endPlusHitPress"
+			@touchcancel="endPlusHitPress"
+		></view>
 		<!-- #endif -->
 		<view
 			class="uni-numbox__btn uni-numbox__plus"
-			:class="[btnClass, plusDisabled ? 'uni-numbox__btn--disabled' : '']"
-			hover-class="uni-press-bg"
+			:class="[btnClass, plusDisabled ? 'uni-numbox__btn--disabled' : '', plusHitPressed ? 'uni-press-bg' : '']"
+			:hover-class="plusDisabled ? 'none' : 'uni-press-bg'"
 			hover-stay-time="70"
 			hover-start-time="20"
 			<!-- #ifdef WEB -->
@@ -91,7 +110,7 @@
  * @property {Number} step 步长，每次点击改变的间隔大小，默认值 1，支持小数
  * @property {Boolean} disabled 是否禁用，默认值 false
  * @property {String} btnClass 按钮自定义样式类
- * @property {String} inputClass 输入区域自定义样式类，Web定制外观区域，其余平台定制输入框
+ * @property {String} inputClass 输入框自定义样式类
  * @property {String} iconClass 图标自定义样式类
  * @event {Function} change 值改变时触发，参数为当前值
  * @event {Function} focus 输入框聚焦时触发
@@ -223,7 +242,7 @@ type Props = {
 	 */
 	btnClass?: string.ClassString,
 	/**
-	 * @description 输入区域的自定义样式类；Web作用于外观区域，其余平台作用于输入框
+	 * @description 输入框的自定义样式类
 	 * @default ""
 	 * @uniPlatform {
 	 *   "app": {
@@ -343,9 +362,22 @@ const emit = defineEmits<{
 
 // 内部输入值
 const inputValue = ref<string>('')
+let committedValue : number = props.value
+const minusHitPressed = ref(false)
+const plusHitPressed = ref(false)
 // #ifdef WEB
 // 原生数字输入在鼠标点击后也会匹配 :focus-visible。
 const pointerFocus = ref(false)
+// #endif
+// #ifndef WEB
+const inputFocus = ref(false)
+const inputFocused = ref(false)
+
+// 点击输入框上下扩展区域时聚焦输入框
+const onInputHit = () : void => {
+	if (props.disabled || inputFocused.value) return
+	inputFocus.value = true
+}
 // #endif
 
 // 获取小数精度
@@ -368,11 +400,21 @@ const formatValue = (value : number) : string => {
 	const scale = getDecimalScale()
 	const scaleStr = scale.toString()
 	const precision = scaleStr.length - 1
-	return value.toFixed(precision)
+	const text = value.toFixed(precision)
+	// 边界的小数位可能多于步长，避免格式化将范围内的值舍入到范围外。
+	const rounded = parseFloat(text)
+	if (value >= props.min && rounded < props.min) return props.min.toString()
+	if (value <= props.max && rounded > props.max) return props.max.toString()
+	return text
 }
 
-// 发射变更事件
-const emitChange = (value : number) : void => {
+// 失焦和步进均以格式化后的显示值作为事件参数。
+const commitValue = (raw : number, restoring : boolean = false) : void => {
+	const text = formatValue(raw)
+	inputValue.value = text
+	const value = parseFloat(text)
+	if (restoring && value == committedValue) return
+	committedValue = value
 	emit('update:modelValue', value)
 	emit('change', value)
 }
@@ -383,6 +425,7 @@ const initValue = () : void => {
 	if (props.modelValue != 1) {
 		val = props.modelValue
 	}
+	committedValue = val
 	inputValue.value = formatValue(val)
 }
 
@@ -400,15 +443,82 @@ const plusDisabled = computed(() : boolean => {
 	return currentVal >= props.max || props.disabled
 })
 
+// #ifdef APP
+let minusHitStartTimer : ReturnType<typeof setTimeout> | null = null
+let minusHitEndTimer : ReturnType<typeof setTimeout> | null = null
+let plusHitStartTimer : ReturnType<typeof setTimeout> | null = null
+let plusHitEndTimer : ReturnType<typeof setTimeout> | null = null
+
+// 点击扩大热区时同步按钮按下态，保持与 hover-class 相同的延时
+const startMinusHitPress = () : void => {
+	if (minusDisabled.value) return
+	if (minusHitEndTimer != null) {
+		clearTimeout(minusHitEndTimer)
+		minusHitEndTimer = null
+	}
+	if (minusHitPressed.value || minusHitStartTimer != null) return
+	minusHitStartTimer = setTimeout(() => {
+		minusHitStartTimer = null
+		if (!minusDisabled.value) {
+			minusHitPressed.value = true
+		}
+	}, 20)
+}
+
+const endMinusHitPress = () : void => {
+	if (minusHitStartTimer != null) {
+		clearTimeout(minusHitStartTimer)
+		minusHitStartTimer = null
+	}
+	if (!minusHitPressed.value || minusHitEndTimer != null) return
+	minusHitEndTimer = setTimeout(() => {
+		minusHitEndTimer = null
+		minusHitPressed.value = false
+	}, 70)
+}
+
+const startPlusHitPress = () : void => {
+	if (plusDisabled.value) return
+	if (plusHitEndTimer != null) {
+		clearTimeout(plusHitEndTimer)
+		plusHitEndTimer = null
+	}
+	if (plusHitPressed.value || plusHitStartTimer != null) return
+	plusHitStartTimer = setTimeout(() => {
+		plusHitStartTimer = null
+		if (!plusDisabled.value) {
+			plusHitPressed.value = true
+		}
+	}, 20)
+}
+
+const endPlusHitPress = () : void => {
+	if (plusHitStartTimer != null) {
+		clearTimeout(plusHitStartTimer)
+		plusHitStartTimer = null
+	}
+	if (!plusHitPressed.value || plusHitEndTimer != null) return
+	plusHitEndTimer = setTimeout(() => {
+		plusHitEndTimer = null
+		plusHitPressed.value = false
+	}, 70)
+}
+
+onUnmounted(() => {
+	if (minusHitStartTimer != null) clearTimeout(minusHitStartTimer)
+	if (minusHitEndTimer != null) clearTimeout(minusHitEndTimer)
+	if (plusHitStartTimer != null) clearTimeout(plusHitStartTimer)
+	if (plusHitEndTimer != null) clearTimeout(plusHitEndTimer)
+})
+// #endif
+
 // 点击减号
 const onMinus = () : void => {
 	if (props.disabled) return
 
 	const scale = getDecimalScale()
-	let currentVal = parseFloat(inputValue.value)
-	if (isNaN(currentVal)) {
-		currentVal = props.min
-	}
+	const currentVal = parseFloat(inputValue.value)
+	if (isNaN(currentVal)) return
 
 	let value = currentVal * scale
 	const stepScaled = props.step * scale
@@ -420,9 +530,7 @@ const onMinus = () : void => {
 		value = props.max * scale
 	}
 
-	const newValue = value / scale
-	inputValue.value = formatValue(newValue)
-	emitChange(newValue)
+	commitValue(value / scale)
 }
 
 // 点击加号
@@ -430,10 +538,8 @@ const onPlus = () : void => {
 	if (props.disabled) return
 
 	const scale = getDecimalScale()
-	let currentVal = parseFloat(inputValue.value)
-	if (isNaN(currentVal)) {
-		currentVal = props.min
-	}
+	const currentVal = parseFloat(inputValue.value)
+	if (isNaN(currentVal)) return
 
 	let value = currentVal * scale
 	const stepScaled = props.step * scale
@@ -445,9 +551,7 @@ const onPlus = () : void => {
 		value = props.min * scale
 	}
 
-	const newValue = value / scale
-	inputValue.value = formatValue(newValue)
-	emitChange(newValue)
+	commitValue(value / scale)
 }
 
 // #ifdef WEB
@@ -474,13 +578,20 @@ const onPlusKeydown = (event : KeyboardEvent) : void => {
 
 // 失焦事件
 const onBlur = (event : UniInputBlurEvent) : void => {
+	// #ifdef WEB
+	pointerFocus.value = false
+	// #endif
+	// #ifndef WEB
+	inputFocused.value = false
+	inputFocus.value = false
+	// #endif
 	emit('blur', event)
 
-	let value = parseFloat(event.detail.value)
-	if (isNaN(value)) {
-		inputValue.value = formatValue(props.value)
-		return
-	}
+	// 迟到的 blur 事件可能仍带着步进前的文本。
+	let value = parseFloat(inputValue.value)
+	// 清空后恢复最近的值，并按当前上下限校正。
+	const restoring = isNaN(value)
+	if (restoring) value = committedValue
 
 	if (value > props.max) {
 		value = props.max
@@ -488,12 +599,14 @@ const onBlur = (event : UniInputBlurEvent) : void => {
 		value = props.min
 	}
 
-	inputValue.value = formatValue(value)
-	emitChange(value)
+	commitValue(value, restoring)
 }
 
 // 聚焦事件
 const onFocus = (event : UniInputFocusEvent) : void => {
+	// #ifndef WEB
+	inputFocused.value = true
+	// #endif
 	emit('focus', event)
 }
 
@@ -502,6 +615,7 @@ watch(() : number | null => {
 	return props.modelValue ?? props.value ?? null
 }, (newValue : number | null) => {
 	if (newValue != null) {
+		committedValue = newValue
 		inputValue.value = formatValue(newValue)
 	}
 })
@@ -515,12 +629,18 @@ initValue()
 	/* height: 32px; */ /* nunber-box默认高度为28，未达到32px*/
 	flex-direction: row;
 	align-self: flex-start;
+	overflow: visible;
 	/* #ifdef WEB */
 	user-select: none;
+	/* #endif */
+	/* #ifdef APP */
+	position: relative;
 	/* #endif */
 }
 
 .uni-numbox__btn {
+	position: relative;
+	overflow: visible;
 	width: 28px;
 	height: 28px;
 	background-color: var(--uni-noborder-click-fill, #e9e9e9);
@@ -529,7 +649,58 @@ initValue()
 	/* #ifdef WEB */
 	cursor: pointer;
 	/* #endif */
+	/* #ifdef APP */
+	z-index: 1;
+	/* #endif */
 }
+
+/* #ifdef WEB || MP */
+/* 扩大加减按钮热区，伪元素不增加节点。 */
+.uni-numbox__btn::before {
+	content: '';
+	position: absolute;
+	top: -8px;
+	bottom: -8px;
+}
+
+.uni-numbox__minus::before {
+	left: -8px;
+	right: 0;
+}
+
+.uni-numbox__plus::before {
+	left: 0;
+	right: -8px;
+}
+/* #endif */
+
+/* #ifdef WEB */
+/* PC 鼠标模式保持原始点击范围。 */
+@media (hover: hover) and (pointer: fine) {
+	.uni-numbox__btn::before {
+		content: none;
+	}
+}
+/* #endif */
+
+/* #ifdef APP */
+/* App不支持伪元素，用透明节点放在视觉按钮下层扩展热区。 */
+.uni-numbox__hit {
+	position: absolute;
+	z-index: 0;
+	top: -8px;
+	bottom: -8px;
+	width: 36px;
+}
+
+.uni-numbox__hit--minus {
+	left: -8px;
+}
+
+.uni-numbox__hit--plus {
+	right: -8px;
+}
+/* #endif */
 
 .uni-numbox__minus {
 	border-top-left-radius: var(--uni-field-border-radius, 5px);
@@ -561,14 +732,39 @@ initValue()
 }
 
 .uni-numbox__input {
-	margin: 0 2px;
 	background-color: var(--uni-noborder-click-fill, #e9e9e9);
 	width: 40px;
 	height: 28px;
 	text-align: center;
 	font-size: 14px;
 	border-width: 0;
+	/* #ifdef WEB */
+	margin: 0 2px;
+	/* #endif */
+	/* #ifndef WEB */
+	margin: 0;
+	/* #endif */
 }
+
+/* #ifdef WEB */
+/* 触摸设备扩大输入框上下热区，视觉高度不变。 */
+@media (hover: none), (pointer: coarse) {
+	.uni-numbox__input {
+		box-sizing: content-box;
+		padding: 8px 0;
+		margin: -8px 2px;
+		background-clip: content-box;
+	}
+}
+/* #endif */
+
+/* #ifndef WEB */
+.uni-numbox__input-hit {
+	flex-direction: column;
+	padding: 8px 0;
+	margin: -8px 2px;
+}
+/* #endif */
 
 .uni-numbox__input--disabled {
 	/* #ifdef uniVersion <5.41 */
@@ -580,33 +776,27 @@ initValue()
 }
 
 /* #ifdef WEB */
-.uni-numbox__input { box-sizing: border-box; }
 /* 允许子控件的1px外框越过组合控件边界。 */
-.uni-numbox { overflow: visible; }
+.uni-numbox__input { position: relative; }
 .uni-numbox__btn:focus-visible,
-.uni-numbox__input:has(:focus-visible) { z-index: 1; }
-.uni-numbox__input:not(.uni-numbox__input--pointer-focus):has(:focus-visible) {
+.uni-numbox__input:focus-visible { z-index: 1; }
+.uni-numbox__input:focus-visible { box-shadow: none; outline: none; }
+.uni-numbox__input:not(.uni-numbox__input--pointer-focus):focus-visible {
 	box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
 }
-.uni-numbox .uni-numbox__native-input:has(:focus-visible) { box-shadow: none; }
 .uni-numbox__btn { outline: none; }
-.uni-numbox__native-input {
-	width: 100%;
-	height: 100%;
-	min-width: 0;
-	min-height: 0;
-	padding: 0;
-	border-width: 0;
-	background-color: transparent;
-	text-align: center;
-}
 .uni-numbox__btn--disabled,
 .uni-numbox__input--disabled {
 	cursor: default;
 }
+.uni-numbox__btn--disabled {
+	pointer-events: none;
+}
 
-.uni-numbox__btn:not(.uni-numbox__btn--disabled):hover {
-	box-shadow: inset 0 0 0 100vmax var(--uni-hover-bg, rgba(0, 0, 0, 0.04));
+@media (hover: hover) and (pointer: fine) {
+	.uni-numbox__btn:not(.uni-numbox__btn--disabled):hover {
+		box-shadow: inset 0 0 0 100vmax var(--uni-hover-bg, rgba(0, 0, 0, 0.04));
+	}
 }
 
 /* Web承载层保留禁用前景优先级，避免调用页文字色覆盖禁用语义。 */
@@ -643,8 +833,10 @@ initValue()
 	}
 
 	/* #ifdef WEB */
-	.uni-numbox__btn:not(.uni-numbox__btn--disabled):hover {
-		box-shadow: inset 0 0 0 100vmax var(--uni-hover-bg, rgba(255, 255, 255, 0.06));
+	@media (hover: hover) and (pointer: fine) {
+		.uni-numbox__btn:not(.uni-numbox__btn--disabled):hover {
+			box-shadow: inset 0 0 0 100vmax var(--uni-hover-bg, rgba(255, 255, 255, 0.06));
+		}
 	}
 
 	.uni-numbox__input.uni-numbox__input--disabled {

@@ -593,8 +593,10 @@
     cursor: default;
   }
 
-  .uni-collapse-item__title:not(.uni-collapse-item__title--disabled):hover {
-    background-color: var(--uni-hover-bg, rgba(0, 0, 0, 0.04));
+  @media (hover: hover) and (pointer: fine) {
+    .uni-collapse-item__title:not(.uni-collapse-item__title--disabled):hover {
+      background-color: var(--uni-hover-bg, rgba(0, 0, 0, 0.04));
+    }
   }
 
   .uni-collapse-item__title:not(.uni-collapse-item__title--disabled):focus-visible {
@@ -746,8 +748,10 @@
     }
 
     /* #ifdef WEB */
-    .uni-collapse-item__title:not(.uni-collapse-item__title--disabled):hover {
-      background-color: var(--uni-hover-bg, rgba(255, 255, 255, 0.06));
+    @media (hover: hover) and (pointer: fine) {
+      .uni-collapse-item__title:not(.uni-collapse-item__title--disabled):hover {
+        background-color: var(--uni-hover-bg, rgba(255, 255, 255, 0.06));
+      }
     }
 
     .uni-collapse-item__title:not(.uni-collapse-item__title--disabled):focus-visible {

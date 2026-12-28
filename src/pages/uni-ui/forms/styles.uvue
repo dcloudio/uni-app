@@ -228,7 +228,7 @@ function clearTopForm() {
 	.property-name, .status-log { color: var(--uni-primary-color, #409cff); }
 	.property-value { color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6)); }
 	.action-button { background-color: var(--uni-primary-color, #409cff); }
-	.action-button.secondary-button { color: var(--uni-text, #d1d1d1); }
+	.action-button.secondary-button { color: var(--uni-text, #e5e5e5); }
 	.action-button.secondary-button { background-color: var(--uni-button-fill, #343434); }
 	.status-log { background-color: var(--uni-secondary-bg, #222222); }
 }

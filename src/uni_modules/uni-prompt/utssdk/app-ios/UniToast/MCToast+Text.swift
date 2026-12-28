@@ -71,14 +71,29 @@ extension MCToast {
         
         let label = UILabel()
         label.text = text
-        label.numberOfLines = 0
+        label.numberOfLines = 2
+        label.lineBreakMode = .byCharWrapping
         label.font = MCToastConfig.shared.text.font
         label.textAlignment = .center
 //        label.textColor = MCToast.colorWithSystemStyle(UIColor.black, UIColor.white)
         label.textColor = .white
 
-        let labelWidth = kScreenWidth-(MCToastConfig.shared.spacing.margin + MCToastConfig.shared.spacing.padding) * 2
-        let size = label.sizeThatFits(CGSize(width: labelWidth, height: CGFloat.greatestFiniteMagnitude))
+        let maxLabelWidth = kScreenWidth-(MCToastConfig.shared.spacing.margin + MCToastConfig.shared.spacing.padding) * 2
+        let naturalLabel = UILabel()
+        naturalLabel.text = text
+        naturalLabel.numberOfLines = 0
+        naturalLabel.lineBreakMode = .byCharWrapping
+        naturalLabel.font = label.font
+        let naturalSize = naturalLabel.sizeThatFits(CGSize(width: CGFloat.greatestFiniteMagnitude, height: CGFloat.greatestFiniteMagnitude))
+        let lineHeight = ceil(label.font.lineHeight)
+        let twoLineHeight = lineHeight * 2
+        let size: CGSize
+        if naturalSize.width <= maxLabelWidth && naturalSize.height <= twoLineHeight + 1 {
+            size = CGSize(width: max(naturalSize.width, 1), height: max(lineHeight, naturalSize.height))
+        } else {
+            let constrainedSize = label.sizeThatFits(CGSize(width: maxLabelWidth, height: CGFloat.greatestFiniteMagnitude))
+            size = CGSize(width: maxLabelWidth, height: min(twoLineHeight, max(lineHeight, constrainedSize.height)))
+        }
         label.frame = CGRect(x: 0, y: 0, width: size.width, height: size.height)
         
         

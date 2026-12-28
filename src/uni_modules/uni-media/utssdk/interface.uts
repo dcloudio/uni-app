@@ -5258,7 +5258,7 @@ export type ChooseFileOptions = {
 					"app": {
 						"android": {
 							"uniVer": "x",
-							"unixVer": "x"
+							"unixVer": "5.41"
 						},
 						"ios": {
 							"uniVer": "x",

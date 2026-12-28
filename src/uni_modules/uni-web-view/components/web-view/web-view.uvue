@@ -485,9 +485,7 @@
       },
       {
         onMessage,
-        // #ifdef APP-HARMONY && VUE3-VAPOR
         onWebViewServiceMessage,
-        // #endif
         onLoad,
         onLoading,
         onDownload,

@@ -120,6 +120,9 @@
 import { activatePopup, deactivatePopup } from './active-popup'
 import type { ComboboxPopup } from './active-popup'
 import { getComboboxPopupHeight, getComboboxPopupPlacement } from './uni-combobox-layout'
+// #ifdef APP-ANDROID
+import { getComboboxContentHeight } from './uni-combobox-layout'
+// #endif
 // #ifdef APP
 import { listenToPopupPage } from './active-popup'
 // #endif
@@ -565,6 +568,13 @@ function syncHighlight() {
 function refreshScrollTarget() {
 	const targetId = highlightedIndex.value >= 0 ? getOptionId(highlightedIndex.value) : ''
 	scrollIntoViewId.value = ''
+	// #ifdef APP-ANDROID
+	// Android 会把 scroll-into-view 目标顶到首行。内容能完整显示时仅高亮，清除旧偏移。
+	if (getComboboxContentHeight(visibleOptions.value.length) <= popupHeight.value - popupBorderHeight) {
+		popupRef.value?.scrollTo(0, 0)
+		return
+	}
+	// #endif
 	if (targetId == '') {
 		// #ifdef APP-ANDROID
 		// 筛选后没有高亮项时，清除原生列表保留的滚动偏移。
@@ -1450,7 +1460,7 @@ watch(() => popupRef.value, () => { if (opened.value) updatePosition() }, { flus
 .uni-combobox-pop__item {
 	display: flex;
 	width: 100%;
-	height: 32px;
+	height: var(--uni-field-min-height);
 	padding: 0 12px;
 	flex-direction: row;
 	align-items: center;
@@ -1487,7 +1497,11 @@ watch(() => popupRef.value, () => { if (opened.value) updatePosition() }, { flus
 }
 
 /* #ifdef WEB */
-.uni-combobox-pop__item:hover,
+@media (hover: hover) and (pointer: fine) {
+	.uni-combobox-pop__item:hover {
+		background-color: var(--uni-hover-bg, rgba(0, 0, 0, 0.04));
+	}
+}
 /* #endif */
 .uni-combobox-pop__item--highlight {
 	background-color: var(--uni-hover-bg, rgba(0, 0, 0, 0.04));
@@ -1557,7 +1571,7 @@ watch(() => popupRef.value, () => { if (opened.value) updatePosition() }, { flus
 
 	/* #ifdef uniVersion <5.41 */
 	.uni-value-default {
-		color: var(--uni-text, #d1d1d1);
+		color: var(--uni-text, #e5e5e5);
 	}
 	/* #endif */
 
@@ -1608,7 +1622,7 @@ watch(() => popupRef.value, () => { if (opened.value) updatePosition() }, { flus
 /* #ifdef uniVersion <5.41 */
 @media (prefers-color-scheme: dark) {
 	.uni-combobox-pop__item-text {
-		color: var(--uni-text, #d1d1d1);
+		color: var(--uni-text, #e5e5e5);
 	}
 
 	.uni-combobox-pop__check,
@@ -1630,7 +1644,11 @@ watch(() => popupRef.value, () => { if (opened.value) updatePosition() }, { flus
 
 @media (prefers-color-scheme: dark) {
 	/* #ifdef WEB */
-	.uni-combobox-pop__item:hover,
+	@media (hover: hover) and (pointer: fine) {
+		.uni-combobox-pop__item:hover {
+			background-color: var(--uni-hover-bg, rgba(255, 255, 255, 0.06));
+		}
+	}
 	/* #endif */
 	.uni-combobox-pop__item--highlight {
 		background-color: var(--uni-hover-bg, rgba(255, 255, 255, 0.06));

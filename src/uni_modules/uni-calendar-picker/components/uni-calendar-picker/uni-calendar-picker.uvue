@@ -2855,11 +2855,11 @@ watch(() => [active.value, anchoredMode.value, contentRef.value, headerRef.value
 		/* #endif */
 		.uni-close,
 		.cp-cancel-text { color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6)); }
-		.cp-preview-text { color: var(--uni-text, #d1d1d1); }
+		.cp-preview-text { color: var(--uni-text, #e5e5e5); }
 		.cp-confirm-text { color: var(--uni-primary-color, #409cff); }
 		.cp-mask { background-color: var(--uni-sheet-overlay, rgba(0, 0, 0, 0.55)); }
 		.cp-popup {
-			color: var(--uni-text, #d1d1d1);
+			color: var(--uni-text, #e5e5e5);
 			background-color: var(--uni-sheet-bg, #2c2c2c);
 		}
 		.cp-header { border-bottom-color: var(--uni-separator, #38383b); }

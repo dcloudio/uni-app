@@ -9,8 +9,8 @@ const isAndroid = platformInfo.startsWith('android')
 const isAppWebView = process.env.UNI_AUTOMATOR_APP_WEBVIEW == 'true'
 
 describe('component-native-web-view', () => {
-	if(isWeb || isMP || isAppWebView || isIOS || isHarmony){
-		it('not support', () => {
+	if(isWeb || isMP || isAppWebView){
+		itIf(true)('not support', () => {
 			expect(1).toBe(1)
 		})
 		return
@@ -50,7 +50,7 @@ describe('component-native-web-view', () => {
 				await page.waitFor(1500);
 				// 关闭弹框
 				await program.tap({ x: 26, y: 80 })
-        
+
 				expect(await page.data('data.eventDownload')).toEqual({
 					tagName: 'WEB-VIEW',
 					uniTagName: 'WEB-VIEW',
@@ -107,7 +107,7 @@ describe('component-native-web-view', () => {
 		it('test event message', async () => {
 			const infos = process.env.uniTestPlatformInfo.split(' ');
 			const version = parseInt(infos[infos.length - 1]);
-			if (isAndroid && version > 6) {
+			if ((isAndroid && version > 6) || isHarmony) {
 				await page.callMethod('testEventMessage');
 				start = Date.now();
 				await page.waitFor(async () => {
@@ -127,3 +127,39 @@ describe('component-native-web-view', () => {
 			});
 		});
 });
+
+describeIf(isAndroid || isIOS || isHarmony)('local.html uni.webView', () => {
+	const parentPath = 'pages/component/view/view'
+	const localPath = 'pages/component/web-view/web-view/web-view-local'
+	const buttonPath = 'pages/component/button/button'
+
+	it.each([
+		['navigateTo', [parentPath, localPath, buttonPath], '#testButton'],
+		['redirectTo', [parentPath, buttonPath], '#testButton'],
+		['navigateBack', [parentPath], '#view'],
+		['reLaunch', ['pages/tabBar/component'], 'view'],
+		['switchTab', ['pages/tabBar/API'], 'view']
+	])('%s', async (action, paths, selector) => {
+		const parent = await program.reLaunch('/' + parentPath)
+		const page = await program.navigateTo('/' + localPath)
+		await page.waitFor(async () => {
+			const data = await page.data('data')
+			return data.loadFinish || data.loadError
+		}, 10000)
+		expect(await page.data('data.loadError')).toBe(false)
+		expect(await page.callMethod('testRoute', action)).toBe(true)
+
+		const stack = await parent.waitFor(async () => {
+			const pages = await program.pageStack()
+			return pages[pages.length - 1]?.path === paths[paths.length - 1] && pages
+		}, 10000)
+		expect(stack.map(item => item.path)).toEqual(paths)
+		const current = stack[stack.length - 1]
+		if (action === 'navigateBack') expect(current.id).toBe(parent.id)
+		if (action === 'navigateTo') expect(stack[1].id).toBe(page.id)
+		await current.waitFor(selector, 5000)
+		await current.waitFor(500) // 等待原生转场结束
+		expect((await program.currentPage()).id).toBe(current.id)
+		expect(await program.screenshot({ fullPage: true })).toSaveImageSnapshot()
+	})
+})

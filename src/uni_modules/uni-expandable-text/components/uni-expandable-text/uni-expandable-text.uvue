@@ -530,6 +530,8 @@
 	/* #endif */
 	/* #ifdef WEB */
 	.uni-expandable-text-default-trigger-class { cursor: pointer; }
-	.uni-expandable-text-default-trigger-class:hover { text-decoration: underline; }
+	@media (hover: hover) and (pointer: fine) {
+		.uni-expandable-text-default-trigger-class:hover { text-decoration: underline; }
+	}
 	/* #endif */
 </style>

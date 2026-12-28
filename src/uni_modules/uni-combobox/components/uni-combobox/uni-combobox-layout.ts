@@ -1,9 +1,13 @@
 // 候选项和空状态均占一行，列表内留白和边框另计。
 const optionHeight = 32
+const contentPadding = 8
+
+export function getComboboxContentHeight(optionCount : number) : number {
+	return Math.max(1, optionCount) * optionHeight + contentPadding
+}
 
 export function getComboboxPopupHeight(optionCount : number, borderHeight : number) : number {
-	const contentHeight = Math.max(1, optionCount) * optionHeight
-	return Math.min(200, contentHeight) + 8 + Math.max(0, borderHeight)
+	return Math.min(200 + contentPadding, getComboboxContentHeight(optionCount)) + Math.max(0, borderHeight)
 }
 
 export type ComboboxPopupPlacement = {

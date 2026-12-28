@@ -81,7 +81,7 @@ defineExpose({
 </script>
 
 <style>
-	@import '../../../common/uni-ui-common.css';
+  @import '../../../common/uni-ui-common.css';
 .uni-number-box-big-btn {
 	height: 32px;
 	width: 32px;
@@ -101,9 +101,7 @@ defineExpose({
 }
 
 .custom-btn,
-.blue-btn,
-.custom-input,
-.blue-input {
+.custom-input{
 	/* #ifdef uniVersion <5.41 */
 	background-color: #f2f2f7;
 	/* #endif */
@@ -129,6 +127,10 @@ defineExpose({
 	/* #ifdef uniVersion >=5.41 */
 	color: var(--uni-primary-color, #007aff);
 	/* #endif */
+	background-color: transparent;
+}
+.blue-btn{
+	background-color: transparent;
 }
 
 .blue-icon {
@@ -143,9 +145,7 @@ defineExpose({
 @media (prefers-color-scheme: dark) {
 
 	.custom-btn,
-	.blue-btn,
-	.custom-input,
-	.blue-input {
+	.custom-input {
 		/* #ifdef uniVersion <5.41 */
 		background-color: #222222;
 		/* #endif */
@@ -156,10 +156,10 @@ defineExpose({
 
 	.custom-input {
 		/* #ifdef uniVersion <5.41 */
-		color: #d1d1d1;
+		color: #e5e5e5;
 		/* #endif */
 		/* #ifdef uniVersion >=5.41 */
-		color: var(--uni-text, #d1d1d1);
+		color: var(--uni-text, #e5e5e5);
 		/* #endif */
 	}
 

@@ -8,9 +8,6 @@
 		@touchcancel="onTouchEnd"
 		<!-- #ifdef WEB -->
 		@pointerdown="onPointerDown"
-		@pointermove="onPointerMove"
-		@pointerup="onPointerUp"
-		@pointercancel="onPointerUp"
 		<!-- #endif -->
 		>
 		<view
@@ -1734,14 +1731,57 @@ type WebPointerEvent = SwipeEvent & {
 }
 
 const activePointers = new Map<number, SwipePoint>()
+let capturedPointerId = -1
+let capturedPointerTarget : any = null
+let pointerListenersActive = false
 
-function capturePointer(e : WebPointerEvent) {
-	const target = e.currentTarget
+function onWindowPointerMove(e : PointerEvent) {
+	onPointerMove(e)
+}
+
+function onWindowPointerUp(e : PointerEvent) {
+	onPointerUp(e)
+}
+
+function startPointerListeners() {
+	if (pointerListenersActive) return
+	pointerListenersActive = true
+	window.addEventListener('pointermove', onWindowPointerMove)
+	window.addEventListener('pointerup', onWindowPointerUp)
+	window.addEventListener('pointercancel', onWindowPointerUp)
+}
+
+function stopPointerListeners() {
+	if (!pointerListenersActive) return
+	pointerListenersActive = false
+	window.removeEventListener('pointermove', onWindowPointerMove)
+	window.removeEventListener('pointerup', onWindowPointerUp)
+	window.removeEventListener('pointercancel', onWindowPointerUp)
+}
+
+// 仅在方向锁定并确认拖动后再捕获指针，避免点击事件被改派到 swiper 根节点。
+function capturePointer(pointerId : number) {
+	const target = wrapper.value as any
 	if (target != null && typeof target.setPointerCapture === 'function') {
 		try {
-			target.setPointerCapture(e.pointerId)
+			target.setPointerCapture(pointerId)
+			capturedPointerId = pointerId
+			capturedPointerTarget = target
 		} catch (err) {}
 	}
+}
+
+function releaseCapturedPointer() {
+	const target = capturedPointerTarget
+	const pointerId = capturedPointerId
+	capturedPointerTarget = null
+	capturedPointerId = -1
+	if (target == null || pointerId < 0) return
+	try {
+		if (typeof target.hasPointerCapture !== 'function' || target.hasPointerCapture(pointerId)) {
+			target.releasePointerCapture(pointerId)
+		}
+	} catch (err) {}
 }
 
 type WebKeyboardEvent = SwipeEvent & {
@@ -1795,12 +1835,12 @@ const onPointerDown = (e : WebPointerEvent) => {
 		pageY: e.pageY
 	}
 	activePointers.set(e.pointerId, point)
+	startPointerListeners()
 
 	if (dragging && activeTouchId >= 0 && activePointers.has(activeTouchId)) {
 		return
 	}
 
-	capturePointer(e)
 	handleSwipeStart(point)
 }
 
@@ -1822,6 +1862,12 @@ const onPointerMove = (e : WebPointerEvent) => {
 		pageX: e.pageX,
 		pageY: e.pageY
 	})
+	if (capturedPointerId < 0 && touchDirectionLocked) {
+		const activeDirection = props.vertical ? 'vertical' : 'horizontal'
+		if (touchDirection === activeDirection) {
+			capturePointer(e.pointerId)
+		}
+	}
 }
 
 const onPointerUp = (e : WebPointerEvent) => {
@@ -1830,7 +1876,9 @@ const onPointerUp = (e : WebPointerEvent) => {
 	if (e.pointerType === 'touch') return
 	e.stopPropagation()
 
+	if (capturedPointerId === e.pointerId) releaseCapturedPointer()
 	activePointers.delete(e.pointerId)
+	if (activePointers.size === 0) stopPointerListeners()
 	if (!dragging) return
 	if (activeTouchId < 0 || e.pointerId !== activeTouchId) return
 
@@ -1934,6 +1982,10 @@ onBeforeUnmount(() => {
 	resizeObserver?.disconnect()
 	resizeObserver = null
 	observedContent = null
+	// #ifdef WEB
+	stopPointerListeners()
+	releaseCapturedPointer()
+	// #endif
 })
 </script>
 

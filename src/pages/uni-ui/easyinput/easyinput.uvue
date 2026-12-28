@@ -374,7 +374,7 @@ defineExpose({
 			border-color: var(--uni-primary-color, #409cff);
 		}
 		.custom-field {
-			color: var(--uni-text, #d1d1d1);
+			color: var(--uni-text, #e5e5e5);
 		}
 		.custom-placeholder {
 			color: var(--uni-placeholder-text, rgba(255, 255, 255, 0.35));

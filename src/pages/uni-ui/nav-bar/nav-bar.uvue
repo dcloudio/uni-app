@@ -179,7 +179,7 @@ page {
 }
 @media (prefers-color-scheme: dark) {
 	.slot-input {
-		color: var(--uni-text, #d1d1d1);
+		color: var(--uni-text, #e5e5e5);
 		background-color: var(--uni-field-fill, #232323);
 		border-color: var(--uni-border, #383838);
 	}
@@ -190,14 +190,18 @@ page {
 .entry-button {
 	cursor: pointer;
 }
-.txt-button:hover,
-.clickable:hover {
-	background-color: var(--uni-hover-bg, rgba(0, 0, 0, 0.04));
-}
-@media (prefers-color-scheme: dark) {
+@media (hover: hover) and (pointer: fine) {
 	.txt-button:hover,
 	.clickable:hover {
-		background-color: var(--uni-hover-bg, rgba(255, 255, 255, 0.06));
+		background-color: var(--uni-hover-bg, rgba(0, 0, 0, 0.04));
+	}
+}
+@media (prefers-color-scheme: dark) {
+	@media (hover: hover) and (pointer: fine) {
+		.txt-button:hover,
+		.clickable:hover {
+			background-color: var(--uni-hover-bg, rgba(255, 255, 255, 0.06));
+		}
 	}
 }
 /* #endif */

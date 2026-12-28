@@ -41,9 +41,12 @@
 	line-height: 32px;
 }
 /* #ifdef WEB */
-.custom-class:hover {
-	background-color: oklch(from green calc(l + 0.05) c h);
+@media (hover: hover) and (pointer: fine) {
+	.custom-class:hover {
+		background-color: oklch(from green calc(l + 0.05) c h);
+	}
 }
+/* #endif */
 </style>
 ```
 

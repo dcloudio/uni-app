@@ -51,10 +51,6 @@
 		// #ifdef APP-IOS
 		contentStr = JSON.stringify(event.detail.data[0]);
 		// #endif
-		uni.showModal({
-			content: contentStr,
-			showCancel: false
-		});
 		if (data.autoTest) {
 			data.eventMessage = {
 				"tagName": event.target?.tagName,
@@ -62,11 +58,16 @@
 				"type": event.type,
 				"data": event.detail.data
 			};
+		} else {
+			uni.showModal({
+				content: contentStr,
+				showCancel: false
+			});
 		}
 	}
 
 	function error(event : UniWebViewErrorEvent) {
-		// loadError.value = true
+		data.loadError = true
 		console.log(JSON.stringify(event.detail));
 	}
 
@@ -105,10 +106,24 @@
 		uni.createWebViewContext('web-view')?.evalJS("document.getElementById('postMessage').click()");
 	}
 
+	function testRoute(action: string): boolean {
+		const context = uni.createWebViewContext('web-view')
+		if (context == null) return false
+		const selector = JSON.stringify('button[data-action="' + action + '"]')
+		// evalJS 不返回网页执行结果，是否跳转成功由测试检查页面栈。
+		context.evalJS(`(function(selector) {
+			var button = document.querySelector(selector);
+			if (button) button.click();
+			else console.error('local.html 找不到按钮: ' + selector);
+		})(${selector})`)
+		return true
+	}
+
 	defineExpose({
 		data,
 		testEventDownload,
-		testEventMessage
+		testEventMessage,
+		testRoute
 	})
 </script>
 

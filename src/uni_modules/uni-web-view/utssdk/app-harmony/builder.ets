@@ -350,6 +350,20 @@ export struct WebView {
       })
       .onErrorReceive(event => {
         const errorInfo = event.error.getErrorInfo()
+
+        let isMediaRequest: boolean = false;
+        let headers = event.request.getRequestHeader();
+        for (let i = 0; i < headers.length; i++) {
+          if (headers[i].headerKey === 'Range') {
+            isMediaRequest = true;
+            break;
+          }
+        }
+        // 媒体请求的瞬时失败由内核自动重试，直接忽略，避免误报
+        if (isMediaRequest) {
+          return;
+        }
+
         this.onError?.({
           detail: {
             errSubject: 'uni-web-view',

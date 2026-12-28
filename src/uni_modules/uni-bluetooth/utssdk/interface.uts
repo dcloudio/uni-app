@@ -12728,7 +12728,7 @@ export interface Uni {
 	 */
 	getBLEDeviceCharacteristics : GetBLEDeviceCharacteristics
 	/**
-	 * @description 创建 BLE 连接。HarmonyOS 要求在当前蓝牙适配器生命周期内已发现该设备，且 deviceId 仍然有效。对已连接的设备重复调用时，HarmonyOS 返回成功，Android 返回 1509007。
+	 * @description 创建 BLE 连接。HarmonyOS 要求在当前蓝牙适配器生命周期内已发现该设备，且 deviceId 仍然有效。对已连接的设备重复调用时，App 均返回成功。
 	 * @param {CreateBLEConnectionOptions} options
 	 * @uniPlatform {
 	 *   "app": {

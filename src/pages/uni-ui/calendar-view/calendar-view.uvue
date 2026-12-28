@@ -833,9 +833,11 @@
 		cursor: pointer;
 	}
 
-	.option-item:not(.option-item--active):hover,
-	.locale-item:not(.locale-item--active):hover {
-		background-color: var(--uni-hover-bg);
+	@media (hover: hover) and (pointer: fine) {
+		.option-item:not(.option-item--active):hover,
+		.locale-item:not(.locale-item--active):hover {
+			background-color: var(--uni-hover-bg);
+		}
 	}
 	/* #endif */
 </style>
