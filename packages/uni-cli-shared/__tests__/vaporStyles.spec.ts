@@ -329,27 +329,36 @@ describe('Web Vapor 独立组件样式', () => {
     expect(roots?.toString()).toContain('line-height: 1.4em')
   })
 
-  test('Input 保留禁用光标样式和内部插入光标继承，移除 Textarea 搜索的旧表单样式', () => {
+  test('Input 保留内部插入光标继承，移除旧表单样式', () => {
     const css = postcss.parse(read('vapor/input.css'))
     const caretSelectors: string[] = []
-    const cursorSelectors: string[] = []
     css.walkRules((rule) => {
-      rule.walkDecls(({ prop, value }) => {
-        if (prop === 'caret-color') caretSelectors.push(rule.selector)
-        if (prop === 'cursor' && value === 'inherit') {
-          cursorSelectors.push(rule.selector)
-        }
+      rule.walkDecls('caret-color', () => {
+        caretSelectors.push(rule.selector)
       })
     })
     expect(caretSelectors).toEqual([
       'uni-app :where(div[uni-input]) > .uni-input-input',
     ])
-    expect(cursorSelectors).toEqual([
-      ':where(input[uni-input]:disabled)',
-      'uni-app :where(div[uni-input]) > .uni-input-input:disabled',
-    ])
     expect(css.toString()).not.toContain('.uni-input-form')
   })
+
+  test.each(['input', 'textarea'])(
+    '%s 禁用时根节点显示禁止光标，内部输入框继承根节点光标',
+    (name) => {
+      const cursors: Record<string, string> = {}
+      postcss.parse(read(`vapor/${name}.css`)).walkRules((rule) => {
+        rule.walkDecls('cursor', ({ value }) => {
+          cursors[rule.selector] = value
+        })
+      })
+      const disabled = `[uni-${name}][uni-disabled]`
+      expect(cursors).toEqual({
+        [`:is(div, ${name}):where(${disabled})`]: 'not-allowed',
+        [`uni-app :where(div${disabled}) > .uni-${name}-${name}`]: 'inherit',
+      })
+    }
+  )
 
   test('单层 scroll-view 只保留滚动条样式，不覆盖宿主尺寸和 flex 布局', () => {
     const code = read('vapor/scroll-view.css')
@@ -441,7 +450,6 @@ describe('Web Vapor 独立组件样式', () => {
     })
     expect(code).not.toContain('uni-field-selection')
     expect(code).toContain('caret-color: inherit')
-    expect(code).toContain('cursor: inherit')
   })
 
   test.each(['input', 'textarea'])(

@@ -60,10 +60,6 @@
   display: none !important;
 }
 
-:where(input[uni-input]:disabled) {
-  cursor: inherit;
-}
-
 :where(input[uni-input])::placeholder {
   color: var(--uni-placeholder-text);
   opacity: 1;
@@ -95,13 +91,15 @@
 
 :is(div, input):where([uni-input][uni-disabled]) {
   color: var(--uni-disabled-text);
+  cursor: not-allowed;
+}
+
+/* Safari 可能用 readonly 实现禁用，统一按宿主的禁用标记继承鼠标样式。 */
+uni-app :where(div[uni-input][uni-disabled]) > .uni-input-input {
+  cursor: inherit;
 }
 
 /* 内部原生输入框继承组件外部设置的光标样式。 */
 uni-app :where(div[uni-input]) > .uni-input-input {
   caret-color: inherit;
-}
-
-uni-app :where(div[uni-input]) > .uni-input-input:disabled {
-  cursor: inherit;
 }

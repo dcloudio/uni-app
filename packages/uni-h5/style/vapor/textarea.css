@@ -103,7 +103,6 @@
 .uni-textarea-textarea:disabled {
   /* 用于重置iOS14以下禁用状态文字颜色 */
   -webkit-text-fill-color: currentcolor;
-  cursor: inherit;
 }
 
 :is(div, textarea):where([uni-textarea]:not([uni-disabled])) {
@@ -112,6 +111,12 @@
 
 :is(div, textarea):where([uni-textarea][uni-disabled]) {
   color: var(--uni-disabled-text);
+  cursor: not-allowed;
+}
+
+/* Safari 可能用 readonly 实现禁用，统一按宿主的禁用标记继承鼠标样式。 */
+uni-app :where(div[uni-textarea][uni-disabled]) > .uni-textarea-textarea {
+  cursor: inherit;
 }
 
 :where(.uni-textarea-textarea)::placeholder,
