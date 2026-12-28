@@ -258,9 +258,9 @@ uni-app x 引擎仅在引擎崩溃时有数据收集以用于产品改进，且�
 
 ## 路线图
 
-uni-app x 在2026年会陆续完成
-- web平台蒸汽模式
-- 鸿蒙热更新
+uni-app x 后续会陆续完成
+- [x] web平台蒸汽模式
+- [x] 鸿蒙热更新
 - 抖音小程序
 
 其他计划，将根据社区的反馈意见来排优先级。
@@ -394,10 +394,10 @@ uni-app x 的第一代是VDOM模式，该模式的编程语言是uts，一种可
   不支持混写。但蒸汽模式下的uvue可以写js/ts/uts。如需升级详见：[uni-app 升级 uni-app x](./uniapptox.md)
 
 - uni-app x 的app端能离线打包吗？\
-  鸿蒙平台和小程序类似，本身就是本地打包。而iOS和Android的离线打包文档[详见](./native/README.md)
+  鸿蒙平台和小程序类似，本身就是本地打包。而iOS和Android的离线打包文档 [详见](./native/README.md)
 
 - uni-app x 的App能热更新吗？\
-  从5.31起，Android、iOS支持wgt热更新。[详见](./api/install-wgt.md)
+  从5.31起，Android、iOS支持wgt热更新。5.41起，鸿蒙支持热更新 [详见](./api/install-wgt.md)
   
 - uni-app x 能调用所有原生API吗？\
   可以。在app端，kotlin、swift、ets能调用的，uts就能调，因为uts其实就是编译成这些语言了。在浏览器、小程序端，所有js能调用的，uts也都能调。
@@ -439,14 +439,14 @@ uni-app x 的第一代是VDOM模式，该模式的编程语言是uts，一种可
 	
 	因为 uni-app x蒸汽模式 已经兼容js/ts写法，开发者可以方便的将 老uni-app 升级到 uni-app x蒸汽模式。所以 老uni-app 的app平台的维护意义也不大了。[升级指南](./uniapptox.md)
 	
-	不再维护不是下线，而是没有重大问题的话（如新手机不兼容）不会再更新了。
+	不再维护不是下线，而是没有重大问题的话（如新手机不兼容）不会再更新了。完整公告详见[DCloud微信公众号](https://mp.weixin.qq.com/s/WnWKQOj9_t7NFfe9wJXLwA)
 
 	如果只开发小程序，那使用 uni-app 或 uni-app x 都可以。uni-app x 略有优势。[差异详见](./mp/README.md)。
 	
+	如果只开发web，推荐升级蒸汽模式，蒸汽模式的 web 平台的性能大幅提升，并且 AI 改造难度较低。
+	
 	如果开发App，那么推荐改用 uni-app x。uni-app x 比 uni-app 不止是性能优秀，还多了非常多的功能，在隐私安全合规方面也更完善。[详见](./uniappvsuniappx.md)
 	
-	未来 uni-app x 的web平台也会升级蒸汽模式，而 老uni-app不会升级。所以后续web平台也推荐使用 uni-app x。
-
   不管 uni-app 还是 uni-app x，都支持uts插件生态，原生扩展的api插件是复用的。但原生组件插件在老uni-app 和 uni-app x 蒸汽模式之间不能复用。
 
   包括官方的API也是复用的，比如电量API [uni.getbatteryinfo](https://ext.dcloud.net.cn/plugin?id=9295)，它们使用uts开发，在 uni-app 和 uni-app x 上，调用的都是一套代码。
