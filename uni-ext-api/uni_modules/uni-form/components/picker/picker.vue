@@ -1,5 +1,5 @@
 <template>
-    <text class="uni-picker-trigger" :class="{ 'uni-picker-trigger--disabled': disabled }" @click="handleClick"
+    <text v-if="isStringSlot" class="uni-picker-trigger" :class="classes([disabled, 'uni-picker-trigger--disabled'])" @click="handleClick"
         <!-- #ifdef WEB -->
         role="button" aria-haspopup="dialog"
         :aria-disabled="disabled"
@@ -9,10 +9,20 @@
     >
         <slot></slot>
     </text>
+    <view v-else class="uni-picker-trigger" :class="classes([disabled, 'uni-picker-trigger--disabled'])" @click="handleClick"
+        <!-- #ifdef WEB -->
+        role="button" aria-haspopup="dialog"
+        :aria-disabled="disabled"
+        :tabindex="disabled ? null : 0"
+        @keydown="handleKeydown"
+        <!-- #endif -->
+    >
+        <slot></slot>
+    </view>
 </template>
 
 <script setup lang="ts">
-    import { FORM_KEY, LABEL_KEY, dispatchLabelClick, registerLabelTarget } from '../common.ts'
+    import { FORM_KEY, LABEL_KEY, dispatchLabelClick, registerLabelTarget, classes } from '../common.ts'
     import { UniPickerElement } from './global.ts'
     import { ActivatableChild, FormContext, LabelContext } from '../types.ts'
     // #ifdef WEB
@@ -272,6 +282,8 @@
 
     const formCtx = inject<FormContext | null>(FORM_KEY, null)
     const labelCtx = inject<LabelContext | null>(LABEL_KEY, null)
+    const slots = useSlots()
+    const isStringSlot = slots['default']?.['returnType'] == 'string'
     const attrs = useAttrs()
     const id = attrs.id
     const proxy = getCurrentInstance()?.proxy

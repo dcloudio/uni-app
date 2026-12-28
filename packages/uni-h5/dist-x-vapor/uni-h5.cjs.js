@@ -6370,7 +6370,7 @@ class UniButtonElement extends UniTextElement {
   }
 }
 const t0$r = Vue.template('<div uni-button uni-view style="display: flex;justify-content: center;flex-direction: row;align-items: center" role=button><!><span uni-text>', 1);
-const t1$c = Vue.template("<span uni-button uni-text role=button>", 1);
+const t1$d = Vue.template("<span uni-button uni-text role=button>", 1);
 const _uniButtonElement = { value: "BUTTON" };
 const DEFAULT_BUTTON_HOVER_CLASS_NAME = "button-hover";
 const _sfc_main$r = /* @__PURE__ */ Vue.defineVaporComponent({
@@ -6621,7 +6621,7 @@ const _sfc_main$r = /* @__PURE__ */ Vue.defineVaporComponent({
           _setTemplateRef(n2, loadingRootRef, null, "loadingRootRef");
           return n2;
         }
-        const n8 = t1$c();
+        const n8 = t1$d();
         Vue.initUniElement(n8, _uniButtonElement);
         Vue.renderEffect(() => {
           const _disabled = __props.disabled;
@@ -6696,7 +6696,7 @@ class UniCheckboxElement extends UniViewElement {
   }
 }
 const t0$q = Vue.template("<span uni-checkbox uni-text role=checkbox> ", 1);
-const t1$b = Vue.template("<span uni-text>");
+const t1$c = Vue.template("<span uni-text>");
 const t2$2 = Vue.template("<div uni-checkbox uni-view class=uni-checkbox role=checkbox><span uni-text> </span>", 1);
 const _uniCheckboxElement = { value: "CHECKBOX" };
 const fontUnicode$1 = "";
@@ -6827,7 +6827,7 @@ const _sfc_main$q = /* @__PURE__ */ Vue.defineVaporComponent({
           () => isStringSlot ? 0 : 1,
           (_i1) => {
             if (_i1 === 0) {
-              const n9 = t1$b();
+              const n9 = t1$c();
               Vue.setInsertionState(n9);
               Vue.createSlot(
                 "default",
@@ -7487,7 +7487,7 @@ function getObservedBorderBoxHeight(entry) {
   return height + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) + parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
 }
 const t0$k = Vue.template('<div uni-view style="overflow-anchor: none">');
-const t1$a = Vue.template('<div uni-view style="position: relative; overflow: visible; overflow-anchor: none"><div uni-view style="width: 1px; flex-shrink: 0;"></div>');
+const t1$b = Vue.template('<div uni-view style="position: relative; overflow: visible; overflow-anchor: none"><div uni-view style="width: 1px; flex-shrink: 0;"></div>');
 const _uniListViewElement = { value: "LIST-VIEW" };
 const cachedSizeMultiplier = 4;
 const _sfc_main$k = /* @__PURE__ */ Vue.defineVaporComponent({
@@ -7922,7 +7922,7 @@ const _sfc_main$k = /* @__PURE__ */ Vue.defineVaporComponent({
         const n1 = t0$k();
         Vue.setInsertionState(n1);
         Vue.createSlot("header");
-        const n4 = t1$a();
+        const n4 = t1$b();
         const n2 = Vue.child(n4);
         Vue.setStaticTemplateRef(n1, headerElement, "headerElement");
         Vue.setStaticTemplateRef(n2, placeholderElement, "placeholderElement");
@@ -8905,7 +8905,7 @@ class UniNavigatorElement extends UniViewElement {
   }
 }
 const t0$f = Vue.template('<span uni-navigator uni-text style="cursor: pointer;">', 1);
-const t1$9 = Vue.template('<div uni-navigator uni-view style="cursor: pointer;">', 1);
+const t1$a = Vue.template('<div uni-navigator uni-view style="cursor: pointer;">', 1);
 const _uniNavigatorElement = { value: "NAVIGATOR" };
 const _sfc_main$f = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
@@ -8991,7 +8991,7 @@ const _sfc_main$f = /* @__PURE__ */ Vue.defineVaporComponent({
           Vue.on(n2, "click", handleTap);
           return n2;
         }
-        const n5 = t1$9();
+        const n5 = t1$a();
         Vue.initUniElement(n5, _uniNavigatorElement);
         Vue.setInsertionState(n5);
         Vue.createSlot();
@@ -9033,7 +9033,7 @@ class PageContainerManager {
 }
 const pageContainerManager = new PageContainerManager();
 const t0$e = Vue.template("<div uni-view class=uni-page-container-overlay>");
-const t1$8 = Vue.template("<div uni-view>");
+const t1$9 = Vue.template("<div uni-view>");
 const MAX_SLIDER_DISTANCE = 100;
 const MIN_SLIDER_VELOCITY = 0.3;
 const _sfc_main$e = /* @__PURE__ */ Vue.defineVaporComponent({
@@ -9359,7 +9359,7 @@ const _sfc_main$e = /* @__PURE__ */ Vue.defineVaporComponent({
       return n2;
     });
     const n3 = Vue.createIf(() => Vue.unref(showPageContainer), () => {
-      const n6 = t1$8();
+      const n6 = t1$9();
       Vue.renderEffect(() => {
         Vue.setClass(n6, ["uni-page-container-popup", Vue.unref(popupClasses)]);
         Vue.setStyle(n6, [Vue.unref(innerStyleMap), __props.customStyle]);
@@ -9398,6 +9398,7 @@ class UniPickerElement extends UniTextElement {
   }
 }
 const t0$d = Vue.template("<span uni-picker uni-text role=button aria-haspopup=dialog>", 1);
+const t1$8 = Vue.template("<div uni-picker uni-view role=button aria-haspopup=dialog>", 1);
 const _uniPickerElement = { value: "PICKER" };
 const OPEN_LOCK_DURATION = 300;
 const _sfc_main$d = /* @__PURE__ */ Vue.defineVaporComponent({
@@ -9423,7 +9424,7 @@ const _sfc_main$d = /* @__PURE__ */ Vue.defineVaporComponent({
   },
   emits: ["change", "columnchange", "cancel"],
   setup(__props, { expose: __expose, emit: __emit }) {
-    var _a;
+    var _a, _b;
     const uuid = `${Date.now()}${Math.floor(Math.random() * 1e7)}`;
     const baseEventName = `uni_picker_${uuid}`;
     const readyEventName = `${baseEventName}_ready`;
@@ -9436,9 +9437,11 @@ const _sfc_main$d = /* @__PURE__ */ Vue.defineVaporComponent({
     const props2 = __props;
     Vue.inject(FORM_KEY, null);
     Vue.inject(LABEL_KEY, null);
+    const slots = Vue.useSlots();
+    const isStringSlot = ((_a = slots["default"]) == null ? void 0 : _a["returnType"]) == "string";
     const attrs2 = Vue.useAttrs();
     attrs2.id;
-    (_a = Vue.getCurrentInstance()) == null ? void 0 : _a.proxy;
+    (_b = Vue.getCurrentInstance()) == null ? void 0 : _b.proxy;
     const innerValue = Vue.ref(props2.value);
     Vue.ref("");
     const isOpening = Vue.ref(false);
@@ -9491,24 +9494,47 @@ const _sfc_main$d = /* @__PURE__ */ Vue.defineVaporComponent({
         innerValue.value = value;
       }
     });
-    const n0 = t0$d();
-    Vue.initUniElement(n0, _uniPickerElement);
-    Vue.renderEffect(() => {
-      const _disabled = __props.disabled;
-      Vue.setClass(n0, _disabled ? "uni-picker-trigger uni-picker-trigger--disabled" : "uni-picker-trigger", false, true);
-      Vue.setAttr(n0, "aria-disabled", _disabled);
-      Vue.setProp(n0, "tabindex", _disabled ? null : 0);
-    });
-    Vue.setInsertionState(n0);
-    Vue.createSlot(
-      "default",
-      null,
-      null,
-      256
-      /* TEXT_MODE */
+    const n0 = Vue.createIf(
+      () => isStringSlot ? 0 : 1,
+      (_i) => {
+        if (_i === 0) {
+          const n2 = t0$d();
+          Vue.initUniElement(n2, _uniPickerElement);
+          Vue.renderEffect(() => {
+            const _disabled = __props.disabled;
+            Vue.setClass(n2, ["uni-picker-trigger", Vue.unref(classes)([_disabled, "uni-picker-trigger--disabled"])]);
+            Vue.setAttr(n2, "aria-disabled", _disabled);
+            Vue.setProp(n2, "tabindex", _disabled ? null : 0);
+          });
+          Vue.setInsertionState(n2);
+          Vue.createSlot(
+            "default",
+            null,
+            null,
+            256
+            /* TEXT_MODE */
+          );
+          Vue.on(n2, "click", handleClick);
+          Vue.on(n2, "keydown", handleKeydown);
+          return n2;
+        }
+        const n5 = t1$8();
+        Vue.initUniElement(n5, _uniPickerElement);
+        Vue.renderEffect(() => {
+          const _disabled = __props.disabled;
+          Vue.setClass(n5, ["uni-picker-trigger", Vue.unref(classes)([_disabled, "uni-picker-trigger--disabled"])]);
+          Vue.setAttr(n5, "aria-disabled", _disabled);
+          Vue.setProp(n5, "tabindex", _disabled ? null : 0);
+        });
+        Vue.setInsertionState(n5);
+        Vue.createSlot();
+        Vue.on(n5, "click", handleClick);
+        Vue.on(n5, "keydown", handleKeydown);
+        return n5;
+      },
+      10
+      /* CHAIN, KEYED_INDEX_0 */
     );
-    Vue.on(n0, "click", handleClick);
-    Vue.on(n0, "keydown", handleKeydown);
     return n0;
   }
 });

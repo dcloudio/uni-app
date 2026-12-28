@@ -9790,7 +9790,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent$2({
   emits: ["change", "columnchange", "cancel"],
   __vapor: true,
   setup(__props, { expose: __expose, emit: __emit }) {
-    var _a;
+    var _a, _b;
     const uuid = `${Date.now()}${Math.floor(Math.random() * 1e7)}`;
     const baseEventName = `uni_picker_${uuid}`;
     const readyEventName = `${baseEventName}_ready`;
@@ -9826,9 +9826,11 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent$2({
     const emit2 = __emit;
     const formCtx = inject(FORM_KEY, null);
     const labelCtx = inject(LABEL_KEY, null);
+    const slots = useSlots();
+    const isStringSlot = ((_a = slots["default"]) == null ? void 0 : _a["returnType"]) == "string";
     const attrs = useAttrs$1();
     const id = attrs.id;
-    const proxy = (_a = getCurrentInstance()) == null ? void 0 : _a.proxy;
+    const proxy = (_b = getCurrentInstance()) == null ? void 0 : _b.proxy;
     let unregisterLabelTarget = null;
     const innerValue = ref(props2.value);
     const initialValue = ref("");
@@ -10055,16 +10057,29 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent$2({
       }
     });
     return (_ctx, _push, _parent, _attrs) => {
-      _push(`<span${ssrRenderAttrs(mergeProps({
-        "uni-text": "",
-        class: ["uni-picker-trigger", { "uni-picker-trigger--disabled": __props.disabled }],
-        role: "button",
-        "aria-haspopup": "dialog",
-        "aria-disabled": __props.disabled,
-        tabindex: __props.disabled ? null : 0
-      }, _attrs))}>`);
-      ssrRenderSlot(_ctx.$slots, "default", {}, null, _push, _parent, null, true);
-      _push(`</span>`);
+      if (isStringSlot) {
+        _push(`<span${ssrRenderAttrs(mergeProps({
+          "uni-text": "",
+          class: ["uni-picker-trigger", unref(classes)([__props.disabled, "uni-picker-trigger--disabled"])],
+          role: "button",
+          "aria-haspopup": "dialog",
+          "aria-disabled": __props.disabled,
+          tabindex: __props.disabled ? null : 0
+        }, _attrs))}>`);
+        ssrRenderSlot(_ctx.$slots, "default", {}, null, _push, _parent, null, true);
+        _push(`</span>`);
+      } else {
+        _push(`<div${ssrRenderAttrs(mergeProps({
+          "uni-view": "",
+          class: ["uni-picker-trigger", unref(classes)([__props.disabled, "uni-picker-trigger--disabled"])],
+          role: "button",
+          "aria-haspopup": "dialog",
+          "aria-disabled": __props.disabled,
+          tabindex: __props.disabled ? null : 0
+        }, _attrs))}>`);
+        ssrRenderSlot(_ctx.$slots, "default", {}, null, _push, _parent);
+        _push(`</div>`);
+      }
     };
   }
 });

@@ -14720,7 +14720,7 @@ class UniButtonElement extends UniTextElement {
   }
 }
 const t0$z = template('<div uni-button uni-view style="display: flex;justify-content: center;flex-direction: row;align-items: center" role=button><!><span uni-text>', 1);
-const t1$i = template("<span uni-button uni-text role=button>", 1);
+const t1$j = template("<span uni-button uni-text role=button>", 1);
 const _uniButtonElement = { value: "BUTTON" };
 const DEFAULT_BUTTON_HOVER_CLASS_NAME = "button-hover";
 const _sfc_main$z = /* @__PURE__ */ defineVaporComponent({
@@ -14974,7 +14974,7 @@ const _sfc_main$z = /* @__PURE__ */ defineVaporComponent({
           _setTemplateRef(n2, loadingRootRef, null, "loadingRootRef");
           return n2;
         }
-        const n8 = t1$i();
+        const n8 = t1$j();
         initUniElement(n8, _uniButtonElement);
         renderEffect(() => {
           const _disabled = __props.disabled;
@@ -15049,7 +15049,7 @@ class UniCheckboxElement extends UniViewElement {
   }
 }
 const t0$y = template("<span uni-checkbox uni-text role=checkbox> ", 1);
-const t1$h = template("<span uni-text>");
+const t1$i = template("<span uni-text>");
 const t2$7 = template("<div uni-checkbox uni-view class=uni-checkbox role=checkbox><span uni-text> </span>", 1);
 const _uniCheckboxElement = { value: "CHECKBOX" };
 const fontUnicode$1 = "";
@@ -15224,7 +15224,7 @@ const _sfc_main$y = /* @__PURE__ */ defineVaporComponent({
           () => isStringSlot ? 0 : 1,
           (_i1) => {
             if (_i1 === 0) {
-              const n9 = t1$h();
+              const n9 = t1$i();
               setInsertionState(n9);
               createSlot(
                 "default",
@@ -15929,7 +15929,7 @@ function getObservedBorderBoxHeight(entry) {
   return height + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) + parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
 }
 const t0$s = template('<div uni-view style="overflow-anchor: none">');
-const t1$g = template('<div uni-view style="position: relative; overflow: visible; overflow-anchor: none"><div uni-view style="width: 1px; flex-shrink: 0;"></div>');
+const t1$h = template('<div uni-view style="position: relative; overflow: visible; overflow-anchor: none"><div uni-view style="width: 1px; flex-shrink: 0;"></div>');
 const _uniListViewElement = { value: "LIST-VIEW" };
 const cachedSizeMultiplier = 4;
 const _sfc_main$s = /* @__PURE__ */ defineVaporComponent({
@@ -16382,7 +16382,7 @@ const _sfc_main$s = /* @__PURE__ */ defineVaporComponent({
         const n1 = t0$s();
         setInsertionState(n1);
         createSlot("header");
-        const n4 = t1$g();
+        const n4 = t1$h();
         const n2 = child(n4);
         setStaticTemplateRef(n1, headerElement, "headerElement");
         setStaticTemplateRef(n2, placeholderElement, "placeholderElement");
@@ -17475,7 +17475,7 @@ class UniNavigatorElement extends UniViewElement {
   }
 }
 const t0$n = template('<span uni-navigator uni-text style="cursor: pointer;">', 1);
-const t1$f = template('<div uni-navigator uni-view style="cursor: pointer;">', 1);
+const t1$g = template('<div uni-navigator uni-view style="cursor: pointer;">', 1);
 const _uniNavigatorElement = { value: "NAVIGATOR" };
 const _sfc_main$n = /* @__PURE__ */ defineVaporComponent({
   ...{
@@ -17561,7 +17561,7 @@ const _sfc_main$n = /* @__PURE__ */ defineVaporComponent({
           on$1(n2, "click", handleTap);
           return n2;
         }
-        const n5 = t1$f();
+        const n5 = t1$g();
         initUniElement(n5, _uniNavigatorElement);
         setInsertionState(n5);
         createSlot();
@@ -17603,7 +17603,7 @@ class PageContainerManager {
 }
 const pageContainerManager = new PageContainerManager();
 const t0$m = template("<div uni-view class=uni-page-container-overlay>");
-const t1$e = template("<div uni-view>");
+const t1$f = template("<div uni-view>");
 const MAX_SLIDER_DISTANCE = 100;
 const MIN_SLIDER_VELOCITY = 0.3;
 const _sfc_main$m = /* @__PURE__ */ defineVaporComponent({
@@ -17948,7 +17948,7 @@ const _sfc_main$m = /* @__PURE__ */ defineVaporComponent({
       return n2;
     });
     const n3 = createIf(() => unref(showPageContainer), () => {
-      const n6 = t1$e();
+      const n6 = t1$f();
       renderEffect(() => {
         setClass(n6, ["uni-page-container-popup", unref(popupClasses)]);
         setStyle(n6, [unref(innerStyleMap), __props.customStyle]);
@@ -17987,6 +17987,7 @@ class UniPickerElement extends UniTextElement {
   }
 }
 const t0$l = template("<span uni-picker uni-text role=button aria-haspopup=dialog>", 1);
+const t1$e = template("<div uni-picker uni-view role=button aria-haspopup=dialog>", 1);
 const _uniPickerElement = { value: "PICKER" };
 const OPEN_LOCK_DURATION = 300;
 const DEFAULT_START_YEAR = 1970;
@@ -18014,7 +18015,7 @@ const _sfc_main$l = /* @__PURE__ */ defineVaporComponent({
   },
   emits: ["change", "columnchange", "cancel"],
   setup(__props, { expose: __expose, emit: __emit }) {
-    var _a;
+    var _a, _b;
     const uuid = `${Date.now()}${Math.floor(Math.random() * 1e7)}`;
     const baseEventName = `uni_picker_${uuid}`;
     const readyEventName = `${baseEventName}_ready`;
@@ -18050,9 +18051,11 @@ const _sfc_main$l = /* @__PURE__ */ defineVaporComponent({
     const emit2 = __emit;
     const formCtx = inject(FORM_KEY, null);
     const labelCtx = inject(LABEL_KEY, null);
+    const slots = useSlots();
+    const isStringSlot = ((_a = slots["default"]) == null ? void 0 : _a["returnType"]) == "string";
     const attrs2 = useAttrs$1();
     const id2 = attrs2.id;
-    const proxy = (_a = getCurrentInstance()) == null ? void 0 : _a.proxy;
+    const proxy = (_b = getCurrentInstance()) == null ? void 0 : _b.proxy;
     let unregisterLabelTarget = null;
     const innerValue = ref(props2.value);
     const initialValue = ref("");
@@ -18309,24 +18312,47 @@ const _sfc_main$l = /* @__PURE__ */ defineVaporComponent({
         innerValue.value = value;
       }
     });
-    const n0 = t0$l();
-    initUniElement(n0, _uniPickerElement);
-    renderEffect(() => {
-      const _disabled = __props.disabled;
-      setClass(n0, _disabled ? "uni-picker-trigger uni-picker-trigger--disabled" : "uni-picker-trigger", false, true);
-      setAttr(n0, "aria-disabled", _disabled);
-      setProp(n0, "tabindex", _disabled ? null : 0);
-    });
-    setInsertionState(n0);
-    createSlot(
-      "default",
-      null,
-      null,
-      256
-      /* TEXT_MODE */
+    const n0 = createIf(
+      () => isStringSlot ? 0 : 1,
+      (_i) => {
+        if (_i === 0) {
+          const n2 = t0$l();
+          initUniElement(n2, _uniPickerElement);
+          renderEffect(() => {
+            const _disabled = __props.disabled;
+            setClass(n2, ["uni-picker-trigger", unref(classes)([_disabled, "uni-picker-trigger--disabled"])]);
+            setAttr(n2, "aria-disabled", _disabled);
+            setProp(n2, "tabindex", _disabled ? null : 0);
+          });
+          setInsertionState(n2);
+          createSlot(
+            "default",
+            null,
+            null,
+            256
+            /* TEXT_MODE */
+          );
+          on$1(n2, "click", handleClick);
+          on$1(n2, "keydown", handleKeydown);
+          return n2;
+        }
+        const n5 = t1$e();
+        initUniElement(n5, _uniPickerElement);
+        renderEffect(() => {
+          const _disabled = __props.disabled;
+          setClass(n5, ["uni-picker-trigger", unref(classes)([_disabled, "uni-picker-trigger--disabled"])]);
+          setAttr(n5, "aria-disabled", _disabled);
+          setProp(n5, "tabindex", _disabled ? null : 0);
+        });
+        setInsertionState(n5);
+        createSlot();
+        on$1(n5, "click", handleClick);
+        on$1(n5, "keydown", handleKeydown);
+        return n5;
+      },
+      10
+      /* CHAIN, KEYED_INDEX_0 */
     );
-    on$1(n0, "click", handleClick);
-    on$1(n0, "keydown", handleKeydown);
     return n0;
   }
 });
