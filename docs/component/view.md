@@ -30,7 +30,7 @@ view组件是 uni-app x 最基本的视图容器，它的作用类似于HTML中�
 #### hover-class说明@hover-class
 
 - 为什么使用`hover-class`？使用 css :active伪类来实现点击态，很容易触发，并且滚动或滑动时点击态不会消失，体验较差。小程序平台均给view引入了`hover-class`，考虑到跨端兼容和体验，建议使用 `hover-class` 属性来实现点击态效果。并且App平台目前暂不支持css伪类。
-- ios/harmony 暂不支持透传属性 `hover-stop-propagation`、`hover-start-time`、`hover-stay-time`
+- HBuilder 5.36+ ios/harmony 开始支持透传属性 `hover-stop-propagation`、`hover-start-time`、`hover-stay-time`
 - 微信小程序/支付宝小程序 暂不支持透传
 
 设置hover-class，默认效果是按下时延迟50ms启动，松手后维持时间400ms消失，这会导致延迟感比较明显。
