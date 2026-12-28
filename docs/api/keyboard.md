@@ -113,6 +113,91 @@
 
 
 
+
+## uni.onKeyboardAnimationChange(callback) @onkeyboardanimationchange
+
+[issues](<https://issues.dcloud.net.cn/?mid=api.device.keyboard.onKeyboardAnimationChange>)
+
+
+监听键盘弹出或收起时动画的进度变化事件
+
+### onKeyboardAnimationChange 兼容性 <Help /> 
+| Android | iOS | HarmonyOS |
+| --- | --- | --- |
+| 5.41 | 5.41 | 5.41 |
+
+
+### 参数 
+
+| 名称 | 类型 | 必填 | 描述 |
+| :- | :- | :- | :- |
+| callback | (res: [OnKeyboardAnimationChangeCallbackResult](#onkeyboardanimationchangecallbackresult-values)) => void | 是 | uni.onKeyboardAnimationChange参数定义 | 
+
+### OnKeyboardAnimationChangeCallbackResult 的属性值 @onkeyboardanimationchangecallbackresult-values 
+
+| 名称 | 类型 | 必备 | 描述 |
+| :- | :- | :- | :- |
+| height | number | 是 | 当前键盘高度，单位 px |
+| state | string | 是 | 键盘动画状态 |
+
+#### state 的属性描述
+
+| 合法值 |
+| :- |
+| "start" |
+| "running" |
+| "end" |
+
+
+
+
+
+
+
+
+
+## uni.offKeyboardAnimationChange(callback?) @offkeyboardanimationchange
+
+[issues](<https://issues.dcloud.net.cn/?mid=api.device.keyboard.offKeyboardAnimationChange>)
+
+
+移除键盘动画进度变化事件的监听函数
+
+### offKeyboardAnimationChange 兼容性 <Help /> 
+| Android | iOS | HarmonyOS |
+| --- | --- | --- |
+| 5.41 | 5.41 | 5.41 |
+
+
+### 参数 
+
+| 名称 | 类型 | 必填 | 描述 |
+| :- | :- | :- | :- |
+| callback | (res: [OnKeyboardAnimationChangeCallbackResult](#onkeyboardanimationchangecallbackresult-values)) => void | 否 | uni.onKeyboardAnimationChange参数定义 | 
+
+### OnKeyboardAnimationChangeCallbackResult 的属性值 @onkeyboardanimationchangecallbackresult-values 
+
+| 名称 | 类型 | 必备 | 描述 |
+| :- | :- | :- | :- |
+| height | number | 是 | 当前键盘高度，单位 px |
+| state | string | 是 | 键盘动画状态 |
+
+#### state 的属性描述
+
+| 合法值 |
+| :- |
+| "start" |
+| "running" |
+| "end" |
+
+
+
+
+
+
+
+
+
 ## 示例
 
 示例为[hello uni-app x alpha分支](https://gitcode.com/dcloud/hello-uni-app-x/blob/prod_alpha/pages/API/keyboard/keyboard.uvue)，与最新HBuilderX Alpha版同步。与最新正式版同步的master分支示例[另见](https://gitcode.com/dcloud/hello-uni-app-x/blob/master//pages/API/keyboard/keyboard.uvue) 
