@@ -344,16 +344,36 @@ App 平台蒸汽模式支持的媒体特性如下：
 
 | 媒体特性 | 支持语法 | App 蒸汽模式版本 |
 | --- | --- | --- |
-| 主题 | `prefers-color-scheme: light/dark` | HBuilderX 5.25+ |
+| 主题 | `prefers-color-scheme`，取值为 `light`、`dark` | HBuilderX 5.25+ |
 | 宽度 | `width`、`min-width`、`max-width` | HBuilderX 5.41+ |
 | 高度 | `height`、`min-height`、`max-height` | HBuilderX 5.41+ |
-| 方向 | `orientation: portrait/landscape` | HBuilderX 5.41+ |
+| 视口方向 | `orientation`，高度大于或等于宽度时为 `portrait`，否则为 `landscape` | HBuilderX 5.41+ |
 | 宽高比 | `aspect-ratio`、`min-aspect-ratio`、`max-aspect-ratio` | HBuilderX 5.41+ |
-| 分辨率 | `resolution`、`min-resolution`、`max-resolution` | HBuilderX 5.41+ |
+| 像素密度 | `resolution`、`min-resolution`、`max-resolution` | HBuilderX 5.41+ |
+| 主要指针的精度 | `pointer`，取值为 `none`、`coarse`、`fine` | HBuilderX 5.41+ |
+| 主要指针的悬停能力 | `hover`，取值为 `none`、`hover` | HBuilderX 5.41+ |
+| 任一指针的精度 | `any-pointer`，取值为 `none`、`coarse`、`fine` | HBuilderX 5.41+ |
+| 任一指针的悬停能力 | `any-hover`，取值为 `none`、`hover` | HBuilderX 5.41+ |
 
-宽度和高度使用页面的可用内容视口，单位为 CSS px；在分屏、窗口尺寸变化或设备旋转导致页面视口变化时重新匹配。导航栏和 tabBar 已由页面内容区域处理，不需要在 CSS 中再次扣除。软键盘仅遮挡或平移内容时不会改变媒体查询的视口。
+**不同平台的视口**
 
-支持带值查询、`and`、`or`、`not`、括号分组和 MQ4 范围语法。例如：
+宽度、高度、方向和宽高比都根据视口判断。组件中的 `@media` 也使用所属页面的视口，组件自身的尺寸不影响查询结果。
+
+- App 蒸汽模式使用页面的可用内容区域，不包含占用布局空间的原生导航栏和 tabBar。
+- Web 使用浏览器的布局视口。`pages.json` 配置的导航栏和 tabBar 由页面元素绘制，`@media` 不会扣除它们的高度，因此查询使用的高度可能与 [uni.getWindowInfo()](../../api/get-window-info.md) 返回的 `windowHeight` 不同。
+- 小程序以对应平台的实现为准。例如，[微信小程序](https://developers.weixin.qq.com/miniprogram/dev/framework/view/resizable.html)按页面可自由布局的显示区域匹配，默认原生导航栏和 tabBar 占用的空间不计入该区域。
+
+分屏、调整窗口或旋转设备导致视口尺寸变化时，样式会重新匹配。软键盘仅遮挡或平移内容时，布局视口尺寸不变。
+
+**App 蒸汽模式的查询语法**
+
+宽度、高度、宽高比和像素密度支持范围比较。宽高只支持 `px`，值为 `0` 时可省略单位。宽高比可写作 `16/9`。
+
+像素密度支持 `dppx`、`x`、`dpi` 和 `dpcm`，其中 `1dppx = 1x = 96dpi`。查询值必须非负且带单位，即使是零也要写成 `0dppx` 等形式。App 使用初始化时的像素密度，运行中改变显示缩放不会自动更新该值。
+
+用 `and` 连接的条件必须全部满足，用 `or` 连接的条件满足任一项即可。混用 `and` 和 `or` 时需用括号分组。逗号分隔的查询任一匹配即可，嵌套的 `@media` 则要求内外条件同时满足。
+
+`not` 用于对条件取反。与 `and` 或 `or` 组合时，需用括号包住整个取反条件。例如，`(not (width >= 600px)) and (height >= 500px)` 表示宽度小于 600px 且高度至少为 500px。
 
 ```css
 @media (min-width: 600px) and (orientation: landscape) {
@@ -369,9 +389,32 @@ App 平台蒸汽模式支持的媒体特性如下：
 }
 ```
 
-比例支持 `N/D` 写法，分辨率支持 `dppx`、`x`、`dpi` 和 `dpcm`。`calc()`、`var()`、`env()` 以及未列出的媒体特性当前不支持；非法或不支持的查询项不会匹配。
+**App 蒸汽模式的使用限制**
 
-主题查询示例：
+- 查询条件暂不支持 `calc()`、`var()` 和 `env()`。
+- 在 `@media` 中使用 [`:root`](./selector.md#root) 定义全局 CSS 变量时，媒体条件只能使用 `prefers-color-scheme`。如需根据视口尺寸调整变量，请使用 `page` 选择器覆盖当前页面的变量值。
+
+**输入设备查询**
+
+`coarse` 表示精度较低（如手指触摸），`fine` 表示精度较高（如鼠标）。`(any-pointer: none)` 表示没有可用指针，`(any-hover: none)` 表示没有指针支持悬停。
+
+这四项特性也支持无值查询。`(pointer)` 和 `(any-pointer)` 分别判断是否有主要指针和是否有任一可用指针。`(hover)` 等价于 `(hover: hover)`，`(any-hover)` 等价于 `(any-hover: hover)`。
+
+查询结果以 App 在当前平台能识别的输入设备能力为准。iOS 和 iPadOS 暂不检测 Apple Pencil 的指针精度和悬停能力。
+
+例如，触屏平板连接鼠标后，触屏仍是主要输入方式，`(pointer: coarse)` 和 `(hover: none)` 仍可匹配。当 App 识别到支持悬停的鼠标时，`(any-hover: hover)` 会匹配，`(any-pointer: coarse)` 和 `(any-pointer: fine)` 可以同时匹配。下面的写法可以在连接鼠标后仍为触摸操作保留足够的点击区域。
+
+```css
+/* 只要有触摸等低精度输入方式，就放大按钮的点击区域 */
+@media (any-pointer: coarse) {
+  .action {
+    min-width: 48px;
+    min-height: 48px;
+  }
+}
+```
+
+**主题查询**
 
 ```css
 .page {
@@ -387,7 +430,7 @@ App 平台蒸汽模式支持的媒体特性如下：
 
 详见 [暗黑主题适配教程](https://doc.dcloud.net.cn/uni-app-x/api/theme-change.html)。
 
-如需在脚本中读取媒体状态并执行逻辑，请使用专门的 `<match-media>` 组件，[详见](../../component/match-media.md)。
+如需根据页面宽高等条件控制内容的显示和隐藏，可使用 [match-media 组件](../../component/match-media.md)。
 
 ## 示例
 
