@@ -15,7 +15,7 @@ transition CSS 属性是 transition-property、transition-duration、transition-
 
 | Android(Vapor) | iOS(Vapor) | HarmonyOS(Vapor) |
 | :- | :- | :- |
-| 5.21 | 5.11 | x |
+| 5.21 | 5.11 | 5.41 |
 
 
 
