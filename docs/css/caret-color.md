@@ -2,7 +2,7 @@
 
 
 
-caret-color 属性用来定义插入光标（caret）的颜色，这里说的插入光标，就是那个在网页的可编辑器区域内，用来指示用户的输入具体会插入到哪里的那个一闪一闪的形似竖杠 \| 的东西。
+设置文本插入光标的颜色。插入光标指示新输入的文本将插入的位置。
 
 
 ### uni-app x 兼容性 <Help />
@@ -26,10 +26,11 @@ caret-color: auto | <color>;
 ### caret-color 的属性值
 | 名称 | 兼容性 | 描述 |
 | :- | :- | :- |
-| auto | Web: 4.0<br/>Vapor: Android: 5.41; iOS: 5.41; HarmonyOS: 5.41<br/>VDOM: Android: x; iOS: x; HarmonyOS: x | 默认颜色，此时浏览器应该用 currentcolor 来作为插入光标的颜色，但浏览器可能还会根据当前的背景色、阴影色等来对该颜色进行适当的调整以确保该插入光标具有良好的可见性。<br/>    <br/>      备注： auto 属性值在 CSS transitions/animations 中是不支持颜色插补（interpolated）的 |
+| auto | Web: 4.0<br/>Vapor: Android: 5.41; iOS: 5.41; HarmonyOS: 5.41<br/>VDOM: Android: x; iOS: x; HarmonyOS: x | 由运行环境决定插入光标的颜色。 |
 
 
-
+### 默认值 @default-value 
+ `auto`
 
 ### 适用组件 @unix-tags 
  | 名称 | 兼容性 |
