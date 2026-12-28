@@ -444,7 +444,7 @@
     cursor: pointer;
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     .uni-radio-view:not(.uni-radio-disabled):not(.uni-radio-active):hover,
     .uni-radio:hover > .uni-radio-view:not(.uni-radio-disabled):not(.uni-radio-active),
     .uni-radio-view.uni-radio-hover:not(.uni-radio-disabled):not(.uni-radio-active) {

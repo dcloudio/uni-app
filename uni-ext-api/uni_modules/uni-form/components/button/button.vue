@@ -957,7 +957,7 @@
   }
 
   /* #ifdef WEB */
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     :where(.uni-button) {
       --uni-button-mouse-shadow: inset 0 0 0 100vmax rgba(0, 0, 0, 0.04);
       --uni-button-plain-hover-color: initial;
@@ -1017,7 +1017,7 @@
     }
   }
 
-  @media (hover: hover) and (prefers-color-scheme: dark) {
+  @media (hover: hover) and (pointer: fine) and (prefers-color-scheme: dark) {
     .uni-button-view-plain.uni-button-type-default_view {
       --uni-button-mouse-plain-color: #ffffff;
     }

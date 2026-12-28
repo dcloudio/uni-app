@@ -34,7 +34,7 @@
   cursor: pointer;
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   /* 选中后仍可取消勾选，悬停样式保持单类优先级，允许外部类自定义边框。 */
   .uni-checkbox-view:where(:not(.uni-checkbox-disabled):hover),
   :where(.uni-checkbox[aria-disabled='false']:hover) > .uni-checkbox-view,
