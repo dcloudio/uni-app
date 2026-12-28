@@ -50,6 +50,7 @@ Vue API 和第三方插件的兼容性，参见[蒸汽模式兼容性注意事�
 ### DOM 与元素查询
 
 - 内置组件的 DOM 结构与非蒸汽模式不同。迁移时需要检查对 `uni-view`、`uni-text` 等旧 DOM 标签名、组件内部节点层级及 Custom Element 原型的依赖。业务元素建议通过 id、class、ref 或框架查询 API 获取，自动化测试和埋点中的 DOM 选择器也需要检查。
+- 自 HBuilderX 5.41 起，Web 蒸汽模式和 VDOM 模式下的 [icon 组件](../component/icon.md#web-icon) 在 `type` 为 `info`、`success_no_circle`、`warn` 或 `search` 时，使用内置字体代替 SVG。样式和自动化测试不应依赖这些图标内部的 `svg` 节点。
 
 ### CSS 与布局
 
@@ -57,6 +58,7 @@ Vue API 和第三方插件的兼容性，参见[蒸汽模式兼容性注意事�
 - Web 蒸汽模式使用[样式隔离策略 2.0](../css/common/style-isolation.md)。普通组件内部默认不受全局和页面 class 的影响。如果原有代码依赖外部 class 修改组件内部样式，需要按该策略调整。
 - [将页面作为组件使用](../page.md#page-as-component)时，页面内部的样式默认仍可能受 `App.uvue` 中同名 class 的影响。如需隔离全局样式，建议将复用内容抽成普通组件。
 - 项目样式中的 `view`、`text`、`image` 等标签选择器可以继续使用。依赖非蒸汽模式下 `uni-*` 旧 DOM 标签的选择器需要调整，业务样式建议优先使用 class。
+- Web 蒸汽模式使用 `--uni-page-bg` 和 `--uni-text` 设置默认的[页面背景色与文字颜色](#default-colors)。
 - `page` 的背景和 CSS 变量仅作用于页面容器，不再额外应用到 `body`。供多个页面或挂载到 `body` 的弹层、Teleport 内容使用的全局 CSS 变量，建议在 `App.uvue` 全局样式的 `:root` 中定义；页面局部变量仍可定义在 `page` 中。
 - 直接调用 UniElement 的 `style.setProperty()` 时，不再自动转换 rpx/upx。例如 `element.style.setProperty('width', '100rpx')`，需改为 `element.style.setProperty('width', uni.rpx2px(100) + 'px')`。样式表和模板 `:style` 中的 rpx/upx 仍会转换。
 - pages.json内的rpxCalcMaxDeviceWidth、rpxCalcBaseDeviceWidth、rpxCalcIncludeWidth选项不再支持，rpx在web蒸汽模式下被转化为vw单位。
@@ -203,6 +205,17 @@ type XxxComponentPublicInstanceEmit = (event: 'change' | 'input', ...args: any[]
 ### 默认样式
 
 为保证多端统一，uni-app-x编译到web端时，内置组件根元素带有一些默认样式，详情参考：[uvue css使用](../css/README.md)。如果是使用`document.createElement`等方式自行创建的html元素不会有这些默认样式。
+
+#### 页面背景色与文字颜色 @default-colors
+
+自 HBuilderX 5.41 起，Web 蒸汽模式使用以下内置 CSS 变量设置页面的默认背景色和文字颜色：
+
+| 默认样式 | CSS 变量 | 浅色主题（`light`） | 深色主题（`dark`） |
+| --- | --- | --- | --- |
+| 页面背景色 | `--uni-page-bg` | `#ffffff` | `#191919` |
+| 文字颜色 | `--uni-text` | `#000000` | `#e5e5e5` |
+
+可在 [uni.css](../collocation/uni-css.md#scope) 中通过 `:root` 修改这些默认值。完整的变量列表及平台兼容性见[预置的 CSS 变量](../css/common/function.md#preset-var)。
 
 ### 样式格式自动转化
 

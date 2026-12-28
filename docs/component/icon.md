@@ -353,3 +353,11 @@
 ### 参见
 - [参见uni-app相关文档](https://uniapp.dcloud.io/component/icon.html)
 
+
+## Tips @tips
+
+### Web 端的图标渲染方式 @web-icon
+
+自 HBuilderX 5.41 起，Web 端的 `icon` 组件在 `type` 为 `info`、`success_no_circle`、`warn` 或 `search` 时，改用内置字体 `uni-icon` 显示图标。其他 `type` 仍使用 SVG。
+
+Web 端的[内置字体 `uni-icon`](../css/common/at-rules.md#uniicon) 还包含 `back` 和 `close`
