@@ -1,4 +1,5 @@
 const path = require('path')
+const { requireUniHelpers } = require('@dcloudio/uni-cli-shared/lib/hbx/pluginPaths')
 const webpack = require('webpack')
 const CopyWebpackPlugin = require('copy-webpack-plugin')
 const CopyWebpackPluginVersion = Number(require('copy-webpack-plugin/package.json').version.split('.')[0])
@@ -326,12 +327,9 @@ module.exports = function configureWebpack (platformOptions, manifestPlatformOpt
     }
 
     try {
-      if (process.env.UNI_HBUILDERX_PLUGINS) {
-        require(path.resolve(process.env.UNI_HBUILDERX_PLUGINS, 'uni_helpers/lib/bytenode'))
-        const {
-          W
-        } = require(path.resolve(process.env.UNI_HBUILDERX_PLUGINS, 'uni_helpers'))
-        plugins.push(new W({
+      const helpers = requireUniHelpers()
+      if (helpers) {
+        plugins.push(new helpers.W({
           dir: process.env.UNI_INPUT_DIR
         }))
       }

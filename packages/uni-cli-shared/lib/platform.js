@@ -1,5 +1,4 @@
 const fs = require('fs')
-const path = require('path')
 const {
   getManifestJson
 } = require('./manifest')
@@ -9,11 +8,22 @@ const {
   isInHBuilderXAlpha,
   normalizeNodeModules
 } = require('./util')
+const { resolveHBuilderXPluginPath } = require('./hbx/pluginPaths')
 
 const {
   SCSS,
   SASS
 } = require('./scss')
+
+function runByHBuilderX () {
+  if (isInHBuilderX) return true
+  if (process.env.HX_PLUGIN_PATHS && (process.env.HX_Version || process.env.RUN_BY_HBUILDERX === 'true')) {
+    return true
+  }
+  // 兼容仅通过 weapp-tools 识别运行环境的旧启动端。
+  const weappToolsPath = resolveHBuilderXPluginPath('weapp-tools')
+  return !!weappToolsPath && fs.existsSync(weappToolsPath)
+}
 
 function getShadowCss () {
   let tagName = 'page'
@@ -103,8 +113,7 @@ module.exports = {
   normalizeNodeModules,
   isInHBuilderX,
   isInHBuilderXAlpha,
-  runByHBuilderX: isInHBuilderX || fs.existsSync(path.resolve(process.env.UNI_HBUILDERX_PLUGINS || '',
-    'weapp-tools')),
+  runByHBuilderX: runByHBuilderX(),
   getFlexDirection (json) {
     let flexDir = 'column'
     if (json && json.nvue && json.nvue['flex-direction']) {

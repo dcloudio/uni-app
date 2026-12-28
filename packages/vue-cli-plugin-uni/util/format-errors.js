@@ -111,28 +111,12 @@ function ModuleBuildError (err) {
       }
     }
   } else if (~err.message.indexOf('Cannot find module')) {
-    let builtinCompile = ''
-    let name = ''
-    if (~err.message.indexOf('compile-less')) {
-      name = 'compile-less'
-      builtinCompile = 'less'
-    } else if (~err.message.indexOf('compile-node-sass')) {
-      name = 'compile-node-sass'
-      builtinCompile = 'scss/sass'
-    } else if (~err.message.indexOf('compile-dart-sass')) {
-      name = 'compile-dart-sass'
-      builtinCompile = 'scss/sass'
-    } else if (~err.message.indexOf('compile-stylus')) {
-      name = 'compile-stylus'
-      builtinCompile = 'stylus'
-    } else if (~err.message.indexOf('compile-typescript')) {
-      name = 'compile-typescript'
-      builtinCompile = 'typescript'
-    } else if (~err.message.indexOf('compile-pug-cli')) {
-      name = 'compile-pug-cli'
-      builtinCompile = 'pug/jade'
-    }
-    if (builtinCompile) {
+    const { getPreprocessorPlugin } = require('@dcloudio/uni-cli-shared/lib/hbx/pluginPaths')
+    // 仅检查缺失模块，避免把调用栈中的目录名当作待安装插件。
+    const match = err.message.match(/Cannot find module '(.+)'/)
+    const plugin = match && getPreprocessorPlugin(match[1])
+    if (plugin) {
+      const { name, language: builtinCompile } = plugin
       if (installPreprocessorTips[name]) {
         return false
       }

@@ -1,5 +1,6 @@
 const fs = require('fs')
 const path = require('path')
+const { requireUniHelpers, resolveHBuilderXPluginPath } = require('@dcloudio/uni-cli-shared/lib/hbx/pluginPaths')
 const webpack = require('webpack')
 const VueLoaderPlugin = require('@dcloudio/vue-cli-plugin-uni/packages/vue-loader/lib/plugin')
 const CopyWebpackPlugin = require('copy-webpack-plugin')
@@ -311,21 +312,19 @@ if (process.env.UNI_USING_NATIVE || process.env.UNI_USING_V3_NATIVE) {
       to: process.env.UNI_OUTPUT_DIR
     })
   } else {
-    let nativeTemplatePath = path.resolve(process.env.UNI_HBUILDERX_PLUGINS, 'weapp-tools/template/v8-native')
+    const templateDir = resolveHBuilderXPluginPath('weapp-tools', 'template')
+    if (!templateDir) {
+      throw new Error('HBuilder plugin "weapp-tools" is required')
+    }
+    let nativeTemplatePath = path.resolve(templateDir, 'v8-native')
     if (!fs.existsSync(nativeTemplatePath)) { // 兼容旧版本
-      nativeTemplatePath = path.resolve(
-        process.env.UNI_HBUILDERX_PLUGINS,
-        'weapp-tools/template/v8'
-      )
+      nativeTemplatePath = path.resolve(templateDir, 'v8')
     }
     patterns.push({
       from: nativeTemplatePath,
       to: process.env.UNI_OUTPUT_DIR
     }, {
-      from: path.resolve(
-        process.env.UNI_HBUILDERX_PLUGINS,
-        'weapp-tools/template/common'
-      ),
+      from: path.resolve(templateDir, 'common'),
       to: process.env.UNI_OUTPUT_DIR,
       globOptions: {
         ignore: [
@@ -343,12 +342,9 @@ if (process.env.UNI_USING_NATIVE || process.env.UNI_USING_V3_NATIVE) {
 }
 
 try {
-  if (process.env.UNI_HBUILDERX_PLUGINS) {
-    require(path.resolve(process.env.UNI_HBUILDERX_PLUGINS, 'uni_helpers/lib/bytenode'))
-    const {
-      W
-    } = require(path.resolve(process.env.UNI_HBUILDERX_PLUGINS, 'uni_helpers'))
-    plugins.push(new W({
+  const helpers = requireUniHelpers()
+  if (helpers) {
+    plugins.push(new helpers.W({
       dir: process.env.UNI_INPUT_DIR
     }))
   }

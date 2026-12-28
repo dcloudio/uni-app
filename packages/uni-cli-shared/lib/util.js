@@ -1,5 +1,6 @@
 const path = require('path')
 const fs = require('fs')
+const { resolveHBuilderXPluginDir } = require('./hbx/pluginPaths')
 const hash = require('hash-sum')
 const crypto = require('crypto')
 const escapeStringRegexp = require('escape-string-regexp')
@@ -11,20 +12,32 @@ const isWin = /^win/.test(process.platform)
 
 const normalizePath = path => (isWin ? path.replace(/\\/g, '/') : path)
 
+const cliDir = path.resolve(__dirname, '../../../../')
 let aboutPkg
 try {
-  aboutPkg = require(path.resolve(__dirname, '../../../../../about/package.json'))
+  aboutPkg = require(path.resolve(cliDir, '../about/package.json'))
 } catch (e) {}
 
-const isInHBuilderX = !!aboutPkg
-const isInHBuilderXAlpha = !!(isInHBuilderX && aboutPkg.alpha)
+// IDE 也能启动 CLI 工程，插件映射和版本号不能作为内置工程的判断依据。
+const projectType = process.env.UNI_PROJECT_TYPE
+const isInHBuilderX = projectType !== 'cli' && (projectType === 'hbuilder' || !!aboutPkg)
+const isInHBuilderXAlpha = !!(isInHBuilderX && aboutPkg && aboutPkg.alpha)
+// 部分旧版安装只有编译器启动脚本，没有相邻的 about 插件。
+if (isInHBuilderX && !process.env.UNI_HBUILDERX_PLUGINS &&
+  (aboutPkg || fs.existsSync(path.join(cliDir, 'bin/uniapp-cli.js')))) {
+  process.env.UNI_HBUILDERX_PLUGINS = path.dirname(cliDir)
+}
 
 function getCLIContext () {
-  var context = path.resolve(__dirname, '../../../../')
-  // const isInHBuilderX = fs.existsSync(path.resolve(context, 'bin/uniapp-cli.js'))
   if (isInHBuilderX) {
+    // 未映射编译器时使用自身目录，外部插件根目录只影响其他插件。
+    const context = resolveHBuilderXPluginDir('uniapp-cli', cliDir)
+    if (!context) {
+      throw new Error('HBuilder plugin "uniapp-cli" is required')
+    }
     return context
   }
+  let context = cliDir
   const pnpmFind = __dirname.match(/.+?[/\\].pnpm[/\\]/)
   if (pnpmFind) {
     const pnpm = pnpmFind[0]
@@ -113,10 +126,27 @@ function hasModule (name) {
 
 const NODE_MODULES_REGEX = /(\.\.\/)?node_modules/g
 
+// 符号链接下兼容映射目录和实际加载目录，Windows 跨盘时还会收到绝对路径。
+const getCliModulesRE = cached(inputDir => {
+  const paths = []
+  for (const dir of new Set([cliDir, getCLIContext()])) {
+    const modules = path.join(dir, 'node_modules')
+    paths.push(modules, path.relative(inputDir, modules))
+  }
+  const prefix = paths.map(p => escapeStringRegexp(normalizePath(p))).join('|')
+  return new RegExp('^(?:' + prefix + ')/', isWin ? 'i' : '')
+})
+
 function normalizeNodeModules (str) {
-  str = normalizePath(str).replace(NODE_MODULES_REGEX, 'node-modules')
+  str = normalizePath(str)
+  if (!/node[-_]modules/.test(str)) return str
+  if (isInHBuilderX && str.includes('node_modules/')) {
+    const inputDir = process.env.UNI_INPUT_DIR
+    if (inputDir) str = str.replace(getCliModulesRE(inputDir), 'node_modules/')
+  }
+  str = str.replace(NODE_MODULES_REGEX, 'node-modules')
   // HBuilderX 内置模块路径转换
-  str = str.replace(/.*\/plugins\/uniapp-cli\/node[-_]modules/, 'node-modules')
+  str = str.replace(/^.*\/plugins\/uniapp-cli\/node[-_]modules/m, 'node-modules')
   if (process.env.UNI_PLATFORM === 'mp-alipay') {
     str = str.replace('node-modules/@', 'node-modules/npm-scope-')
   }
@@ -214,6 +244,7 @@ module.exports = {
   isInHBuilderX,
   isInHBuilderXAlpha,
   getCLIContext,
+  hbuilderXCliDir: isInHBuilderX ? cliDir : undefined,
   normalizeNodeModules,
   md5,
   hasOwn (obj, key) {

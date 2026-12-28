@@ -1,6 +1,7 @@
 const fs = require('fs')
 const path = require('path')
 const webpack = require('webpack')
+const { hbuilderXCliDir } = require('@dcloudio/uni-cli-shared/lib/util')
 const {
   removeExt,
   normalizePath
@@ -54,9 +55,11 @@ function findModuleIdFromConcatenatedModules (compilation, modules, resource, al
   return module && getModuleId(compilation, module)
 }
 
-function findComponentModuleId (compilation, modules, concatenatedModules, resource, altResource) {
+function findComponentModuleId (compilation, modules, concatenatedModules, resource, altResource, realResource) {
   return findModuleId(compilation, modules, resource, altResource) ||
     findModuleIdFromConcatenatedModules(compilation, concatenatedModules, resource, altResource) ||
+    (realResource && (findModuleId(compilation, modules, realResource) ||
+      findModuleIdFromConcatenatedModules(compilation, concatenatedModules, realResource))) ||
     resource
 }
 
@@ -98,11 +101,15 @@ module.exports = function generateComponent (compilation, jsonpFunction = 'webpa
           let resource = normalizePath(path.resolve(process.env.UNI_INPUT_DIR, '..', modulePath))
           const altResource = normalizePath(path.resolve(process.env.UNI_INPUT_DIR, modulePath))
 
+          let realResource
           if (modulePath.includes('@dcloudio') && isBuiltInComponentPath(modulePath)) {
             resource = normalizePath(path.resolve(process.env.UNI_CLI_CONTEXT, modulePath))
+            if (hbuilderXCliDir && hbuilderXCliDir !== process.env.UNI_CLI_CONTEXT) {
+              realResource = normalizePath(path.resolve(hbuilderXCliDir, modulePath))
+            }
           }
 
-          moduleId = findComponentModuleId(compilation, modules, concatenatedModules, resource, altResource)
+          moduleId = findComponentModuleId(compilation, modules, concatenatedModules, resource, altResource, realResource)
         } else {
           const resource = removeExt(path.resolve(process.env.UNI_INPUT_DIR, name))
           moduleId = findComponentModuleId(compilation, modules, concatenatedModules, resource)

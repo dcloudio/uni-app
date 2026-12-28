@@ -113,7 +113,10 @@ function resolveUTSCompiler(throwError = false) {
     }
     if ((0, hbx_1.isInHBuilderX)()) {
         try {
-            compilerPath = require.resolve(path_1.default.resolve(process.env.UNI_HBUILDERX_PLUGINS, 'uniapp-uts-v1'));
+            const hbuilderxCompilerPath = (0, hbx_1.resolveHBuilderXPluginPath)('uniapp-uts-v1');
+            if (hbuilderxCompilerPath) {
+                compilerPath = require.resolve(hbuilderxCompilerPath);
+            }
         }
         catch (e) { }
     }
@@ -368,7 +371,11 @@ exports.parseUniExtApiNamespacesJsOnce = once((platform, language) => {
 });
 function resolveUniTypeScript() {
     if ((0, hbx_1.isInHBuilderX)()) {
-        return require(path_1.default.resolve(process.env.UNI_HBUILDERX_PLUGINS, 'uniapp-uts-v1', 'node_modules', '@dcloudio', 'uni-uts-v1', 'lib', 'typescript'));
+        const typescriptPath = (0, hbx_1.resolveHBuilderXPluginPath)('uniapp-uts-v1', 'node_modules', '@dcloudio', 'uni-uts-v1', 'lib', 'typescript');
+        if (!typescriptPath) {
+            throw new Error('HBuilder plugin "uniapp-uts-v1" is required');
+        }
+        return require(typescriptPath);
     }
     return require('@dcloudio/uni-uts-v1/lib/typescript');
 }

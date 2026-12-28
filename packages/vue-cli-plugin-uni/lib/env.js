@@ -60,8 +60,8 @@ if (isInHBuilderX) {
   }
   if (manifestJsonObj.sassImplementationName !== 'node-sass' || isMacArm) {
     process.env.UNI_SASS_IMPLEMENTATION_NAME = 'dart-sass'
-    moduleAlias.addAlias('sass', path.resolve(process.env.UNI_HBUILDERX_PLUGINS,
-      'compile-dart-sass/node_modules/sass'))
+    const { createPreprocessorAlias } = require('@dcloudio/uni-cli-shared/lib/hbx/pluginPaths')
+    moduleAlias.addAlias('sass', createPreprocessorAlias('compile-dart-sass'))
   }
 }
 

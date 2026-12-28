@@ -1,4 +1,5 @@
 const path = require('path')
+const { requireUniHelpers } = require('@dcloudio/uni-cli-shared/lib/hbx/pluginPaths')
 const webpack = require('webpack')
 
 const {
@@ -200,11 +201,8 @@ module.exports = {
 
     try {
       if (runByHBuilderX) {
-        require(path.resolve(process.env.UNI_HBUILDERX_PLUGINS, 'uni_helpers/lib/bytenode'))
-        const {
-          UUWP
-        } = require(path.resolve(process.env.UNI_HBUILDERX_PLUGINS, 'uni_helpers'))
-        plugins.push(new UUWP(getFilterPaths))
+        const helpers = requireUniHelpers()
+        if (helpers) plugins.push(new helpers.UUWP(getFilterPaths))
       }
     } catch (e) {}
 

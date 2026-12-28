@@ -1,5 +1,6 @@
 const fs = require('fs')
 const path = require('path')
+const { resolveHBuilderXPluginPath } = require('@dcloudio/uni-cli-shared/lib/hbx/pluginPaths')
 const uniI18n = require('@dcloudio/uni-cli-i18n')
 
 const {
@@ -149,8 +150,7 @@ class WebpackAppPlusPlugin {
             resolve()
           }
           // Copy manifest.json
-          const wxmp = require(path.resolve(process.env.UNI_HBUILDERX_PLUGINS,
-            'weapp-tools/lib'))
+          const wxmp = require(resolveHBuilderXPluginPath('weapp-tools', 'lib'))
           try {
             wxmp(
               process.env.UNI_OUTPUT_TMP_DIR,
