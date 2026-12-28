@@ -11,38 +11,49 @@ uni-app x 从4.61+起支持纯血鸿蒙，即Harmony next。
 
 **蒸汽模式ArkTS运行时版**
 
-- 页面脚本运行在ArkTS引擎内。
+- 页面脚本运行在ArkTS引擎内。ArkTS引擎内可以运行标准ArkTS语法、ts和js兼容语法。
 - uni-app运行时真实包名为`@dcloudio/uni-app-x-vapor-runtime`。仅在UTS插件混编的ETS代码内会用到此包名，uts文件内请使用`@dcloudio/uni-runtime`，编译器会自动替换。
 
 **蒸汽模式JSVM运行时版**
 
 > 新增于 HBuilderX 5.41
 
-- 页面脚本运行在JSVM内，和UTS插件在不同环境，页面调用UTS插件时需要经过通道转化。
-- 由于页面脚本通过JSVM运行，支持页面脚本热更新。
-- uni-app运行时真实包名为`@dcloudio/uni-app-x-vapor-runtime-jsvm`。仅在UTS插件混编的ETS代码内会用到此包名，uts文件内请使用`@dcloudio/uni-runtime`，编译器会自动替换。
+什么是JSVM？
+
+JSVM是鸿蒙系统自带的JS引擎名称，本质是V8。它是一个标准的JS引擎，无法使用ArkTS独有语法，也不能直接调用ArkTS原生API（需uts插件桥接）。
+
+|									|ArkTS|JSVM	|
+|--								|--		|--		|
+|语言内部运行性能		|正常	|略快	|
+|ArkTS跨语言调用		|无折损，直接调用	|略折损，需通过uts插件	|
+|C API调用					|正常|正常|
+
+切换页面脚本运行引擎为ArkTS或JSVM，只影响uvue文件中的script。模板是编译为字节码的，由单独的C语言引擎处理，不运行在ArkTS或JSVM中。
+
+JSVM的优势主要在于搭配字节码实现发行后的热更新。
 
 ## 蒸汽模式JSVM运行时版注意事项@vapor-jsvm-tips
 
-- UTS插件内不可使用vue相关能力
-- 页面、组件内不可引用鸿蒙的包名，也不可使用UTSHarmony这种只提供给ArkTS环境的能力。
+- uni-app运行时真实包名为`@dcloudio/uni-app-x-vapor-runtime-jsvm`。仅在UTS插件混编的ETS代码内会用到此包名，uts文件内请使用`@dcloudio/uni-runtime`，编译器会自动替换。
+- 页面、组件内只能写标准js，不能写ArkTS语法、不可引用鸿蒙的包名，也不可使用UTSHarmony这种只提供给ArkTS环境的能力。
+- UTS插件内不可使用vue相关能力。因为vue是运行在JSVM中的，而uts插件是运行在ArkTS中。
 - 条件编译支持 `APP-HARMONY-JSVM` 用于区分 JSVM 运行时（HBuilderX 5.41+），`APP-HARMONY` 同时命中 ArkTS 和 JSVM 两种运行时。
-- 在 JSVM 运行时中使用 uasm 插件时，需要通过 uni-gyp 以 `--runtime=dual` 构建 ArkTS / JSVM 双运行时库；JSVM 下的 Node-API 兼容层只支持部分接口，已有插件需按兼容范围适配，详见 [uasm 插件](https://doc.dcloud.net.cn/uni-app-x/plugin/uasm-plugin.html) 和 [uni-gyp](https://doc.dcloud.net.cn/uni-app-x/plugin/uni-gyp.html)。
+- 插件作者提供 uasm 插件时，需注意编译参数，如果想让插件同时支持 uasm 在 JSVM 和 ArkTS 里调用，需要通过 uni-gyp 以 `--runtime=dual` 构建 ArkTS / JSVM 双运行时库；JSVM 下的 Node-API 兼容层只支持部分接口，已有插件需按兼容范围适配，详见 [uasm 插件](https://doc.dcloud.net.cn/uni-app-x/plugin/uasm-plugin.html) 和 [uni-gyp](https://doc.dcloud.net.cn/uni-app-x/plugin/uni-gyp.html)。
+- manifest中切换JSVM后，模板不再支持编译为机器码，只支持字节码
 
 ## 开发环境要求
 
-- HBuilderX 4.61+
-- 鸿蒙电脑端开发工具DevEco Studio BuildVersion 5.0.7.210+
-- 鸿蒙手机系统 API版本 14+
+- HBuilderX/V 近3个月的版本
+- 鸿蒙电脑端开发工具DevEco Studio 近3个月的版本
+- 鸿蒙手机系统 API版本 VDOM 要求14+、蒸汽要求21+
 
 鸿蒙的API版本类似于Android的API Level。鸿蒙的API版本在手机设置 - 关于本机 中，可找到`API版本`，比如`5.0.2（14）`，这个14即是API版本。
 
 在[uni.getDeviceInfo](../api/get-device-info.md)中也可以通过属性`osHarmonySDKAPIVersion`获取API版本。
 
 ## 运行和发行注意
-uni-app x编译到鸿蒙运行在ArkTS引擎上，ArkTS在老版鸿蒙的ide deveco中没有热刷新。每次改动代码，需要重新build包、签名、安装新包到手机。但从2025年末起arkts自身支持了开发期间热刷新。
 
-所以uts的运行，需要在本地安装鸿蒙deveco，本地直接编译出包。既然本地可以出包，那么鸿蒙就没有做云打包。这也是和Android和iOS的云打包的区别。
+需要在本地安装鸿蒙deveco，本地直接编译出包。鸿蒙没有做云打包。这也是和Android和iOS的云打包的区别。
 
 HBuilderX自身提供了运行、日志、debug、发行、调试证书申请等全套功能，开发者安装deveco后，可以做到不启动deveco，在HBuilderX中完成所有开发。
 

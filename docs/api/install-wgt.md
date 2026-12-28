@@ -15,7 +15,7 @@ wgt，是 uni-app x 蒸汽模式的前端资源包。包括uvue、脚本、静�
 
 wgt热更新后，运行性能不变。由于 uni-app x 蒸汽模式的渲染性能本就超过原生，也就是意味着业内首次出现动态化方案的渲染性能超过了原生。[详见评测](../app-vapor.md)
 
-uni-app 的 wgt 是zip格式。uni-app x 的 wgt 是压缩率和解压速度更优秀的zstd格式。可以大幅降低热更新带来的cdn成本。
+老 uni-app 的 wgt 是zip格式。uni-app x 的 wgt 是压缩率和解压速度更优秀的zstd格式。可以大幅降低热更新带来的cdn成本。
 
 在HBuilder 5.31+ 中对 uni-app x 项目点发行，可看到生成wgt的菜单。由于条件编译的存在，uni-app x 不同平台的 wgt 包是不同的。
 
@@ -26,12 +26,15 @@ uni-app 的 wgt 是zip格式。uni-app x 的 wgt 是压缩率和解压速度更�
 - 更高性能：客户端的下载、验签、安装全部在独立子线程，不影响前台应用
 - cdn成本更低
 
+
 ### installWgt 兼容性 <Help /> 
 | 运行环境 | Web | [微信小程序](<https://developers.weixin.qq.com/doc/search?q=installWgt&sector=miniprogram>) | [支付宝小程序](<https://open.alipay.com/portal/zhichi/search?keyword=installWgt&pageIndex=1&pageSize=10&source=doc_top&type=all>) | Android | iOS | HarmonyOS |
 | --- | --- | --- | --- | --- | --- | --- |
 | Vapor | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | 5.31 | 5.31 | ArkTS: <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a><br/>JSVM: 5.41 |
 | VDOM |  |  |  | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> | <a style="color:unset;" href="https://vote.dcloud.net.cn/#/?name=uni-app%20x">x</a> |
 
+
+鸿蒙平台需 HBuilder 5.41+，manifest中选择JSVM方式。
 
 ### 参数 
 

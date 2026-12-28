@@ -47,6 +47,8 @@ Vue API 和第三方插件的兼容性，参见[蒸汽模式兼容性注意事�
 - 第三方组件和插件需要确认是否兼容 Vapor。仅声明支持 Vue 3，不代表支持 Vapor；依赖 `render()`、`h()`、VNode 或 Vue 实例内部结构的实现需要单独适配。
 - Web 蒸汽模式目前暂不支持服务端渲染（SSR）。
 
+vue 官方库目前处于 RC 状态，主要是因为ssr和jsx/tsx还不够成熟。目前 uni-app x 蒸汽模式暂未使用相关功能。
+
 ### DOM 与元素查询
 
 - 内置组件的 DOM 结构与非蒸汽模式不同。迁移时需要检查对 `uni-view`、`uni-text` 等旧 DOM 标签名、组件内部节点层级及 Custom Element 原型的依赖。业务元素建议通过 id、class、ref 或框架查询 API 获取，自动化测试和埋点中的 DOM 选择器也需要检查。
