@@ -117,125 +117,125 @@ App-Android平台设置组件视图渲染模型，字符串类型，可取值：
 >示例
 ```vue
 <template>
-    <view>
-      <page-head title="global-properties"></page-head>
-      <page-intro content="本页演示组件通用属性：id、class、data、style 的绑定与校验，以及 ref、hover-class、hover-start-time、hover-stay-time 等点击态效果。"></page-intro>
-      <view class="uni-padding-wrap">
-        <view :id="generalId" :class="generalClass"
-          :data-test="generalData"
-          :style="generalStyle" ref="generalTargetRef">
-          <text>id: {{ generalId }}</text>
-          <text>class: {{ generalClass }}</text>
-          <text>data-test: {{ generalData }}</text>
-          <text>style: {{ generalStyle }}</text>
-        </view>
-        <view class="btn btn-style uni-common-mt" @click="validateGeneralAttributes">
-          <text class="btn-inner">{{ validateGeneralAttrText }}</text>
-        </view>
-        <view class="btn btn-ref uni-common-mt" @click="changeHeight">
-          <text class="btn-inner">{{ changeHeightByRefText }}</text>
-        </view>
-        <view class="view-class" :hover-class="hoverClass" ref="viewTargetRef">
-          <text class="text">按下 50 ms 后背景变红</text>
-          <text class="text">抬起 400 ms 后背景恢复</text>
-        </view>
-        <view class="view-class" :hover-class="hoverClass" :hover-start-time="1000" :hover-stay-time="1000"
-          ref="viewTargetRef">
-          <text class="text">按下 1000 ms 后背景变红</text>
-          <text class="text">抬起 1000 ms 后背景恢复</text>
-        </view>
-      </view>
-    </view>
+		<view>
+			<page-head title="global-properties"></page-head>
+			<page-intro content="本页演示组件通用属性：id、class、data、style 的绑定与校验，以及 ref、hover-class、hover-start-time、hover-stay-time 等点击态效果。"></page-intro>
+			<view class="uni-padding-wrap">
+				<view :id="generalId" :class="generalClass"
+					:data-test="generalData"
+					:style="generalStyle" ref="generalTargetRef">
+					<text>id: {{ generalId }}</text>
+					<text>class: {{ generalClass }}</text>
+					<text>data-test: {{ generalData }}</text>
+					<text>style: {{ generalStyle }}</text>
+				</view>
+				<view class="btn btn-style uni-common-mt" @click="validateGeneralAttributes">
+					<text class="btn-inner">{{ validateGeneralAttrText }}</text>
+				</view>
+				<view class="btn btn-ref uni-common-mt" @click="changeHeight">
+					<text class="btn-inner">{{ changeHeightByRefText }}</text>
+				</view>
+				<view class="view-class" :hover-class="hoverClass" ref="viewTargetRef">
+					<text class="text">按下 50 ms 后背景变红</text>
+					<text class="text">抬起 400 ms 后背景恢复</text>
+				</view>
+				<view class="view-class" :hover-class="hoverClass" :hover-start-time="1000" :hover-stay-time="1000"
+					ref="viewTargetRef">
+					<text class="text">按下 1000 ms 后背景变红</text>
+					<text class="text">抬起 1000 ms 后背景恢复</text>
+				</view>
+			</view>
+		</view>
 </template>
 
 <script setup lang="ts">
-  const generalId = ref('general-id')
-  const generalClass = ref('general-class')
-  const generalData = ref('general-data')
-  const generalStyle = ref('background-color: aqua')
-  const validateGeneralAttrText = ref('验证基础属性')
-  const hoverClass = ref('hover-class')
-  const validateViewAttrText = ref('验证 view 属性')
-  const changeHeightByRefText = ref('通过 ref 修改高度')
+	const generalId = ref('general-id')
+	const generalClass = ref('general-class')
+	const generalData = ref('general-data')
+	const generalStyle = ref('background-color: aqua')
+	const validateGeneralAttrText = ref('验证基础属性')
+	const hoverClass = ref('hover-class')
+	const validateViewAttrText = ref('验证 view 属性')
+	const changeHeightByRefText = ref('通过 ref 修改高度')
 
-  const generalTargetRef = ref<UniElement | null>(null)
-  const viewTargetRef = ref<UniElement | null>(null)
+	const generalTargetRef = ref<UniElement | null>(null)
+	const viewTargetRef = ref<UniElement | null>(null)
 
-  const validateGeneralAttributes = () => {
-    const generalTargetElement = generalTargetRef.value as UniElement
-    const generalIdValue = generalTargetElement.getAttribute('id')
-    if (generalIdValue != generalId.value) {
-      validateGeneralAttrText.value = '基础属性 id 验证失败'
-      return
-    }
-    // #ifdef APP
-    if (!generalTargetElement.classList.includes('general-class')) {
-      validateGeneralAttrText.value = '基础属性 class 验证失败'
-      return
-    }
-    // #endif
-    // #ifdef WEB
-    if (!Array.from(generalTargetElement.classList).includes('general-class')) {
-      validateGeneralAttrText.value = '基础属性 class 验证失败'
-      return
-    }
-    // #endif
-    // #ifndef MP
-    const generalDataValue = generalTargetElement.dataset.test
-    if (generalDataValue != generalData.value) {
-      validateGeneralAttrText.value = '基础属性 data-test 验证失败'
-      return
-    }
-    // #endif
-    validateGeneralAttrText.value = '基础属性验证成功'
-  }
+	const validateGeneralAttributes = () => {
+		const generalTargetElement = generalTargetRef.value as UniElement
+		const generalIdValue = generalTargetElement.getAttribute('id')
+		if (generalIdValue != generalId.value) {
+			validateGeneralAttrText.value = '基础属性 id 验证失败'
+			return
+		}
+		// #ifdef APP
+		if (!generalTargetElement.classList.includes('general-class')) {
+			validateGeneralAttrText.value = '基础属性 class 验证失败'
+			return
+		}
+		// #endif
+		// #ifdef WEB
+		if (!Array.from(generalTargetElement.classList).includes('general-class')) {
+			validateGeneralAttrText.value = '基础属性 class 验证失败'
+			return
+		}
+		// #endif
+		// #ifndef MP
+		const generalDataValue = generalTargetElement.dataset.test
+		if (generalDataValue != generalData.value) {
+			validateGeneralAttrText.value = '基础属性 data-test 验证失败'
+			return
+		}
+		// #endif
+		validateGeneralAttrText.value = '基础属性验证成功'
+	}
 
-  const changeHeight = () => {
-    const generalTargetElement = generalTargetRef.value as UniElement
-    changeHeightByRefText.value = '已通过 ref 修改高度'
-    generalTargetElement.style.setProperty('height', '200px')
-  }
+	const changeHeight = () => {
+		const generalTargetElement = generalTargetRef.value as UniElement
+		changeHeightByRefText.value = '已通过 ref 修改高度'
+		generalTargetElement.style.setProperty('height', '200px')
+	}
 
 </script>
 
 <style>
-  .btn {
-    height: 50px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #409eff;
-    border-radius: 5px;
-  }
+	.btn {
+		height: 50px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background-color: #409eff;
+		border-radius: 5px;
+	}
 
-  .btn-inner {
-    color: #fff;
-  }
+	.btn-inner {
+		color: #fff;
+	}
 
-  .general-class {
-    margin-left: 40px;
-    padding: 10px;
-    width: 260px;
-    height: 160px;
-    background-color: antiquewhite;
-  }
+	.general-class {
+		margin-left: 40px;
+		padding: 10px;
+		width: 260px;
+		height: 160px;
+		background-color: antiquewhite;
+	}
 
-  .view-class {
-    margin: 20px 0 0 50px;
-    padding: 10px;
-    width: 240px;
-    height: 100px;
-    background-color: antiquewhite;
-  }
+	.view-class {
+		margin: 20px 0 0 50px;
+		padding: 10px;
+		width: 240px;
+		height: 100px;
+		background-color: antiquewhite;
+	}
 
-  .text {
-    margin-top: 5px;
-    text-align: center;
-  }
+	.text {
+		margin-top: 5px;
+		text-align: center;
+	}
 
-  .hover-class {
-    background-color: red;
-  }
+	.hover-class {
+		background-color: red;
+	}
 </style>
 
 ```
@@ -285,46 +285,53 @@ App-Android平台设置组件视图渲染模型，字符串类型，可取值：
 >示例
 ```vue
 <template>
-  <scroll-view style="flex: 1">
-    <page-head title="拖拽图标测试相关事件"></page-head>
-    <!-- #ifndef MP-ALIPAY -->
-    <view class="uni-padding-wrap uni-common-mt" style="bottom: 20px;">
-      <navigator url="/pages/component/global-events/touch-events-case" hover-class="none">
-        <button type="default">
+	<scroll-view style="flex: 1">
+		<page-head title="拖拽图标测试相关事件"></page-head>
+		<!-- #ifndef MP-ALIPAY -->
+		<view class="uni-padding-wrap uni-common-mt" style="bottom: 20px;">
+			<navigator url="/pages/component/global-events/touch-events-case" hover-class="none">
+				<button type="default">
           stopPropagation / preventDefault
         </button>
-      </navigator>
-    </view>
-    <!-- #endif -->
-    <view class="container">
-      <view class="view-box" @touchstart="onViewTouchStart">
-        <image class="icon" id="icon" src="../image/logo.png" @touchstart="onTouchStart" @touchcancel="onTouchCancel"
-          @touchmove="onTouchMove" @touchend="onTouchEnd"></image>
-      </view>
+			</navigator>
+		</view>
+		<!-- #endif -->
+		<view class="container">
+			<view class="view-box" @touchstart="onViewTouchStart">
+				<image class="icon" id="icon" src="../image/logo.png" @touchstart="onTouchStart" @touchcancel="onTouchCancel"
+					@touchmove="onTouchMove" @touchend="onTouchEnd"></image>
+			</view>
 
-    </view>
-    <view v-if="touchEvent !== null">
-      <text class="title1">touches: </text>
-      <template v-for="(touch, index) in touchEvent!.touches" :key="index">
-        <text class="title2">touch[{{ index }}]:</text>
-        <text>identifier: {{touch.identifier}}</text>
-        <text>pageX: {{ touch.pageX }}, pageY: {{ touch.pageY }}</text>
-        <text>clientX: {{ touch.clientX }}, clientY: {{ touch.clientY }}</text>
-        <text>screenX: {{ touch.screenX }}, screenY: {{ touch.screenY }}</text>
-      </template>
-    </view>
-    <view v-if="showBottomTouchTest" id="bottom-touch-test"
-      style="position: fixed; left: 0; right: 0; bottom: 0; height: var(--uni-safe-area-inset-bottom);"
-      @touchstart="recordBottomTouch('touchstart')" @touchend="recordBottomTouch('touchend')"
-      @touchcancel="recordBottomTouch('touchcancel')" @tap="recordBottomTouch('tap')" />
-  </scroll-view>
+		</view>
+		<view v-if="touchEvent !== null">
+			<text class="title1">touches: </text>
+			<template v-for="(touch, index) in touchEvent!.touches" :key="index">
+				<text class="title2">touch[{{ index }}]:</text>
+				<text>identifier: {{touch.identifier}}</text>
+				<text>pageX: {{ touch.pageX }}, pageY: {{ touch.pageY }}</text>
+				<text>clientX: {{ touch.clientX }}, clientY: {{ touch.clientY }}</text>
+				<text>screenX: {{ touch.screenX }}, screenY: {{ touch.screenY }}</text>
+			</template>
+		</view>
+		<view v-if="showBottomTouchTest" id="bottom-touch-test"
+			style="position: fixed; left: 0; right: 0; bottom: 0; height: var(--uni-safe-area-inset-bottom);"
+			@touchstart="recordBottomTouch('touchstart')" @touchend="recordBottomTouch('touchend')"
+			@touchcancel="recordBottomTouch('touchcancel')" @tap="recordBottomTouch('tap')" />
+		<view v-if="showTouchEndTest" id="touch-end-coordinate-test"
+			style="position: fixed; left: 20px; right: 20px; top: 100px; height: 180px; background-color: #cfe4ff;"
+			@touchstart="recordTouchEndCoordinates($event, 'start')"
+			@touchmove="recordTouchEndCoordinates($event, 'move')"
+			@touchend="recordTouchEndCoordinates($event, 'end')"
+			@touchcancel="recordTouchEndCoordinates($event, 'cancel')" />
+	</scroll-view>
 </template>
 
 <script setup lang="ts">
 type DataType = {
-  touchTargets: string,
-  touchTargetsCount: number,
-  iconRect: DOMRect | null,
+	touchTargets: string,
+	touchUniTargets: string,
+	touchTargetsCount: number,
+	iconRect: DOMRect | null,
 }
 
 const move = ref(false)
@@ -336,150 +343,241 @@ const dragTouchId = ref(-1)
 const touchEvent = ref(null as TouchEvent | null)
 const icon = ref(null as UniElement | null)
 const showBottomTouchTest = ref(false)
+const showTouchEndTest = ref(false)
+type TouchCoordinateSample = {
+	identifier: number,
+	screenX: number,
+	screenY: number,
+	clientX: number,
+	clientY: number,
+	pageX: number,
+	pageY: number
+}
+let coordinateStart : TouchCoordinateSample | null = null
+let coordinateMove : TouchCoordinateSample | null = null
+let coordinateEnd : TouchCoordinateSample | null = null
+let coordinateMoveCount = 0
+let coordinateEndCount = 0
+let coordinateCancelled = false
+let coordinateActiveAtEnd = -1
+
+function setTouchEndTest(enabled : boolean) {
+	coordinateStart = null
+	coordinateMove = null
+	coordinateEnd = null
+	coordinateMoveCount = 0
+	coordinateEndCount = 0
+	coordinateCancelled = false
+	coordinateActiveAtEnd = -1
+	showTouchEndTest.value = enabled
+}
+
+function recordTouchEndCoordinates(event : TouchEvent, phase : string) {
+	if (phase == 'move') {
+		event.preventDefault()
+	}
+	if (phase == 'cancel') {
+		coordinateCancelled = true
+		return
+	}
+	if (event.changedTouches.length != 1 ||
+			(phase == 'start' && event.touches.length != 1)) {
+		coordinateCancelled = true
+		return
+	}
+	const touch = event.changedTouches[0]
+	const start = coordinateStart
+	if (phase != 'start' && (start == null || touch.identifier != start.identifier)) {
+		coordinateCancelled = true
+		return
+	}
+	// 保存数值快照，避免原生触点对象在后续事件中更新。
+	const sample : TouchCoordinateSample = {
+		identifier: touch.identifier,
+		screenX: touch.screenX,
+		screenY: touch.screenY,
+		clientX: touch.clientX,
+		clientY: touch.clientY,
+		pageX: touch.pageX,
+		pageY: touch.pageY
+	}
+	if (phase == 'start') {
+		coordinateStart = sample
+	} else if (phase == 'move') {
+		coordinateMove = sample
+		coordinateMoveCount++
+	} else if (phase == 'end') {
+		coordinateEnd = sample
+		coordinateEndCount++
+		coordinateActiveAtEnd = event.touches.length
+	}
+}
+
+function getTouchEndTestResult() {
+	return {
+		start: coordinateStart,
+		lastMove: coordinateMove,
+		end: coordinateEnd,
+		moveCount: coordinateMoveCount,
+		endCount: coordinateEndCount,
+		cancelled: coordinateCancelled,
+		activeAtEnd: coordinateActiveAtEnd
+	}
+}
+
+function getTouchEndTestRect() : DOMRect | null {
+	return uni.getElementById('touch-end-coordinate-test')?.getBoundingClientRect()
+}
 let bottomTouchEvents : string[] = []
 
 function setBottomTouchTest(enabled : boolean) {
-  bottomTouchEvents = []
-  showBottomTouchTest.value = enabled
+	bottomTouchEvents = []
+	showBottomTouchTest.value = enabled
 }
 
 function recordBottomTouch(type : string) {
-  bottomTouchEvents.push(type)
+	bottomTouchEvents.push(type)
 }
 
 function getBottomTouchEvents() : string[] {
-  return bottomTouchEvents.slice()
+	return bottomTouchEvents.slice()
 }
 
 const data = reactive({
-  touchTargets: "",
-  touchTargetsCount: 0,
-  iconRect: null as DOMRect | null,
+	touchTargets: "",
+	touchUniTargets: "",
+	touchTargetsCount: 0,
+	iconRect: null as DOMRect | null,
 } as DataType)
 
 function onViewTouchStart(e : TouchEvent) {
-  data.touchTargets += e.target!.tagName + e.currentTarget!.tagName
-  data.touchTargetsCount++
+	data.touchTargets += e.target!.tagName + e.currentTarget!.tagName
+	data.touchUniTargets += e.target!.uniTagName + e.currentTarget!.uniTagName
+	data.touchTargetsCount++
 }
 
 function findTouchByIdentifier(touches : Touch[], identifier : number) : Touch | null {
-  for (let i = 0; i < touches.length; i++) {
-    const touch = touches[i]
-    if (touch.identifier == identifier) {
-      return touch
-    }
-  }
-  return null
+	for (let i = 0; i < touches.length; i++) {
+		const touch = touches[i]
+		if (touch.identifier == identifier) {
+			return touch
+		}
+	}
+	return null
 }
 
 function onTouchStart(e : TouchEvent) {
-  data.touchTargetsCount++
-  data.touchTargets += e.target!.tagName + e.currentTarget!.tagName
+	data.touchTargetsCount++
+	data.touchTargets += e.target!.tagName + e.currentTarget!.tagName
+	data.touchUniTargets += e.target!.uniTagName + e.currentTarget!.uniTagName
 
-  touchEvent.value = e
-  if (!move.value) {
-    const startTouch = e.changedTouches.length > 0 ? e.changedTouches[0] : e.touches[0]
-    if (startTouch == null) {
-      return
-    }
-    move.value = true
-    dragTouchId.value = startTouch.identifier
-    posX.value = startTouch.screenX
-    posY.value = startTouch.screenY
-    lastX.value = startTouch.screenX
-    lastY.value = startTouch.screenY
-  }
+	touchEvent.value = e
+	if (!move.value) {
+		const startTouch = e.changedTouches.length > 0 ? e.changedTouches[0] : e.touches[0]
+		if (startTouch == null) {
+			return
+		}
+		move.value = true
+		dragTouchId.value = startTouch.identifier
+		posX.value = startTouch.screenX
+		posY.value = startTouch.screenY
+		lastX.value = startTouch.screenX
+		lastY.value = startTouch.screenY
+	}
 }
 
 function onTouchMove(e : TouchEvent) {
-  e.preventDefault()
-  touchEvent.value = e
-  let p = findTouchByIdentifier(e.changedTouches, dragTouchId.value)
-  if (p == null) {
-    p = findTouchByIdentifier(e.touches, dragTouchId.value)
-  }
-  if (p == null) {
-    return
-  }
-  if (p.screenX == lastX.value && p.screenY == lastY.value) {
-    return
-  }
-  let x = p.screenX - posX.value
-  let y = p.screenY - posY.value
-  lastX.value = p.screenX
-  lastY.value = p.screenY
-  icon.value?.style?.setProperty('transform', 'translate(' + x + 'px,' + y + 'px)')
+	e.preventDefault()
+	touchEvent.value = e
+	let p = findTouchByIdentifier(e.changedTouches, dragTouchId.value)
+	if (p == null) {
+		p = findTouchByIdentifier(e.touches, dragTouchId.value)
+	}
+	if (p == null) {
+		return
+	}
+	if (p.screenX == lastX.value && p.screenY == lastY.value) {
+		return
+	}
+	let x = p.screenX - posX.value
+	let y = p.screenY - posY.value
+	lastX.value = p.screenX
+	lastY.value = p.screenY
+	icon.value?.style?.setProperty('transform', 'translate(' + x + 'px,' + y + 'px)')
 }
 
 function resetIcon() {
-  move.value = false;
-  posX.value = 0;
-  posY.value = 0;
-  lastX.value = 0;
-  lastY.value = 0;
-  dragTouchId.value = -1;
-  icon.value?.style?.setProperty('transform', 'translate(0px,0px)')
+	move.value = false;
+	posX.value = 0;
+	posY.value = 0;
+	lastX.value = 0;
+	lastY.value = 0;
+	dragTouchId.value = -1;
+	icon.value?.style?.setProperty('transform', 'translate(0px,0px)')
 }
 
 function onTouchEnd(e : TouchEvent) {
-  if (findTouchByIdentifier(e.changedTouches, dragTouchId.value) != null) {
-    resetIcon()
-    touchEvent.value = null
-  }
+	if (findTouchByIdentifier(e.changedTouches, dragTouchId.value) != null) {
+		resetIcon()
+		touchEvent.value = null
+	}
 }
 
 function onTouchCancel(event : TouchEvent) {
-  resetIcon()
-  touchEvent.value = null
+	resetIcon()
+	touchEvent.value = null
 }
 
 onReady(() => {
-  icon.value = uni.getElementById("icon")
-  // #ifdef APP-IOS || APP-HARMONY
-  data.iconRect = icon.value?.getBoundingClientRect() ?? null
-  // 加上导航栏及状态栏高度
-  if (data.iconRect != null) {
-    data.iconRect.y += uni.getSystemInfoSync().safeArea.top + 44
-  }
-  // #endif
+	icon.value = uni.getElementById("icon")
+	// #ifdef APP-IOS || APP-HARMONY
+	data.iconRect = icon.value?.getBoundingClientRect() ?? null
+	// 加上导航栏及状态栏高度
+	if (data.iconRect != null) {
+		data.iconRect.y += uni.getSystemInfoSync().safeArea.top + 44
+	}
+	// #endif
 })
 
 defineExpose({
-  data,
-  setBottomTouchTest,
-  getBottomTouchEvents
+	data,
+	setBottomTouchTest,
+	getBottomTouchEvents,
+	setTouchEndTest,
+	getTouchEndTestResult,
+	getTouchEndTestRect
 })
 </script>
 
 <style>
-  .container {
-    width: 100%;
-    flex-direction: column;
-    align-items: center;
-  }
+	.container {
+		width: 100%;
+		flex-direction: column;
+		align-items: center;
+	}
 
-  .view-box {
-    width: 300px;
-    height: 300px;
-    align-items: center;
-    justify-content: center;
-    border-style: solid;
-  }
+	.view-box {
+		width: 300px;
+		height: 300px;
+		align-items: center;
+		justify-content: center;
+		border-style: solid;
+	}
 
-  .icon {
-    width: 100px;
-    height: 100px;
-  }
+	.icon {
+		width: 100px;
+		height: 100px;
+	}
 
-  .title1 {
-    margin-top: 10px;
-    font-size: 18px;
-  }
+	.title1 {
+		margin-top: 10px;
+		font-size: 18px;
+	}
 
-  .title2 {
-    margin-top: 5px;
-    font-size: 16px;
-  }
+	.title2 {
+		margin-top: 5px;
+		font-size: 16px;
+	}
 </style>
 
 ```
@@ -510,28 +608,28 @@ App端手指按下后在组件区域内移动不会取消tap/click事件的触�
 >示例
 ```vue
 <template>
-  <!-- #ifdef APP -->
-  <scroll-view style="flex:1;" v-if="isShow">
-  <!-- #endif -->
-    <!-- #ifdef MP-ALIPAY -->
-    <view class="transition-transform" id="transition-transform" @transitionend="onEnd">
-      <image style="width: 100%; height: 100%" src="/static/test-image/logo.png"></image>
-    </view>
-    <!-- #endif -->
-    <!-- #ifndef MP-ALIPAY -->
-    <image class="transition-transform" id="transition-transform" @transitionend="onEnd" src="/static/test-image/logo.png"></image>
-    <!-- #endif -->
-    <text class="adjust">对图片设置transform进行旋转，在旋转完成的transitionend事件后，继续旋转</text>
-    <button class="adjust" @click="switchBtn">{{buttonValue}}</button>
-  <!-- #ifdef APP -->
-  </scroll-view>
-  <!-- #endif -->
+	<!-- #ifdef APP -->
+	<scroll-view style="flex:1;" v-if="isShow">
+	<!-- #endif -->
+		<!-- #ifdef MP-ALIPAY -->
+		<view class="transition-transform" id="transition-transform" @transitionend="onEnd">
+			<image style="width: 100%; height: 100%" src="/static/test-image/logo.png"></image>
+		</view>
+		<!-- #endif -->
+		<!-- #ifndef MP-ALIPAY -->
+		<image class="transition-transform" id="transition-transform" @transitionend="onEnd" src="/static/test-image/logo.png"></image>
+		<!-- #endif -->
+		<text class="adjust">对图片设置transform进行旋转，在旋转完成的transitionend事件后，继续旋转</text>
+		<button class="adjust" @click="switchBtn">{{buttonValue}}</button>
+	<!-- #ifdef APP -->
+	</scroll-view>
+	<!-- #endif -->
 </template>
 
 <script setup lang="ts">
 
 type DataType = {
-  onTransitionEndTriggr: boolean,
+	onTransitionEndTriggr: boolean,
 }
 
 let times = 0
@@ -539,74 +637,74 @@ let element: UniElement | null = null
 let isStart = false
 const buttonValue = ref("开启图片旋转")
 const data = reactive({
-  onTransitionEndTriggr: false,
+	onTransitionEndTriggr: false,
 } as DataType)
 const isShow = ref(false)
 
 function switchBtn() {
-  if (!isStart) {
-    if (element == null) {
-      element = uni.getElementById('transition-transform')
-    }
-    buttonValue.value = "关闭图片旋转"
-    times = times + 1
-    element!.style.setProperty('transition-duration', '2000ms')
-    element!.style.setProperty('transform', 'rotate(' + times * 360 + 'deg)')
-    isStart = true
-  } else {
-    isStart = false
-    times = 0
-    data.onTransitionEndTriggr = false
-    buttonValue.value = "开启图片旋转"
-    element!.style.setProperty('transition-duration', '0ms')
-    element!.style.setProperty('transform', 'rotate(0deg)')
-  }
+	if (!isStart) {
+		if (element == null) {
+			element = uni.getElementById('transition-transform')
+		}
+		buttonValue.value = "关闭图片旋转"
+		times = times + 1
+		element!.style.setProperty('transition-duration', '2000ms')
+		element!.style.setProperty('transform', 'rotate(' + times * 360 + 'deg)')
+		isStart = true
+	} else {
+		isStart = false
+		times = 0
+		data.onTransitionEndTriggr = false
+		buttonValue.value = "开启图片旋转"
+		element!.style.setProperty('transition-duration', '0ms')
+		element!.style.setProperty('transform', 'rotate(0deg)')
+	}
 }
 
 function onEnd() {
-  console.log('transform transitionend')
-  if (isStart) {
-    times = times + 1
-    element!.style.setProperty('transform', 'rotate(' + times * 360 + 'deg)')
-    data.onTransitionEndTriggr = true
-  }
+	console.log('transform transitionend')
+	if (isStart) {
+		times = times + 1
+		element!.style.setProperty('transform', 'rotate(' + times * 360 + 'deg)')
+		data.onTransitionEndTriggr = true
+	}
 }
 
 onReady(() => {
-  // onReady中动态修改isShow是为了验证非蒸气模式下在安卓手机上子线程中创建节点可能会崩溃的问题，不具备代码参考性。
-  // #ifdef APP-ANDROID && !VUE3-VAPOR
-  class ThreadRunnable extends Runnable {
-    override run() {
-      isShow.value = true
-    }
-  }
-  new Thread(new ThreadRunnable()).start()
-  // #endif
-  // #ifndef APP-ANDROID && !VUE3-VAPOR
-  isShow.value = true
-  // #endif
+	// onReady中动态修改isShow是为了验证非蒸气模式下在安卓手机上子线程中创建节点可能会崩溃的问题，不具备代码参考性。
+	// #ifdef APP-ANDROID && !VUE3-VAPOR
+	class ThreadRunnable extends Runnable {
+		override run() {
+			isShow.value = true
+		}
+	}
+	new Thread(new ThreadRunnable()).start()
+	// #endif
+	// #ifndef APP-ANDROID && !VUE3-VAPOR
+	isShow.value = true
+	// #endif
 })
 
 defineExpose({
-  data,
-  switchBtn
+	data,
+	switchBtn
 })
 </script>
 
 <style>
-  .adjust {
-    margin: 10px;
-  }
+	.adjust {
+		margin: 10px;
+	}
 
-  .transition-transform {
-    width: 192px;
-    height: 192px;
-    margin: 16px auto;
-    /* border-radius: 50%; */
-    transition-property: transform;
-    transition-timing-function: linear;
-    transform: rotate(0deg);
-  }
+	.transition-transform {
+		width: 192px;
+		height: 192px;
+		margin: 16px auto;
+		/* border-radius: 50%; */
+		transition-property: transform;
+		transition-timing-function: linear;
+		transform: rotate(0deg);
+	}
 </style>
 
 ```
@@ -651,18 +749,18 @@ DOM事件主要有三个阶段：`捕获阶段`、`目标阶段`和`冒泡阶段
 				</view>
 			</swiper-item>
 		</swiper>
-    <view class="content">
-      <boolean-data :value="false" title="stopPropagation" @change="changeStopPropagation"></boolean-data>
-      <boolean-data :value="false" title="preventDefault" @change="changePreventDefault"></boolean-data>
-      <text style="padding: 10px;">{{ touchResult }}</text>
-      <view class="uni-padding-wrap uni-common-mt" style="bottom: 20px;">
-        <navigator url="/pages/component/global-events/touch-events-preventDefault" hover-class="none">
-          <button type="default" class="button">
+		<view class="content">
+			<boolean-data :value="false" title="stopPropagation" @change="changeStopPropagation"></boolean-data>
+			<boolean-data :value="false" title="preventDefault" @change="changePreventDefault"></boolean-data>
+			<text style="padding: 10px;">{{ touchResult }}</text>
+			<view class="uni-padding-wrap uni-common-mt" style="bottom: 20px;">
+				<navigator url="/pages/component/global-events/touch-events-preventDefault" hover-class="none">
+					<button type="default" class="button">
             测试 preventDefault
           </button>
-        </navigator>
-      </view>
-    </view>
+				</navigator>
+			</view>
+		</view>
 	</view>
 </template>
 
@@ -670,120 +768,120 @@ DOM事件主要有三个阶段：`捕获阶段`、`目标阶段`和`冒泡阶段
 
 
 type DataType = {
-  swiperChangeEvent: boolean,
-  viewTouchEvent: boolean,
-  swiperItemTouchEvent: boolean,
-  swiperTouchEvent: boolean,
+	swiperChangeEvent: boolean,
+	viewTouchEvent: boolean,
+	swiperItemTouchEvent: boolean,
+	swiperTouchEvent: boolean,
 }
 
 const stopPropagation = ref(false)
 const preventDefault = ref(false)
 const touchResult = ref("")
 const data = reactive({
-  swiperChangeEvent: false,
-  viewTouchEvent: false,
-  swiperItemTouchEvent: false,
-  swiperTouchEvent: false,
+	swiperChangeEvent: false,
+	viewTouchEvent: false,
+	swiperItemTouchEvent: false,
+	swiperTouchEvent: false,
 } as DataType)
 
 function changeStopPropagation(value: boolean) {
-  stopPropagation.value = value
+	stopPropagation.value = value
 }
 
 function changePreventDefault(value: boolean) {
-  preventDefault.value = value
+	preventDefault.value = value
 }
 
 function swiperChange(e: UniSwiperChangeEvent) {
-  console.log("swiperChange", e.detail.current)
-  data.swiperChangeEvent = true
+	console.log("swiperChange", e.detail.current)
+	data.swiperChangeEvent = true
 }
 
 function viewTouchStart(e: UniTouchEvent) {
-  console.log("viewTouchStart")
-  touchResult.value = "viewTouchStart"
-  data.viewTouchEvent = true
-  if (stopPropagation.value) e.stopPropagation()
-  if (preventDefault.value) e.preventDefault()
+	console.log("viewTouchStart")
+	touchResult.value = "viewTouchStart"
+	data.viewTouchEvent = true
+	if (stopPropagation.value) e.stopPropagation()
+	if (preventDefault.value) e.preventDefault()
 }
 
 function viewTouchMove(e: UniTouchEvent) {
-  console.log("viewTouchMove")
-  touchResult.value = "viewTouchMove"
-  data.viewTouchEvent = true
-  if (stopPropagation.value) e.stopPropagation()
-  if (preventDefault.value) e.preventDefault()
+	console.log("viewTouchMove")
+	touchResult.value = "viewTouchMove"
+	data.viewTouchEvent = true
+	if (stopPropagation.value) e.stopPropagation()
+	if (preventDefault.value) e.preventDefault()
 }
 
 function viewTouchEnd(e: UniTouchEvent) {
-  console.log("viewTouchEnd")
-  touchResult.value = "viewTouchEnd"
-  if (stopPropagation.value) e.stopPropagation()
+	console.log("viewTouchEnd")
+	touchResult.value = "viewTouchEnd"
+	if (stopPropagation.value) e.stopPropagation()
 }
 
 function swiperItemTouchStart(e: UniTouchEvent) {
-  console.log("swiperItemTouchStart")
-  touchResult.value += " -> swiperItemTouchStart"
-  data.swiperItemTouchEvent = true
+	console.log("swiperItemTouchStart")
+	touchResult.value += " -> swiperItemTouchStart"
+	data.swiperItemTouchEvent = true
 }
 
 function swiperItemTouchMove(e: UniTouchEvent) {
-  console.log("swiperItemTouchMove")
-  touchResult.value += " -> swiperItemTouchMove"
+	console.log("swiperItemTouchMove")
+	touchResult.value += " -> swiperItemTouchMove"
 }
 
 function swiperItemTouchEnd(e: UniTouchEvent) {
-  console.log("swiperItemTouchEnd")
-  touchResult.value += " -> swiperItemTouchEnd"
+	console.log("swiperItemTouchEnd")
+	touchResult.value += " -> swiperItemTouchEnd"
 }
 
 function swiperTouchStart(e: UniTouchEvent) {
-  console.log("swiperTouchStart")
-  touchResult.value += " -> swiperTouchStart"
-  data.swiperTouchEvent = true
+	console.log("swiperTouchStart")
+	touchResult.value += " -> swiperTouchStart"
+	data.swiperTouchEvent = true
 }
 
 function swiperTouchMove(e: UniTouchEvent) {
-  console.log("swiperTouchMove")
-  touchResult.value += " -> swiperTouchMove"
+	console.log("swiperTouchMove")
+	touchResult.value += " -> swiperTouchMove"
 }
 
 function swiperTouchEnd(e: UniTouchEvent) {
-  console.log("swiperTouchEnd")
-  touchResult.value += " -> swiperTouchEnd"
+	console.log("swiperTouchEnd")
+	touchResult.value += " -> swiperTouchEnd"
 }
 
 function resetEvent() {
-  data.swiperChangeEvent = false
-  data.viewTouchEvent = false
-  data.swiperItemTouchEvent = false
-  data.swiperTouchEvent = false
-  stopPropagation.value = true
-  preventDefault.value = true
+	data.swiperChangeEvent = false
+	data.viewTouchEvent = false
+	data.swiperItemTouchEvent = false
+	data.swiperTouchEvent = false
+	stopPropagation.value = true
+	preventDefault.value = true
 }
 
 function isPassTest1() {
-  console.log("swiperChangeEvent:", data.swiperChangeEvent)
-  return data.swiperChangeEvent == false
+	console.log("swiperChangeEvent:", data.swiperChangeEvent)
+	return data.swiperChangeEvent == false
 }
 
 function isPassTest2() {
-  console.log("viewTouchEvent:", data.viewTouchEvent)
-  console.log("swiperItemTouchEvent:", data.swiperItemTouchEvent)
-  console.log("swiperTouchEvent:", data.swiperTouchEvent)
-  return data.viewTouchEvent == true && data.swiperItemTouchEvent == true  && data.swiperTouchEvent == true
+	console.log("viewTouchEvent:", data.viewTouchEvent)
+	console.log("swiperItemTouchEvent:", data.swiperItemTouchEvent)
+	console.log("swiperTouchEvent:", data.swiperTouchEvent)
+	return data.viewTouchEvent == true && data.swiperItemTouchEvent == true  && data.swiperTouchEvent == true
 }
 
 defineExpose({
-  data,
-  resetEvent
+	data,
+	resetEvent
 })
 </script>
 
 <style>
-  .h-300{
-    height: 300px;
-  }
+	.h-300{
+		height: 300px;
+	}
 
 	.header-tiem {
 		background-color: #89ff8d;
@@ -809,63 +907,63 @@ defineExpose({
 >示例
 ```vue
 <template>
-  <view>
-    <view @touchend="onParentTouchEnd" @click="onParentClick"
-      style="padding-bottom: 100px; background-color: darkgrey;">
-      <view id="eventClick" @touchend="onTouchEnd" style="width:100%;height: 300px; background-color: yellow;"
-        @click="onClick">
-      </view>
-    </view>
-  </view>
+	<view>
+		<view @touchend="onParentTouchEnd" @click="onParentClick"
+			style="padding-bottom: 100px; background-color: darkgrey;">
+			<view id="eventClick" @touchend="onTouchEnd" style="width:100%;height: 300px; background-color: yellow;"
+				@click="onClick">
+			</view>
+		</view>
+	</view>
 </template>
 
 <script setup lang="ts">
-  type DataType = {
-    isParentPreventDefault : boolean,
-    isPreventDefault : boolean,
-    isParentClickTrigger : boolean,
-    isClickTrigger : boolean,
-    eventDomRect : DOMRect | null
-  }
+	type DataType = {
+		isParentPreventDefault : boolean,
+		isPreventDefault : boolean,
+		isParentClickTrigger : boolean,
+		isClickTrigger : boolean,
+		eventDomRect : DOMRect | null
+	}
 
-  const data = reactive({
-    isParentPreventDefault: false,
-    isPreventDefault: false,
-    isParentClickTrigger: false,
-    isClickTrigger: false,
-    eventDomRect: null as DOMRect | null,
-  } as DataType)
-  defineExpose({
-    data
-  })
+	const data = reactive({
+		isParentPreventDefault: false,
+		isPreventDefault: false,
+		isParentClickTrigger: false,
+		isClickTrigger: false,
+		eventDomRect: null as DOMRect | null,
+	} as DataType)
+	defineExpose({
+		data
+	})
 
-  onReady(() => {
-    var element = uni.getElementById("eventClick")
-    data.eventDomRect = element?.getBoundingClientRect()
-  })
-  const onTouchEnd = (e : UniTouchEvent) => {
-    if (data.isPreventDefault) {
-      console.log("执行了preventDefault，不再触发点击事件")
-      e.preventDefault()
-    }
-  }
+	onReady(() => {
+		var element = uni.getElementById("eventClick")
+		data.eventDomRect = element?.getBoundingClientRect()
+	})
+	const onTouchEnd = (e : UniTouchEvent) => {
+		if (data.isPreventDefault) {
+			console.log("执行了preventDefault，不再触发点击事件")
+			e.preventDefault()
+		}
+	}
 
-  const onParentTouchEnd = (e : UniTouchEvent) => {
-    if (data.isParentPreventDefault) {
-      console.log("执行了父的preventDefault，不再触发点击事件")
-      e.preventDefault()
-    }
-  }
+	const onParentTouchEnd = (e : UniTouchEvent) => {
+		if (data.isParentPreventDefault) {
+			console.log("执行了父的preventDefault，不再触发点击事件")
+			e.preventDefault()
+		}
+	}
 
-  const onClick = () => {
-    console.log("触发了点击事件")
-    data.isClickTrigger = true
-  }
+	const onClick = () => {
+		console.log("触发了点击事件")
+		data.isClickTrigger = true
+	}
 
-  const onParentClick = () => {
-    console.log("触发了父的点击事件")
-    data.isParentClickTrigger = true
-  }
+	const onParentClick = () => {
+		console.log("触发了父的点击事件")
+		data.isParentClickTrigger = true
+	}
 </script>
 
 <style>

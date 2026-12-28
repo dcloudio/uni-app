@@ -160,35 +160,33 @@ uni-app x并不需要这套机制，开发者的代码就是原生代码，执�
 > appRedirect https://hellouniappx.dcloud.net.cn/appredirect.html?path=pages/API/privacy/privacy
 ```uvue
 <template>
-	<view class="uni-padding-wrap">
 		<page-head :title="title"></page-head>
-    <view class="item-box">
-      <text>当前应用隐私授权状态:</text>
-      <text>{{ appPrivacy }}</text>
-    </view>
-    <!-- #ifdef MP -->
-    <view class="item-box">
-      <text>隐私授权协议的名称:</text>
-      <text>{{ privacyContractName }}</text>
-    </view>
-    <!-- #endif -->
-    <view>
-      <button class="privacy-button" type="primary" @tap="getPrivacySetting">
+		<view class="item-box">
+			<text>当前应用隐私授权状态:</text>
+			<text>{{ appPrivacy }}</text>
+		</view>
+		<!-- #ifdef MP -->
+		<view class="item-box">
+			<text>隐私授权协议的名称:</text>
+			<text>{{ privacyContractName }}</text>
+		</view>
+		<!-- #endif -->
+		<view>
+			<button class="privacy-button" type="primary" @tap="getPrivacySetting">
         获取隐私协议授权状态
       </button>
-      <button class="privacy-button" type="primary" open-type="agreePrivacyAuthorization">
+			<button class="privacy-button" type="primary" open-type="agreePrivacyAuthorization">
         同意隐私协议专用按钮
       </button>
-      <!-- #ifdef APP -->
-      <button class="privacy-button" type="primary" @tap="resetPrivacyAuthorization">
+			<!-- #ifdef APP -->
+			<button class="privacy-button" type="primary" @tap="resetPrivacyAuthorization">
         重置隐私协议授权状态
       </button>
-      <button class="privacy-button" @tap="openPrivacyDialog">
+			<button class="privacy-button" @tap="openPrivacyDialog">
         显示隐私政策弹框
       </button>
-      <!-- #endif -->
-    </view>
-	</view>
+			<!-- #endif -->
+		</view>
 </template>
 
 <script setup lang="ts">
@@ -204,6 +202,12 @@ uni-app x并不需要这套机制，开发者的代码就是原生代码，执�
 				// #ifdef MP
 				privacyContractName.value = res.privacyContractName
 				// #endif
+			},
+			fail: (res) => {
+				console.log('getPrivacySetting fail', res)
+			},
+			complete: (res) => {
+				console.log('getPrivacySetting complete', res)
 			}
 		})
 	}
@@ -252,15 +256,19 @@ uni-app x并不需要这套机制，开发者的代码就是原生代码，执�
 </script>
 
 <style>
+	page {
+		padding: 0px 15px;
+	}
+
 .item-box {
-    margin-bottom: 10px;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-  }
+		margin-bottom: 10px;
+		display: flex;
+		flex-direction: row;
+		justify-content: space-between;
+	}
 .privacy-button{
-  margin-top: 5px;
-  margin-bottom: 5px;
+	margin-top: 5px;
+	margin-bottom: 5px;
 }
 </style>
 

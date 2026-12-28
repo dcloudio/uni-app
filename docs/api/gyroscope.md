@@ -248,9 +248,6 @@
 > appRedirect https://hellouniappx.dcloud.net.cn/appredirect.html?path=pages/API/gyroscope/gyroscope
 ```uvue
 <template>
-	<!-- #ifdef APP -->
-	<scroll-view style="flex: 1;padding: 6px;">
-	<!-- #endif -->
 		<text class="uni-h2">陀螺仪 API</text>
 		<text class="margin-v">演示 `uni.startGyroscope`、`uni.stopGyroscope`、`uni.onGyroscopeChange`、`uni.offGyroscopeChange` 的完整用法。</text>
 		<text class="margin-v">`x / y / z` 表示各轴角速度。</text>
@@ -268,14 +265,13 @@
 
 		<text class="uni-h3">开始 / 停止</text>
 		<text class="margin-v">先注册监听函数，再按不同 interval 启动；停止后会继续保留已绑定监听，直到显式 off。</text>
-		<radio-group class="option-group" @change="handleIntervalChange">
-			<view class="option-item" v-for="item in intervalOptions" :key="item.value">
-				<view class="option-content">
-					<radio :value="item.value" :checked="activeInterval == item.value" />
-					<text class="option-text">{{ item.label }}</text>
-				</view>
-			</view>
-		</radio-group>
+		<enum-data-checkbox
+			:model-value="activeInterval"
+			:items="intervalOptions"
+			mode="default"
+			:show-toast="false"
+			@change="handleIntervalChange"
+		/>
 		<button id="btn-start-gyroscope" class="margin-v" type="primary" @tap="startListening">开始监听</button>
 		<button id="btn-stop-gyroscope" class="margin-v" @tap="stopListening">停止监听</button>
 		<button id="btn-bind-primary-listener" class="margin-v" @tap="registerSingleListener">绑定主监听</button>
@@ -288,9 +284,6 @@
 		<view class="log-list">
 			<text class="log-item" v-for="item in logItems" :key="item">{{ item }}</text>
 		</view>
-	<!-- #ifdef APP -->
-	</scroll-view>
-	<!-- #endif -->
 </template>
 
 <script setup lang="ts">
@@ -372,7 +365,7 @@
 		if (logItems.value.length > 10) {
 			logItems.value.splice(10)
 		}
-    console.log('logItems.value.length', logItems.value.length)
+		console.log('logItems.value.length', logItems.value.length)
 	}
 
 	function updateResult(action : string, status : string, payload : string) : void {
@@ -402,8 +395,8 @@
 		updateResult('selectInterval', '已切换', interval)
 	}
 
-	function handleIntervalChange(event : UniRadioGroupChangeEvent) : void {
-		selectInterval(event.detail.value as GyroscopeInterval)
+	function handleIntervalChange(value : GyroscopeInterval) : void {
+		selectInterval(value as GyroscopeInterval)
 	}
 
 	function registerSingleListener() : void {
@@ -479,6 +472,10 @@
 </script>
 
 <style>
+page {
+	padding: 6px;
+}
+
 	.margin-v {
 		margin: 5px 0;
 	}

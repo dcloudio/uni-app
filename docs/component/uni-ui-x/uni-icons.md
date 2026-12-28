@@ -259,125 +259,164 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-icons-x
 >示例
 ```vue
 <template>
-	<scroll-view class="page" :class="{ 'page-dark': isDarkMode }">
-		<view class="intro" :class="{ 'surface-dark': isDarkMode }">
-			<text class="intro-text" :class="{ 'text-dark': isDarkMode }">图标组件可以减少小图片的使用，并支持自定义颜色和尺寸。</text>
-		</view>
+	<text class="uni-info">图标名称保持不变，组件会根据当前平台自动选择内置字体或扩展字体，并复用可旋转的基础字形。</text>
 
-		<view class="section-header" :class="{ 'surface-dark': isDarkMode }">
-			<text class="section-title" :class="{ 'text-dark': isDarkMode }">图标</text>
-			<view class="display-mode">
-				<text class="display-mode-text" :class="{ 'text-dark': isDarkMode }">{{ checked ? 'Unicode' : '名称' }}</text>
-				<switch class="display-mode-switch" :checked="checked" @change="change" />
-			</view>
+	<view class="display-toolbar">
+		<text class="display-toolbar-title">查看图标实现</text>
+		<view class="display-mode">
+			<text class="display-mode-text">{{ data.checked ? '实现' : '名称' }}</text>
+			<switch :checked="data.checked" @change="change" />
 		</view>
+	</view>
 
-		<view class="icon-content" :class="{ 'surface-dark': isDarkMode }">
+	<view v-for="(group, groupIndex) in iconGroups" :key="group.title" class="icon-section">
+		<text class="uni-h4">{{ group.title }}</text>
+		<text class="uni-info">{{ group.description }}</text>
+		<view class="icon-content">
 			<view
-				v-for="(item, index) in iconlist"
-				:key="index"
+				v-for="(item, index) in group.icons"
+				:key="item.font_class"
 				class="icon-item"
-				@click="switchActive(index, item)"
 			>
 				<uni-icons
 					:type="item.font_class"
-					class="icon-glyph"
-					:class="{
-						'icon-glyph-active': activeIndex == index,
-						'icon-glyph-dark': isDarkMode
-					}"
+					class="uni-icon-normal"
+					:class="{ 'uni-icon-normal-active': data.activeIndex == groupIndex * 1000 + index }"
+					@click="switchActive(groupIndex * 1000 + index, item)"
+					hover-class="uni-press-bg" hover-stay-time="70" hover-start-time="20"
+					<!-- #ifdef WEB -->
+					:tabindex="'0'"
+					@keydown="onItemKeydown($event, groupIndex * 1000 + index, item)"
+					<!-- #endif -->
 				/>
 				<text
 					class="icon-label"
-					:class="{
-						'icon-label-active': activeIndex == index,
-						'icon-label-dark': isDarkMode
-					}"
-				>{{ checked ? item.unicode : item.font_class }}</text>
+					:class="{ 'icon-label-active': data.activeIndex == groupIndex * 1000 + index }"
+				>{{ data.checked ? implementationText(item) : item.font_class }}</text>
 			</view>
 		</view>
-	</scroll-view>
+	</view>
 </template>
 
 <script setup lang="ts">
 	import { state } from '@/store/index.ts'
-	import { iconlist, iconType } from './icons_type.uts'
+	import {
+		builtinIconList,
+		transformIconList,
+		extensionIconList,
+		iconType
+	} from './icons_type.uts'
 
-	const activeIndex = ref(-1)
-	const checked = ref(false)
-	const isDarkMode = computed(() : boolean => state.isDarkMode)
-
-	const syncNavigationBar = () : void => {
-		// #ifdef APP
-		const dark = isDarkMode.value
-		uni.setNavigationBarColor({
-			frontColor: dark ? '#ffffff' : '#000000',
-			backgroundColor: dark ? '#1a1a1a' : '#efeff4'
-		})
-		// #endif
+	type IconGroup = {
+		title : string
+		description : string
+		icons : iconType[]
 	}
 
+	const iconGroups = [
+		{
+			title: '内置图标',
+			description: '当前平台直接使用 uni-app x 内置的 uni-icon 字体，不额外加载对应扩展字形。',
+			icons: builtinIconList
+		},
+		{
+			title: 'Transform 与字形复用',
+			description: '方向、加号和分页图标以当前平台的内置或扩展字形为基础，通过旋转得到不同外观。',
+			icons: transformIconList
+		},
+		{
+			title: '扩展字体图标',
+			description: '其余没有内置来源的图标，由组件自动加载 uniicons 扩展字体。',
+			icons: extensionIconList
+		}
+	] as IconGroup[]
+
+	const data = reactive({
+		activeIndex: -1,
+		checked: false
+	})
+
 	const change = (event : UniSwitchChangeEvent) => {
-		checked.value = event.detail.value
+		data.checked = event.detail.value
+	}
+
+	const implementationText = (item : iconType) : string => {
+		const source = item.provider == 'builtin' ? '内置' : `扩展:${item.base}`
+		const rotate = item.rotate == 0 ? '' : ` · ${item.rotate}°`
+		return `${source} · U+${item.unicode.toUpperCase()}${rotate}`
 	}
 
 	const switchActive = (index : number, item : iconType) => {
-		activeIndex.value = index
+		data.activeIndex = index
 		uni.setClipboardData({
-			data: checked.value ? item.unicode : item.font_class,
+			data: data.checked ? implementationText(item) : item.font_class,
 			showToast: false,
 			success: () => {
 				uni.showToast({
 					icon: 'none',
-					title: (checked.value ? 'Unicode' : '图标名称') + '复制成功'
+					title: (data.checked ? '实现信息' : '图标名称') + '复制成功'
 				})
 			}
 		})
 	}
 
-	watch(isDarkMode, syncNavigationBar, { immediate: true })
-	onShow(syncNavigationBar)
+	// #ifdef WEB
+	const onItemKeydown = (event : KeyboardEvent, index : number, item : iconType) : void => {
+		const key = event.key as string
+		if (key == 'Enter' || key == ' ') {
+			event.preventDefault()
+			switchActive(index, item)
+		}
+	}
+	// #endif
 
 	defineExpose({
-		activeIndex,
-		checked
+		data
 	})
 </script>
 
 <style>
-	.page {
-		flex: 1;
-		background-color: var(--background-color, #efeff4);
+  @import '../../../common/uni-ui-common.css';
+	.uni-press-bg{
+		background-color: var(--uni-pressed-bg);
+		border-radius: 50%;
 	}
-
-	.page-dark {
-		background-color: #1a1a1a;
+	.uni-icon-normal {
+		width: 44px;
+		height: 44px;
+		align-content: center;
+		text-align: center;
+		font-size: 24px;
+		box-sizing: content-box;
+		/* #ifdef WEB */
+		cursor: pointer;
+		outline: none;
+		/* #endif */
 	}
-
-	.intro {
-		padding: 16px;
-		background-color: var(--list-background-color, #ffffff);
+	/* #ifdef WEB */
+	.uni-icon-normal:hover {
+		background-color: var(--uni-hover-bg);
+		border-radius: 50%;
 	}
-
-	.intro-text {
-		font-size: 14px;
-		line-height: 22px;
-		color: var(--text-color, #333333);
+	.uni-icon-normal:focus-visible {
+		box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
 	}
+	/* #endif */
 
-	.section-header {
+	.uni-icon-normal-active {
+		color: var(--uni-primary-color);
+	}
+	.display-toolbar {
+		flex-wrap: wrap;
 		margin-top: 10px;
-		padding: 12px 16px;
-		background-color: var(--list-background-color, #ffffff);
 		flex-direction: row;
 		align-items: center;
 		justify-content: space-between;
 	}
 
-	.section-title {
-		font-size: 16px;
-		font-weight: bold;
-		color: var(--text-color, #333333);
+	.display-toolbar-title {
+		font-size: 14px;
+		color: var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
 	}
 
 	.display-mode {
@@ -388,78 +427,47 @@ source: https://gitcode.com/dcloud/uni-ui-x/tree/alpha/uni_modules/uni-icons-x
 	.display-mode-text {
 		margin-right: 8px;
 		font-size: 13px;
-		color: var(--text-color, #333333);
-		opacity: 0.65;
+		color: var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
 	}
 
-	.display-mode-switch {
-		transform: scale(0.7);
+	.icon-section {
+		margin-top: 20px;
 	}
 
 	.icon-content {
-		padding: 8px 0 24px;
-		background-color: var(--list-background-color, #ffffff);
+		width: 100%;
+		min-width: 0;
+		margin-top: 8px;
 		flex-direction: row;
 		flex-wrap: wrap;
 		align-items: flex-start;
-	}
-
-	.surface-dark {
-		background-color: #2d2d2d;
+		gap: 4px;
 	}
 
 	.icon-item {
-		width: 25%;
-		padding: 12px 4px 10px;
-		flex-direction: column;
-		align-items: stretch;
-		justify-content: flex-start;
+		width: 64px;
+		align-items: center;
+		justify-content: center;
+
 	}
 
 	.icon-label {
-		width: 100%;
-		margin-top: 8px;
+		word-break: break-all;
 		font-size: 12px;
-		line-height: 16px;
 		text-align: center;
-		color: var(--text-color, #333333);
-		opacity: 0.65;
-	}
-
-	.icon-label-dark {
-		color: #ffffff;
+		color: var(--uni-secondary-text);
 	}
 
 	.icon-label-active {
-		color: #007aff;
-		opacity: 1;
+		color: var(--uni-primary-color);
 	}
 
-	.icon-glyph {
-		width: 30px;
-		height: 30px;
-		line-height: 30px;
-		text-align: center;
-		align-self: center;
-		flex-shrink: 0;
-		color: var(--text-color, #333333);
-		font-size: 30px;
-		opacity: 0.65;
-	}
+	@media (prefers-color-scheme: dark) {
 
-	.icon-glyph-dark {
-		color: #ffffff;
+		.display-toolbar-title, .display-mode-text {
+			color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6));
+		}
 	}
-
-	.icon-glyph-active {
-		color: #007aff;
-		opacity: 1;
-	}
-
-	.text-dark {
-		color: #ffffff;
-	}
-
 </style>
 
 ```

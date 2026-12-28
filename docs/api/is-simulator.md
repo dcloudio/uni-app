@@ -41,25 +41,19 @@ iOS平台请暂时继续使用[uni.getDeviceInfo](./get-device-info.md)
 > appRedirect https://hellouniappx.dcloud.net.cn/appredirect.html?path=pages/API/is-simulator/is-simulator
 ```uvue
 <template>
-    <view>
-      <page-head :title="'isSimulator'"></page-head>
-      <view class="uni-common-mt" style="justify-content: center;align-items: center;">
-        <text>{{
-		        isSimulator ? "当前设备是模拟器" : "当前设备不是模拟器"
-		      }}</text>
-        <text>\n注：有些模拟器会故意伪装为真机，此时识别可能会不准确</text>
-      </view>
-    </view>
+	<page-head :title="'isSimulator'"></page-head>
+	<view style="justify-content: center;align-items: center;" class="uni-common-mt">
+		<text>{{
+        isSimulator ? "当前设备是模拟器" : "当前设备不是模拟器"
+      }}</text>
+		<text>\n注：有些模拟器会故意伪装为真机，此时识别可能会不准确</text>
+	</view>
 </template>
 
 <script setup lang="ts">
-  const isSimulator = ref(false)
-  isSimulator.value = uni.isSimulator()
+	const isSimulator = ref(false)
+	isSimulator.value = uni.isSimulator()
 </script>
-
-<style>
-
-</style>
 
 ```
 :::
@@ -76,25 +70,19 @@ iOS平台请暂时继续使用[uni.getDeviceInfo](./get-device-info.md)
 > appRedirect https://hellouniappx.dcloud.net.cn/appredirect.html?path=pages/API/is-simulator/is-simulator
 ```uvue
 <template>
-    <view>
-      <page-head :title="'isSimulator'"></page-head>
-      <view class="uni-common-mt" style="justify-content: center;align-items: center;">
-        <text>{{
-		        isSimulator ? "当前设备是模拟器" : "当前设备不是模拟器"
-		      }}</text>
-        <text>\n注：有些模拟器会故意伪装为真机，此时识别可能会不准确</text>
-      </view>
-    </view>
+	<page-head :title="'isSimulator'"></page-head>
+	<view style="justify-content: center;align-items: center;" class="uni-common-mt">
+		<text>{{
+        isSimulator ? "当前设备是模拟器" : "当前设备不是模拟器"
+      }}</text>
+		<text>\n注：有些模拟器会故意伪装为真机，此时识别可能会不准确</text>
+	</view>
 </template>
 
 <script setup lang="ts">
-  const isSimulator = ref(false)
-  isSimulator.value = uni.isSimulator()
+	const isSimulator = ref(false)
+	isSimulator.value = uni.isSimulator()
 </script>
-
-<style>
-
-</style>
 
 ```
 :::

@@ -61,21 +61,27 @@ _注：App平台其实早期版本也可以使用_
 > appRedirect https://hellouniappx.dcloud.net.cn/appredirect.html?path=pages/API/open-app-authorize-setting/open-app-authorize-setting
 ```uvue
 <template>
-    <button type="primary" style="margin: 20px;" @tap="go">跳转系统授权管理页</button>
+		<button type="primary" style="margin: 20px;" @tap="go">跳转系统授权管理页</button>
 </template>
 
 <script setup lang="ts">
-  const go = () => {
-    uni.openAppAuthorizeSetting({
-      success (res) {
-        console.log(res)
-      }
-    })
-  }
+	const go = () => {
+		uni.openAppAuthorizeSetting({
+			success (res) {
+				console.log('openAppAuthorizeSetting success', res)
+			},
+			fail: (res) => {
+				console.log('openAppAuthorizeSetting fail', res)
+			},
+			complete: (res) => {
+				console.log('openAppAuthorizeSetting complete', res)
+			}
+		})
+	}
 
-  defineExpose({
-    go
-  })
+	defineExpose({
+		go
+	})
 </script>
 
 <style>
@@ -97,21 +103,27 @@ _注：App平台其实早期版本也可以使用_
 > appRedirect https://hellouniappx.dcloud.net.cn/appredirect.html?path=pages/API/open-app-authorize-setting/open-app-authorize-setting
 ```uvue
 <template>
-    <button type="primary" style="margin: 20px;" @tap="go">跳转系统授权管理页</button>
+		<button type="primary" style="margin: 20px;" @tap="go">跳转系统授权管理页</button>
 </template>
 
 <script setup lang="ts">
-  const go = () => {
-    uni.openAppAuthorizeSetting({
-      success (res) {
-        console.log(res)
-      }
-    })
-  }
+	const go = () => {
+		uni.openAppAuthorizeSetting({
+			success (res) {
+				console.log('openAppAuthorizeSetting success', res)
+			},
+			fail: (res) => {
+				console.log('openAppAuthorizeSetting fail', res)
+			},
+			complete: (res) => {
+				console.log('openAppAuthorizeSetting complete', res)
+			}
+		})
+	}
 
-  defineExpose({
-    go
-  })
+	defineExpose({
+		go
+	})
 </script>
 
 <style>

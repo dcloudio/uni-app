@@ -143,18 +143,14 @@ const onSelect = (index : string) => {
 >示例
 ```vue
 <template>
-	<view class="uni-theme-root" style="flex: 1; flex-direction: column; position: relative;">
+	<view style="flex: 1; flex-direction: column; position: relative;">
 		<!-- 控制条 -->
 			<view class="control-bar">
 				<button class="control-btn" @click="toggleStyle">{{ data.useCustomStyle ? '默认样式' : '自定义样式' }}</button>
 				<button class="control-btn" @click="toggleIndexs">{{ data.useCustomIndexs ? '根据数据设索引' : '自定义索引' }}</button>
 			</view>
 			<list-view ref="listRef" style="flex: 1;" class="city-list" :scroll-into-view="data.indexViewID" :scroll-with-animation="data.scrollWithAnimation">
-			<sticky-section v-for="group in cityGroups" :key="group.index" :id="'idx-' + group.index"
-			<!-- #ifdef APP && VUE3-VAPOR -->
-			:preload="true"
-			<!-- #endif -->
-			>
+			<sticky-section v-for="group in cityGroups" :key="group.index" :id="'idx-' + group.index" :preload="true">
 				<sticky-header>
 					<view class="group-header">
 						<text class="group-header-text">{{ group.index }}</text>
@@ -226,7 +222,6 @@ const onSelect = (index : string) => {
 
 	defineExpose({
 		data,
-		currentIndexs,
 		toggleStyle,
 		toggleIndexs,
 		onSelect
@@ -234,10 +229,13 @@ const onSelect = (index : string) => {
 </script>
 
 <style>
+  @import '../../../common/uni-ui-common.css';
+	page{
+		padding: 0px 0px var(--uni-safe-area-inset-bottom) 0px;
+	}
 	.control-bar {
 		flex-direction: row;
 		padding: 10px;
-		background-color: var(--background-color, #f5f5f5);
 	}
 
 	.control-btn {
@@ -247,7 +245,7 @@ const onSelect = (index : string) => {
 	}
 
 	.group-header {
-		background-color: var(--background-color, #f5f5f5);
+		background-color: var(--uni-secondary-bg, #f5f5f5);
 		padding-left: 16px;
 		padding-top: 8px;
 		padding-bottom: 8px;
@@ -255,29 +253,21 @@ const onSelect = (index : string) => {
 
 	.group-header-text {
 		font-size: 14px;
-		color: var(--text-color, #333333);
-		opacity: 0.7;
+		color: var(--uni-tertiary-text, #999999);
 		font-weight: bold;
-	}
-
-	.city-list {
-		background-color: var(--list-background-color, #ffffff);
-		/* scrollbar-width: thin; */
 	}
 
 	.city-item {
 		padding-left: 16px;
 		padding-top: 14px;
 		padding-bottom: 14px;
-		background-color: var(--list-background-color, #ffffff);
 		border-bottom-width: 1px;
-		border-bottom-color: var(--border-color, #eeeeee);
+		border-bottom-color: var(--uni-border, #e5e5e5);
 		border-bottom-style: solid;
 	}
 
 	.city-name {
 		font-size: 16px;
-		color: var(--text-color, #333333);
 	}
 
 	.custom-indicator {

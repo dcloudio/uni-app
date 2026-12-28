@@ -44,30 +44,30 @@
 >示例
 ```vue
 <template>
-  <page-head title="getLaunchOptionsSync"></page-head>
-  <view class="uni-padding-wrap">
-    <button @click="getLaunchOptionsSync">getLaunchOptionsSync</button>
-    <view class="uni-common-mt">
-      <text>应用本次启动路径：</text>
-      <text style="margin-top: 5px">{{ data.launchOptionsPath }}</text>
-    </view>
-    <view class="uni-common-mt">
-      <text>应用本次启动：</text>
-      <text style="margin-top: 5px">{{ data.launchOptionsString }}</text>
-    </view>
-  </view>
+	<page-head title="getLaunchOptionsSync"></page-head>
+	<view class="uni-padding-wrap">
+		<button @click="getLaunchOptionsSync">getLaunchOptionsSync</button>
+		<view class="uni-common-mt">
+			<text>应用本次启动路径：</text>
+			<text style="margin-top: 5px">{{ data.launchOptionsPath }}</text>
+		</view>
+		<view class="uni-common-mt">
+			<text>应用本次启动：</text>
+			<text style="margin-top: 5px">{{ data.launchOptionsString }}</text>
+		</view>
+	</view>
 </template>
 
 <script setup lang="ts">
-  import { state } from '@/store/index.ts'
+	import { state } from '@/store/index.ts'
 
-  type DataType = {
-    checked: boolean;
-    homePagePath: string;
-    launchOptionsPath: string;
-    launchOptionsString: string;
-    testResult: boolean;
-  }
+	type DataType = {
+		checked: boolean;
+		homePagePath: string;
+		launchOptionsPath: string;
+		launchOptionsString: string;
+		testResult: boolean;
+	}
 
 	const data = reactive<DataType>({
 		checked: false,
@@ -77,34 +77,34 @@
 		testResult: false
 	})
 
-  const compareOnLaunchRes = () => {
-    const launchOptions = uni.getLaunchOptionsSync();
-    data.launchOptionsString = JSON.stringify(launchOptions, null, 2)
+	const compareOnLaunchRes = () => {
+		const launchOptions = uni.getLaunchOptionsSync();
+		data.launchOptionsString = JSON.stringify(launchOptions, null, 2)
 
-    const appLaunchOptions = state.globalData.launchOptions
+		const appLaunchOptions = state.globalData.launchOptions
 
-    const isPathSame = launchOptions.path == appLaunchOptions.path
-    const isAppSchemeSame = launchOptions.appScheme == appLaunchOptions.appScheme
-    const isAppLinkSame = launchOptions.appLink == appLaunchOptions.appLink
-    data.testResult = isPathSame && isAppSchemeSame && isAppLinkSame
-  }
+		const isPathSame = launchOptions.path == appLaunchOptions.path
+		const isAppSchemeSame = launchOptions.appScheme == appLaunchOptions.appScheme
+		const isAppLinkSame = launchOptions.appLink == appLaunchOptions.appLink
+		data.testResult = isPathSame && isAppSchemeSame && isAppLinkSame
+	}
 
-  const getLaunchOptionsSync = () => {
-    const launchOptions = uni.getLaunchOptionsSync()
-    data.launchOptionsPath = launchOptions.path
-    if (launchOptions.path == data.homePagePath) {
-      data.checked = true
-    }
-  }
+	const getLaunchOptionsSync = () => {
+		const launchOptions = uni.getLaunchOptionsSync()
+		data.launchOptionsPath = launchOptions.path
+		if (launchOptions.path == data.homePagePath) {
+			data.checked = true
+		}
+	}
 
-  onReady(() => {
-    compareOnLaunchRes()
-  })
+	onReady(() => {
+		compareOnLaunchRes()
+	})
 
-  defineExpose({
-    data,
-    getLaunchOptionsSync
-  })
+	defineExpose({
+		data,
+		getLaunchOptionsSync
+	})
 </script>
 
 ```
@@ -161,39 +161,39 @@ uni.getEnterOptionsSync 和 uni.getLaunchOptionsSync 的区别，相当于应用
 >示例
 ```vue
 <template>
-  <page-head title="getEnterOptionsSync"></page-head>
-  <view class="uni-padding-wrap">
-    <view class="uni-common-mt">
-      <text>应用本次启动路径：</text>
-      <text style="margin-top: 5px">{{ data.enterOptionsString }}</text>
-    </view>
-  </view>
+	<page-head title="getEnterOptionsSync"></page-head>
+	<view class="uni-padding-wrap">
+		<view class="uni-common-mt">
+			<text>应用本次启动路径：</text>
+			<text style="margin-top: 5px">{{ data.enterOptionsString }}</text>
+		</view>
+	</view>
 </template>
 
 <script setup lang="ts">
 import { state } from '@/store/index.ts'
 
 type DataType = {
-  enterOptionsString: string,
-  testResult: boolean,
+	enterOptionsString: string,
+	testResult: boolean,
 }
 
 // Data
 const data = reactive({
-  enterOptionsString: '',
-  testResult: false,
+	enterOptionsString: '',
+	testResult: false,
 } as DataType)
 
 // Lifecycle
 onReady(() => {
-  const appShowOptions = state.globalData.showOptions
-  const enterOptions = uni.getEnterOptionsSync()
-  data.enterOptionsString = JSON.stringify(enterOptions, null, 2)
-  data.testResult = (enterOptions.path == appShowOptions.path && enterOptions.appScheme == appShowOptions.appScheme && enterOptions.appLink == appShowOptions.appLink)
+	const appShowOptions = state.globalData.showOptions
+	const enterOptions = uni.getEnterOptionsSync()
+	data.enterOptionsString = JSON.stringify(enterOptions, null, 2)
+	data.testResult = (enterOptions.path == appShowOptions.path && enterOptions.appScheme == appShowOptions.appScheme && enterOptions.appLink == appShowOptions.appLink)
 })
 
 defineExpose({
-  data
+	data
 })
 </script>
 

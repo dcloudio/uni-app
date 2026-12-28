@@ -160,9 +160,6 @@
 >示例
 ```vue
 <template>
-	<!-- #ifdef APP -->
-	<scroll-view class="page-scroll">
-	<!-- #endif -->
 		<view class="page-body">
 			<view class="panel">
 				<text class="panel-title">接口说明</text>
@@ -220,9 +217,6 @@
 				</view>
 			</view>
 		</view>
-	<!-- #ifdef APP -->
-	</scroll-view>
-	<!-- #endif -->
 </template>
 
 <script setup lang="ts">
@@ -355,10 +349,6 @@
 </script>
 
 <style>
-	.page-scroll {
-		flex: 1;
-	}
-
 	.page-body {
 		padding: 12px;
 	}

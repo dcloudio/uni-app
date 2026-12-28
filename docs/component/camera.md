@@ -186,7 +186,7 @@ camera组件的操作api为[uni.createCameraContext()](../api/create-camera-cont
 > appRedirect https://hellouniappx.dcloud.net.cn/appredirect.html?path=pages/component/camera/camera
 ```uvue
 <template>
-	<view style="flex: 1;">
+	<view style="flex: 1;" >
 		<camera id="camera" style="width: 100%; height: 300px;" :resolution="'medium'" :device-position="devicePosition" photo-resolution="high"
 			:flash="flash" :frame-size="frameSize" <!-- #ifdef MP-ALIPAY -->
 			@ready="onCameraReady"
@@ -194,9 +194,9 @@ camera组件的操作api为[uni.createCameraContext()](../api/create-camera-cont
 			@stop="handleStop" @error="handleError" @initdone="handleInitDone">
 		</camera>
 
-		<scroll-view style="flex: 1;">
+		<scroll-view style="flex: 1;" >
 			<view>
-        		<button type="default" @click="handleScanCode">扫码</button>
+						<button type="default" @click="handleScanCode">扫码</button>
 				<button type="default" @click="switchDevicePosition">切换前后摄像头</button>
 				<button type="default" @click="switchFlash">闪光灯</button>
 
@@ -217,15 +217,15 @@ camera组件的操作api为[uni.createCameraContext()](../api/create-camera-cont
 					<view class="uni-title">
 						<text class="uni-title-text">拍摄照片示例</text>
 						<button type="default" @click="handleTakePhoto">拍摄照片</button>
-						<radio-group style="flex-direction: row;" name="成像质量" @change="takePhotoQualityChange">
-							<view class="radio-box"><radio value="normal" :checked="true" /><text>普通质量</text></view>
-							<view class="radio-box"><radio value="low" /><text>低质量</text></view>
-							<view class="radio-box"><radio value="high" /><text>高质量</text></view>
-							<view class="radio-box"><radio value="original" /><text>原图</text></view>
-						</radio-group>
+						<enum-data-checkbox
+							:items="qualityOptions"
+							mode="default"
+							:show-toast="false"
+							@change="takePhotoQualityChange"
+						/>
 					</view>
 					<view class="uni-camera-wrapper">
-						<image id="take-photo-image" class="uni-camera-test-host-without-flex" style="width: 150px;height: 150px;"
+						<image style="width: 150px;height: 150px;" id="take-photo-image" class="uni-camera-test-host-without-flex"
 							v-if="imageSrc != ''" :src="imageSrc" @load="onPhotoImageLoad" @error="onPhotoImageError"></image>
 					</view>
 				</view>
@@ -233,7 +233,7 @@ camera组件的操作api为[uni.createCameraContext()](../api/create-camera-cont
 				<view>
 					<view class="uni-title">
 						<text class="uni-title-text">录制视频示例</text>
-						<view style="flex-direction: row;margin-top: 8px;">
+						<view style="flex-direction: row;margin-top: 8px;" >
 							<text class="uni-title-size">录制时长：</text>
 							<input class="uni-title-size"
 								style="width: 50px; margin-left: 10px;border: 0.5px solid grey;text-align: right;"
@@ -243,14 +243,15 @@ camera组件的操作api为[uni.createCameraContext()](../api/create-camera-cont
 						<button type="default" style="font-family: monospace;margin-top: 8px;" @click="startRecord"
 							:disabled="startRecordStatus">{{ startRecordStatus ? `${remain}秒` : "录制视频" }}</button>
 						<button type="default" @click="stopRecord">停止录制</button>
-						<radio-group style="flex-direction: row;margin-top: 8px;" name="是否压缩"
-							@change="startRecordCompressChange">
-							<view class="radio-box"><radio value="0" :checked="true" /><text>未启动视频压缩</text></view>
-							<view class="radio-box"><radio value="1" /><text>启动视频压缩</text></view>
-						</radio-group>
+						<enum-data-checkbox
+							:items="compressOptions"
+							mode="default"
+							:show-toast="false"
+							@change="startRecordCompressChange"
+						/>
 					</view>
 					<view class="uni-camera-wrapper">
-						<video class="uni-camera-test-host-without-flex" style="width: 300px;height: 300px;"
+						<video style="width: 300px;height: 300px;" class="uni-camera-test-host-without-flex"
 							v-if="videoSrc != ''" :src="videoSrc" :controls="true"></video>
 					</view>
 				</view>
@@ -260,6 +261,9 @@ camera组件的操作api为[uni.createCameraContext()](../api/create-camera-cont
 </template>
 
 <script setup lang="ts">
+	const qualityOptions = [{ value: 'normal', text: '普通质量', checked: true }, { value: 'low', text: '低质量' }, { value: 'high', text: '高质量' }, { value: 'original', text: '原图' }]
+	const compressOptions = [{ value: '0', text: '未启动视频压缩', checked: true }, { value: '1', text: '启动视频压缩' }]
+
 	const devicePosition = ref("back")
 	const flash = ref("off")
 	const frameSize = ref("medium")
@@ -354,13 +358,13 @@ camera组件的操作api为[uni.createCameraContext()](../api/create-camera-cont
 		console.log("拍照图片加载失败", photoState.error)
 	}
 
-	const takePhotoQualityChange = (event : UniRadioGroupChangeEvent) => {
-		quality = event.detail.value
+	const takePhotoQualityChange = (value : string) => {
+		quality = value
 		console.log("quality", quality);
 	}
 
 	const setOnFrameListener = () => {
-	    // #ifndef MP-ALIPAY
+			// #ifndef MP-ALIPAY
 		const context = uni.createCameraContext();
 		// #endif
 		listener = context?.onCameraFrame((frame : CameraContextOnCameraFrame) => {
@@ -384,23 +388,23 @@ camera组件的操作api为[uni.createCameraContext()](../api/create-camera-cont
 		} as CameraContextCameraFrameListenerStopOptions)
 	}
 
-  const getTimeout = () : number => {
-  	let value = parseInt(timeoutStr)
-  	if (Number.isNaN(value)) {
-  		return 30
-  	} else {
-  		if (value < 1) {
-  			return 1
-  		} else if (value > 60 * 5) {
-  			return 60 * 5
-  		} else {
-  			return value
-  		}
-  	}
-  }
+	const getTimeout = () : number => {
+		let value = parseInt(timeoutStr)
+		if (Number.isNaN(value)) {
+			return 30
+		} else {
+			if (value < 1) {
+				return 1
+			} else if (value > 60 * 5) {
+				return 60 * 5
+			} else {
+				return value
+			}
+		}
+	}
 
 	const startRecord = () => {
-	    // #ifndef MP-ALIPAY
+			// #ifndef MP-ALIPAY
 		const context = uni.createCameraContext();
 		// #endif
 		let timeoutValue = getTimeout()
@@ -457,8 +461,8 @@ camera组件的操作api为[uni.createCameraContext()](../api/create-camera-cont
 		remain.value = 0
 	}
 
-	const startRecordCompressChange = (event : UniRadioGroupChangeEvent) => {
-		compressed = parseInt(event.detail.value) == 1
+	const startRecordCompressChange = (value : string) => {
+		compressed = parseInt(value) == 1
 	}
 
 	const timeoutInput = (event : UniInputEvent) => {
