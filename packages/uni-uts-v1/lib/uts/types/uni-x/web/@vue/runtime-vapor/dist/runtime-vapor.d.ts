@@ -291,6 +291,7 @@ type LooseRawSlots = VaporSlot | (Record<string, VaporSlot | DynamicSlotSource[]
 });
 type StaticSlots = Record<string, VaporSlot>;
 export type VaporSlot = BlockFn & {
+  returnType?: "string";
   _?: VaporSlotStability.NON_STABLE;
 };
 type SlotRecord = {
@@ -304,6 +305,7 @@ type DynamicSlotFn = () => DynamicSlot | DynamicSlotMap;
 type DynamicSlotSource = StaticSlots | DynamicSlotFn;
 export declare function createDynamicSlots(slots: DynamicSlotSource[]): DynamicSlotSource[];
 export declare function markNonStableSlot<T extends VaporSlot>(fn: T): T;
+export declare function markTextSlot<T extends VaporSlot>(fn: T): T;
 export declare function createDynamicSlot(name: string | (() => string), rawProps?: RawProps | null, fallback?: VaporSlot, flags?: number): Block;
 export declare function createSlotProps(rawProps: RawProps): RawProps;
 export declare function createDynamicSlotProps(source: () => Record<string, unknown>): RawProps;
