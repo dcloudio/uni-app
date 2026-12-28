@@ -20,7 +20,16 @@ module.exports = function stringify (errors, type) {
                 if (file === 'pages.json') {
                   result.line = 1
                 }
-                return `${result.message} at ${file}:${result.line || 1}`
+                const location = ` at ${file}:${result.line || 1}`
+                const marker = '\n%HXRunUniAPPPluginName%'
+                const markerIndex = typeof result.message === 'string'
+                  ? result.message.indexOf(marker)
+                  : -1
+                if (markerIndex !== -1) {
+                  return result.message.slice(0, markerIndex) + location +
+                    result.message.slice(markerIndex)
+                }
+                return `${result.message}${location}`
               }
               return `${result.message}`
             }

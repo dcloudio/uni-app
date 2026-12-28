@@ -349,8 +349,31 @@ test.each(['独立目录 [1]', 'compile-less-backup/compile-dart-sass'])('缺少
     const { ModuleBuildError } = require('../../vue-cli-plugin-uni/util/format-errors')
     const alias = createPreprocessorAlias('compile-dart-sass')
     const result = ModuleBuildError(new Error("Cannot find module '" + alias + "'"))
-    expect(result.message).toContain('name=compile-dart-sass')
-    expect(log).toHaveBeenCalledWith('%HXRunUniAPPPluginName%compile-dart-sass%HXRunUniAPPPluginName%')
+    expect(result.message).toBe(
+      '预编译器错误：代码使用了scss/sass语言，但未安装相应的编译器插件。\n' +
+      '%HXRunUniAPPPluginName%compile-dart-sass%HXRunUniAPPPluginName%'
+    )
+    expect(log).not.toHaveBeenCalled()
+  })
+})
+
+test('预编译器安装标记位于文件位置之后', () => {
+  process.env.HX_Version = '5.0.0'
+  process.env.UNI_INPUT_DIR = createRoot()
+  jest.isolateModules(() => {
+    const stringify = require('../../vue-cli-plugin-uni/util/stringify')
+    const result = stringify([{
+      name: 'ModuleBuildError',
+      message: "Cannot find module 'compile-less'",
+      module: {
+        resource: path.join(process.env.UNI_INPUT_DIR, 'src/index.vue')
+      }
+    }])
+    expect(result).toBe(
+      '预编译器错误：代码使用了less语言，但未安装相应的编译器插件。' +
+      ' at src/index.vue:1\n' +
+      '%HXRunUniAPPPluginName%compile-less%HXRunUniAPPPluginName%'
+    )
   })
 })
 
@@ -371,7 +394,7 @@ test.each([
     ModuleBuildError(new Error("Cannot find module 'constructor'"))
     expect(log).not.toHaveBeenCalled()
     ModuleBuildError(new Error("Cannot find module '" + request + "'"))
-    expect(log).toHaveBeenCalledWith('%HXRunUniAPPPluginName%compile-less%HXRunUniAPPPluginName%')
+    expect(log).not.toHaveBeenCalled()
   })
 })
 
