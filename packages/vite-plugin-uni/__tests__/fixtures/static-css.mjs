@@ -138,7 +138,11 @@ async function verifyOutputs() {
     base: '/demo/',
     minify: 'esbuild',
   })
-  assert.ok(special.css.includes('url("/demo/static/test(1).png")'))
+  // 压缩后括号必须由配对引号保护，或在无引号的 URL 中逐个转义。
+  assert.match(
+    special.css,
+    /url\((?:(["'])\/demo\/static\/test\(1\)\.png\1|\/demo\/static\/test\\\(1\\\)\.png)\)/
+  )
   assert.equal(special.images.length, 0)
 
   const html = root + '/index.html'

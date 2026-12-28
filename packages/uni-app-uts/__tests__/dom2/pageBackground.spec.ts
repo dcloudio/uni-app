@@ -193,7 +193,7 @@ describe('dom2 page selector background colors', () => {
       {
         base: { vars: {}, backgroundValue: 'var(--uni-page-bg)' },
         light: { vars: {} },
-        dark: { vars: {}, backgroundValue: 'var(--uni-system-red-light)' },
+        dark: { vars: {}, backgroundValue: 'var(--uni-system-red)' },
       }
     )
     const pagesJson = { pages: [{ path: page }] } as UniApp.PagesJson
@@ -201,7 +201,7 @@ describe('dom2 page selector background colors', () => {
 
     expect((pagesJson as any).pageSelectorBackgroundColor).toEqual({
       global: { light: '#f2f2f7', dark: '#191919' },
-      pages: { [page]: { light: '#ffffff', dark: '#fa5151' } },
+      pages: { [page]: { light: '#ffffff', dark: '#ff5b5f' } },
     })
   })
 

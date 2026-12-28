@@ -20,6 +20,13 @@ function resolveThemeColor(value: string, theme: 'default' | 'dark') {
   return color
 }
 
+function expectedThemeColors(variable: string) {
+  return {
+    light: themeVariables.default[variable],
+    dark: themeVariables.dark[variable],
+  }
+}
+
 function getThemeColors(code: string, selector: string) {
   const colors: Record<string, string> = {}
   postcss.parse(code).walkRules((rule) => {
@@ -266,10 +273,7 @@ describe('Web Vapor 独立组件样式', () => {
   test('Input 的原生根和简化占位结构各有默认样式', () => {
     const code = read('vapor/input.css')
     expect(code).not.toMatch(/uni-input-(wrapper|content)|^\s*@import\b/m)
-    const colors = {
-      light: 'rgba(60, 60, 67, 0.3)',
-      dark: 'rgba(255, 255, 255, 0.35)',
-    }
+    const colors = expectedThemeColors('--uni-placeholder-text')
     expect(
       getThemeColors(code, ':where(input[uni-input])::placeholder')
     ).toEqual(colors)
@@ -438,16 +442,14 @@ describe('Web Vapor 独立组件样式', () => {
       name === 'input'
         ? ':where(.uni-input-placeholder)'
         : '.uni-textarea-placeholder'
-    expect(getThemeColors(code, selector)).toEqual({
-      light: 'rgba(60, 60, 67, 0.3)',
-      dark: 'rgba(255, 255, 255, 0.35)',
-    })
+    expect(getThemeColors(code, selector)).toEqual(
+      expectedThemeColors('--uni-placeholder-text')
+    )
     const field =
       name === 'input' ? 'input[uni-input]' : '.uni-textarea-textarea'
-    expect(getThemeColors(code, `:where(${field})::placeholder`)).toEqual({
-      light: 'rgba(60, 60, 67, 0.3)',
-      dark: 'rgba(255, 255, 255, 0.35)',
-    })
+    expect(getThemeColors(code, `:where(${field})::placeholder`)).toEqual(
+      expectedThemeColors('--uni-placeholder-text')
+    )
     expect(code).not.toContain('uni-field-selection')
     expect(code).toContain('caret-color: inherit')
   })
@@ -457,10 +459,9 @@ describe('Web Vapor 独立组件样式', () => {
     (name) => {
       const code = read(`vapor/${name}.css`)
       const disabledRoot = `:is(div, ${name}):where([uni-${name}][uni-disabled])`
-      expect(getThemeColors(code, disabledRoot)).toEqual({
-        light: 'rgba(60, 60, 67, 0.3)',
-        dark: 'rgba(255, 255, 255, 0.4)',
-      })
+      expect(getThemeColors(code, disabledRoot)).toEqual(
+        expectedThemeColors('--uni-disabled-text')
+      )
       const field = `.uni-${name}-${name}`
       expect(getThemeColors(code, `:where(${field})`)).toEqual({
         light: 'inherit',
