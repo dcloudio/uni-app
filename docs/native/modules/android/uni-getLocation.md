@@ -129,3 +129,55 @@ defaultConfig {
 ```
 
 :::
+
+### amap
+
+项目应用下的build.gradle添加：
+
+::: preview
+
+> build.gradle
+
+```groovy
+dependencies {
+    implementation "com.amap.api:location:11.3.101"
+}
+```
+
+> build.gradle.kts
+
+```groovy
+dependencies {
+    implementation("com.amap.api:location:11.3.101")
+}
+```
+
+:::
+
+|本地依赖库名称|
+|:--|
+|uni-location-release.aar、uni-location-amap-release.aar|
+
+#### 插件注册
+
+以下配置仅在蒸汽模式（Vapor）下适用，将内容添加到主模块的build.gradle。
+
+::: preview
+
+> build.gradle
+
+```groovy
+defaultConfig {
+    buildConfigField 'String', 'UTSRegisterProviders', '"[{\"name\":\"amap\",\"service\":\"location\",\"class\":\"uts.sdk.modules.DCloudUniLocationAmap.UniLocationAmapProviderImpl\"}]"'
+}
+```
+
+> build.gradle.kts
+
+```groovy
+defaultConfig {
+    buildConfigField("String", "UTSRegisterProviders", "\"[{\\\"name\\\":\\\"amap\\\",\\\"service\\\":\\\"location\\\",\\\"class\\\":\\\"uts.sdk.modules.DCloudUniLocationAmap.UniLocationAmapProviderImpl\\\"}]\"")
+}
+```
+
+:::
