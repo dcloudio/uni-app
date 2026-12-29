@@ -440,6 +440,10 @@
     outline-offset: 1px;
   }
 
+  :is(.uni-radio, .uni-radio-view)[aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
   :is(.uni-radio, .uni-radio-view)[aria-disabled="false"][aria-checked="false"] {
     cursor: pointer;
   }

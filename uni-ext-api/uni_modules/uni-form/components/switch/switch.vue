@@ -390,6 +390,10 @@
     outline-offset: 1px;
   }
 
+  .uni-switch.uni-switch-disabled {
+    cursor: not-allowed;
+  }
+
   .uni-switch:not(.uni-switch-disabled) {
     cursor: pointer;
   }

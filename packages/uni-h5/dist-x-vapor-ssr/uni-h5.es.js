@@ -13136,7 +13136,7 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent$2({
         if (sliderHeight.length > 0) {
           item.style.setProperty("height", sliderHeight);
         }
-        item.style.setProperty("visibility", "visible");
+        item.style.removeProperty("visibility");
       }
       const savedFirstPos = firstSliderPosition;
       const savedLastPos = lastSliderPosition;

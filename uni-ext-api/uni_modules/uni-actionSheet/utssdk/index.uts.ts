@@ -53,7 +53,9 @@ const SYSTEM_DIALOG_ACTION_SHEET_PAGE_PATH = 'uni:actionSheet'
 
 export const hideActionSheet = () => {
 	const pages = getCurrentPages()
-	const currentPage = pages[pages.length - 1]
+	const currentPage = pages.length > 0
+	? pages[pages.length - 1]
+	: null
 	if (currentPage == null) return
 	const systemDialogPages = currentPage.$getSystemDialogPages();
 	systemDialogPages.forEach((page) => {

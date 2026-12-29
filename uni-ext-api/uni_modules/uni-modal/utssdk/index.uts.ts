@@ -69,7 +69,9 @@ const SYSTEM_DIALOG_MODAL_PAGE_PATH = 'uni:uniModal'
 
 export const hideModal: HideModal = (options?: HideModalOptions | null) => {
 	const pages = getCurrentPages()
-	const currentPage = pages[pages.length - 1]
+	const currentPage = pages.length > 0
+	? pages[pages.length - 1]
+	: null
 	if (currentPage == null) {
 		const res = new HideModalFailImpl()
 		options?.fail?.(res)

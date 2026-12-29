@@ -63,7 +63,9 @@ const SYSTEM_DIALOG_LOADING_PAGE_PATH = 'uni:showLoading'
 
 export const hideLoading: HideLoading = (options?: HideLoadingOptions | null) => {
 	const pages = getCurrentPages()
-	const currentPage = pages[pages.length - 1]
+	const currentPage = pages.length > 0
+	? pages[pages.length - 1]
+	: null
 	if (currentPage == null) {
 		const res = new HideLoadingFailImpl()
 		options?.fail?.(res)

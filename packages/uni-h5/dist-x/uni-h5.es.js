@@ -29929,7 +29929,7 @@ const showActionSheet$1 = (options) => {
 const SYSTEM_DIALOG_ACTION_SHEET_PAGE_PATH = "uni:actionSheet";
 const hideActionSheet$1 = () => {
   const pages = getCurrentPages();
-  const currentPage = pages[pages.length - 1];
+  const currentPage = pages.length > 0 ? pages[pages.length - 1] : null;
   if (currentPage == null)
     return;
   const systemDialogPages = currentPage.$getSystemDialogPages();
@@ -31710,7 +31710,7 @@ const SYSTEM_DIALOG_MODAL_PAGE_PATH = "uni:uniModal";
 const hideModal$1 = (options) => {
   var _a, _b, _c, _d;
   const pages = getCurrentPages();
-  const currentPage = pages[pages.length - 1];
+  const currentPage = pages.length > 0 ? pages[pages.length - 1] : null;
   if (currentPage == null) {
     const res2 = new HideModalFailImpl();
     (_a = options == null ? void 0 : options.fail) == null ? void 0 : _a.call(options, res2);
@@ -31930,7 +31930,7 @@ const SYSTEM_DIALOG_LOADING_PAGE_PATH = "uni:showLoading";
 const hideLoading$1 = (options) => {
   var _a, _b, _c, _d;
   const pages = getCurrentPages();
-  const currentPage = pages[pages.length - 1];
+  const currentPage = pages.length > 0 ? pages[pages.length - 1] : null;
   if (currentPage == null) {
     const res2 = new HideLoadingFailImpl();
     (_a = options == null ? void 0 : options.fail) == null ? void 0 : _a.call(options, res2);

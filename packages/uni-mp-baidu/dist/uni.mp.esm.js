@@ -174,16 +174,21 @@ function initBaseInstance(instance, options) {
         ctx._self = {};
     }
     // slots
-    instance.slots = {};
+    const slots = (instance.slots = {});
     if (isArray(options.slots) && options.slots.length) {
-        options.slots.forEach((name) => {
+        options.slots.forEach((slot) => {
+            const name = (slot);
             // 与 uS observer 一致，初始化时忽略空转发占位，不改变已有的动态同步机制。
             if (name != null) {
-                instance.slots[name] = true;
+                // 动态名称可能重复，同名插槽仅在全部是文本时标记。
+                const value = true;
+                {
+                    slots[name] = value;
+                }
             }
         });
-        if (instance.slots[SLOT_DEFAULT_NAME]) {
-            instance.slots.default = true;
+        if (slots[SLOT_DEFAULT_NAME]) {
+            slots.default = slots[SLOT_DEFAULT_NAME];
         }
     }
     ctx.getOpenerEventChannel = function () {
@@ -513,7 +518,8 @@ function initDefaultProps(options, isBehavior = false) {
         function observerSlots(newVal) {
             const $slots = Object.create(null);
             newVal &&
-                newVal.forEach((slotName) => {
+                newVal.forEach((slot) => {
+                    const slotName = slot;
                     // 编译器用 null 表示缺失的转发来源；不能将占位值转换成插槽名。
                     if (slotName != null) {
                         $slots[slotName] = true;
