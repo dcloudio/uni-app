@@ -69,7 +69,6 @@ defineOptions({
   }
 });
 
-
 const LoadingRef = ref<HTMLElement | null>(null)
 const loadingStyle = reactive(useLoadingStyle(LoadingRef, computed(() => props.bold)))
 

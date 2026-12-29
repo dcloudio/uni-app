@@ -68,7 +68,6 @@ defineOptions({
 });
 
 
-
 const LoadingRef = ref<HTMLElement | null>(null)
 const loadingStyle = reactive({})
 
@@ -77,8 +76,7 @@ const loadingStyle = reactive({})
 .default {
   width: 16px;
   height: 16px;
-  color: var(--uni-text);
-  border-color: currentColor;
+  border-color: #000000;
 }
 .defaultNativeView {
   width: 100%;
@@ -124,5 +122,10 @@ const loadingStyle = reactive({})
   }
 }
 
+@media (prefers-color-scheme: dark) {
+  .default {
+    border-color: #e5e5e5;
+  }
+}
 
 </style>
