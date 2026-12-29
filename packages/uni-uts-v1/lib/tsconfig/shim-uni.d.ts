@@ -28,6 +28,10 @@ import type { Store } from 'vuex'
 
 type Data = Record<string, unknown>;
 
+declare module '@vue/runtime-core' {
+  function useSlots(): Readonly<Record<string, (Slot & { readonly returnType?: 'string' }) | undefined>>
+}
+
 declare module 'vue' {
   
   export interface ComponentCustomOptions {

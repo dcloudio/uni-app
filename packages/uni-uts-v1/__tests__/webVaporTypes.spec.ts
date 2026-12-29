@@ -465,7 +465,11 @@ emit('activeend', current.value)
       }
       const source = `
 import { defineVaporComponent, createVaporApp, createVaporSSRApp, ref,
-  normalizeUniText, setImageSrc, withAsyncContext, type VaporComponent } from 'vue'
+  normalizeUniText, setImageSrc, useSlots, withAsyncContext, type VaporComponent } from 'vue'
+const slotType: 'string' | undefined = useSlots().default?.returnType
+useSlots().default?.()
+// @ts-expect-error 插槽标记只支持纯文本。
+const invalidSlotType: 'number' | undefined = useSlots().default?.returnType
 const component = defineVaporComponent({
   props: { percent: { type: Number, default: 0 } },
   emits: ['activeend'],
