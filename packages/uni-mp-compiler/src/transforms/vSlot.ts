@@ -25,6 +25,7 @@ import {
   findProp,
   isStaticExp,
   isTemplateNode,
+  isText,
   locStub,
 } from '@vue/compiler-core'
 import { SLOT_DEFAULT_NAME, dynamicSlotName } from '@dcloudio/uni-shared'
@@ -59,24 +60,31 @@ export const transformSlot: NodeTransform = (node, context) => {
   }
 
   const { tag, children } = node
-  const slots = new Set<string | ExpressionNode>()
-  const forwardedSlots = context.miniProgram.slot.checkForwardedSlots
-    ? new Map<string | ExpressionNode, string>()
-    : undefined
+  const slots = new Map<string | ExpressionNode, boolean>()
+  let forwardedSlots: Map<string | ExpressionNode, string> | undefined
   function addSlot(
     name: string | ExpressionNode,
-    children: TemplateChildNode[],
+    slotChildren: TemplateChildNode[],
     template?: TemplateNode
   ) {
-    slots.add(name)
+    // 与 App、Web 一致，检查声明节点的直接子节点。同名分支必须全部是文本。
+    const content = template && !onComponentSlot ? slotChildren : children
+    const text =
+      context.isX &&
+      slots.get(name) !== false &&
+      content.length > 0 &&
+      content.every(isText)
+    slots.set(name, text)
     if (
-      !forwardedSlots ||
+      text ||
+      !context.miniProgram.slot.checkForwardedSlots ||
       (template && findDir(template, /^(if|else|else-if|for)$/, true))
     ) {
       return
     }
-    const condition = findForwardedSlotCondition(children)
+    const condition = findForwardedSlotCondition(slotChildren)
     if (condition) {
+      if (!forwardedSlots) forwardedSlots = new Map()
       forwardedSlots.set(name, condition)
     }
   }
@@ -160,13 +168,15 @@ export const transformSlot: NodeTransform = (node, context) => {
   }
   // 不支持 $slots, 则自动补充 props
   if (slots.size && !context.miniProgram.slot.$slots) {
-    const slotsArr = [...slots]
+    const slotsArr = [...slots.keys()]
     const hasDynamic = slotsArr.find((name) => !isString(name))
+    let needsSlotMapping = !!forwardedSlots
     let value: string | ExpressionNode
     if (hasDynamic) {
       const children: (string | ExpressionNode)[] = []
       const len = slotsArr.length - 1
       slotsArr.forEach((name, index) => {
+        if (context.isX && slots.get(name)) needsSlotMapping = true
         if (isString(name)) {
           children.push(`'${dynamicSlotName(name)}'`)
         } else {
@@ -183,12 +193,16 @@ export const transformSlot: NodeTransform = (node, context) => {
       ])
     } else {
       value = `[${slotsArr
-        .map((name) => `'${dynamicSlotName(name as string)}'`)
+        .map((name) => {
+          const value = `'${dynamicSlotName(name as string)}'`
+          // u-s 用单元素数组标记文本插槽，不占用用户可用的插槽名。
+          return slots.get(name) ? `[${value}]` : value
+        })
         .join(',')}]`
     }
     const slotsProp = createBindDirectiveNode(ATTR_VUE_SLOTS, value)
     node.props.unshift(slotsProp)
-    if (forwardedSlots?.size) {
+    if (needsSlotMapping) {
       return () => {
         // 等动态目标名称转换为模板变量后再补充条件，避免把模板 $slots 编入 JS。
         const names = genExpr(slotsProp.exp!)
@@ -198,7 +212,8 @@ export const transformSlot: NodeTransform = (node, context) => {
               const value = hasDynamic
                 ? `${names}[${index}]`
                 : genBabelExpr(stringLiteral(dynamicSlotName(name as string)))
-              const condition = forwardedSlots.get(name)
+              if (slots.get(name)) return `[${value}]`
+              const condition = forwardedSlots?.get(name)
               return condition ? `(${condition})?${value}:null` : value
             })
             .join(',')}]`

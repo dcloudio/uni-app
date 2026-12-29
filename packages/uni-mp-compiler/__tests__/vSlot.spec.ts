@@ -1,4 +1,5 @@
-import { assert } from './testUtils'
+import { compile } from '../src'
+import { assert, miniProgram } from './testUtils'
 
 describe('compiler: transform v-slot', () => {
   test('default slot', () => {
@@ -135,6 +136,52 @@ describe('compiler: transform v-slot', () => {
 }`
     )
   })
+  test('uni-app x 仅标记纯文本和插值插槽', () => {
+    assert(
+      `<custom>你好{{ name }}</custom><custom>你好<text>{{ name }}</text></custom>`,
+      `<custom u-s="{{[['d']]}}" u-i="2a9ec0b0-0">你好{{a}}</custom><custom u-s="{{['d']}}" u-i="2a9ec0b0-1">你好<text>{{b}}</text></custom>`,
+      `(_ctx, _cache) => { "raw js"
+  const __returned__ = { a: _t(_ctx.name), b: _t(_ctx.name) }
+  return __returned__
+}`,
+      { isX: true }
+    )
+  })
+
+  test.each([
+    [`<template #default="{ msg }">{{ msg }}</template>`, `[['d']]`],
+    [`<template #[name]>标题</template>`, `[[b[0]]]`],
+    [`<template #[name]><view/></template>`, `b`],
+    [`<template #head>标题</template>正文`, `[['head'],'d']`],
+    [
+      `<template #title>标题</template><template #extra><view/></template>`,
+      `[['title'],'extra']`,
+    ],
+    [
+      `<template #default v-if="ok">文本</template><template #default v-else><view/></template>`,
+      `['d']`,
+    ],
+    [
+      `<template #[name]>标题</template><template #default><slot/></template>`,
+      `[[b[0]],($slots['d'])?b[1]:null]`,
+    ],
+  ])('uni-app x 独立判断插槽内容：%s', (content, slots) => {
+    let output = ''
+    compile(`<custom>${content}</custom>`, {
+      filename: 'foo.vue',
+      mode: 'module',
+      isX: true,
+      miniProgram: {
+        ...miniProgram,
+        emitFile({ source }) {
+          output = source as string
+          return ''
+        },
+      },
+    })
+    expect(output).toContain(`u-s="{{${slots}}}"`)
+  })
+
   test('old syntax', () => {
     assert(
       `<template slot="left"/>`,

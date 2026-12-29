@@ -7,6 +7,7 @@ import {
   VIRTUAL_HOST_STYLE,
 } from '@dcloudio/uni-shared'
 import type { MPComponentInstance, MPComponentOptions } from './component'
+import type { CreateComponentOptions } from './componentInstance'
 // @ts-expect-error
 import { findComponentPropsData } from 'vue'
 
@@ -44,13 +45,17 @@ function initDefaultProps(
       }
     })
     // 小程序不能直接定义 $slots 的 props，所以通过 vueSlots 转换到 $slots
-    function observerSlots(this: MPComponentInstance, newVal) {
+    function observerSlots(
+      this: MPComponentInstance,
+      newVal: CreateComponentOptions['slots']
+    ) {
       const $slots = Object.create(null)
       newVal &&
-        newVal.forEach((slotName: string | null | undefined) => {
+        newVal.forEach((slot) => {
+          const slotName = __X__ && isArray(slot) ? slot[0] : slot
           // 编译器用 null 表示缺失的转发来源；不能将占位值转换成插槽名。
           if (slotName != null) {
-            $slots[slotName] = true
+            $slots[slotName as string] = true
           }
         })
       this.setData({

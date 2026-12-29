@@ -69,10 +69,12 @@ function createEmitFn(oldEmit: Function, ctx: Record<string, any>) {
 export interface CreateComponentOptions {
   mpType: 'app' | 'page' | 'component'
   mpInstance: any
-  slots?: (string | null | undefined)[]
+  slots?: (string | [string] | null | undefined)[]
   parentComponent?: ComponentInternalInstance
   onBeforeSetup?: Function
 }
+
+const textSlot = /*#__PURE__*/ Object.freeze({ returnType: 'string' })
 
 export function initBaseInstance(
   instance: ComponentInternalInstance,
@@ -124,16 +126,29 @@ export function initBaseInstance(
   }
 
   // slots
-  instance.slots = {}
+  const slots: Record<string, true | typeof textSlot> = (instance.slots = {})
   if (isArray(options.slots) && options.slots.length) {
-    options.slots.forEach((name) => {
+    options.slots.forEach((slot) => {
+      const isText = __X__ && isArray(slot)
+      const name = (isText ? slot[0] : slot) as string | null | undefined
       // 与 uS observer 一致，初始化时忽略空转发占位，不改变已有的动态同步机制。
       if (name != null) {
-        instance.slots[name] = true as any
+        // 动态名称可能重复，同名插槽仅在全部是文本时标记。
+        const value = isText && slots[name] !== true ? textSlot : true
+        if (__X__ && name === '__proto__') {
+          Object.defineProperty(slots, name, {
+            value,
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          })
+        } else {
+          slots[name] = value
+        }
       }
     })
-    if (instance.slots[SLOT_DEFAULT_NAME]) {
-      instance.slots.default = true as any
+    if (slots[SLOT_DEFAULT_NAME]) {
+      slots.default = slots[SLOT_DEFAULT_NAME]
     }
   }
 

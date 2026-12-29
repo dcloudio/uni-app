@@ -194,7 +194,7 @@ describe('compiler: root', () => {
     )
     assert(
       `<custom>test</custom>`,
-      `<custom u-s="{{['d']}}" u-i="2a9ec0b0-0">test</custom>`,
+      `<custom u-s="{{[['d']]}}" u-i="2a9ec0b0-0">test</custom>`,
       `(_ctx, _cache) => { "raw js"
   const __returned__ = {}
   return __returned__
