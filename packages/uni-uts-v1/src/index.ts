@@ -563,7 +563,7 @@ export async function compile(
     )
     // iOS windows 平台，标准基座不编译
     if (utsPlatform === 'app-ios') {
-      if (isWindows) {
+      if (isWindows && process.env.HX_USE_BASE_TYPE === 'standard') {
         process.env.UNI_UTS_ERRORS = `iOS手机在windows上使用标准基座真机运行无法使用uts插件，如需使用uts插件请提交云端打包自定义基座`
         return createResult(
           outputPluginDir,
