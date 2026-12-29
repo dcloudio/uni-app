@@ -3119,16 +3119,30 @@ function onThemeChange(callback) {
     UniServiceJSBridge.on(uniShared.ON_THEME_CHANGE, callback);
   }
 }
+const NAVIGATION_BAR_TITLE_COLOR_DARK_WHITE = "#e5e5e5";
+function getNavigationBar(style) {
+  const meta = style;
+  return meta.navigationBar || style;
+}
 function parseTheme(pageStyle) {
-  let parsedStyle = {};
-  if (__uniConfig.darkmode) {
-    parsedStyle = uniShared.normalizeStyles(
-      pageStyle,
-      __uniConfig.themeConfig,
-      getTheme()
-    );
+  var _a;
+  if (!__uniConfig.darkmode)
+    return pageStyle;
+  const mode = getTheme() || "light";
+  const styles = uniShared.normalizeStyles(pageStyle, __uniConfig.themeConfig, mode);
+  const { titleColor } = getNavigationBar(pageStyle);
+  if (styles !== pageStyle && typeof titleColor === "string") {
+    const color = titleColor.startsWith("@") ? (_a = __uniConfig.themeConfig[mode]) == null ? void 0 : _a[titleColor.slice(1)] : titleColor;
+    const navigationBar = getNavigationBar(styles);
+    if (color === "white" && mode === "dark") {
+      navigationBar.titleColor = NAVIGATION_BAR_TITLE_COLOR_DARK_WHITE;
+    } else if (color === "black" || color === "white") {
+      navigationBar.titleColor = uniShared.normalizeTitleColor(color);
+    } else if (typeof color === "string" && !color.startsWith("@")) {
+      navigationBar.titleColor = color;
+    }
   }
-  return __uniConfig.darkmode ? parsedStyle : pageStyle;
+  return styles;
 }
 function useTheme(pageStyle, onThemeChangeCallback) {
   const isReactivity = Vue.isReactive(pageStyle);
@@ -3232,9 +3246,10 @@ class UniPageImpl {
     return getSafeAreaInsets(pageBody);
   }
   getPageStyle() {
-    var _a, _b, _c, _d, _e;
-    const pageMeta = ((_a = this.vm) == null ? void 0 : _a.$basePage.meta) ? uniShared.normalizeStyles((_b = this.vm) == null ? void 0 : _b.$basePage.meta, __uniConfig.themeConfig) : void 0;
-    const scriptLang = (_e = (_d = (_c = this.vm) == null ? void 0 : _c.$) == null ? void 0 : _d.type) == null ? void 0 : _e.__scriptLang;
+    var _a, _b, _c, _d;
+    const meta = (_a = this.vm) == null ? void 0 : _a.$basePage.meta;
+    const pageMeta = meta && parseTheme(meta);
+    const scriptLang = (_d = (_c = (_b = this.vm) == null ? void 0 : _b.$) == null ? void 0 : _c.type) == null ? void 0 : _d.__scriptLang;
     const pageStyle = pageMeta ? {
       navigationBarBackgroundColor: pageMeta.navigationBar.backgroundColor,
       navigationBarTextStyle: pageMeta.navigationBar.titleColor,
@@ -3266,12 +3281,16 @@ class UniPageImpl {
           break;
         case "navigationBarTextStyle":
           const textStyle = style[key];
-          if (textStyle == null) {
+          if (textStyle == null)
             continue;
+          const isTextStyle = textStyle === "black" || textStyle === "white";
+          if (!isTextStyle)
+            continue;
+          if (__uniConfig.darkmode === true) {
+            pageMeta.navigationBar.titleColor = textStyle;
+            break;
           }
-          pageMeta.navigationBar.titleColor = ["black", "white"].includes(
-            textStyle
-          ) ? uniShared.normalizeTitleColor(textStyle || "") : textStyle;
+          pageMeta.navigationBar.titleColor = isTextStyle ? uniShared.normalizeTitleColor(textStyle) : textStyle;
           break;
         case "navigationBarTitleText":
           pageMeta.navigationBar.titleText = style[key];

@@ -1,4 +1,4 @@
-import { getGlobal, UTS as UTS$1, UTSJSONObject, UTSValueIterable, UniError as UniError$1, getUniElementPage, once, getEnvLocale, I18N_JSON_DELIMITERS, Emitter, normalizeStyles, addLeadingSlash, ON_BACK_PRESS, invokeArrayFnsWithResults, invokeArrayFns, normalizeTarget, passive, LINEFEED, parseQuery, NAVBAR_HEIGHT, ON_THEME_CHANGE, removeLeadingSlash, ON_REACH_BOTTOM_DISTANCE, normalizeTitleColor, SCHEME_RE, DATA_RE, addFont, ON_NAVIGATION_BAR_CHANGE, createUniAppMethodWarningProxy, decodedQuery, UNI_SSR_TITLE, ON_NAVIGATION_BAR_BUTTON_TAP, ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, PRIMARY_COLOR, debounce, ON_LOAD, ON_READY, ON_UNLOAD, ON_RESIZE, ON_WEB_INVOKE_APP_SERVICE, callOptions, ON_ERROR, UniLifecycleHooks, invokeCreateErrorHandler, invokeCreateVueAppHook } from "@dcloudio/uni-shared";
+import { getGlobal, UTS as UTS$1, UTSJSONObject, UTSValueIterable, UniError as UniError$1, getUniElementPage, once, getEnvLocale, I18N_JSON_DELIMITERS, Emitter, normalizeStyles, addLeadingSlash, ON_BACK_PRESS, invokeArrayFnsWithResults, invokeArrayFns, normalizeTarget, passive, LINEFEED, parseQuery, NAVBAR_HEIGHT, ON_THEME_CHANGE, normalizeTitleColor, removeLeadingSlash, ON_REACH_BOTTOM_DISTANCE, SCHEME_RE, DATA_RE, addFont, ON_NAVIGATION_BAR_CHANGE, createUniAppMethodWarningProxy, decodedQuery, UNI_SSR_TITLE, ON_NAVIGATION_BAR_BUTTON_TAP, ON_NAVIGATION_BAR_SEARCH_INPUT_CLICKED, ON_NAVIGATION_BAR_SEARCH_INPUT_FOCUS_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CHANGED, ON_NAVIGATION_BAR_SEARCH_INPUT_CONFIRMED, PRIMARY_COLOR, debounce, ON_LOAD, ON_READY, ON_UNLOAD, ON_RESIZE, ON_WEB_INVOKE_APP_SERVICE, callOptions, ON_ERROR, UniLifecycleHooks, invokeCreateErrorHandler, invokeCreateVueAppHook } from "@dcloudio/uni-shared";
 import { UTS as UTS2, UTSJSONObject as UTSJSONObject2, UTSValueIterable as UTSValueIterable2, UniError as UniError2 } from "@dcloudio/uni-shared";
 import { defineVaporComponent, createPlainElement, openBlock, createBlock, setAttr, template, getCurrentInstance, ref, watch, reactive, onMounted, onBeforeUnmount, computed, inject, onBeforeMount, nextTick, isVNode, createElementBlock, Fragment, createElementVNode, Comment, Text, cloneVNode, renderList, createVNode, defineComponent as defineComponent$2, withModifiers, mergeProps, onActivated, h, shallowRef, watchEffect, provide, isReactive, onBeforeDeactivate, createFor, createCommentVNode, withDirectives, vShow, unref, useSSRContext, ssrContextKey, initUniElement, toRaw, createKeyedFragment, renderEffect, setText, remove, setDynamicProps, effectScope, insert, setValue, onDeactivated, useAttrs as useAttrs$1, useSlots, onUnmounted, withCtx, renderSlot, isInSSRComponentSetup, injectHook, toDisplayString, queuePostFlushCb, logError } from "vue";
 import { capitalize, camelize, isArray, isString, extend, isFunction, hyphenate, hasOwn, normalizeStyle, isPlainObject, isObject, toRawType, makeMap as makeMap$1, isPromise, EMPTY_OBJ, Namespaces } from "@vue/shared";
@@ -2847,38 +2847,6 @@ function handleBeforeEntryPageRoutes() {
     pending.forEach((execute) => execute());
   }
 }
-const ua = navigator.userAgent;
-const isIOS = /* @__PURE__ */ /iphone|ipad|ipod/i.test(ua);
-function getScreenFix() {
-  return /^Apple/.test(navigator.vendor) && typeof window.orientation === "number";
-}
-function isLandscape(screenFix) {
-  return screenFix && Math.abs(window.orientation) === 90;
-}
-function getScreenWidth(screenFix, landscape) {
-  return screenFix ? Math[landscape ? "max" : "min"](screen.width, screen.height) : screen.width;
-}
-function getWindowWidth() {
-  const screenFix = getScreenFix();
-  if (screenFix) {
-    const screenWidth = getScreenWidth(screenFix, isLandscape(screenFix));
-    return Math.min(
-      window.innerWidth,
-      document.documentElement.clientWidth,
-      screenWidth
-    ) || screenWidth;
-  } else {
-    return Math.min(window.innerWidth, document.documentElement.clientWidth);
-  }
-}
-function getBaseSystemInfo() {
-  const windowWidth = getWindowWidth();
-  return {
-    platform: isIOS ? "ios" : "other",
-    pixelRatio: window.devicePixelRatio,
-    windowWidth
-  };
-}
 function getTheme() {
   if (__uniConfig.darkmode == null || __uniConfig.darkmode === false)
     return void 0;
@@ -2895,16 +2863,30 @@ function onThemeChange(callback) {
     UniServiceJSBridge.on(ON_THEME_CHANGE, callback);
   }
 }
+const NAVIGATION_BAR_TITLE_COLOR_DARK_WHITE = "#e5e5e5";
+function getNavigationBar(style) {
+  const meta = style;
+  return meta.navigationBar || style;
+}
 function parseTheme(pageStyle) {
-  let parsedStyle = {};
-  if (__uniConfig.darkmode) {
-    parsedStyle = normalizeStyles(
-      pageStyle,
-      __uniConfig.themeConfig,
-      getTheme()
-    );
+  var _a;
+  if (!__uniConfig.darkmode)
+    return pageStyle;
+  const mode = getTheme() || "light";
+  const styles = normalizeStyles(pageStyle, __uniConfig.themeConfig, mode);
+  const { titleColor } = getNavigationBar(pageStyle);
+  if (styles !== pageStyle && typeof titleColor === "string") {
+    const color = titleColor.startsWith("@") ? (_a = __uniConfig.themeConfig[mode]) == null ? void 0 : _a[titleColor.slice(1)] : titleColor;
+    const navigationBar = getNavigationBar(styles);
+    if (color === "white" && mode === "dark") {
+      navigationBar.titleColor = NAVIGATION_BAR_TITLE_COLOR_DARK_WHITE;
+    } else if (color === "black" || color === "white") {
+      navigationBar.titleColor = normalizeTitleColor(color);
+    } else if (typeof color === "string" && !color.startsWith("@")) {
+      navigationBar.titleColor = color;
+    }
   }
-  return __uniConfig.darkmode ? parsedStyle : pageStyle;
+  return styles;
 }
 function useTheme(pageStyle, onThemeChangeCallback) {
   const isReactivity = isReactive(pageStyle);
@@ -3028,9 +3010,10 @@ class UniPageImpl {
     return getSafeAreaInsets(pageBody);
   }
   getPageStyle() {
-    var _a, _b, _c, _d, _e;
-    const pageMeta = ((_a = this.vm) == null ? void 0 : _a.$basePage.meta) ? normalizeStyles((_b = this.vm) == null ? void 0 : _b.$basePage.meta, __uniConfig.themeConfig) : void 0;
-    const scriptLang = (_e = (_d = (_c = this.vm) == null ? void 0 : _c.$) == null ? void 0 : _d.type) == null ? void 0 : _e.__scriptLang;
+    var _a, _b, _c, _d;
+    const meta = (_a = this.vm) == null ? void 0 : _a.$basePage.meta;
+    const pageMeta = meta && parseTheme(meta);
+    const scriptLang = (_d = (_c = (_b = this.vm) == null ? void 0 : _b.$) == null ? void 0 : _c.type) == null ? void 0 : _d.__scriptLang;
     const pageStyle = pageMeta ? {
       navigationBarBackgroundColor: pageMeta.navigationBar.backgroundColor,
       navigationBarTextStyle: pageMeta.navigationBar.titleColor,
@@ -3062,12 +3045,16 @@ class UniPageImpl {
           break;
         case "navigationBarTextStyle":
           const textStyle = style[key];
-          if (textStyle == null) {
+          if (textStyle == null)
             continue;
+          const isTextStyle = textStyle === "black" || textStyle === "white";
+          if (!isTextStyle)
+            continue;
+          if (__uniConfig.darkmode === true) {
+            pageMeta.navigationBar.titleColor = textStyle;
+            break;
           }
-          pageMeta.navigationBar.titleColor = ["black", "white"].includes(
-            textStyle
-          ) ? normalizeTitleColor(textStyle || "") : textStyle;
+          pageMeta.navigationBar.titleColor = isTextStyle ? normalizeTitleColor(textStyle) : textStyle;
           break;
         case "navigationBarTitleText":
           pageMeta.navigationBar.titleText = style[key];
@@ -3394,6 +3381,38 @@ function getRealPath(filePath) {
     );
   }
   return filePath;
+}
+const ua = navigator.userAgent;
+const isIOS = /* @__PURE__ */ /iphone|ipad|ipod/i.test(ua);
+function getScreenFix() {
+  return /^Apple/.test(navigator.vendor) && typeof window.orientation === "number";
+}
+function isLandscape(screenFix) {
+  return screenFix && Math.abs(window.orientation) === 90;
+}
+function getScreenWidth(screenFix, landscape) {
+  return screenFix ? Math[landscape ? "max" : "min"](screen.width, screen.height) : screen.width;
+}
+function getWindowWidth() {
+  const screenFix = getScreenFix();
+  if (screenFix) {
+    const screenWidth = getScreenWidth(screenFix, isLandscape(screenFix));
+    return Math.min(
+      window.innerWidth,
+      document.documentElement.clientWidth,
+      screenWidth
+    ) || screenWidth;
+  } else {
+    return Math.min(window.innerWidth, document.documentElement.clientWidth);
+  }
+}
+function getBaseSystemInfo() {
+  const windowWidth = getWindowWidth();
+  return {
+    platform: isIOS ? "ios" : "other",
+    pixelRatio: window.devicePixelRatio,
+    windowWidth
+  };
 }
 const loadFontFace = /* @__PURE__ */ defineAsyncApi(
   API_LOAD_FONT_FACE,

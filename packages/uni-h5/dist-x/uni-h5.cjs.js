@@ -2418,15 +2418,11 @@ function onThemeChange(callback) {
   }
 }
 function parseTheme(pageStyle) {
-  let parsedStyle = {};
-  if (__uniConfig.darkmode) {
-    parsedStyle = uniShared.normalizeStyles(
-      pageStyle,
-      __uniConfig.themeConfig,
-      getTheme()
-    );
-  }
-  return __uniConfig.darkmode ? parsedStyle : pageStyle;
+  if (!__uniConfig.darkmode)
+    return pageStyle;
+  const mode2 = getTheme() || "light";
+  const styles = uniShared.normalizeStyles(pageStyle, __uniConfig.themeConfig, mode2);
+  return styles;
 }
 function useTheme(pageStyle, onThemeChangeCallback) {
   const isReactivity = vue.isReactive(pageStyle);
@@ -2530,9 +2526,10 @@ class UniPageImpl {
     return getSafeAreaInsets(pageBody);
   }
   getPageStyle() {
-    var _a, _b, _c, _d, _e;
-    const pageMeta = ((_a = this.vm) == null ? void 0 : _a.$basePage.meta) ? uniShared.normalizeStyles((_b = this.vm) == null ? void 0 : _b.$basePage.meta, __uniConfig.themeConfig) : void 0;
-    const scriptLang = (_e = (_d = (_c = this.vm) == null ? void 0 : _c.$) == null ? void 0 : _d.type) == null ? void 0 : _e.__scriptLang;
+    var _a, _b, _c, _d;
+    const meta = (_a = this.vm) == null ? void 0 : _a.$basePage.meta;
+    const pageMeta = meta && uniShared.normalizeStyles(meta, __uniConfig.themeConfig);
+    const scriptLang = (_d = (_c = (_b = this.vm) == null ? void 0 : _b.$) == null ? void 0 : _c.type) == null ? void 0 : _d.__scriptLang;
     const pageStyle = pageMeta ? {
       navigationBarBackgroundColor: pageMeta.navigationBar.backgroundColor,
       navigationBarTextStyle: pageMeta.navigationBar.titleColor,
@@ -2564,12 +2561,10 @@ class UniPageImpl {
           break;
         case "navigationBarTextStyle":
           const textStyle = style[key];
-          if (textStyle == null) {
+          if (textStyle == null)
             continue;
-          }
-          pageMeta.navigationBar.titleColor = ["black", "white"].includes(
-            textStyle
-          ) ? uniShared.normalizeTitleColor(textStyle || "") : textStyle;
+          const isTextStyle = textStyle === "black" || textStyle === "white";
+          pageMeta.navigationBar.titleColor = isTextStyle ? uniShared.normalizeTitleColor(textStyle) : textStyle;
           break;
         case "navigationBarTitleText":
           pageMeta.navigationBar.titleText = style[key];

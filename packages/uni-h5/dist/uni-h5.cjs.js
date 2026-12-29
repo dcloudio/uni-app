@@ -1838,15 +1838,11 @@ function onThemeChange(callback) {
   }
 }
 function parseTheme(pageStyle) {
-  let parsedStyle = {};
-  if (__uniConfig.darkmode) {
-    parsedStyle = uniShared.normalizeStyles(
-      pageStyle,
-      __uniConfig.themeConfig,
-      getTheme()
-    );
-  }
-  return __uniConfig.darkmode ? parsedStyle : pageStyle;
+  if (!__uniConfig.darkmode)
+    return pageStyle;
+  const mode2 = getTheme() || "light";
+  const styles = uniShared.normalizeStyles(pageStyle, __uniConfig.themeConfig, mode2);
+  return styles;
 }
 function useTheme(pageStyle, onThemeChangeCallback) {
   const isReactivity = vue.isReactive(pageStyle);
