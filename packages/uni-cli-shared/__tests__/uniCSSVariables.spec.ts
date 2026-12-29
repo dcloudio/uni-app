@@ -128,7 +128,11 @@ describe('uni-app x 内置 CSS 变量', () => {
       expect(declarations).toEqual(['red'])
       expect(result.root.first?.type).toBe('rule')
       expect((result.root.first as any).selector).toBe(
-        platform.startsWith('mp-') ? 'page' : ':root'
+        platform === 'mp-weixin'
+          ? 'page, root-portal-content'
+          : platform.startsWith('mp-')
+          ? 'page'
+          : ':root'
       )
       expect(result.css.indexOf('--uni-text:')).toBeLessThan(
         result.css.indexOf('--uni-primary-color: red')

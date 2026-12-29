@@ -13,13 +13,79 @@ import { BG_PROPS } from './constants'
 import { adaptAlipayPageBackground } from './alipayPageBackground'
 import { isUniAppXWebVapor } from '../../x'
 import { parseVueRequest } from '../../vite/utils/url'
-import { createUniCSSVariables } from '../uniCSSVariables'
+import {
+  UNI_MP_WEIXIN_PAGE_SELECTOR,
+  createUniCSSVariables,
+} from '../uniCSSVariables'
 
 export interface UniAppCssProcessorOptions {
   unit?: string // 目标单位，Web Vapor 默认 vw，其他默认 rem
   unitRatio?: number // 单位转换比例
   unitPrecision?: number // 单位精度，默认5
   transformRoot?: boolean
+}
+
+const ROOT_PORTAL_INHERITED_PROPERTIES = new Set([
+  'color',
+  'font',
+  'font-family',
+  'font-size',
+  'font-weight',
+  'line-height',
+  'text-align',
+])
+
+function isRootPortalPageSelector(selector: selectorParser.Selector) {
+  const nodes = selector.nodes.filter((node) => node.type !== 'comment')
+  return (
+    nodes.length === 1 &&
+    nodes[0].type === 'tag' &&
+    nodes[0].value.toLowerCase() === 'page'
+  )
+}
+
+function isRootPortalProperty(prop: string) {
+  return prop.startsWith('--') || ROOT_PORTAL_INHERITED_PROPERTIES.has(prop)
+}
+
+function addRootPortalRules(root: Root) {
+  root.walkRules((rule) => {
+    if (rule.parent?.type !== 'root' && rule.parent?.type !== 'atrule') {
+      return
+    }
+    const selectors = selectorParser().astSync(rule.selector)
+    if (!selectors.nodes.some(isRootPortalPageSelector)) {
+      return
+    }
+
+    const declarations: Declaration[] = []
+    const allDeclarations: Declaration[] = []
+    rule.each((node) => {
+      if (node.type !== 'decl') {
+        return
+      }
+      allDeclarations.push(node)
+      if (isRootPortalProperty(node.prop.toLowerCase())) {
+        declarations.push(node.clone())
+      }
+    })
+    if (!declarations.length) {
+      return
+    }
+
+    if (declarations.length === allDeclarations.length) {
+      rule.selector += ', root-portal-content'
+      return
+    }
+
+    const portalRule = rule.clone({
+      selector: 'root-portal-content',
+      nodes: [],
+    })
+    portalRule.raws.before = rule.raws.before || '\n'
+    portalRule.append(declarations)
+    rule.parent?.insertAfter(rule, portalRule)
+  })
 }
 
 function transform(
@@ -268,6 +334,8 @@ const uniapp = (opts?: UniAppCssProcessorOptions) => {
           let builtinVariables: Root | undefined
           root.walkDecls(walkDecls(rpx2unit))
           const rewriteTag = transforms[platform]
+          const isUniAppXMpWeixin =
+            process.env.UNI_APP_X === 'true' && platform === 'mp-weixin'
           if (
             process.env.UNI_APP_X === 'true' &&
             (platform === 'h5' ||
@@ -284,7 +352,11 @@ const uniapp = (opts?: UniAppCssProcessorOptions) => {
               // 各 style 块独立编译，仅根据 App 首个块及其本地导入裁剪并注入内置变量。
               // 后续块按 CSS 层叠覆盖，不参与裁剪，避免引入跨块收集与重编译依赖。
               builtinVariables = createUniCSSVariables(
-                opts?.transformRoot ? 'page' : ':root',
+                opts?.transformRoot
+                  ? isUniAppXMpWeixin
+                    ? UNI_MP_WEIXIN_PAGE_SELECTOR
+                    : 'page'
+                  : ':root',
                 root
               )
             }
@@ -293,6 +365,9 @@ const uniapp = (opts?: UniAppCssProcessorOptions) => {
           adaptAlipayPageBackground(root)
           if (opts?.transformRoot) {
             transformRootSelectors(root)
+          }
+          if (isUniAppXMpWeixin) {
+            addRootPortalRules(root)
           }
           if (rewriteTag) {
             root.walkRules(

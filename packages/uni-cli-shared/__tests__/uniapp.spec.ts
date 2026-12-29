@@ -25,7 +25,13 @@ describe('uni-app x :root 使用位置', () => {
         { from: '/project/App.uvue?vue&type=style&componentType=app' }
       )
       expect(result.warnings()).toHaveLength(0)
-      expect(result.css).toContain(platform === 'h5' ? ':root {' : 'page {')
+      expect(result.css).toContain(
+        platform === 'h5'
+          ? ':root {'
+          : platform === 'mp-weixin'
+          ? 'page, root-portal-content {'
+          : 'page {'
+      )
       expect(result.css).toContain('color: red; --color: blue')
     }
   )
@@ -106,6 +112,7 @@ describe('uniapp postcss plugin', () => {
   const originalEnv = {
     UNI_PLATFORM: process.env.UNI_PLATFORM,
     UNI_APP_X: process.env.UNI_APP_X,
+    UNI_APP_X_DOM2: process.env.UNI_APP_X_DOM2,
     NODE_ENV: process.env.NODE_ENV,
   }
 
@@ -139,6 +146,68 @@ describe('uniapp postcss plugin', () => {
     expect(normalizeCss(result.css)).toBe(
       '/* :root { --ignored: red; } */ page, .box { --color: var(--root); }'
     )
+  })
+
+  test('mp-weixin 复制 page 的核心继承属性到 root-portal-content', async () => {
+    process.env.UNI_PLATFORM = 'mp-weixin'
+    const result = await createProcessor().process(
+      `page {
+  color: red;
+  margin: 0;
+}
+page {
+  color: blue;
+  padding: 0;
+}
+page .popup {
+  color: green;
+}`,
+      { from: 'pages/index/index.css', map: false }
+    )
+
+    expect(normalizeCss(result.css)).toBe(
+      normalizeCss(`page {
+  color: red;
+  margin: 0;
+}
+root-portal-content {
+  color: red;
+}
+page {
+  color: blue;
+  padding: 0;
+}
+root-portal-content {
+  color: blue;
+}
+page .popup {
+  color: green;
+}`)
+    )
+  })
+
+  test('mp-weixin 纯继承属性规则合并 page 和 root-portal-content 选择器', async () => {
+    process.env.UNI_PLATFORM = 'mp-weixin'
+    const result = await createProcessor().process(
+      'page { color: red; font-size: 14px; }',
+      { from: 'pages/index/index.css', map: false }
+    )
+
+    expect(normalizeCss(result.css)).toBe(
+      'page, root-portal-content { color: red; font-size: 14px; }'
+    )
+  })
+
+  test('普通微信小程序不增加 root-portal-content 规则', async () => {
+    process.env.UNI_PLATFORM = 'mp-weixin'
+    process.env.UNI_APP_X = 'false'
+    const source = 'page { color: red; }'
+    const result = await createProcessor().process(source, {
+      from: 'pages/index/index.css',
+      map: false,
+    })
+
+    expect(result.css).toBe(source)
   })
 
   test('moves plain background-color to body selector', async () => {

@@ -36,6 +36,7 @@ export function uniIndependentSubpackagePlugin(
   options: UniMiniProgramPluginOptions
 ): Plugin {
   const inputDir = process.env.UNI_INPUT_DIR
+  const platform = process.env.UNI_PLATFORM
   const alias = options.vite?.alias || {}
   const styleExtname = options.style.extname
   return {
@@ -147,10 +148,16 @@ export function uniIndependentSubpackagePlugin(
           relocateIndependentStyleChunks(bundle, pkg.root)
           if (process.env.UNI_APP_X === 'true') {
             const fileName = `${pkg.root}/common/uni-css-variables${styleExtname}`
+            const variables = createUniCSSVariables('page')
+            if (platform === 'mp-weixin') {
+              variables.walkRules((rule) => {
+                rule.selector += ', root-portal-content'
+              })
+            }
             this.emitFile({
               type: 'asset',
               fileName,
-              source: createUniCSSVariables('page').toString(),
+              source: variables.toString(),
             })
             // 独立分包不加载主包 App 样式，默认变量由分包内各页面共享。
             for (const page of pkg.pages) {

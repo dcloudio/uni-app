@@ -1,5 +1,7 @@
 import type { Root } from 'postcss'
 
+export const UNI_MP_WEIXIN_PAGE_SELECTOR = 'page, root-portal-content'
+
 export function getBuiltinCSSVariables(): {
   default: Record<string, string>
   dark: Record<string, string>
@@ -8,7 +10,7 @@ export function getBuiltinCSSVariables(): {
 }
 
 export function createUniCSSVariables(
-  selector: ':root' | 'page',
+  selector: ':root' | 'page' | typeof UNI_MP_WEIXIN_PAGE_SELECTOR,
   source?: Root
 ): Root {
   const variables = getBuiltinCSSVariables()
