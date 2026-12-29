@@ -5,6 +5,7 @@ import Location from 'android.location.Location';
 import LocationListener from 'android.location.LocationListener';
 import { UniLocationSystemProvider } from '../interface';
 import Bundle from 'android.os.Bundle';
+import Looper from 'android.os.Looper';
 import Build from "android.os.Build";
 import IBinder from 'android.os.IBinder';
 import Intent from "android.content.Intent";
@@ -22,6 +23,7 @@ export class UniLocationSystemProviderImpl implements UniLocationSystemProvider,
 	locationUpdateCallback : OnLocationChangeCallback | null = null
 	private locationUpdateErrorCallback : OnLocationChangeErrorCallback | null = null;
 	locationManager : LocationManager | null = null
+	private gpsTimeoutID : number = -1
 
 	connection : CustomSystemLocationServiceConnect = new CustomSystemLocationServiceConnect(this)
 
@@ -78,6 +80,10 @@ export class UniLocationSystemProviderImpl implements UniLocationSystemProvider,
 	override stopLocationUpdate(options : StopLocationUpdateOptions) : void {
 		this.locationUpdateCallback = null
 		this.locationUpdateErrorCallback = null
+		if (this.gpsTimeoutID >= 0) {
+			clearTimeout(this.gpsTimeoutID)
+			this.gpsTimeoutID = -1
+		}
 		if (this.connection.isConnect) {
 			UTSAndroid.getAppContext()?.unbindService(this.connection)
 			this.connection.isConnect = false
@@ -103,6 +109,23 @@ export class UniLocationSystemProviderImpl implements UniLocationSystemProvider,
 		UTSAndroid.getUniActivity()!.getApplication()!.bindService(intent, this.connection, Context.BIND_AUTO_CREATE)
 	}
 
+	private resetGpsTimeout() : void {
+		if (this.gpsTimeoutID >= 0) {
+			clearTimeout(this.gpsTimeoutID)
+		}
+		let timeoutID : number = -1
+		timeoutID = setTimeout(() => {
+			if (this.gpsTimeoutID != timeoutID) {
+				return
+			}
+			// 先安排下一轮，允许业务在错误回调中停止定位。
+			this.gpsTimeoutID = -1
+			this.resetGpsTimeout()
+			this.locationUpdateErrorCallback?.(new GetLocationFailImpl(1505600))
+		}, 15000)
+		this.gpsTimeoutID = timeoutID
+	}
+
 	startSystemLocation(options1 : any, context : Context = UTSAndroid.getAppContext()!) {
 		let options = options1 as StartLocationUpdateOptions
 
@@ -117,24 +140,22 @@ export class UniLocationSystemProviderImpl implements UniLocationSystemProvider,
 			return
 		}
 		this.locationManager = context.getSystemService("location") as LocationManager
-		let criteria = new Criteria()
-		criteria.setPowerRequirement(Criteria.POWER_HIGH)
-		criteria.setSpeedRequired(true)
-		/**
-		 * 如果存在gps，那么优先gps，这样才有高度信息
-		 */
-		let providerName : string | null = "gps"
-		if (!this.locationManager!.getProviders(criteria, true).contains("gps")) {
-			providerName = this.locationManager!.getBestProvider(criteria, true)
+		let registrationError : GetLocationFailImpl | null = null
+		try {
+			if (this.locationManager!.isProviderEnabled("gps")) {
+				this.locationManager!.requestLocationUpdates("gps", 2000, 0.0.toFloat(), this, Looper.getMainLooper())
+			} else {
+				registrationError = new GetLocationFailImpl(1505701)
+			}
+		} catch (e) {
+			registrationError = new GetLocationFailImpl(e instanceof java.lang.SecurityException ? 1505004 : 1505602)
 		}
-		if (providerName == null) {
-			// 没有找到合法的系统定位能力提供者，错误的逻辑 todo
-			let err = new GetLocationFailImpl(1505701);
-			options.fail?.(err)
-			options.complete?.(err)
-			return;
+		if (registrationError != null) {
+			options.fail?.(registrationError)
+			options.complete?.(registrationError)
+			return
 		}
-		this.locationManager?.requestLocationUpdates(providerName, 2000, 0.0.toFloat(), this)
+		this.resetGpsTimeout()
 		options.success?.({} as StartLocationUpdateSuccess)
 		options.complete?.({})
 	}
@@ -155,6 +176,10 @@ export class UniLocationSystemProviderImpl implements UniLocationSystemProvider,
 		})
 	}
 	override onLocationChanged(location : Location) : void {
+		if (this.gpsTimeoutID < 0) {
+			return
+		}
+		this.resetGpsTimeout()
 		let ret = {
 			latitude: location.getLatitude(),
 			longitude: location.getLongitude(),

@@ -262,6 +262,10 @@
 					<text>3</text>
 				</text>
 			</text>
+			<!-- 仅自动化测试显示，正常运行页面不创建此节点。 -->
+			<text id="dynamic-nested-text">
+				<text v-for="item in dynamicNestedText" :key="item">{{ item }}</text>
+			</text>
 		</view>
 
 		<!-- #ifdef VUE3-VAPOR -->
@@ -312,6 +316,7 @@
 	const multiLineText = ref('HBuilderX，轻巧、极速，极客编辑器；uni-app x，终极跨平台方案；uts，大一统语言；HBuilderX，轻巧、极速，极客编辑器；uni-app x，终极跨平台方案；uts，大一统语言')
 	const singleLineText = ref('uni-app x，终极跨平台方案')
 	const textArr = ref(["嵌套 text 1 ", "嵌套 text 2 ", "嵌套 text 3 "])
+	const dynamicNestedText = ref(['动态嵌套节点1', '动态嵌套节点2', '动态嵌套节点3'])
 
 	// #ifdef VUE3-VAPOR
 	type HoverDataType = {
@@ -440,6 +445,14 @@
 		data.isNestedText2TapTriggered = true;
 	}
 
+	function setDynamicNestedTextSingle() {
+		dynamicNestedText.value = ['替换后的单个嵌套节点']
+	}
+
+	function setDynamicNestedTextMultiple() {
+		dynamicNestedText.value = ['恢复节点1', '恢复节点2', '恢复节点3']
+	}
+
 	defineExpose({
 		data,
 		setNestedText,
@@ -448,7 +461,9 @@
 		getBoundingClientRectForTest,
 		getSingleCharacterRectForTest,
 		nestedText1TapForTest,
-		nestedText2TapForTest
+		nestedText2TapForTest,
+		setDynamicNestedTextSingle,
+		setDynamicNestedTextMultiple
 	})
 </script>
 

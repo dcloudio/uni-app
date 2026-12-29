@@ -3,6 +3,10 @@ jest.setTimeout(30000)
 const PAGE_PATH = '/pages/component/text/text-props'
 
 const platformInfo = process.env.uniTestPlatformInfo.toLocaleLowerCase()
+const isAndroid = platformInfo.startsWith('android')
+const isIos = platformInfo.startsWith('ios')
+const isHarmony = platformInfo.startsWith('harmony')
+const isApp = isAndroid || isIos || isHarmony
 const isMP = platformInfo.startsWith('mp')
 const isWeb = platformInfo.startsWith('web')
 const isVapor = process.env.UNI_APP_X_DOM2 === "true"
@@ -159,6 +163,50 @@ describe('text-props', () => {
 			expect(await page.data('data.isNestedText1TapTriggered')).toBe(true)
 			expect(await page.data('data.isNestedText2TapTriggered')).toBe(true)
 			await setPageData({ autoTest: false })
+	})
+
+	it('动态嵌套 text 替换子节点 #35176', async () => {
+		if (!isApp || !isVapor || process.env.UNI_AUTOMATOR_APP_WEBVIEW === 'true') {
+			return
+		}
+
+		const normalizeText = (text) => text.replace(/\s/g, '')
+		const waitForRender = async () => {
+			await page.waitFor('view')
+			await page.waitFor(100)
+		}
+		const expectDynamicNestedText = async (expected) => {
+			const element = await page.$('#dynamic-nested-text')
+			expect(element).not.toBeNull()
+			if (element == null) return
+
+			expect(normalizeText(await element.text())).toBe(expected)
+			const { width, height } = await element.size()
+			expect(width).toBeGreaterThan(0)
+			expect(height).toBeGreaterThan(0)
+		}
+
+		try {
+			await setPageData({ autoTest: true })
+			await page.waitFor('#dynamic-nested-text')
+			await page.waitFor(200)
+
+			await expectDynamicNestedText('动态嵌套节点1动态嵌套节点2动态嵌套节点3')
+
+			await page.callMethod('setDynamicNestedTextSingle')
+			await waitForRender()
+			await expectDynamicNestedText('替换后的单个嵌套节点')
+
+			await page.callMethod('setDynamicNestedTextMultiple')
+			await waitForRender()
+			await expectDynamicNestedText('恢复节点1恢复节点2恢复节点3')
+
+			await page.callMethod('setDynamicNestedTextSingle')
+			await waitForRender()
+			await expectDynamicNestedText('替换后的单个嵌套节点')
+		} finally {
+			await setPageData({ autoTest: false })
+		}
 	})
 
 	it('height text', async () => {

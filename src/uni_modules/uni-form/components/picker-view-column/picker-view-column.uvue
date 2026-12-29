@@ -77,7 +77,13 @@
       return
     }
     keyboardTargetIndex = targetIndex
-    setScrollTop(targetIndex)
+    // 长按时连续启动平滑滚动会让画面落后于选中项，重复按键直接定位。
+    if (event.repeat) {
+      selectedIndex.value = targetIndex
+      scrollViewRef.value.scrollTo({ top: targetIndex * itemHeight.value, behavior: 'instant' })
+    } else {
+      setScrollTop(targetIndex)
+    }
     ctx?.onColumnIndexChange(columnIndex, targetIndex)
   }
   // #endif

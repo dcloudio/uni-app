@@ -9,8 +9,8 @@
 		<text class="year-month-arrow" :class="props.yearMonthArrowClass"
 			@click="prevMonth">{{`\uE601`}}</text>
 		<!-- #endif -->
-		<picker class="year-month-picker" mode="date" :value="pickerValue" fields="month" @change="onPickerChange">
-			<text class="year-month-text" :class="props.yearMonthClass">{{ yearMonthText }}</text>
+		<picker class="year-month-picker" :class="props.yearMonthClass" mode="date" :value="pickerValue" fields="month" @change="onPickerChange">
+			{{ yearMonthText }}
 		</picker>
 		<!-- #ifdef uniVersion <5.36 -->
 		<text class="year-month-arrow" :class="props.yearMonthArrowClass"
@@ -1810,15 +1810,16 @@ defineExpose({
 	box-sizing: border-box;
 }
 .year-month-picker {
-	/* #ifdef WEB */
-	display: flex;
-	/* #endif */
 	flex: 1;
 	min-width: 0;
-	align-items: center;
-	justify-content: center;
 	margin-left: 8px;
 	margin-right: 8px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	font-size: 14px;
+	font-weight: 500;
+	text-align: center;
 }
 .year-month-arrow {
 	flex-shrink: 0;
@@ -1835,15 +1836,6 @@ defineExpose({
 	/* #ifdef uniVersion <5.36 */
 	font-size: 28px;
 	/* #endif */
-}
-.year-month-text {
-	max-width: 100%;
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	font-size: 14px;
-	font-weight: 500;
-	text-align: center;
 }
 .week-row,
 .calendar-grid {
@@ -1879,7 +1871,6 @@ defineExpose({
 	text-align: center;
 }
 .day-mark {
-	border-radius: 5px;
 	width: 32px;
 	height: 32px;
 	line-height: 32px;
@@ -1914,6 +1905,7 @@ defineExpose({
 .day-selected {
 	background-color: var(--uni-primary-color, #007aff);
 	color: var(--uni-text-on-primary, #ffffff);
+	border-radius: 5px;
 }
 .day-range { background-color: rgba(0, 122, 255, 0.12); }
 .day-range-wrap {

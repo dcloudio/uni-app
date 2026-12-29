@@ -3107,6 +3107,15 @@
 						"navigationBarTitleText": "4050 no flatten"
 					}
 				},
+				// #ifdef APP-ANDROID && VUE3-VAPOR
+				{
+					"path": "animation-perf/animation-perf",
+					"style": {
+						"navigationBarTitleText": "动画性能测试",
+						"disableScroll": true
+					}
+				},
+				// #endif
 				{
 					"path": "2000-image/2000-image",
 					"style": {
@@ -4005,8 +4014,17 @@
 					"style": {
 						"navigationBarTitleText": "word-break"
 					}
-				},
-				{
+				}
+				// #ifdef APP || WEB
+				,{
+					"path": "text/caret-color",
+					"group": "2,16,19",
+					"style": {
+						"navigationBarTitleText": "caret-color"
+					}
+				}
+				// #endif
+				,{
 					"path": "text/align-content",
 					"group": "2,8,6",
 					"style": {
@@ -5645,6 +5663,10 @@
 						{
 							"id": "css.properties.text.word-break",
 							"name": "word-break"
+						},
+						{
+							"id": "css.properties.text.caret-color",
+							"name": "caret-color"
 						}
 					]
 				},

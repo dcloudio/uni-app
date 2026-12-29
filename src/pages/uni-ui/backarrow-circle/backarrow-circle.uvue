@@ -147,15 +147,13 @@ page {
 		flex-wrap: wrap;
 	}
 
-	/* 内容区展示按钮移除左侧安全区；Web 保留组件默认的顶部 12px 留白。 */
+	/* 内联示例由示例行居中，清除组件默认的顶部和左侧安全区留白。 */
 
 	.blue-arrow,
 	.large-arrow,
 	.dark-arrow {
 		margin-left: 0;
-		/* #ifndef WEB */
 		margin-top: 0;
-		/* #endif */
 	}
 
 	.blue-arrow {

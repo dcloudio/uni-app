@@ -185,6 +185,7 @@
 	}, { flush: 'post' })
 	let layoutFrame: number | null = null
 	let closing = false
+	let closedByEscape = false
 	const isDesktop = computed(() => windowWidth.value >= 500 && windowHeight.value >= 500)
 	const isYearOnly = computed(() => mode.value == 'date' && fields.value == 'year')
 	const isSelect = computed(() => isDesktop.value && selectorType.value == 'select' && (mode.value == 'selector' || isYearOnly.value))
@@ -225,6 +226,12 @@
 		if (trigger instanceof HTMLElement && trigger.isConnected && trigger.tabIndex >= 0 &&
 			(document.activeElement === document.body || containerRef.value?.contains(document.activeElement))) {
 			trigger.focus({ preventScroll: true })
+			// Esc 取消后保留 Tab 的起点，仅隐藏这次回焦的焦点框。
+			if (closedByEscape && document.activeElement === trigger) {
+				const element = trigger
+				element.setAttribute('data-picker-escape', '')
+				element.addEventListener('blur', () => element.removeAttribute('data-picker-escape'), { once: true })
+			}
 		}
 	}
 
@@ -235,6 +242,8 @@
 		if (key === 'Escape') {
 			event.preventDefault()
 			event.stopPropagation()
+			if (closing) return
+			closedByEscape = true
 			close()
 			return
 		}

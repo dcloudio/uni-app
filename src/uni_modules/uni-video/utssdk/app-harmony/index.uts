@@ -1,5 +1,5 @@
 import OHWindow from '@ohos.window'
-import fs, { ReadOptions } from '@ohos.file.fs'
+import fs from '@ohos.file.fs'
 import { audio } from '@kit.AudioKit';
 import { deviceInfo } from '@kit.BasicServicesKit';
 import { media } from '@kit.MediaKit';
@@ -112,6 +112,87 @@ class BindVideoController {
 
   dispose() {
     this.videoElement = null
+  }
+}
+
+// ArkUI Video.onPrepared 只提供时长。已完成的结果和进行中的任务分开，避免淘汰缓存时重复解析。
+interface OrientationEntry {
+  orientation: string
+  fileVersion: string
+  expiresAt: number
+}
+const orientationCache = new Map<string, OrientationEntry>()
+const orientationRequests = new Map<string, Promise<OrientationEntry | null>>()
+const orientationQueue: Array<() => void> = []
+let activeOrientationReads = 0
+const ORIENTATION_CONCURRENCY = 3
+const ORIENTATION_CACHE_LIMIT = 64
+const ORIENTATION_CACHE_TTL = 5 * 60 * 1000
+
+function getFileVersion(stat: fs.Stat): string {
+  // 同一路径可能被覆盖或替换，优先用纳秒时间区分同一秒内的写入。
+  const mtime = deviceInfo.sdkApiVersion >= 15 ? stat.mtimeNs ?? stat.mtime : stat.mtime
+  return `${stat.ino}:${stat.size}:${mtime}`
+}
+
+async function readFullscreenOrientation(src: string, network: boolean, cached?: OrientationEntry): Promise<OrientationEntry | null> {
+  const file = network ? null : await fs.open(src, fs.OpenMode.READ_ONLY)
+  try {
+    let fileVersion = ''
+    if (file != null) {
+      // 用同一个 fd 校验文件版本和解析方向，避免按路径同步查询，也兼容文件 URI。
+      try {
+        fileVersion = getFileVersion(await fs.stat(file.fd))
+        if (cached != null && cached.fileVersion === fileVersion) return cached
+      } catch (error) {
+        // 获取属性失败时仍解析方向，但不缓存。
+      }
+    }
+    const extractor = await media.createAVMetadataExtractor()
+    try {
+      if (file != null) {
+        extractor.fdSrc = { fd: file.fd } as media.AVFileDescriptor
+      } else {
+        extractor.setUrlSource(src)
+      }
+      const metadata = await extractor.fetchMetadata()
+      const width = Number(metadata.videoWidth)
+      const height = Number(metadata.videoHeight)
+      if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) return null
+      const rotation = Number(metadata.videoOrientation)
+      // 旋转 90° 或 270° 后显示宽高互换，正方形仍按竖屏处理。
+      const portrait = rotation === 90 || rotation === 270 ? height <= width : width <= height
+      return {
+        orientation: portrait ? 'portrait' : 'landscape',
+        fileVersion,
+        expiresAt: Date.now() + ORIENTATION_CACHE_TTL
+      } as OrientationEntry
+    } finally {
+      await extractor.release()
+    }
+  } finally {
+    if (file != null) await fs.close(file)
+  }
+}
+
+async function scheduleOrientationRead(src: string, network: boolean, cached?: OrientationEntry): Promise<OrientationEntry | null> {
+  // 视频列表同时加载时，限制并发解析的数量，避免与播放器争抢资源。
+  if (activeOrientationReads >= ORIENTATION_CONCURRENCY) {
+    await new Promise<void>((resolve) => {
+      orientationQueue.push(() => resolve())
+    })
+  } else {
+    activeOrientationReads++
+  }
+  try {
+    return await readFullscreenOrientation(src, network, cached)
+  } catch (error) {
+    return null
+  } finally {
+    // 有排队任务时直接移交当前名额。
+    const next = orientationQueue.shift()
+    if (next != null) next()
+    else activeOrientationReads--
   }
 }
 
@@ -291,58 +372,49 @@ export class Video {
     this.params.volumeOptions!.show = false
   }
 
-  private async updateFullscreenOrientation() {
+  private async updateFullscreenOrientation(reload: boolean = false) {
     const src = this.params.options.src
     const requestId = ++this.fullscreenOrientationRequestId
     this.fullscreenOrientation = null
     if (typeof src !== 'string' || src.length === 0) return
 
-    const isNetworkUrl = src.startsWith('http://') || src.startsWith('https://') || src.startsWith('rtmp://') || src.startsWith('rtsp://')
-    try {
-      const avMetadataExtractor = await media.createAVMetadataExtractor()
-      let metadata : media.AVMetadata | null = null
-      try {
-        if (isNetworkUrl) {
-          avMetadataExtractor.setUrlSource(src)
-          metadata = await avMetadataExtractor.fetchMetadata()
-        } else {
-          const file = await fs.open(src, fs.OpenMode.READ_ONLY)
-          try {
-            const fileSize = (await fs.stat(file.fd)).size
-            avMetadataExtractor.dataSrc = {
-              fileSize,
-              callback: (buffer : ArrayBuffer, length : number, pos ?: number) => {
-                return fs.readSync(file.fd, buffer, {
-                  offset: pos,
-                  length,
-                } as ReadOptions)
-              },
-            }
-            metadata = await avMetadataExtractor.fetchMetadata()
-          } finally {
-            await fs.close(file)
-          }
-        }
-      } finally {
-        await avMetadataExtractor.release()
-      }
+    const network = /^https?:\/\//i.test(src)
+    // setUrlSource 从 API 20 起支持 HTTP(S)，不支持 HLS、DASH 和直播流。
+    if (/^rt(mp|sp)s?:\/\//i.test(src)) return
+    if (network && (deviceInfo.sdkApiVersion < 20 || /^[^?#]*\.(m3u8|mpd)([?#]|$)/i.test(src))) return
 
-      if (requestId !== this.fullscreenOrientationRequestId || src !== this.params.options.src || metadata == null) return
-      let width = Number(metadata.videoWidth)
-      let height = Number(metadata.videoHeight)
-      const orientation = metadata.videoOrientation != null ? Number(metadata.videoOrientation) : 0
-      if (orientation === 90 || orientation === 270) {
-        const originWidth = width
-        width = height
-        height = originWidth
+    let cached = orientationCache.get(src)
+    if (reload || (cached != null && cached.expiresAt <= Date.now())) cached = null
+    // 网络缓存可同步使用，本地文件需先异步确认同一路径的内容没有被替换。
+    if (network && cached != null) {
+      this.fullscreenOrientation = cached.orientation
+      return
+    }
+    orientationCache.delete(src)
+    let request = orientationRequests.get(src)
+    if (reload || request == null) {
+      request = scheduleOrientationRead(src, network, cached)
+      orientationRequests.set(src, request)
+    }
+
+    const entry = await request
+    // 显式重载可能已为同一地址创建新任务，旧任务不能覆盖新缓存。
+    if (orientationRequests.get(src) === request) {
+      orientationRequests.delete(src)
+      if (entry != null && (network || entry.fileVersion.length > 0)) {
+        if (orientationCache.size >= ORIENTATION_CACHE_LIMIT) {
+          orientationCache.delete(orientationCache.keys().next().value as string)
+        }
+        orientationCache.set(src, entry)
       }
-      if (width > 0 && height > 0) {
-        this.fullscreenOrientation = width <= height ? 'portrait' : 'landscape'
-      }
-    } catch (error) { }
+    }
+    // 换源或销毁后，共享任务的结果仍可缓存，但不能写回当前组件。
+    if (requestId === this.fullscreenOrientationRequestId && src === this.params.options.src) {
+      this.fullscreenOrientation = entry?.orientation ?? null
+    }
   }
 
-  private setSrc(src: string) {
+  private setSrc(src: string, reload: boolean = false) {
     if (!this.readyToSetNextSrc) {
       this.srcQueue.push(src)
       return
@@ -352,7 +424,7 @@ export class Video {
     this.pendingPlayAfterPrepared = false
     this.readyToSetNextSrc = false;
     this.updateParams()
-    this.updateFullscreenOrientation()
+    this.updateFullscreenOrientation(reload)
   }
 
   dispose() {
@@ -382,11 +454,12 @@ export class Video {
     if (src === this.originalSrc) {
       this.resetVideoState()
       this.params.options.src = ''
-      this.fullscreenOrientationRequestId++
+      const requestId = ++this.fullscreenOrientationRequestId
       this.fullscreenOrientation = null
       this.updateParams()
       setTimeout(() => {
-        this.setSrc(src)
+        // 同源重载需要绕过旧缓存；等待期间若已换源或销毁，则放弃这次重载。
+        if (requestId === this.fullscreenOrientationRequestId) this.setSrc(src, true)
       }, 100)
       return
     }

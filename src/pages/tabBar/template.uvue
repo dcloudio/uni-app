@@ -341,9 +341,9 @@
 			pages: [] as Page[],
 		},
 		// #endif
-		// #ifdef MP || VUE3-VAPOR
+		// #ifdef APP || MP
 		{
-			id: 'calendar',
+			id: 'calendar-vapor',
 			url: 'calendar-vapor',
 			name: '日历',
 			open: false,
