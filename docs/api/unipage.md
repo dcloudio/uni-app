@@ -367,30 +367,58 @@ pages.json里的内容是静态的，通过本API可以动态设置UniPage的Sty
 	4.31+ 仅 `iOS uts 插件` 环境不支持通过 `page.vm` 获取 vue 实例。
 :::
 
-**PageStyle**
+#### PageStyle
 
-支持当前页面 `style` 节点属性（注意并非所有 pages.json 的 pageStyle 都可以动态修改）
+`setPageStyle()` 只能动态修改 `pages.json` 中当前页面 `style` 节点的部分属性。以下按平台和渲染模式列出支持的属性。版本号表示最低支持的 HBuilderX 版本，`x` 表示不支持。
 
-|属性                          |类型    |Android|Android(Vapor)|iOS   |iOS(Vapor)|HarmonyOS|HarmonyOS(Vapor)|web  |默认值  |
-|:-:                           |:-:    |:-:    |:-:           |:-:   |:-:       |:-:      |:-:             |:-:  |:-:    |
-|enablePullDownRefresh         |Boolean|4.13   |x             |4.13  |x         |4.61     |5.0             |4.13  |false  |
-|backgroundColorContent        |String  |4.15  |x             |4.15  |x         |4.61     |5.0             |4.18  |#ffffff|
-|navigationBarBackgroundColor  |String  |4.18  |x             |4.18  |x         |4.61     |5.0             |4.18  |#007AFF|
-|navigationBarTextStyle        |String  |4.18  |x             |4.18  |x         |4.61     |5.0             |4.18  |white  |
-|navigationBarTitleText        |String  |4.18  |x             |4.18  |x         |4.61     |5.0             |4.18  |""     |
-|navigationStyle               |String  |x     |x             |x     |x         |4.61     |5.0             |4.18  |default|
-|backgroundColor               |String  |4.18  |5.25          |4.18  |5.25      |4.61     |5.0             |x     |#ffffff|
-|backgroundTextStyle           |String  |4.31  |x             |4.31  |x         |x        |x               |x     |dark   |
-|onReachBottomDistance         |Number  |x     |5.21          |x     |5.21      |4.61     |5.08            |4.18  |50     |
-|pageOrientation               |String  |4.18  |x             |4.25  |x         |x        |5.0             |x     |auto   |
-|disableSwipeBack              |Boolean|x      |x             |4.18  |x         |x        |x               |x     |false  |
-|hideStatusBar                 |Boolean|4.31   |x             |x     |x         |x        |5.0             |x     |false  |
-|hideBottomNavigationIndicator |Boolean|4.31   |x             |x     |x         |x        |x               |x     |false  |
-|enableBackToTop               |Boolean|x      |x             |x     |5.25      |x        |5.25            |x     |false  |
-|bounces                       |Boolean|x      |5.25          |x     |5.25      |x        |5.25            |x     |false  |
-|androidOverscroll             |Boolean|x      |5.25          |x     |x         |x        |x               |x     |false  |
-|androidRefresherColor         |String |x      |5.25          |x     |x         |x        |x               |x     |""     |
-|backgroundColor               |String |x      |5.25          |x     |5.25      |x        |5.0             |x     |transparent|
+##### App 蒸汽模式 @page-style-app-vapor
+
+| 属性 | 类型 | 默认值 | Android | iOS | HarmonyOS |
+| :--- | :--- | :--- | :---: | :---: | :---: |
+| backgroundColorContent | String | `#ffffff` | x | x | 5.0 |
+| backgroundColor | String | `transparent` | 5.25 | 5.25 | 5.0 |
+| enablePullDownRefresh | Boolean | `false` | x | x | 5.0 |
+| onReachBottomDistance | Number | `50` | 5.21 | 5.21 | 5.08 |
+| enableBackToTop | Boolean | `false` | x | 5.25 | 5.25 |
+| bounces | Boolean | `false` | 5.25 | 5.25 | 5.25 |
+| androidOverscroll | Boolean | `false` | 5.25 | x | x |
+| androidRefresherColor | String | `""` | 5.25 | x | x |
+| navigationStyle | String | `default` | x | x | 5.0 |
+| navigationBarTitleText | String | `""` | x | x | 5.0 |
+| navigationBarTextStyle | String | `white` | x | x | 5.0 |
+| navigationBarBackgroundColor | String | `#007AFF` | x | x | 5.0 |
+| pageOrientation | String | `auto` | x | x | 5.0 |
+| hideStatusBar | Boolean | `false` | x | x | 5.0 |
+
+##### App VDOM 模式 @page-style-app-vdom
+
+| 属性 | 类型 | 默认值 | Android | iOS | HarmonyOS |
+| :--- | :--- | :--- | :---: | :---: | :---: |
+| backgroundColorContent | String | `#ffffff` | 4.15 | 4.15 | 4.61 |
+| backgroundColor | String | `#ffffff` | 4.18 | 4.18 | 4.61 |
+| backgroundTextStyle | String | `dark` | 4.31 | 4.31 | x |
+| enablePullDownRefresh | Boolean | `false` | 4.13 | 4.13 | 4.61 |
+| onReachBottomDistance | Number | `50` | x | x | 4.61 |
+| navigationStyle | String | `default` | x | x | 4.61 |
+| navigationBarTitleText | String | `""` | 4.18 | 4.18 | 4.61 |
+| navigationBarTextStyle | String | `white` | 4.18 | 4.18 | 4.61 |
+| navigationBarBackgroundColor | String | `#007AFF` | 4.18 | 4.18 | 4.61 |
+| pageOrientation | String | `auto` | 4.18 | 4.25 | x |
+| disableSwipeBack | Boolean | `false` | x | 4.18 | x |
+| hideStatusBar | Boolean | `false` | 4.31 | x | x |
+| hideBottomNavigationIndicator | Boolean | `false` | 4.31 | x | x |
+
+##### Web @page-style-web
+
+| 属性 | 类型 | 默认值 | 最低支持版本 |
+| :--- | :--- | :--- | :---: |
+| backgroundColorContent | String | `#ffffff` | 4.18 |
+| enablePullDownRefresh | Boolean | `false` | 4.13 |
+| onReachBottomDistance | Number | `50` | 4.18 |
+| navigationStyle | String | `default` | 4.18 |
+| navigationBarTitleText | String | `""` | 4.18 |
+| navigationBarTextStyle | String | `white` | 4.18 |
+| navigationBarBackgroundColor | String | `#007AFF` | 4.18 |
 
 **注意事项**
 - web端由于会自动摇树优化未使用的特性，如果整个项目中都没有使用到下拉刷新`enablePullDownRefresh`，那么下拉刷新功能会被摇掉，此时设置打开下拉刷新将无效。
@@ -996,7 +1024,7 @@ querySelectorAll
 | 不超过一屏 | scroll-view 滚动容器 | 内容高度<sup>①</sup> | 内容高度<sup>①</sup> | 内容高度<sup>①</sup> | 内容高度<sup>①</sup> |
 | 不超过一屏 | 非 scroll-view 容器 | 屏幕高度<sup>②</sup> | 屏幕高度<sup>②</sup> | 屏幕高度<sup>②</sup> | 屏幕高度<sup>②</sup> |
 
-> ① 截图高度等于内容实际高度（内容多高截图就多高）  
+> ① 截图高度等于内容实际高度（内容多高截图就多高）
 > ② 截图高度固定为屏幕高度（不管内容多少都是一屏高）
 
 ##### takeSnapshot 兼容性 <Help /> 
