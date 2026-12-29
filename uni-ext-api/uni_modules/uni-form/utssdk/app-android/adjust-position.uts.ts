@@ -345,6 +345,9 @@ export class UniAndroidAdjustPositionHelper {
 
 	// 重复聚焦时先在当前坐标系检查，避免复位后又滚回相同位置。
 	private needsFocusAdjustment(body: View, cursorSpacing: number): boolean {
+		if (this.isDialogPageWindow(body)) {
+			return true
+		}
 		const target = this.resolveAdjustTargetRect(this.element.getBoundingClientRect())
 		// visibleBottom 已包含 BODY 上推量，计算可用高度时还原到平移前。
 		const visibleBottom = this.visibleBodyBottomPx(body)
@@ -354,6 +357,13 @@ export class UniAndroidAdjustPositionHelper {
 		const spacing = this.effectiveSpacing(cursorSpacing, available, offset)
 		const scale = ValueHelper.value2px(1)
 		return target.y * scale + shift < -1 || (target.y + offset + spacing) * scale > visibleBottom + 1
+	}
+
+	private isDialogPageWindow(body: View): boolean {
+		const activity = this.element.getAndroidActivity()
+		if (activity == null) return false
+		const decorView = activity.getWindow().getDecorView()
+		return body.getRootView() !== decorView
 	}
 
 	private requestingFocus: boolean = false
@@ -449,7 +459,11 @@ export class UniAndroidAdjustPositionHelper {
 			const nativeBodyHeight = sessionPageBodyView.getHeight()
 			const visibleHeight = Math.max(0, Math.min(nativeBodyHeight, this.visibleBodyBottomPx(sessionPageBodyView)))
 			adjustWindowHeight = ValueHelper.value2dip(nativeBodyHeight)
-			adjustKeyboardHeight = ValueHelper.value2dip(nativeBodyHeight - visibleHeight)
+			if (this.isDialogPageWindow(sessionPageBodyView)) {
+				adjustKeyboardHeight = keyboardHeight
+			} else {
+				adjustKeyboardHeight = ValueHelper.value2dip(nativeBodyHeight - visibleHeight)
+			}
 		}
 		const elementRect = this.element.getBoundingClientRect()
 		const boundingClientRect = this.resolveAdjustTargetRect(elementRect)

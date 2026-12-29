@@ -10701,7 +10701,12 @@ const _sfc_main$a = /* @__PURE__ */ Vue.defineVaporComponent({
         return;
       }
       keyboardTargetIndex = targetIndex;
-      setScrollTop(targetIndex);
+      if (event.repeat) {
+        selectedIndex.value = targetIndex;
+        scrollViewRef.value.scrollTo({ top: targetIndex * itemHeight.value, behavior: "instant" });
+      } else {
+        setScrollTop(targetIndex);
+      }
       ctx == null ? void 0 : ctx.onColumnIndexChange(columnIndex, targetIndex);
     }
     let isAdjusting = false;
