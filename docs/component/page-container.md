@@ -60,6 +60,7 @@ page-container 的特点：
 - 组件支持拦截用户的返回操作，包括右滑手势、安卓物理返回键和调用 navigateBack API
 - iOS从屏幕左边滑入默认是关闭当前页面，如需改成关闭弹层，需在 pages.json 中配置`swipeBackAsBackPress`为true，把左滑关闭页面功能转为 `onBackPress`，才能关闭弹层。此功能需 5.21+ iOS平台 蒸汽模式 [文档](https://doc.dcloud.net.cn/uni-app-x/collocation/pagesjson.html#pagesoptionspage-style)
 - Web 设置 `overlay: true` 时，组件会禁止背景页面滚动，避免滚动穿透
+- HBuilderX 5.41 起，Web 端按 `Esc` 键可关闭 `page-container` 弹层
 - Web 暂不支持拦截侧滑返回和浏览器的后退按钮
 - 小程序 `uni.navigateBack` 无法在页面栈顶调用，此时没有上一级页面
 - 小程序不支持 `左侧弹出`，App 和 Web 支持
