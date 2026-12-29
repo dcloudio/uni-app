@@ -262,6 +262,10 @@ App-Android平台设置组件视图渲染模型，字符串类型，可取值：
 | @longpress | (event: [UniTouchEvent](/component/common.md#unitouchevent)) => void | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 如果一个组件被绑定了 longpress 事件，那么当用户手指触摸后，超过350ms再离开会触发，冒泡事件 |
 | @longtap | (event: [UniTouchEvent](/component/common.md#unitouchevent)) => void | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 3.9; iOS: 4.11; HarmonyOS: 4.61 | 手指触摸后，超过350ms再离开（推荐使用 longpress 事件代替） |
 | @transitionend | (event: [UniEvent](/component/common.md#unievent)) => void | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 3.93; iOS: 4.11; HarmonyOS: 4.61 | transition 效果结束时触发 |
+| @animationstart | (event: [UniEvent](/component/common.md#unievent)) => void | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.39; iOS: 5.39; HarmonyOS: 5.39 | animation 效果开始时触发 |
+| @animationiteration | (event: [UniEvent](/component/common.md#unievent)) => void | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.39; iOS: 5.39; HarmonyOS: 5.39 | animation 效果每次迭代结束时触发 |
+| @animationend | (event: [UniEvent](/component/common.md#unievent)) => void | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): 4.41; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.39; iOS: 5.39; HarmonyOS: 5.39 | animation 效果完成时触发 |
+| @animationcancel | (event: [UniEvent](/component/common.md#unievent)) => void | Web: 4.0; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 5.39; iOS: 5.39; HarmonyOS: 5.39 | animation 效果被取消时触发 |
 | @fullscreenchange | (event: [UniEvent](/component/common.md#unievent)) => void | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.61; iOS: 4.61; HarmonyOS: 4.61 | 进入或退出全屏模式时触发 |
 | @fullscreenerror | (event: [UniEvent](/component/common.md#unievent)) => void | Web: x; [微信小程序](<https://developers.weixin.qq.com/miniprogram/dev/framework/>): x; [支付宝小程序](<https://opendocs.alipay.com/mini/framework>): x; Android: 4.61; iOS: 4.61; HarmonyOS: 4.61 | 进入或退出全屏模式失败时触发 |
 
@@ -710,6 +714,26 @@ defineExpose({
 ```
 
 :::
+
+### animation 事件 <Badge text="App 5.39"/>
+
+- @animationstart
+
+	animation 效果开始时触发
+
+- @animationiteration
+
+	animation 效果每次迭代结束时触发
+
+- @animationend
+
+	animation 效果完成时触发
+
+- @animationcancel
+
+	animation 效果被取消时触发
+
+微信小程序支持 animationstart、animationiteration、animationend，不支持 animationcancel；其他小程序平台以兼容性表为准。
 
 ### 冒泡事件系统
 
