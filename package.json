@@ -35,10 +35,10 @@
     "test:cli": "cross-env NODE_ENV=test jest",
     "test:unit": "cross-env NODE_ENV=test UNI_PLATFORM=h5 mocha-webpack --require tests/unit/setup.js --webpack-config build/webpack.config.test.js tests/unit/**/*.spec.js",
     "test:singleFile": "jest --testMatch \"**/__tests__/*.spec.js\" --watch",
-    "release": "npm run lint:cli && lerna publish --force-publish=*",
-    "release:alpha": "npm run lint:cli && lerna publish --force-publish=* --npm-tag=alpha",
-    "release:next": "npm run lint:cli && lerna publish --force-publish=* --npm-tag=next",
-    "release:v3": "npm run lint:cli && lerna publish --no-git-tag-version --force-publish=* --npm-tag=v3"
+    "release": "lerna version --force-publish=* && npm publish --workspaces --access public",
+    "release:alpha": "lerna version --force-publish=* && npm publish --workspaces --tag alpha --access public",
+    "release:next": "lerna version --force-publish=* && npm publish --workspaces --tag next --access public",
+    "release:v3": "lerna publish --no-git-tag-version --force-publish=* --npm-tag=v3"
   },
   "dependencies": {
     "base64-arraybuffer": "^0.2.0",
