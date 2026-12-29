@@ -760,7 +760,10 @@ declare class WatcherEffect extends ReactiveEffect {
   run(initialRun?: boolean): void;
 }
 declare const computed: typeof computed$1;
-type Slot<T extends any = any> = (...args: IfAny<T, any[], [T] | (T extends undefined ? [] : never)>) => VNode[];
+type Slot<T extends any = any> = {
+  (...args: IfAny<T, any[], [T] | (T extends undefined ? [] : never)>): VNode[];
+  readonly returnType?: "string";
+};
 type InternalSlots = {
   [name: string]: Slot | undefined;
 };
@@ -30040,6 +30043,7 @@ interface FunctionExpression extends Node$1 {
    * withScopeId() wrapper
    */
   isSlot: boolean;
+  textSlotHelper?: symbol;
   /**
    * __COMPAT__ only, indicates a slot function that should be excluded from
    * the legacy $scopedSlots instance property.

@@ -23,7 +23,9 @@
 }
 
 /* 在插槽内容上方绘制内边框，避免父容器裁剪或插槽背景遮挡。 */
-.uni-picker-trigger[aria-disabled='false']:focus-visible::after {
+.uni-picker-trigger[aria-disabled='false']:focus-visible:not(
+    [data-picker-escape]
+  )::after {
   content: '';
   position: absolute;
   inset: 0;

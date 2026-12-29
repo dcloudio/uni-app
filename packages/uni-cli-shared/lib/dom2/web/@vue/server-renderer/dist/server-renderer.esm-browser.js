@@ -7526,6 +7526,11 @@ function ssrGetDynamicModelProps(existingProps = {}, model) {
 		default: return { value: model };
 	}
 }
+// packages/server-renderer/src/internal.ts
+function ssrMarkTextSlot(fn) {
+	fn.returnType = "string";
+	return fn;
+}
 // packages/server-renderer/src/helpers/ssrCompile.ts
 function ssrCompile(template, instance) {
 	throw new Error("On-the-fly template compilation is not supported in the ESM build of @vue/server-renderer. All templates must be pre-compiled into render functions.");
@@ -7625,6 +7630,7 @@ function renderComponentVNode(vnode, parentComponent = null, slotScopeId) {
 					return [vnode];
 				};
 				slot[rawVaporSlotKey] = wrapped[rawVaporSlotKey] = slot;
+				if (slot.returnType) wrapped.returnType = slot.returnType;
 				wrapped._n = true;
 				slots[name] = wrapped;
 			}
@@ -8053,4 +8059,4 @@ function pipeToWebWritable(input, context = {}, writable) {
 }
 // packages/server-renderer/src/index.ts
 initDirectivesForSSR();
-export { pipeToNodeWritable, pipeToWebWritable, renderToNodeStream, renderToSimpleStream, renderToStream, renderToString, renderToWebStream, ssrGetDirectiveProps, ssrGetDynamicModelProps, includeBooleanAttr as ssrIncludeBooleanAttr, ssrInterpolate, ssrLooseContain, ssrLooseEqual, ssrRenderAttr, ssrRenderAttrs, ssrRenderClass, ssrRenderComponent, ssrRenderDynamicAttr, renderDynamicComponent as ssrRenderDynamicComponent, ssrRenderDynamicModel, ssrRenderList, ssrRenderSlot, ssrRenderSlotInner, ssrRenderStyle, ssrRenderSuspense, ssrRenderTeleport, ssrRenderTextAttrs, renderVNode as ssrRenderVNode };
+export { pipeToNodeWritable, pipeToWebWritable, renderToNodeStream, renderToSimpleStream, renderToStream, renderToString, renderToWebStream, ssrGetDirectiveProps, ssrGetDynamicModelProps, includeBooleanAttr as ssrIncludeBooleanAttr, ssrInterpolate, ssrLooseContain, ssrLooseEqual, ssrMarkTextSlot, ssrRenderAttr, ssrRenderAttrs, ssrRenderClass, ssrRenderComponent, ssrRenderDynamicAttr, renderDynamicComponent as ssrRenderDynamicComponent, ssrRenderDynamicModel, ssrRenderList, ssrRenderSlot, ssrRenderSlotInner, ssrRenderStyle, ssrRenderSuspense, ssrRenderTeleport, ssrRenderTextAttrs, renderVNode as ssrRenderVNode };

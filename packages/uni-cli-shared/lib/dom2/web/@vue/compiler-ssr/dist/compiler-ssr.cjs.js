@@ -15,6 +15,7 @@ const SSR_RENDER_VNODE = Symbol(`ssrRenderVNode`);
 const SSR_RENDER_DYNAMIC_COMPONENT = Symbol(`ssrRenderDynamicComponent`);
 const SSR_RENDER_COMPONENT = Symbol(`ssrRenderComponent`);
 const SSR_RENDER_SLOT = Symbol(`ssrRenderSlot`);
+const SSR_MARK_TEXT_SLOT = Symbol("ssrMarkTextSlot");
 const SSR_RENDER_SLOT_INNER = Symbol(`ssrRenderSlotInner`);
 const SSR_RENDER_CLASS = Symbol(`ssrRenderClass`);
 const SSR_RENDER_STYLE = Symbol(`ssrRenderStyle`);
@@ -37,6 +38,7 @@ const ssrHelpers = {
 	[SSR_RENDER_DYNAMIC_COMPONENT]: `ssrRenderDynamicComponent`,
 	[SSR_RENDER_COMPONENT]: `ssrRenderComponent`,
 	[SSR_RENDER_SLOT]: `ssrRenderSlot`,
+	[SSR_MARK_TEXT_SLOT]: "ssrMarkTextSlot",
 	[SSR_RENDER_SLOT_INNER]: `ssrRenderSlotInner`,
 	[SSR_RENDER_CLASS]: `ssrRenderClass`,
 	[SSR_RENDER_STYLE]: `ssrRenderStyle`,
@@ -583,9 +585,10 @@ const ssrTransformComponent = (node, context) => {
 				`_parent`,
 				`_scopeId`
 			];
-			if (rawOptionsMap.get(context.root).vapor) params.push(`_slotAttrs`);
+			const { vapor, uniTextSlots } = rawOptionsMap.get(context.root);
+			if (vapor) params.push(`_slotAttrs`);
 			let uniTextMode;
-			if (rawOptionsMap.get(context.root).uniTextSlots && needsUniTextMode(children)) {
+			if (uniTextSlots && needsUniTextMode(children)) {
 				uniTextMode = "_uniTextMode";
 				let suffix = 0;
 				while (uniTextMode in context.identifiers || uniTextMode in context.bindingMetadata || context.root.loc.source.includes(uniTextMode)) uniTextMode = `_uniTextMode${++suffix}`;
@@ -593,6 +596,7 @@ const ssrTransformComponent = (node, context) => {
 				params.push(uniTextMode);
 			}
 			const fn = (0, _vue_compiler_dom.createFunctionExpression)(params, void 0, true, true, loc);
+			if (vapor && (loc === node.loc ? node.children : children).every(_vue_compiler_dom.isText)) fn.textSlotHelper = context.helper(SSR_MARK_TEXT_SLOT);
 			wipEntries.push({
 				type: WIP_SLOT,
 				uniTextMode,

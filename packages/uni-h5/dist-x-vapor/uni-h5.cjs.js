@@ -9685,6 +9685,7 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
     }, { flush: "post" });
     let layoutFrame = null;
     let closing = false;
+    let closedByEscape = false;
     const isDesktop = Vue.computed(() => windowWidth.value >= 500 && windowHeight.value >= 500);
     const isYearOnly = Vue.computed(() => mode.value == "date" && fields.value == "year");
     const isSelect = Vue.computed(() => isDesktop.value && selectorType.value == "select" && (mode.value == "selector" || isYearOnly.value));
@@ -9724,6 +9725,11 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
       var _a;
       if (trigger instanceof Object && trigger.isConnected && trigger.tabIndex >= 0 && (document.activeElement === document.body || ((_a = containerRef.value) == null ? void 0 : _a.contains(document.activeElement)))) {
         trigger.focus({ preventScroll: true });
+        if (closedByEscape && document.activeElement === trigger) {
+          const element = trigger;
+          element.setAttribute("data-picker-escape", "");
+          element.addEventListener("blur", () => element.removeAttribute("data-picker-escape"), { once: true });
+        }
       }
     }
     function handlePopupKeydown(event) {
@@ -9733,6 +9739,9 @@ const _sfc_main$c = /* @__PURE__ */ Vue.defineVaporComponent({
       if (key === "Escape") {
         event.preventDefault();
         event.stopPropagation();
+        if (closing)
+          return;
+        closedByEscape = true;
         close();
         return;
       }
