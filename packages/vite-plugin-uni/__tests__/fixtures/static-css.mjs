@@ -8,7 +8,8 @@ const require = createRequire(import.meta.url)
 const { normalizePath } = require('vite')
 const mode = process.argv[3]
 fs.mkdirSync(process.argv[2], { recursive: true })
-const root = normalizePath(fs.realpathSync(process.argv[2]))
+// 预先展开 Windows 临时目录的 8.3 短路径，避免 Vite 切换到原生 realpath 后路径不一致。
+const root = normalizePath(fs.realpathSync.native(process.argv[2]))
 const src = root + '/src'
 const input = src + '/styles/main.css'
 process.env.UNI_PLATFORM = 'h5'

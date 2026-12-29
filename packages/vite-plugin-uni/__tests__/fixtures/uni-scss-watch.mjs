@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
-import { createRequire, Module } from 'node:module'
+import { Module, createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
 import { build, createServer, normalizePath } from 'vite'
 
-const inputDir = process.argv[2]
+// 预先展开 Windows 临时目录的 8.3 短路径，避免 Vite 切换到原生 realpath 后路径不一致。
+const inputDir = fs.realpathSync.native(process.argv[2])
 const scenario = process.argv[3]
 const file = path.join(inputDir, 'uni.scss')
 const filename = fileURLToPath(
