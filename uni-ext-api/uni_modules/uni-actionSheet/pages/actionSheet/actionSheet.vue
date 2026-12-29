@@ -94,14 +94,18 @@
       <view :style="backgroundColor != null ? {backgroundColor} : {}" class="uni-action-sheet_dialog__action"
         <!-- #ifdef VUE3-VAPOR -->
         :class="{ 'uni-action-sheet_landscape__mode': isLandscape }"
-        hover-class="uni-action-sheet_dialog__hover"
         <!-- #endif -->
         <!-- #ifndef VUE3-VAPOR -->
         :class="{ 'uni-action-sheet_dark__mode': theme == 'dark', 'uni-action-sheet_landscape__mode': isLandscape }"
         :hover-class="hoverClass"
+        @click="handleCancel"
         <!-- #endif -->
-        @click="handleCancel">
+        >
         <text :style="cancelColor != null ? { color: cancelColor } : {}" class="uni-action-sheet_dialog__action__text"
+          <!-- #ifdef VUE3-VAPOR -->
+          hover-class="uni-action-sheet_dialog__hover"
+          @click="handleCancel"
+          <!-- #endif -->
           <!-- #ifndef VUE3-VAPOR -->
           :class="{ 'uni-action-sheet_dark__mode': theme == 'dark' }"
           <!-- #endif -->
@@ -565,9 +569,14 @@
   }
   /* #endif */
 
+  /* #ifdef VUE3-VAPOR */
+  .uni-action-sheet_dialog__action__text,
+  /* #endif */
+  /* #ifndef VUE3-VAPOR */
+  .uni-action-sheet_dialog__action,
+  /* #endif */
   .uni-action-sheet_dialog__title,
-  .uni-action-sheet_dialog__cell,
-  .uni-action-sheet_dialog__action {
+  .uni-action-sheet_dialog__cell {
     padding: 16px;
   }
 	
@@ -646,13 +655,18 @@
     /* #endif */
   }
 
-	.uni-action-sheet_dialog__hover {
-		background-color: #efefef;
-	}
+  /* #ifdef VUE3-VAPOR */
+  .uni-action-sheet_dialog__hover {
+    background-color: var(--uni-pressed-bg);
+  }
+  /* #endif */
   /* #ifndef VUE3-VAPOR */
-	.uni-action-sheet_dialog__hover__dark__mode {
-		background-color: #414141;
-	}
+  .uni-action-sheet_dialog__hover {
+    background-color: #efefef;
+  }
+  .uni-action-sheet_dialog__hover__dark__mode {
+    background-color: #414141;
+  }
   /* #endif */
   /* #ifdef WEB */
   .divider{
@@ -730,6 +744,9 @@
   }
 
   /* #ifdef WEB */
+  /* #ifdef VUE3-VAPOR */
+  .uni-action-sheet_dialog__action__text,
+  /* #endif */
   .uni-action-sheet_dialog__menu {
     display: block;
   }
@@ -836,9 +853,6 @@
     }
     .uni-action-sheet_dialog__title__text {
       color: var(--uni-system-gray);
-    }
-    .uni-action-sheet_dialog__hover {
-      background-color: #414141;
     }
     /* #ifdef WEB */
     .uni-action-sheet_dialog__triangle--bottom {
