@@ -3140,12 +3140,15 @@ function genSlotBlockWithProps(oper, context, emitNonStableFlag = true, usedSlot
 	const exitSlotBlock = context.enterSlotBlock();
 	const hasStableRoot = markSlotRootOperations(oper, context);
 	const needsNonStableMark = emitNonStableFlag && !hasStableRoot;
+	const children = oper.node.type === 1 && oper.node.children;
+	const textSlot = children && children.every(_vue_compiler_dom.isText);
+	const needsWrapper = needsNonStableMark || children && !textSlot && children.some(_vue_compiler_dom.isText);
 	let blockFn = context.withId(() => {
 		const previous = context.uniTextScope;
 		const scope = context.options.uniTextSlots ? {} : void 0;
 		context.uniTextScope = scope;
 		const args = propsName ? [propsName] : [];
-		const result = genBlock(oper, context, args, false, needsNonStableMark ? false : usedSlotTemplates);
+		const result = genBlock(oper, context, args, false, needsWrapper ? false : usedSlotTemplates);
 		if (scope && scope.mode) {
 			if (!propsName) args.push(context.getUniqueLocalName("_slotProps"));
 			args.push(", ", scope.mode);
@@ -3154,13 +3157,10 @@ function genSlotBlockWithProps(oper, context, emitNonStableFlag = true, usedSlot
 		return result;
 	}, idMap);
 	if (needsNonStableMark) blockFn = genCall(context.helper("markNonStableSlot"), blockFn);
-	if (isOnlyTextNode(oper.node)) blockFn = genCall(context.helper("markTextSlot"), blockFn);
+	if (textSlot) blockFn = genCall(context.helper("markTextSlot"), blockFn);
 	exitSlotBlock();
 	exitScope && exitScope();
 	return blockFn;
-}
-function isOnlyTextNode(node) {
-	return node.type === 1 && node.children.every((child) => child.type === 2 || child.type === 5);
 }
 // packages/compiler-vapor/src/generators/slotOutlet.ts
 function genSlotOutlet(oper, context, loc) {

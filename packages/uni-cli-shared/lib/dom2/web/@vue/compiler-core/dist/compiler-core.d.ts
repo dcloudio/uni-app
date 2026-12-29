@@ -411,6 +411,7 @@ export interface FunctionExpression extends Node {
    * withScopeId() wrapper
    */
   isSlot: boolean;
+  textSlotHelper?: symbol;
   /**
    * __COMPAT__ only, indicates a slot function that should be excluded from
    * the legacy $scopedSlots instance property.

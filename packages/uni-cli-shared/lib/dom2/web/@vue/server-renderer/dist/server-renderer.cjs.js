@@ -335,6 +335,7 @@ var internal_exports = /* @__PURE__ */ __exportAll({
 	ssrInterpolate: () => ssrInterpolate,
 	ssrLooseContain: () => ssrLooseContain,
 	ssrLooseEqual: () => ssrLooseEqual,
+	ssrMarkTextSlot: () => ssrMarkTextSlot,
 	ssrRenderAttr: () => ssrRenderAttr,
 	ssrRenderAttrs: () => ssrRenderAttrs,
 	ssrRenderClass: () => ssrRenderClass,
@@ -351,6 +352,10 @@ var internal_exports = /* @__PURE__ */ __exportAll({
 	ssrRenderTextAttrs: () => ssrRenderTextAttrs,
 	ssrRenderVNode: () => renderVNode
 });
+function ssrMarkTextSlot(fn) {
+	fn.returnType = "string";
+	return fn;
+}
 // packages/server-renderer/src/helpers/ssrCompile.ts
 const compileCache = Object.create(null);
 function ssrCompile(template, instance) {
@@ -481,6 +486,7 @@ function renderComponentVNode(vnode, parentComponent = null, slotScopeId) {
 					return [vnode];
 				};
 				slot[rawVaporSlotKey] = wrapped[rawVaporSlotKey] = slot;
+				if (slot.returnType) wrapped.returnType = slot.returnType;
 				wrapped._n = true;
 				slots[name] = wrapped;
 			}
@@ -924,6 +930,7 @@ exports.ssrIncludeBooleanAttr = _vue_shared.includeBooleanAttr;
 exports.ssrInterpolate = ssrInterpolate;
 exports.ssrLooseContain = ssrLooseContain;
 exports.ssrLooseEqual = ssrLooseEqual;
+exports.ssrMarkTextSlot = ssrMarkTextSlot;
 exports.ssrRenderAttr = ssrRenderAttr;
 exports.ssrRenderAttrs = ssrRenderAttrs;
 exports.ssrRenderClass = ssrRenderClass;

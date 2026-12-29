@@ -5120,11 +5120,14 @@ function createSlots(slots, dynamicSlots) {
 	for (let i = 0; i < dynamicSlots.length; i++) {
 		const slot = dynamicSlots[i];
 		if (isArray(slot)) for (let j = 0; j < slot.length; j++) slots[slot[j].name] = slot[j].fn;
-		else if (slot) slots[slot.name] = slot.key ? (...args) => {
-			const res = slot.fn(...args);
-			if (res) res.key = slot.key;
-			return res;
-		} : slot.fn;
+		else if (slot) {
+			slots[slot.name] = slot.key ? (...args) => {
+				const res = slot.fn(...args);
+				if (res) res.key = slot.key;
+				return res;
+			} : slot.fn;
+			if (slot.key && slot.fn.returnType) slots[slot.name].returnType = slot.fn.returnType;
+		}
 	}
 	return slots;
 }
@@ -13783,7 +13786,7 @@ function getSlot(slots, key, resolveDynamicSource) {
 	if (!wrapped) {
 		const slot = isFunction(entry) ? entry : entry.fn;
 		wrapped = ((...args) => withSlotOwner(slots, () => slot(...args)));
-		wrapped.returnType = slot.returnType;
+		if (slot.returnType) wrapped.returnType = slot.returnType;
 		wrapped._ = slot._;
 		wrappers.set(entry, wrapped);
 	}

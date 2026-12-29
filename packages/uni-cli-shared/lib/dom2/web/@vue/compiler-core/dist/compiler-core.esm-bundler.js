@@ -3066,7 +3066,10 @@ function genArrayExpression(node, context) {
 function genFunctionExpression(node, context) {
 	const { push, indent, deindent } = context;
 	const { params, returns, body, newline, isSlot } = node;
-	if (isSlot) push(`_${helperNameMap[WITH_CTX]}(`);
+	if (isSlot) {
+		if (node.textSlotHelper) push(`${context.helper(node.textSlotHelper)}(`);
+		push(`_${helperNameMap[WITH_CTX]}(`);
+	}
 	push(`(`, -2, node);
 	if (isArray(params)) genNodeList(params, context);
 	else if (params) genNode(params, context);
@@ -3087,6 +3090,7 @@ function genFunctionExpression(node, context) {
 	if (isSlot) {
 		if (node.isNonScopedSlot) push(`, undefined, true`);
 		push(`)`);
+		if (node.textSlotHelper) push(`)`);
 	}
 }
 function genConditionalExpression(node, context) {

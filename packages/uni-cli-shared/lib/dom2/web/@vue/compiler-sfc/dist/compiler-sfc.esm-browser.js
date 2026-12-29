@@ -20819,7 +20819,10 @@ function genArrayExpression(node, context) {
 function genFunctionExpression(node, context) {
 	const { push, indent, deindent } = context;
 	const { params, returns, body, newline, isSlot } = node;
-	if (isSlot) push(`_${helperNameMap[WITH_CTX]}(`);
+	if (isSlot) {
+		if (node.textSlotHelper) push(`${context.helper(node.textSlotHelper)}(`);
+		push(`_${helperNameMap[WITH_CTX]}(`);
+	}
 	push(`(`, -2, node);
 	if (isArray$3(params)) genNodeList(params, context);
 	else if (params) genNode(params, context);
@@ -20837,7 +20840,10 @@ function genFunctionExpression(node, context) {
 		deindent();
 		push(`}`);
 	}
-	if (isSlot) push(`)`);
+	if (isSlot) {
+		push(`)`);
+		if (node.textSlotHelper) push(`)`);
+	}
 }
 function genConditionalExpression(node, context) {
 	const { test, consequent, alternate, newline: needNewline } = node;
@@ -26167,12 +26173,15 @@ function genSlotBlockWithProps(oper, context, emitNonStableFlag = true, usedSlot
 	const exitSlotBlock = context.enterSlotBlock();
 	const hasStableRoot = markSlotRootOperations(oper, context);
 	const needsNonStableMark = emitNonStableFlag && !hasStableRoot;
+	const children = oper.node.type === 1 && oper.node.children;
+	const textSlot = children && children.every(isText$1);
+	const needsWrapper = needsNonStableMark || children && !textSlot && children.some(isText$1);
 	let blockFn = context.withId(() => {
 		const previous = context.uniTextScope;
 		const scope = context.options.uniTextSlots ? {} : void 0;
 		context.uniTextScope = scope;
 		const args = propsName ? [propsName] : [];
-		const result = genBlock(oper, context, args, false, needsNonStableMark ? false : usedSlotTemplates);
+		const result = genBlock(oper, context, args, false, needsWrapper ? false : usedSlotTemplates);
 		if (scope && scope.mode) {
 			if (!propsName) args.push(context.getUniqueLocalName("_slotProps"));
 			args.push(", ", scope.mode);
@@ -26181,13 +26190,10 @@ function genSlotBlockWithProps(oper, context, emitNonStableFlag = true, usedSlot
 		return result;
 	}, idMap);
 	if (needsNonStableMark) blockFn = genCall(context.helper("markNonStableSlot"), blockFn);
-	if (isOnlyTextNode(oper.node)) blockFn = genCall(context.helper("markTextSlot"), blockFn);
+	if (textSlot) blockFn = genCall(context.helper("markTextSlot"), blockFn);
 	exitSlotBlock();
 	exitScope && exitScope();
 	return blockFn;
-}
-function isOnlyTextNode(node) {
-	return node.type === 1 && node.children.every((child) => child.type === 2 || child.type === 5);
 }
 // packages/compiler-vapor/src/generators/slotOutlet.ts
 function genSlotOutlet(oper, context, loc) {
@@ -29517,6 +29523,7 @@ const SSR_RENDER_VNODE = Symbol(`ssrRenderVNode`);
 const SSR_RENDER_DYNAMIC_COMPONENT = Symbol(`ssrRenderDynamicComponent`);
 const SSR_RENDER_COMPONENT = Symbol(`ssrRenderComponent`);
 const SSR_RENDER_SLOT = Symbol(`ssrRenderSlot`);
+const SSR_MARK_TEXT_SLOT = Symbol("ssrMarkTextSlot");
 const SSR_RENDER_SLOT_INNER = Symbol(`ssrRenderSlotInner`);
 const SSR_RENDER_CLASS = Symbol(`ssrRenderClass`);
 const SSR_RENDER_STYLE = Symbol(`ssrRenderStyle`);
@@ -29539,6 +29546,7 @@ const ssrHelpers = {
 	[SSR_RENDER_DYNAMIC_COMPONENT]: `ssrRenderDynamicComponent`,
 	[SSR_RENDER_COMPONENT]: `ssrRenderComponent`,
 	[SSR_RENDER_SLOT]: `ssrRenderSlot`,
+	[SSR_MARK_TEXT_SLOT]: "ssrMarkTextSlot",
 	[SSR_RENDER_SLOT_INNER]: `ssrRenderSlotInner`,
 	[SSR_RENDER_CLASS]: `ssrRenderClass`,
 	[SSR_RENDER_STYLE]: `ssrRenderStyle`,
@@ -30085,9 +30093,10 @@ const ssrTransformComponent = (node, context) => {
 				`_parent`,
 				`_scopeId`
 			];
-			if (rawOptionsMap.get(context.root).vapor) params.push(`_slotAttrs`);
+			const { vapor, uniTextSlots } = rawOptionsMap.get(context.root);
+			if (vapor) params.push(`_slotAttrs`);
 			let uniTextMode;
-			if (rawOptionsMap.get(context.root).uniTextSlots && needsUniTextMode(children)) {
+			if (uniTextSlots && needsUniTextMode(children)) {
 				uniTextMode = "_uniTextMode";
 				let suffix = 0;
 				while (uniTextMode in context.identifiers || uniTextMode in context.bindingMetadata || context.root.loc.source.includes(uniTextMode)) uniTextMode = `_uniTextMode${++suffix}`;
@@ -30095,6 +30104,7 @@ const ssrTransformComponent = (node, context) => {
 				params.push(uniTextMode);
 			}
 			const fn = createFunctionExpression(params, void 0, true, true, loc);
+			if (vapor && (loc === node.loc ? node.children : children).every(isText$1)) fn.textSlotHelper = context.helper(SSR_MARK_TEXT_SLOT);
 			wipEntries.push({
 				type: WIP_SLOT,
 				uniTextMode,

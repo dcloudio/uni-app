@@ -51,4 +51,7 @@ export declare function ssrGetDynamicModelProps(existingProps: any | undefined, 
 } | {
   value: any;
 } | null;
+export declare function ssrMarkTextSlot<T extends Function & {
+  returnType?: "string";
+}>(fn: T): T;
 export { ssrIncludeBooleanAttr, renderDynamicComponent as ssrRenderDynamicComponent, renderVNode as ssrRenderVNode };
