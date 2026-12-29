@@ -179,7 +179,7 @@ declare namespace UniNamespace {
     titleSize?: string
     titleText?: string
     titleImage?: string
-    titleColor?: '#000000' | '#ffffff'
+    titleColor?: string.ColorString
     timingFunc?: string
     duration?: string
     backgroundColor?: string

@@ -1,4 +1,4 @@
-import { isFunction, isString } from '@vue/shared'
+import { isFunction } from '@vue/shared'
 import {
   isAndroid,
   isHarmony,
@@ -11,6 +11,7 @@ import {
   isWindows,
   ua,
 } from '../base/getBaseSystemInfo'
+import { getTheme } from '../../../helpers/theme'
 
 function IEVersion() {
   const userAgent = navigator.userAgent
@@ -34,22 +35,6 @@ function IEVersion() {
     return 11
   } else {
     return -1
-  }
-}
-
-export function getTheme() {
-  if (__uniConfig.darkmode == null || __uniConfig.darkmode === false)
-    return undefined
-  if (__uniConfig.darkmode !== true)
-    return isString(__uniConfig.darkmode) ? __uniConfig.darkmode : 'light'
-  try {
-    return (
-      window.matchMedia('(prefers-color-scheme: light)').matches
-        ? 'light'
-        : 'dark'
-    ) as UniApp.ThemeMode
-  } catch (error) {
-    return 'light'
   }
 }
 

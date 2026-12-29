@@ -1,9 +1,4 @@
-const mockGetTheme = jest.fn(() => 'dark')
 const mockOnThemeChange = jest.fn()
-
-jest.mock('../src/service/api/base/getBrowserInfo', () => ({
-  getTheme: () => mockGetTheme(),
-}))
 
 jest.mock('@dcloudio/uni-platform', () => ({
   getRealPath: (path: string) => path,
@@ -36,10 +31,9 @@ describe('web tabBar state', () => {
   beforeEach(async () => {
     jest.resetModules()
     ;(global as any).__PLATFORM__ = 'h5'
-    mockGetTheme.mockReturnValue('dark')
     mockOnThemeChange.mockReset()
     global.__uniConfig = {
-      darkmode: true,
+      darkmode: 'dark',
       themeConfig: {
         dark: {
           tabBarBackgroundColor: '#222222',
@@ -112,7 +106,7 @@ describe('web tabBar state', () => {
     expect(mockOnThemeChange).toHaveBeenCalledTimes(1)
     expect(sameTabBar).toBe(tabBar)
 
-    mockGetTheme.mockReturnValue('light')
+    global.__uniConfig.darkmode = 'light'
     const onThemeChange = mockOnThemeChange.mock.calls[0][1]
     onThemeChange({ theme: 'light' })
 

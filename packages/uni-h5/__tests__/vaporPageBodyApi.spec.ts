@@ -47,9 +47,17 @@ describe('页面正文 API 的区域滚动适配', () => {
   afterEach(() => dom.window.close())
 
   test.each([true, false])(
-    '页面尺寸、查询及元素所属页面保持准确：vapor=%s',
+    '页面样式、尺寸、查询及元素所属页面保持准确：vapor=%s',
     async (vapor) => {
       let currentPage: any
+      let light = false
+      const config = {
+        darkmode: true,
+        themeConfig: {
+          light: { title: 'black' },
+          dark: { title: 'white', fixed: '#ffffff', custom: '#123456' },
+        },
+      }
       const mounted: Function[] = []
       const getPageBody = (instance: any) => instance?.parent.__pageBodyEl
       const imports = {
@@ -66,6 +74,7 @@ describe('页面正文 API 的区域滚动适配', () => {
             !!instance?.attrs['data-type'],
         },
         '@dcloudio/uni-shared': {
+          ...jest.requireActual('../../uni-shared/src/theme'),
           UTSJSONObject: class {},
           removeLeadingSlash: (value: string) => value.replace(/^\//, ''),
           setUniElementPage,
@@ -78,6 +87,24 @@ describe('页面正文 API 的区域滚动适配', () => {
         '../../service/api/route/closeDialogPage': {},
         '../../../helpers/pageBody': { getPageBody },
         '../../../helpers/pageSelector': { normalizePageSelector },
+        '../../../helpers/theme': await load(
+          'helpers/theme.ts',
+          vapor,
+          {
+            vue: {},
+            '@vue/shared': jest.requireActual('@vue/shared'),
+            '../service/api/base/getBrowserInfo': {
+              getTheme: () => (light ? 'light' : 'dark'),
+            },
+            '@dcloudio/uni-shared': jest.requireActual(
+              '../../uni-shared/src/theme'
+            ),
+          },
+          {
+            __uniConfig: config,
+            window: { matchMedia: () => ({ matches: light }) },
+          }
+        ),
         '../../../helpers/safeArea': {
           getPageWrapperInfo: (element: HTMLElement) =>
             element.getBoundingClientRect(),
@@ -92,6 +119,8 @@ describe('页面正文 API 的区域滚动适配', () => {
         imports,
         {
           __NODE_JS__: false,
+          __VAPOR__: vapor,
+          __uniConfig: config,
           document,
           Element: dom.window.Element,
           setTimeout: () => {},
@@ -141,7 +170,7 @@ describe('页面正文 API 的区域滚动适配', () => {
           {
             path: '/pages/test',
             id,
-            meta: {},
+            meta: { navigationBar: { titleColor: '@title' } },
           }
         )
         mounted.splice(0).forEach((hook) => hook())
@@ -149,6 +178,29 @@ describe('页面正文 API 的区域滚动适配', () => {
       }
       const parent = makePage(1)
       currentPage = parent.page
+      const { navigationBar } = parent.page.vm.$basePage.meta
+      const titleColor = () => parent.page.getPageStyle().navigationBarTextStyle
+      const { parseTheme } = imports['../../../helpers/theme']
+      expect(parseTheme(navigationBar).titleColor).toBe(
+        vapor ? '#e5e5e5' : '#ffffff'
+      )
+      expect(parseTheme({ titleColor: '@fixed' }).titleColor).toBe('#ffffff')
+      expect(parseTheme({ titleColor: '@custom' }).titleColor).toBe(
+        vapor ? '#123456' : '#ffffff'
+      )
+      expect(titleColor()).toBe(vapor ? '#e5e5e5' : '#000000')
+      navigationBar.titleColor = '#ffffff'
+      expect(titleColor()).toBe('#ffffff')
+      parent.page.setPageStyle({ navigationBarTextStyle: 'white' })
+      expect(navigationBar.titleColor).toBe(vapor ? 'white' : '#ffffff')
+      expect(titleColor()).toBe(vapor ? '#e5e5e5' : '#ffffff')
+      light = true
+      expect(titleColor()).toBe('#ffffff')
+      light = false
+      expect(titleColor()).toBe(vapor ? '#e5e5e5' : '#ffffff')
+      parent.page.setPageStyle({ navigationBarTextStyle: 'black' })
+      expect(navigationBar.titleColor).toBe(vapor ? 'black' : '#000000')
+      expect(titleColor()).toBe('#000000')
       expect(parent.page.getHTMLElement()).toBe(parent.body)
       expect(parent.page.querySelector('#target')).toBe(parent.body.firstChild)
       expect(parent.page.querySelector('page')).toBe(vapor ? parent.body : null)

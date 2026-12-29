@@ -4,6 +4,7 @@ import { type ComponentPublicInstance, markRaw, watchEffect } from 'vue'
 import { onMounted } from 'vue'
 import { getPageBody } from '../../../helpers/pageBody'
 import { normalizePageSelector } from '../../../helpers/pageSelector'
+import { parseTheme } from '../../../helpers/theme'
 //#endif
 import {
   getCurrentPage,
@@ -15,6 +16,7 @@ import {
   ON_BACK_PRESS,
   ON_REACH_BOTTOM_DISTANCE,
   UTSJSONObject,
+  normalizeStyles,
   normalizeTitleColor,
   removeLeadingSlash,
   setUniElementPage,
@@ -40,7 +42,6 @@ import {
 import type { RouteLocationNormalizedLoadedGeneric } from 'vue-router'
 import { isDialogPageInstance } from '@dcloudio/uni-core'
 import type { UniSafeAreaInsets } from '@dcloudio/uni-app-x/types/native/UniSafeAreaInsets'
-import { normalizeStyles } from '@dcloudio/uni-shared'
 
 let escBackPageNum = 0
 type PageStyle = {
@@ -149,9 +150,12 @@ class UniPageImpl implements UniPage {
     return getSafeAreaInsets(pageBody)
   }
   getPageStyle(): UTSJSONObject {
-    const pageMeta = this.vm?.$basePage.meta
-      ? normalizeStyles(this.vm?.$basePage.meta, __uniConfig.themeConfig)
-      : undefined
+    const meta = this.vm?.$basePage.meta
+    const pageMeta =
+      meta &&
+      (__VAPOR__
+        ? parseTheme(meta)
+        : normalizeStyles(meta, __uniConfig.themeConfig))
 
     const scriptLang = (this.vm?.$?.type as any)?.__scriptLang
     const pageStyle = pageMeta
@@ -189,15 +193,18 @@ class UniPageImpl implements UniPage {
           break
         case 'navigationBarTextStyle':
           const textStyle = style[key]
-          if (textStyle == null) {
-            continue
+          if (textStyle == null) continue
+          const isTextStyle = textStyle === 'black' || textStyle === 'white'
+          //#if _X_VAPOR_
+          if (!isTextStyle) continue
+          if (__uniConfig.darkmode === true) {
+            pageMeta.navigationBar.titleColor = textStyle
+            break
           }
-          // TODO titleColor属性类型定义问题
-          pageMeta.navigationBar.titleColor = ['black', 'white'].includes(
-            textStyle
-          )
-            ? normalizeTitleColor(textStyle || '')
-            : (textStyle as any)
+          //#endif
+          pageMeta.navigationBar.titleColor = isTextStyle
+            ? normalizeTitleColor(textStyle)
+            : textStyle
           break
         case 'navigationBarTitleText':
           pageMeta.navigationBar.titleText = style[key]

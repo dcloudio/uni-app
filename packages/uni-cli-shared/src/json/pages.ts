@@ -1,6 +1,6 @@
 import fs from 'fs'
 import path from 'path'
-import { extend, hasOwn, isArray, isPlainObject } from '@vue/shared'
+import { extend, hasOwn, isArray, isPlainObject, isString } from '@vue/shared'
 import {
   TABBAR_HEIGHT,
   addLeadingSlash,
@@ -14,6 +14,7 @@ import { parseVueRequest } from '../vite'
 import { EXTNAME_VUE_RE, TEXT_STYLE } from '../constants'
 import { initDefaultTheme, initTheme, normalizeThemeConfigOnce } from './theme'
 import { getPlatformManifestJsonOnce } from './manifest'
+import { isUniAppXWebVapor } from '../x'
 
 export const pagesCacheSet: Set<string> = new Set()
 // 窗口名单随 pages.json 一起更新，不并入页面名单，避免影响路由等现有页面判定。
@@ -356,7 +357,9 @@ function normalizeNavigationBar(
   pageStyle: Record<string, any>,
   platform: UniApp.PLATFORM
 ): UniApp.PageNavigationBar {
-  const navigationBar = Object.create(null) as UniApp.PageNavigationBar
+  const navigationBar = Object.create(null) as UniApp.PageNavigationBar & {
+    textStyle?: string
+  }
 
   Object.keys(navigationBarMaps).forEach((name) => {
     if (hasOwn(pageStyle, name)) {
@@ -396,14 +399,21 @@ function normalizeNavigationBar(
     delete navigationBar.titleText
   }
 
-  if (!navigationBar.titleColor && hasOwn(navigationBar, 'textStyle')) {
-    const textStyle = (navigationBar as any).textStyle as string
-    if (TEXT_STYLE.includes(textStyle)) {
-      navigationBar.titleColor = normalizeTitleColor(textStyle)
-    } else {
-      navigationBar.titleColor = (navigationBar as any).textStyle
+  const isWebVapor = platform === 'h5' && isUniAppXWebVapor()
+  if (hasOwn(navigationBar, 'textStyle')) {
+    const { textStyle, titleColor } = navigationBar
+    if (!titleColor && isString(textStyle)) {
+      // Web Vapor 需区分随主题变化的 white 和显式指定的 #ffffff。
+      if (TEXT_STYLE.includes(textStyle)) {
+        navigationBar.titleColor =
+          isWebVapor && getPlatformManifestJsonOnce().darkmode === true
+            ? textStyle
+            : normalizeTitleColor(textStyle)
+      } else if (!isWebVapor || textStyle.startsWith('@')) {
+        navigationBar.titleColor = textStyle
+      }
     }
-    delete (navigationBar as any).textStyle
+    if (isWebVapor || !titleColor) delete navigationBar.textStyle
   }
 
   if (
@@ -419,7 +429,9 @@ function normalizeNavigationBar(
     let buttonColor: string | undefined
     if (
       manifestJsonPlatform.darkmode &&
-      (!navigationBar.titleColor || navigationBar.titleColor.startsWith('@'))
+      (!navigationBar.titleColor ||
+        (isWebVapor && TEXT_STYLE.includes(navigationBar.titleColor)) ||
+        navigationBar.titleColor.startsWith('@'))
     ) {
       // 主题 key 可由用户自定义，按钮应继承导航栏前景色，不能固定为浅色值。
       buttonColor = platform === 'h5' ? 'currentColor' : undefined

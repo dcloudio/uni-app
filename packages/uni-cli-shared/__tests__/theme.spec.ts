@@ -1,5 +1,6 @@
 import { normalizeStyles } from '@dcloudio/uni-shared'
 import { normalizePagesJson } from '../src/json/pages'
+import { initAppStatusbar } from '../src/json/app/manifest/statusbar'
 import { normalizeUniAppXAppPagesJson } from '../src/json/uni-x'
 import {
   initDefaultTheme,
@@ -20,6 +21,7 @@ describe('默认主题', () => {
   beforeEach(() => {
     mockManifest = { darkmode: true }
     process.env.UNI_PLATFORM = 'h5'
+    delete process.env.UNI_APP_X_DOM2
     Reflect.deleteProperty(process.env, 'UNI_INPUT_DIR')
     delete process.env.UNI_APP_X
   })
@@ -85,6 +87,72 @@ describe('默认主题', () => {
         'dark'
       ).titleColor
     ).toBe(expected)
+  })
+
+  test.each([
+    ['h5', true, true],
+    ['h5', true, false],
+    ['h5', false, false],
+    ['app', false, false],
+    ['app-harmony', false, false],
+  ] as const)(
+    '%s（X=%s，Vapor=%s）仅 Web Vapor 开启主题时保留黑白配置',
+    (platform, isX, vapor) => {
+      process.env.UNI_PLATFORM = platform
+      process.env.UNI_APP_X = isX ? 'true' : 'false'
+      if (vapor) process.env.UNI_APP_X_DOM2 = 'true'
+      for (const textStyle of ['white', 'black']) {
+        const pages = normalizePagesJson(
+          JSON.stringify({
+            ...createPages(),
+            globalStyle: { navigationBarTextStyle: textStyle },
+          }),
+          platform
+        )
+        const { navigationBar } = pages.globalStyle
+        const color = textStyle === 'white' ? '#ffffff' : '#000000'
+        expect(navigationBar.titleColor).toBe(vapor ? textStyle : color)
+        if (platform === 'app') {
+          expect(
+            initAppStatusbar({ plus: {} }, pages).plus.statusbar.style
+          ).toBe(textStyle === 'white' ? 'light' : 'dark')
+        }
+      }
+    }
+  )
+
+  test.each([
+    ['black', '#000000'],
+    ['white', '#ffffff'],
+  ])('Web 未开启 darkmode 时，%s 编译为 %s', (textStyle, color) => {
+    mockManifest = { darkmode: false }
+    process.env.UNI_APP_X = 'true'
+    process.env.UNI_APP_X_DOM2 = 'true'
+    const pages = normalizePagesJson(
+      JSON.stringify({
+        ...createPages(),
+        globalStyle: { navigationBarTextStyle: textStyle },
+      }),
+      'h5'
+    )
+    expect(pages.globalStyle.navigationBar.titleColor).toBe(color)
+  })
+
+  test('页面 navigationBarTextStyle 不接受固定色值，不覆盖全局配置', () => {
+    process.env.UNI_APP_X = 'true'
+    process.env.UNI_APP_X_DOM2 = 'true'
+    const pages = normalizePagesJson(
+      JSON.stringify({
+        pages: [
+          {
+            path: 'pages/index/index',
+            style: { navigationBarTextStyle: '#FFFFFF' },
+          },
+        ],
+      }),
+      'h5'
+    )
+    expect(pages.pages[0].style.navigationBar).not.toHaveProperty('titleColor')
   })
 
   test.each([
@@ -223,14 +291,24 @@ describe('默认主题', () => {
     expect(dark.tabBar?.borderColor).toBeUndefined()
   })
 
-  test('保留自定义主题变量与 titleNView 的显式配色', () => {
+  test.each([
+    ['#000000', '#000000'],
+    ['#FFFFFF', '#FFFFFF'],
+    ['#ffffff', '#ffffff'],
+    ['black', 'black'],
+    ['white', 'white'],
+    ['red', 'red'],
+    ['rgba(0, 0, 0, 0.5)', 'rgba(0, 0, 0, 0.5)'],
+    ['@customColor', '#ffffff'],
+  ])('titleNView.titleColor 优先使用 %s', (titleColor, expected) => {
     process.env.UNI_PLATFORM = 'app'
     const pages = normalizePagesJson(
       JSON.stringify({
         ...createPages(),
         globalStyle: {
           navigationBarBackgroundColor: '@customColor',
-          'app-plus': { titleNView: { titleColor: '#000000' } },
+          navigationBarTextStyle: 'black',
+          'app-plus': { titleNView: { titleColor } },
         },
       }),
       'app'
@@ -242,7 +320,7 @@ describe('默认主题', () => {
     )
     expect(dark.globalStyle.navigationBar).toMatchObject({
       backgroundColor: '#123456',
-      titleColor: '#000000',
+      titleColor: expected,
     })
   })
 
@@ -321,7 +399,20 @@ describe('默认主题', () => {
         )
       }
 
-      source.globalStyle.navigationBarTextStyle = 'black'
+      for (const textStyle of ['black', 'white']) {
+        source.globalStyle.navigationBarTextStyle = textStyle
+        const { globalStyle } = normalizePagesJson(
+          JSON.stringify(source),
+          platform
+        )
+        expect(globalStyle.navigationBar.buttons?.[0].color).toBe(
+          textStyle === 'black' ? '#000000' : '#ffffff'
+        )
+      }
+
+      Object.assign(source.globalStyle['app-plus'].titleNView, {
+        titleColor: '#000000',
+      })
       const fixed = normalizePagesJson(JSON.stringify(source), platform)
       expect(fixed.globalStyle.navigationBar.buttons?.[0].color).toBe('#000000')
     }
