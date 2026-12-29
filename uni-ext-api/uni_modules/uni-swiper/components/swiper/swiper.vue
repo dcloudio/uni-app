@@ -1223,7 +1223,12 @@ function updateSlidersSize(containerWidth: number, sliderItemSize: number, hasFi
 		if (sliderHeight.length > 0) {
 			item.style.setProperty('height', sliderHeight)
 		}
+		// #ifdef WEB
+		item.style.removeProperty('visibility')
+		// #endif
+		// #ifndef WEB
 		item.style.setProperty('visibility', 'visible')
+		// #endif
 	}
 
 	// 记录当前的位移状态，避免 updateItemPositions 后的视觉跳变

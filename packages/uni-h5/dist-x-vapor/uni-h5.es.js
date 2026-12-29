@@ -21711,7 +21711,7 @@ const _sfc_main$b = /* @__PURE__ */ defineVaporComponent({
         if (sliderHeight.length > 0) {
           item.style.setProperty("height", sliderHeight);
         }
-        item.style.setProperty("visibility", "visible");
+        item.style.removeProperty("visibility");
       }
       const savedFirstPos = firstSliderPosition;
       const savedLastPos = lastSliderPosition;
