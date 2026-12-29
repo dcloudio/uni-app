@@ -785,6 +785,15 @@
   }
   /* web wide screen */
   @media screen and (min-width: 500px) and (min-height: 500px) {
+    /* #ifdef VUE3-VAPOR */
+    .uni-action-sheet_dialog__cell:hover {
+      background-color: var(--uni-hover-bg);
+    }
+    .uni-action-sheet_dialog__cell:active {
+      background-color: var(--uni-pressed-bg);
+    }
+    /* #endif */
+
     .uni-action-sheet_dialog__mask {
       background: none;
     }
