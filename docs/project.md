@@ -268,7 +268,7 @@ iOS 真机和 Android 不受此架构拆分影响。
 - 云打包发行包满足自动下载条件时，按云端返回的包名直接保存到 `release/` 下。
 - 当前插件对未指定渠道、渠道为“无”（含“无-aab”）或 iOS App Store 包提供下载地址，不自动保存到此目录；关闭产物下载时也不会生成本地文件。实际下载结果以控制台提示为准。
 - 云打包自定义调试基座下载到 `debug`，不属于这里的发行包。
-- HBuilder 5.31+ 支持通过发行菜单导出 uni-app x 的 wgt 资源包，适用于 Android/iOS 蒸汽模式的字节码产物；鸿蒙暂不支持 wgt 热更新。
+- HBuilder 5.31+ 支持通过发行菜单导出 uni-app x 的 wgt 资源包，适用于 Android/iOS 蒸汽模式的字节码产物；鸿蒙蒸汽模式自 HBuilder 5.41 起，在 manifest 选择 JSVM 运行时后同样支持 wgt 热更新（ArkTS 运行时仍不支持）。
 - 默认按平台导出到 `release/app-android/<AppID>.wgt`、`release/app-ios/<AppID>.wgt`。导出时可以指定其他保存位置，实际路径以导出配置和控制台提示为准。
 - wgt 是用于热更新的前端资源包，包含页面、脚本和静态资源，不包含原生插件。不同平台的 wgt 分别生成和使用。
 
