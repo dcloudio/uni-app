@@ -1,4 +1,5 @@
-import { EventChannel, parseUrl } from '@dcloudio/uni-shared'
+import { isArray } from '@vue/shared'
+import { EventChannel, decode, parseUrl } from '@dcloudio/uni-shared'
 import { type Router, isNavigationFailure } from 'vue-router'
 //#if _X_VAPOR_
 import { getRouterInstance } from '../../../framework/plugin/routerInstance'
@@ -34,6 +35,25 @@ export interface NavigateOptions {
   tabBarText?: string
   events?: Record<string, any>
   isAutomatedTesting?: boolean
+}
+
+// parseUrl 只解除了路由协议通过 encodeURIComponent 添加的那一层编码。
+// 在 Vue Router 将参数写入地址栏前，还需解开调用方对参数值做的编码，避免重复编码。
+function decodeNavigationQuery(query: Record<string, any>) {
+  Object.keys(query).forEach((key) => {
+    const value = query[key]
+    query[key] = isArray(value) ? value.map(decode) : decode(value)
+  })
+}
+
+// Vue Router 和单页模式的解析器都已解码外层查询串。
+// 这里只将生命周期参数转为字符串，保留嵌套 URL 内部的编码。
+export function normalizePageQuery(query: Record<string, any>) {
+  const options: Record<string, string> = {}
+  Object.keys(query).forEach((key) => {
+    options[key] = String(query[key])
+  })
+  return options
 }
 
 function isCurrentTabBarPage(url: string) {
@@ -94,6 +114,9 @@ export function navigate(
       )
     }
     const { path, query } = parseUrl(routeUrl)
+    if (!__X__) {
+      decodeNavigationQuery(query)
+    }
     const tabBarPageId =
       __X__ && type === 'switchTab' ? findTabBarPageId(routeUrl) : __id__
     const state = createPageState(type, tabBarPageId)
