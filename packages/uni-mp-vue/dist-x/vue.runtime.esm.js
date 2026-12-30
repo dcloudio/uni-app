@@ -5968,6 +5968,19 @@ function coverAnimateToStyle(keyframes, options) {
     });
 }
 
+function createElementQuery(vm) {
+    const { $mpPlatform, $mpType, $scope } = vm;
+    if ($mpPlatform !== 'mp-alipay') {
+        return uni.createSelectorQuery().in(vm);
+    }
+    // 支付宝全局查询会命中其他组件的同名节点，优先在所属原生实例内查询。
+    if (isFunction($scope === null || $scope === void 0 ? void 0 : $scope.createSelectorQuery)) {
+        return $scope.createSelectorQuery();
+    }
+    // 旧基础库的 in 只接受原生 Component，传 Page 会查不到节点。
+    const query = uni.createSelectorQuery();
+    return $mpType === 'component' && $scope ? query.in($scope) : query;
+}
 let uniElementScrollCommandId = 0;
 /**
  * event.target、event.currentTarget也是UniElement实例，可能不含id
@@ -6074,10 +6087,7 @@ class UniElement {
         });
     }
     _getBoundingClientRectAsync(callback) {
-        const query = this.$vm
-            .$mpPlatform === 'mp-alipay'
-            ? uni.createSelectorQuery()
-            : uni.createSelectorQuery().in(this.$vm);
+        const query = createElementQuery(this.$vm);
         query.select('#' + this.id).boundingClientRect();
         query.exec((res) => {
             const node = res[0];

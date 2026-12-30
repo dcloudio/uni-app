@@ -3,6 +3,27 @@ import { NotificationCenter, NSNotification, NSNumber, NSValue } from 'Foundatio
 import { CGPoint, CGFloat } from 'CoreFoundation';
 import { JSExport } from 'JavaScriptCore';
 
+import { UniConvert } from 'DCloudUniappRuntime';
+
+function applyEditorCursorColor(value: string, apply: (color: UIColor | null) => void) {
+	const color = value.trim().toLowerCase()
+	if (value == '' || color == 'auto') {
+		apply(null)
+		return
+	}
+	// The native converter accepts malformed hex and partially parsed rgb() values.
+	if (color.startsWith('#') && !/^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/.test(color)) return
+	let normalized = color
+	if (color.startsWith('rgb(') || color.startsWith('rgba(')) {
+		const rgb = /^rgb\(\s*[+-]?\d+\s*,\s*[+-]?\d+\s*,\s*[+-]?\d+\s*\)$/
+		const rgba = /^rgba\(\s*[+-]?\d+\s*,\s*[+-]?\d+\s*,\s*[+-]?\d+\s*,\s*[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?\s*\)$/
+		if (!rgb.test(color) && !rgba.test(color)) return
+		normalized = color.replace(/\s+/g, '')
+	}
+	const parsed = UniConvert.getUIColor(normalized, defaultColor = null)
+	if (parsed != null) apply(parsed)
+}
+
 function toBoolean(value: any): boolean {
 	if (typeof value == 'boolean') {
 		return value
@@ -1402,7 +1423,9 @@ export class NativeInputView implements UITextFieldDelegate {
 	
 	// 更新input 光标颜色
 	updateCursorColor(value: string) {
-		this.textField?.setEditorCursorColor(value == '' ? null : UTSiOS.colorWithString(value))
+		applyEditorCursorColor(value, (color: UIColor | null) => {
+			this.textField?.setEditorCursorColor(color)
+		})
 	}
 
 	updateSelectionColor(value: string) {
@@ -1817,7 +1840,9 @@ export class NativeTextareaView implements UITextViewDelegate {
 	}
 
 	updateCursorColor(value: string) {
-		this.textView?.setEditorCursorColor(value == '' ? null : UTSiOS.colorWithString(value))
+		applyEditorCursorColor(value, (color: UIColor | null) => {
+			this.textView?.setEditorCursorColor(color)
+		})
 	}
 
 	updateSelectionColor(value: string) {
