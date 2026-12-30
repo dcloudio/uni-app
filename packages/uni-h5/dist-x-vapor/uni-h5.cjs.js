@@ -7256,9 +7256,12 @@ const _sfc_main$m = /* @__PURE__ */ Vue.defineVaporComponent({
     const hoverSource = {};
     let mouseInside = false;
     const hoverTarget = Vue.shallowRef(null);
-    const showPointer = Vue.computed(() => {
+    const cursorClass = Vue.computed(() => {
       var _a, _b;
-      return ((_b = (_a = hoverTarget.value) == null ? void 0 : _a.canShowPointer) == null ? void 0 : _b.call(_a)) ?? false;
+      const target = hoverTarget.value;
+      if (props2.disabled || ((_a = target == null ? void 0 : target.getDisabled) == null ? void 0 : _a.call(target)))
+        return "uni-label-disabled";
+      return ((_b = target == null ? void 0 : target.canShowPointer) == null ? void 0 : _b.call(target)) ? "uni-label-pointer" : "";
     });
     function syncLabelHover() {
       var _a, _b, _c;
@@ -7269,8 +7272,12 @@ const _sfc_main$m = /* @__PURE__ */ Vue.defineVaporComponent({
       hoverTarget.value = next;
       (_c = next == null ? void 0 : next.setLabelHovered) == null ? void 0 : _c.call(next, hoverSource, true);
     }
-    function handleMouseenter() {
-      mouseInside = true;
+    function handleMouseover(event) {
+      const target = event.target;
+      mouseInside = !children.some((child) => {
+        var _a, _b;
+        return (_b = (_a = child.getElement) == null ? void 0 : _a.call(child)) == null ? void 0 : _b.contains(target);
+      });
       syncLabelHover();
     }
     function handleMouseleave() {
@@ -7305,12 +7312,14 @@ const _sfc_main$m = /* @__PURE__ */ Vue.defineVaporComponent({
     const n0 = t0$m();
     Vue.initUniElement(n0, _uniLabelElement);
     Vue.renderEffect(() => {
-      Vue.setClass(n0, ["uni-label-root", Vue.unref(classes)([Vue.unref(showPointer), "uni-label-pointer"])]);
+      Vue.setClass(n0, ["uni-label-root", Vue.unref(cursorClass)]);
       Vue.setAttr(n0, "aria-disabled", __props.disabled);
     });
     Vue.setInsertionState(n0);
     Vue.createSlot();
-    Vue.on(n0, "mouseenter", handleMouseenter);
+    Vue.on(n0, "mouseover", handleMouseover, {
+      capture: true
+    });
     Vue.on(n0, "mouseleave", handleMouseleave);
     Vue.on(n0, "click", handleTap);
     return n0;
@@ -9445,12 +9454,13 @@ const _sfc_main$d = /* @__PURE__ */ Vue.defineVaporComponent({
     range: { default: [], type: Array },
     rangeKey: { default: "", type: String },
     value: { default: "", type: [Number, String, Array] },
+    modelValue: { type: [Number, String, Array] },
     start: { default: "", type: String },
     end: { default: "", type: String },
     fields: { default: "day", type: String },
     name: { default: "", type: String }
   },
-  emits: ["change", "columnchange", "cancel"],
+  emits: ["update:modelValue", "update:value", "change", "columnchange", "cancel"],
   setup(__props, { expose: __expose, emit: __emit }) {
     var _a, _b;
     const uuid = `${Date.now()}${Math.floor(Math.random() * 1e7)}`;
@@ -9463,6 +9473,7 @@ const _sfc_main$d = /* @__PURE__ */ Vue.defineVaporComponent({
     const timeChangeEventName = `${baseEventName}_time_change`;
     const columnChangeEventName = `${baseEventName}_column_change`;
     const props2 = __props;
+    const emit2 = __emit;
     Vue.inject(FORM_KEY, null);
     Vue.inject(LABEL_KEY, null);
     const slots = Vue.useSlots();
@@ -9470,10 +9481,10 @@ const _sfc_main$d = /* @__PURE__ */ Vue.defineVaporComponent({
     const attrs2 = Vue.useAttrs();
     attrs2.id;
     (_b = Vue.getCurrentInstance()) == null ? void 0 : _b.proxy;
-    const innerValue = Vue.ref(props2.value);
-    Vue.ref("");
+    const valueProp = Vue.computed(() => props2.modelValue ?? props2.value);
+    const innerValue = Vue.ref(valueProp.value);
     const isOpening = Vue.ref(false);
-    Vue.watch(() => props2.value, (value) => {
+    Vue.watch(valueProp, (value) => {
       innerValue.value = value;
       if (props2.mode == "multiSelector") {
         uni.$emit(optionsEventName, {
@@ -9514,13 +9525,22 @@ const _sfc_main$d = /* @__PURE__ */ Vue.defineVaporComponent({
       if (!event.repeat)
         handleClick();
     }
-    __expose({
-      getPickerValue: () => {
-        return innerValue.value;
-      },
-      setPickerValue: (value) => {
-        innerValue.value = value;
+    function copyValue(value) {
+      return Array.isArray(value) ? value.slice() : value;
+    }
+    function updateValue(value) {
+      innerValue.value = copyValue(value);
+      emit2("update:modelValue", copyValue(value));
+      emit2("update:value", copyValue(value));
+      if (props2.modelValue != null) {
+        Vue.nextTick(() => {
+          innerValue.value = valueProp.value;
+        });
       }
+    }
+    __expose({
+      getPickerValue: () => innerValue.value,
+      setPickerValue: updateValue
     });
     const n0 = Vue.createIf(
       () => isStringSlot ? 0 : 1,
@@ -11320,7 +11340,7 @@ class UniSliderElement extends UniViewElement {
     return { vm: true };
   }
 }
-const t0$6 = Vue.template('<span uni-text class=uni-slider-value style="width: 35px;font-size: 14px;align-self: center;margin-left: 5px;white-space: nowrap;"> ');
+const t0$6 = Vue.template('<span uni-text class=uni-slider-value style="width: 36px;font-size: 14px;align-self: center;margin-left: 4px;white-space: nowrap;"> ');
 const t1$3 = Vue.template("<div uni-slider uni-view class=uni-slider><div uni-view><div uni-view><div uni-view></div></div><div uni-view class=uni-slider-handle-wrapper><div uni-view role=slider aria-orientation=horizontal></div></div></div>", 1);
 const _uniSliderElement = { value: "SLIDER" };
 const TOUCH_THRESHOLD = 4;
@@ -11358,8 +11378,6 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
   emits: ["update:modelValue", "update:value", "change", "changing"],
   setup(__props, { expose: __expose, emit: __emit }) {
     const emit2 = __emit;
-    const attrs2 = Vue.useAttrs();
-    attrs2.id ?? "";
     const props2 = __props;
     const containerRef = Vue.ref(null);
     const backgroundRef = Vue.ref(null);

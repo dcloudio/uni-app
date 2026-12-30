@@ -7260,6 +7260,7 @@ const _sfc_main$q = /* @__PURE__ */ defineComponent$2({
             dispatchLabelClick(element, event);
           }
         },
+        getElement: () => proxy == null ? void 0 : proxy.$el,
         canShowPointer: () => !props2.disabled,
         setLabelHovered,
         getDisabled: () => props2.disabled
@@ -7768,9 +7769,12 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent$2({
     const hoverSource = {};
     let mouseInside = false;
     const hoverTarget = shallowRef(null);
-    const showPointer = computed(() => {
+    const cursorClass = computed(() => {
       var _a, _b;
-      return ((_b = (_a = hoverTarget.value) == null ? void 0 : _a.canShowPointer) == null ? void 0 : _b.call(_a)) ?? false;
+      const target = hoverTarget.value;
+      if (props2.disabled || ((_a = target == null ? void 0 : target.getDisabled) == null ? void 0 : _a.call(target)))
+        return "uni-label-disabled";
+      return ((_b = target == null ? void 0 : target.canShowPointer) == null ? void 0 : _b.call(target)) ? "uni-label-pointer" : "";
     });
     function syncLabelHover() {
       var _a, _b, _c;
@@ -7794,7 +7798,7 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent$2({
     return (_ctx, _push, _parent, _attrs) => {
       _push(`<div${ssrRenderAttrs(mergeProps({
         "uni-view": "",
-        class: ["uni-label-root", unref(classes)([unref(showPointer), "uni-label-pointer"])],
+        class: ["uni-label-root", unref(cursorClass)],
         "aria-disabled": __props.disabled
       }, _attrs))}>`);
       ssrRenderSlot(_ctx.$slots, "default", {}, null, _push, _parent);
@@ -9810,12 +9814,13 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent$2({
     range: { default: [], type: Array },
     rangeKey: { default: "", type: String },
     value: { default: "", type: [Number, String, Array] },
+    modelValue: { type: [Number, String, Array] },
     start: { default: "", type: String },
     end: { default: "", type: String },
     fields: { default: "day", type: String },
     name: { default: "", type: String }
   },
-  emits: ["change", "columnchange", "cancel"],
+  emits: ["update:modelValue", "update:value", "change", "columnchange", "cancel"],
   __vapor: true,
   setup(__props, { expose: __expose, emit: __emit }) {
     var _a, _b;
@@ -9860,10 +9865,10 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent$2({
     const id = attrs.id;
     const proxy = (_b = getCurrentInstance()) == null ? void 0 : _b.proxy;
     let unregisterLabelTarget = null;
-    const innerValue = ref(props2.value);
-    const initialValue = ref("");
+    const valueProp = computed(() => props2.modelValue ?? props2.value);
+    const innerValue = ref(valueProp.value);
     ref(false);
-    watch(() => props2.value, (value) => {
+    watch(valueProp, (value) => {
       innerValue.value = value;
       if (props2.mode == "multiSelector") {
         uni.$emit(optionsEventName, {
@@ -9918,8 +9923,26 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent$2({
       }
       uni.$emit(eventName, baseParams);
     }
+    function copyValue(value) {
+      return Array.isArray(value) ? value.slice() : value;
+    }
+    function updateValue(value) {
+      innerValue.value = copyValue(value);
+      emit2("update:modelValue", copyValue(value));
+      emit2("update:value", copyValue(value));
+      if (props2.modelValue != null) {
+        nextTick(() => {
+          innerValue.value = valueProp.value;
+        });
+      }
+    }
+    async function handleChange(value) {
+      updateValue(value);
+      if (props2.modelValue != null)
+        await nextTick();
+      emit2("change", new UniPickerChangeEvent(value));
+    }
     onMounted(() => {
-      initialValue.value = props2.value;
       const target = {
         id,
         activate: (event) => {
@@ -9934,11 +9957,15 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent$2({
       if (id != null && id.length > 0)
         unregisterLabelTarget = registerLabelTarget(id, target);
       if (formCtx && props2.name) {
+        const initialValue = copyValue(valueProp.value);
         formCtx.registerField({
           name: props2.name,
           getValue: () => innerValue.value,
           reset: () => {
-            innerValue.value = initialValue.value;
+            const current = innerValue.value;
+            const unchanged = Array.isArray(current) && Array.isArray(initialValue) ? sameArrayValues(current, initialValue) : current === initialValue;
+            if (!unchanged)
+              updateValue(initialValue);
           }
         });
       }
@@ -9949,18 +9976,9 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent$2({
       uni.$on(cancelEventName, () => {
         emit2("cancel", new UniPickerCancelEvent());
       });
-      uni.$on(selectorChangeEventName, (value) => {
-        innerValue.value = value;
-        emit2("change", new UniPickerChangeEvent(value));
-      });
-      uni.$on(multiSelectorChangeEventName, (value) => {
-        innerValue.value = value;
-        emit2("change", new UniPickerChangeEvent(value));
-      });
-      uni.$on(timeChangeEventName, (value) => {
-        innerValue.value = value;
-        emit2("change", new UniPickerChangeEvent(value));
-      });
+      uni.$on(selectorChangeEventName, handleChange);
+      uni.$on(multiSelectorChangeEventName, handleChange);
+      uni.$on(timeChangeEventName, handleChange);
       uni.$on(columnChangeEventName, (column, value) => {
         emit2("columnchange", new UniPickerColumnChangeEvent(column, value));
       });
@@ -9983,10 +10001,10 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent$2({
     });
     function getCurrentDateValue() {
       const today = parseTime(/* @__PURE__ */ new Date());
-      let date = innerValue.value;
+      const date = innerValue.value;
       let date_data = [];
-      if (date != "" && date != null) {
-        let date_val = date.split("-");
+      if (typeof date === "string" && date.length > 0) {
+        const date_val = date.split("-");
         while (date_val.length < 3) {
           date_val.push("1");
         }
@@ -10016,19 +10034,10 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent$2({
       const hours = String(now.getHours()).padStart(2, "0");
       const minutes = String(now.getMinutes()).padStart(2, "0");
       const timeArray = [hours, minutes];
-      let time = innerValue.value;
-      let val;
-      if (time) {
-        let timeVal = time.split(":");
-        if (time.length < 2) {
-          val = timeArray;
-        } else {
-          val = formatTime2(timeVal);
-        }
-      } else {
-        val = timeArray;
-      }
-      return val;
+      const time = innerValue.value;
+      if (typeof time !== "string" || time.length < 2)
+        return timeArray;
+      return formatTime2(time.split(":"));
     }
     function formatTime2(time) {
       const formattedHours = String(time[0]).padStart(2, "0");
@@ -10077,12 +10086,8 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent$2({
       return [year, month, day];
     }
     __expose({
-      getPickerValue: () => {
-        return innerValue.value;
-      },
-      setPickerValue: (value) => {
-        innerValue.value = value;
-      }
+      getPickerValue: () => innerValue.value,
+      setPickerValue: updateValue
     });
     return (_ctx, _push, _parent, _attrs) => {
       if (isStringSlot) {
@@ -11610,6 +11615,7 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent$2({
             dispatchLabelClick(element, event);
           }
         },
+        getElement: () => proxy == null ? void 0 : proxy.$el,
         canShowPointer: () => !props2.disabled && !isChecked.value,
         setLabelHovered,
         getDisabled: () => props2.disabled
@@ -11872,9 +11878,6 @@ const _sfc_main$6 = /* @__PURE__ */ defineComponent$2({
   __vapor: true,
   setup(__props, { expose: __expose, emit: __emit }) {
     const emit2 = __emit;
-    const attrs = useAttrs$1();
-    const id = attrs.id ?? "";
-    let unregisterLabelTarget = null;
     const props2 = __props;
     ref(null);
     const backgroundRef = ref(null);
@@ -12195,22 +12198,6 @@ const _sfc_main$6 = /* @__PURE__ */ defineComponent$2({
           }
         });
       }
-      const labelCtx = inject(LABEL_KEY, null);
-      const target = {
-        id: id.length > 0 ? id : props2.name,
-        activate: (event) => {
-          const element = thumbRef.value;
-          if (element != null)
-            dispatchLabelClick(element, event);
-        },
-        getDisabled: () => props2.disabled
-      };
-      if (labelCtx != null) {
-        labelCtx.register(target);
-      }
-      if (id.length > 0) {
-        unregisterLabelTarget = registerLabelTarget(id, target);
-      }
       window.addEventListener("resize", handleResize);
     });
     onUnmounted(() => {
@@ -12218,16 +12205,6 @@ const _sfc_main$6 = /* @__PURE__ */ defineComponent$2({
       if (formCtx != null && props2.name.length > 0) {
         formCtx.unregisterField(props2.name);
       }
-      const labelCtx = inject(LABEL_KEY, null);
-      if (labelCtx != null) {
-        if (id.length > 0) {
-          labelCtx.unregister(id);
-        } else if (props2.name.length > 0) {
-          labelCtx.unregister(props2.name);
-        }
-      }
-      unregisterLabelTarget == null ? void 0 : unregisterLabelTarget();
-      unregisterLabelTarget = null;
       resetInteractionState();
     });
     onBeforeUnmount(() => {
@@ -12244,7 +12221,7 @@ const _sfc_main$6 = /* @__PURE__ */ defineComponent$2({
         class: "uni-slider"
       }, _attrs))}><div uni-view class="${ssrRenderClass([{ "uni-slider-track-disabled": props2.disabled }, "uni-slider-track"])}"><div uni-view class="${ssrRenderClass([props2.trackClass, "uni-slider-track-bg"])}"><div uni-view class="${ssrRenderClass([[props2.disabled ? "uni-slider-track-fill-disabled" : "", props2.trackActiveClass], "uni-slider-track-fill"])}" style="${ssrRenderStyle({ transform: `scaleX(${unref(trackActiveScaleX)})` })}"></div></div><div uni-view class="uni-slider-handle-wrapper" style="${ssrRenderStyle([{ "overflow": "visible", "align-self": "flex-start", "z-index": "2" }, { width: "100%", transform: `translateX(${unref(thumbTranslateX)}%)` }])}"><div uni-view${ssrRenderAttr("tabindex", props2.disabled ? -1 : 0)} role="slider"${ssrRenderAttr("aria-disabled", props2.disabled)} aria-orientation="horizontal"${ssrRenderAttr("aria-valuenow", unref(currentValue))}${ssrRenderAttr("aria-valuemin", Number.isFinite(props2.min) ? props2.min : 0)}${ssrRenderAttr("aria-valuemax", unref(effectiveMax))} class="${ssrRenderClass([props2.thumbClass, "uni-slider-handle"])}" style="${ssrRenderStyle({ transform: `translateX(-${unref(thumbTranslateX)}%)` })}"></div></div></div>`);
       if (props2.showValue) {
-        _push(`<span uni-text flatten class="uni-slider-value" style="width:35px;font-size:14px;align-self:center;margin-left:5px;white-space:nowrap;">${ssrInterpolate(unref(currentValue), true)}</span>`);
+        _push(`<span uni-text flatten class="uni-slider-value" style="width:36px;font-size:14px;align-self:center;margin-left:4px;white-space:nowrap;">${ssrInterpolate(unref(currentValue), true)}</span>`);
       } else {
         _push(`<!---->`);
       }
@@ -13554,6 +13531,7 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent$2({
             dispatchLabelClick(element, event);
           }
         },
+        getElement: () => proxy == null ? void 0 : proxy.$el,
         canShowPointer: () => !props2.disabled,
         setLabelHovered,
         getDisabled: () => props2.disabled

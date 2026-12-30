@@ -3,6 +3,10 @@
   overflow: visible;
 }
 
+.uni-label-disabled {
+  cursor: not-allowed;
+}
+
 .uni-label-pointer {
   cursor: pointer;
 }

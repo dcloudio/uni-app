@@ -22,8 +22,8 @@
 </template>
 
 <script setup lang="ts">
-    import { FORM_KEY, LABEL_KEY, dispatchLabelClick, registerLabelTarget, classes } from '../common.ts'
-    import { UniPickerElement } from './global.ts'
+    import { FORM_KEY, LABEL_KEY, dispatchLabelClick, registerLabelTarget, classes, sameArrayValues } from '../common.ts'
+    import { UniPickerElement, PickerValue } from './global.ts'
     import { ActivatableChild, FormContext, LabelContext } from '../types.ts'
     // #ifdef WEB
     import { PickerPopover } from './popup.ts'
@@ -45,7 +45,7 @@
     type UniPickerCancelEventDetail = {}
 
     type UniPickerChangeEventDetail = {
-        value : number | string | number[]
+        value : PickerValue
     }
 
     type UniPickerColumnChangeEventDetail = {
@@ -68,7 +68,7 @@
      * change 事件触发
      */
     class UniPickerChangeEvent extends UniCustomEvent<UniPickerChangeEventDetail> {
-        constructor(value : number | string | number[]) {
+        constructor(value : PickerValue) {
             super('change', {
                 detail: { value } as UniPickerChangeEventDetail
             } as UniCustomEventOptions<UniPickerChangeEventDetail>)
@@ -188,7 +188,9 @@
          *   }
          * }    
          */
-        value ?: number | string | number[]
+        value ?: PickerValue
+        /** 双向绑定的选中值，优先于 value */
+        modelValue ?: PickerValue
         /**
          * 表示有效时间范围的开始
          * @uniPlatform {
@@ -275,9 +277,11 @@
     })
 
     const emit = defineEmits<{
-        change : UniPickerChangeEvent
-        columnchange : UniPickerColumnChangeEvent
-        cancel : UniPickerCancelEvent
+        'update:modelValue' : [value: PickerValue]
+        'update:value' : [value: PickerValue]
+        change : [event: UniPickerChangeEvent]
+        columnchange : [event: UniPickerColumnChangeEvent]
+        cancel : [event: UniPickerCancelEvent]
     }>()
 
     const formCtx = inject<FormContext | null>(FORM_KEY, null)
@@ -289,14 +293,14 @@
     const proxy = getCurrentInstance()?.proxy
     let unregisterLabelTarget: (() => void) | null = null
 
-    const innerValue = ref<any>(props.value)
-    const initialValue = ref<any>('')
+    const valueProp = computed(() => props.modelValue ?? props.value)
+    const innerValue = ref<PickerValue>(valueProp.value)
     const isOpening = ref(false)
     const OPEN_LOCK_DURATION = 300
     const DEFAULT_START_YEAR = 1970
     const DEFAULT_END_YEAR = 2099
 
-    watch(() => props.value, (value) => {
+    watch(valueProp, (value) => {
         innerValue.value = value
 
         // 解决数据更新视图不更新的问题
@@ -396,8 +400,27 @@
     }
 
 
+    function copyValue(value : PickerValue) : PickerValue {
+        return Array.isArray(value) ? value.slice() : value
+    }
+
+    function updateValue(value : PickerValue) {
+        innerValue.value = copyValue(value)
+        emit('update:modelValue', copyValue(value))
+        emit('update:value', copyValue(value))
+        if (props.modelValue != null) {
+            // 父组件可能拒绝或修正本次选择，以回传的值为准。
+            nextTick(() => { innerValue.value = valueProp.value })
+        }
+    }
+
+    async function handleChange(value : PickerValue) {
+        updateValue(value)
+        if (props.modelValue != null) await nextTick()
+        emit('change', new UniPickerChangeEvent(value))
+    }
+
     onMounted(() => {
-        initialValue.value = props.value
         const target: ActivatableChild = {
             id: id,
             activate: (event: UniPointerEvent) => {
@@ -410,10 +433,16 @@
         if (id != null && id.length > 0) unregisterLabelTarget = registerLabelTarget(id, target)
         // register with form if available
         if (formCtx && props.name) {
+            const initialValue = copyValue(valueProp.value)
             formCtx.registerField({
                 name: props.name,
                 getValue: () => innerValue.value,
-                reset: () => { innerValue.value = initialValue.value }
+                reset: () => {
+                    const current = innerValue.value
+                    const unchanged = Array.isArray(current) && Array.isArray(initialValue)
+                        ? sameArrayValues(current, initialValue) : current === initialValue
+                    if (!unchanged) updateValue(initialValue)
+                }
             })
         }
 
@@ -432,22 +461,13 @@
         })
 
         // 单列change触发
-        uni.$on(selectorChangeEventName, (value : number) => {
-            innerValue.value = value
-            emit('change', new UniPickerChangeEvent(value))
-        })
+        uni.$on(selectorChangeEventName, handleChange)
 
         // 多列change触发
-        uni.$on(multiSelectorChangeEventName, (value : number[]) => {
-            innerValue.value = value
-            emit('change', new UniPickerChangeEvent(value))
-        })
+        uni.$on(multiSelectorChangeEventName, handleChange)
 
         // 日期时间change触发
-        uni.$on(timeChangeEventName, (value : string) => {
-            innerValue.value = value
-            emit('change', new UniPickerChangeEvent(value))
-        })
+        uni.$on(timeChangeEventName, handleChange)
 
         // 列滚动columnchange 触发
         uni.$on(columnChangeEventName, (column : number, value : number) => {
@@ -475,10 +495,10 @@
 
     function getCurrentDateValue() {
         const today = parseTime(new Date())
-        let date = innerValue.value
+        const date = innerValue.value
         let date_data : string[] = []
-        if (date != '' && date != null) {
-            let date_val = date.split('-') as string[]
+        if (typeof date === 'string' && date.length > 0) {
+            const date_val = date.split('-')
 
             while (date_val.length < 3) {
                 date_val.push('1');
@@ -514,19 +534,9 @@
         const minutes = String(now.getMinutes()).padStart(2, '0');
         // 格式化为 ['02', '10']
         const timeArray = [hours, minutes];
-        let time = innerValue.value
-        let val : string[]
-        if (time) {
-            let timeVal = time.split(':')
-            if (time.length < 2) {
-                val = timeArray
-            } else {
-                val = formatTime(timeVal)
-            }
-        } else {
-            val = timeArray
-        }
-        return val
+        const time = innerValue.value
+        if (typeof time !== 'string' || time.length < 2) return timeArray
+        return formatTime(time.split(':'))
     }
 
     function formatTime(time : string[]) {
@@ -590,12 +600,8 @@
     }
 
     defineExpose({
-        getPickerValue : () : any => {
-            return innerValue.value as any
-        },
-        setPickerValue : (value : any) => {
-            innerValue.value = value
-        }
+        getPickerValue : () : PickerValue => innerValue.value,
+        setPickerValue : updateValue
     })
 </script>
 

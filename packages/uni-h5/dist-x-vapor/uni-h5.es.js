@@ -14941,6 +14941,7 @@ const _sfc_main$y = /* @__PURE__ */ defineVaporComponent({
             dispatchLabelClick(element, event);
           }
         },
+        getElement: () => proxy == null ? void 0 : proxy.$el,
         canShowPointer: () => !props2.disabled,
         setLabelHovered,
         getDisabled: () => props2.disabled
@@ -15476,9 +15477,12 @@ const _sfc_main$u = /* @__PURE__ */ defineVaporComponent({
     const hoverSource = {};
     let mouseInside = false;
     const hoverTarget = shallowRef(null);
-    const showPointer = computed(() => {
+    const cursorClass = computed(() => {
       var _a, _b;
-      return ((_b = (_a = hoverTarget.value) == null ? void 0 : _a.canShowPointer) == null ? void 0 : _b.call(_a)) ?? false;
+      const target = hoverTarget.value;
+      if (props2.disabled || ((_a = target == null ? void 0 : target.getDisabled) == null ? void 0 : _a.call(target)))
+        return "uni-label-disabled";
+      return ((_b = target == null ? void 0 : target.canShowPointer) == null ? void 0 : _b.call(target)) ? "uni-label-pointer" : "";
     });
     function syncLabelHover() {
       var _a, _b, _c;
@@ -15489,8 +15493,12 @@ const _sfc_main$u = /* @__PURE__ */ defineVaporComponent({
       hoverTarget.value = next2;
       (_c = next2 == null ? void 0 : next2.setLabelHovered) == null ? void 0 : _c.call(next2, hoverSource, true);
     }
-    function handleMouseenter() {
-      mouseInside = true;
+    function handleMouseover(event) {
+      const target = event.target;
+      mouseInside = !children.some((child2) => {
+        var _a, _b;
+        return (_b = (_a = child2.getElement) == null ? void 0 : _a.call(child2)) == null ? void 0 : _b.contains(target);
+      });
       syncLabelHover();
     }
     function handleMouseleave() {
@@ -15529,12 +15537,14 @@ const _sfc_main$u = /* @__PURE__ */ defineVaporComponent({
     const n0 = t0$u();
     initUniElement(n0, _uniLabelElement);
     renderEffect(() => {
-      setClass(n0, ["uni-label-root", unref(classes)([unref(showPointer), "uni-label-pointer"])]);
+      setClass(n0, ["uni-label-root", unref(cursorClass)]);
       setAttr(n0, "aria-disabled", __props.disabled);
     });
     setInsertionState(n0);
     createSlot();
-    on$1(n0, "mouseenter", handleMouseenter);
+    on$1(n0, "mouseover", handleMouseover, {
+      capture: true
+    });
     on$1(n0, "mouseleave", handleMouseleave);
     on$1(n0, "click", handleTap);
     return n0;
@@ -17825,12 +17835,13 @@ const _sfc_main$l = /* @__PURE__ */ defineVaporComponent({
     range: { default: [], type: Array },
     rangeKey: { default: "", type: String },
     value: { default: "", type: [Number, String, Array] },
+    modelValue: { type: [Number, String, Array] },
     start: { default: "", type: String },
     end: { default: "", type: String },
     fields: { default: "day", type: String },
     name: { default: "", type: String }
   },
-  emits: ["change", "columnchange", "cancel"],
+  emits: ["update:modelValue", "update:value", "change", "columnchange", "cancel"],
   setup(__props, { expose: __expose, emit: __emit }) {
     var _a, _b;
     const uuid = `${Date.now()}${Math.floor(Math.random() * 1e7)}`;
@@ -17874,10 +17885,10 @@ const _sfc_main$l = /* @__PURE__ */ defineVaporComponent({
     const id2 = attrs2.id;
     const proxy = (_b = getCurrentInstance()) == null ? void 0 : _b.proxy;
     let unregisterLabelTarget = null;
-    const innerValue = ref(props2.value);
-    const initialValue = ref("");
+    const valueProp = computed(() => props2.modelValue ?? props2.value);
+    const innerValue = ref(valueProp.value);
     const isOpening = ref(false);
-    watch(() => props2.value, (value) => {
+    watch(valueProp, (value) => {
       innerValue.value = value;
       if (props2.mode == "multiSelector") {
         uni.$emit(optionsEventName, {
@@ -17963,8 +17974,26 @@ const _sfc_main$l = /* @__PURE__ */ defineVaporComponent({
       }
       uni.$emit(eventName, baseParams);
     }
+    function copyValue(value) {
+      return Array.isArray(value) ? value.slice() : value;
+    }
+    function updateValue(value) {
+      innerValue.value = copyValue(value);
+      emit2("update:modelValue", copyValue(value));
+      emit2("update:value", copyValue(value));
+      if (props2.modelValue != null) {
+        nextTick(() => {
+          innerValue.value = valueProp.value;
+        });
+      }
+    }
+    async function handleChange(value) {
+      updateValue(value);
+      if (props2.modelValue != null)
+        await nextTick();
+      emit2("change", new UniPickerChangeEvent(value));
+    }
     onMounted(() => {
-      initialValue.value = props2.value;
       const target = {
         id: id2,
         activate: (event) => {
@@ -17979,11 +18008,15 @@ const _sfc_main$l = /* @__PURE__ */ defineVaporComponent({
       if (id2 != null && id2.length > 0)
         unregisterLabelTarget = registerLabelTarget(id2, target);
       if (formCtx && props2.name) {
+        const initialValue = copyValue(valueProp.value);
         formCtx.registerField({
           name: props2.name,
           getValue: () => innerValue.value,
           reset: () => {
-            innerValue.value = initialValue.value;
+            const current = innerValue.value;
+            const unchanged = Array.isArray(current) && Array.isArray(initialValue) ? sameArrayValues(current, initialValue) : current === initialValue;
+            if (!unchanged)
+              updateValue(initialValue);
           }
         });
       }
@@ -17994,18 +18027,9 @@ const _sfc_main$l = /* @__PURE__ */ defineVaporComponent({
       uni.$on(cancelEventName, () => {
         emit2("cancel", new UniPickerCancelEvent());
       });
-      uni.$on(selectorChangeEventName, (value) => {
-        innerValue.value = value;
-        emit2("change", new UniPickerChangeEvent(value));
-      });
-      uni.$on(multiSelectorChangeEventName, (value) => {
-        innerValue.value = value;
-        emit2("change", new UniPickerChangeEvent(value));
-      });
-      uni.$on(timeChangeEventName, (value) => {
-        innerValue.value = value;
-        emit2("change", new UniPickerChangeEvent(value));
-      });
+      uni.$on(selectorChangeEventName, handleChange);
+      uni.$on(multiSelectorChangeEventName, handleChange);
+      uni.$on(timeChangeEventName, handleChange);
       uni.$on(columnChangeEventName, (column, value) => {
         emit2("columnchange", new UniPickerColumnChangeEvent(column, value));
       });
@@ -18028,10 +18052,10 @@ const _sfc_main$l = /* @__PURE__ */ defineVaporComponent({
     });
     function getCurrentDateValue() {
       const today = parseTime(/* @__PURE__ */ new Date());
-      let date = innerValue.value;
+      const date = innerValue.value;
       let date_data = [];
-      if (date != "" && date != null) {
-        let date_val = date.split("-");
+      if (typeof date === "string" && date.length > 0) {
+        const date_val = date.split("-");
         while (date_val.length < 3) {
           date_val.push("1");
         }
@@ -18061,19 +18085,10 @@ const _sfc_main$l = /* @__PURE__ */ defineVaporComponent({
       const hours = String(now.getHours()).padStart(2, "0");
       const minutes = String(now.getMinutes()).padStart(2, "0");
       const timeArray = [hours, minutes];
-      let time = innerValue.value;
-      let val;
-      if (time) {
-        let timeVal = time.split(":");
-        if (time.length < 2) {
-          val = timeArray;
-        } else {
-          val = formatTime2(timeVal);
-        }
-      } else {
-        val = timeArray;
-      }
-      return val;
+      const time = innerValue.value;
+      if (typeof time !== "string" || time.length < 2)
+        return timeArray;
+      return formatTime2(time.split(":"));
     }
     function formatTime2(time) {
       const formattedHours = String(time[0]).padStart(2, "0");
@@ -18122,12 +18137,8 @@ const _sfc_main$l = /* @__PURE__ */ defineVaporComponent({
       return [year, month, day];
     }
     __expose({
-      getPickerValue: () => {
-        return innerValue.value;
-      },
-      setPickerValue: (value) => {
-        innerValue.value = value;
-      }
+      getPickerValue: () => innerValue.value,
+      setPickerValue: updateValue
     });
     const n0 = createIf(
       () => isStringSlot ? 0 : 1,
@@ -19746,6 +19757,7 @@ const _sfc_main$g = /* @__PURE__ */ defineVaporComponent({
             dispatchLabelClick(element, event);
           }
         },
+        getElement: () => proxy == null ? void 0 : proxy.$el,
         canShowPointer: () => !props2.disabled && !isChecked.value,
         setLabelHovered,
         getDisabled: () => props2.disabled
@@ -20023,7 +20035,7 @@ class UniSliderElement extends UniViewElement {
     return { vm: true };
   }
 }
-const t0$e = template('<span uni-text class=uni-slider-value style="width: 35px;font-size: 14px;align-self: center;margin-left: 5px;white-space: nowrap;"> ');
+const t0$e = template('<span uni-text class=uni-slider-value style="width: 36px;font-size: 14px;align-self: center;margin-left: 4px;white-space: nowrap;"> ');
 const t1$9 = template("<div uni-slider uni-view class=uni-slider><div uni-view><div uni-view><div uni-view></div></div><div uni-view class=uni-slider-handle-wrapper><div uni-view role=slider aria-orientation=horizontal></div></div></div>", 1);
 const _uniSliderElement = { value: "SLIDER" };
 const TOUCH_THRESHOLD = 4;
@@ -20061,9 +20073,6 @@ const _sfc_main$e = /* @__PURE__ */ defineVaporComponent({
   emits: ["update:modelValue", "update:value", "change", "changing"],
   setup(__props, { expose: __expose, emit: __emit }) {
     const emit2 = __emit;
-    const attrs2 = useAttrs$1();
-    const id2 = attrs2.id ?? "";
-    let unregisterLabelTarget = null;
     const props2 = __props;
     const containerRef = ref(null);
     const backgroundRef = ref(null);
@@ -20502,22 +20511,6 @@ const _sfc_main$e = /* @__PURE__ */ defineVaporComponent({
           }
         });
       }
-      const labelCtx = inject(LABEL_KEY, null);
-      const target = {
-        id: id2.length > 0 ? id2 : props2.name,
-        activate: (event) => {
-          const element = thumbRef.value;
-          if (element != null)
-            dispatchLabelClick(element, event);
-        },
-        getDisabled: () => props2.disabled
-      };
-      if (labelCtx != null) {
-        labelCtx.register(target);
-      }
-      if (id2.length > 0) {
-        unregisterLabelTarget = registerLabelTarget(id2, target);
-      }
       window.addEventListener("resize", handleResize);
     });
     onUnmounted(() => {
@@ -20525,16 +20518,6 @@ const _sfc_main$e = /* @__PURE__ */ defineVaporComponent({
       if (formCtx != null && props2.name.length > 0) {
         formCtx.unregisterField(props2.name);
       }
-      const labelCtx = inject(LABEL_KEY, null);
-      if (labelCtx != null) {
-        if (id2.length > 0) {
-          labelCtx.unregister(id2);
-        } else if (props2.name.length > 0) {
-          labelCtx.unregister(props2.name);
-        }
-      }
-      unregisterLabelTarget == null ? void 0 : unregisterLabelTarget();
-      unregisterLabelTarget = null;
       resetInteractionState();
     });
     onBeforeUnmount(() => {
@@ -22380,6 +22363,7 @@ const _sfc_main$9 = /* @__PURE__ */ defineVaporComponent({
             dispatchLabelClick(element, event);
           }
         },
+        getElement: () => proxy == null ? void 0 : proxy.$el,
         canShowPointer: () => !props2.disabled,
         setLabelHovered,
         getDisabled: () => props2.disabled

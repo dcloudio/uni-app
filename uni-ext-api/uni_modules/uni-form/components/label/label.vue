@@ -1,10 +1,10 @@
 <template>
   <view
     <!-- #ifdef WEB -->
-    @mouseenter="handleMouseenter"
+    @mouseover.capture="handleMouseover"
     @mouseleave="handleMouseleave"
     class="uni-label-root"
-    :class="classes([showPointer, 'uni-label-pointer'])"
+    :class="cursorClass"
     :aria-disabled="disabled"
     <!-- #endif -->
     @click="handleTap"
@@ -15,7 +15,7 @@
 
 <script lang="ts" setup>
   // #ifdef WEB
-  import { classes, subscribeLabelTargets } from '../common.ts'
+  import { subscribeLabelTargets } from '../common.ts'
   // #endif
   // Label that supports internal form controls (checkbox/radio/switch)
   // via provide/inject registration. Clicking the label will activate
@@ -135,7 +135,11 @@
   let mouseInside = false
   const hoverTarget = shallowRef<ActivatableChild | null>(null)
   // 鼠标停在文字上时，控件的选中或禁用状态也可能变化。
-  const showPointer = computed(() => hoverTarget.value?.canShowPointer?.() ?? false)
+  const cursorClass = computed(() => {
+    const target = hoverTarget.value
+    if (props.disabled || target?.getDisabled?.()) return 'uni-label-disabled'
+    return target?.canShowPointer?.() ? 'uni-label-pointer' : ''
+  })
 
   function syncLabelHover() {
     const next = mouseInside && !props.disabled ? findTarget() : null
@@ -145,8 +149,10 @@
     next?.setLabelHovered?.(hoverSource, true)
   }
 
-  function handleMouseenter() {
-    mouseInside = true
+  // 在标签文字和控件之间移动时，控件及其子节点的悬停样式由控件自身处理。
+  function handleMouseover(event: MouseEvent) {
+    const target = event.target as Node
+    mouseInside = !children.some(child => child.getElement?.()?.contains(target))
     syncLabelHover()
   }
 
@@ -199,6 +205,10 @@
   /* 避免默认 overflow: hidden 裁剪子控件的焦点框。 */
   :where(.uni-label-root):focus-within {
     overflow: visible;
+  }
+
+  .uni-label-disabled {
+    cursor: not-allowed;
   }
 
   .uni-label-pointer {
