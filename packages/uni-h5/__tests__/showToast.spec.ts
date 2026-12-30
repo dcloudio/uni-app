@@ -68,7 +68,7 @@ describe('web toast controllers', () => {
 
   test('导入模块、隐藏或仅显示应用级 Toast 不注册页面卸载回调', async () => {
     expect(mockOnPageUnload).not.toHaveBeenCalled()
-    api.hideToast({ allType: true })
+    api.hideToast()
     api.hideLoading(undefined)
     api.showToast({ title: 'app', position: 'top' })
     await flush()
@@ -131,7 +131,18 @@ describe('web toast controllers', () => {
     expect(mockRoots.get('u-a-at')!.visible).toBe(true)
   })
 
-  test('hides only the page toast by default and both with allType', async () => {
+  test('hideToast 无参调用同时关闭页面和应用级 Toast', async () => {
+    api.showToast({ title: 'app', position: 'center' })
+    api.showToast({ title: 'page' })
+    await flush()
+    await api.hideToast()
+    await flush()
+
+    expect(mockRoots.get('u-a-t')!.visible).toBe(false)
+    expect(mockRoots.get('u-a-at')!.visible).toBe(false)
+  })
+
+  test('同时关闭两类 Toast 时只触发一次成功和完成回调', async () => {
     api.showToast({ title: 'app', position: 'center' })
     api.showToast({ title: 'page' })
     await flush()
@@ -141,12 +152,9 @@ describe('web toast controllers', () => {
     await flush()
 
     expect(mockRoots.get('u-a-t')!.visible).toBe(false)
-    expect(mockRoots.get('u-a-at')!.visible).toBe(true)
+    expect(mockRoots.get('u-a-at')!.visible).toBe(false)
     expect(success).toHaveBeenCalledTimes(1)
     expect(complete).toHaveBeenCalledTimes(1)
-    api.hideToast({ allType: true })
-    await flush()
-    expect(mockRoots.get('u-a-at')!.visible).toBe(false)
   })
 
   test('closes only the toast owned by the unloaded page', async () => {
@@ -166,7 +174,7 @@ describe('web toast controllers', () => {
   test('pending hide does not close a replacement application toast', async () => {
     api.showToast({ title: 'first', position: 'top' })
     await flush()
-    api.hideToast({ allType: true })
+    api.hideToast()
     api.showToast({ title: 'second', position: 'bottom' })
     await flush()
     expect(mockRoots.get('u-a-at')).toMatchObject({
@@ -177,7 +185,7 @@ describe('web toast controllers', () => {
 
   test('hiding before the show timer prevents an application toast appearing', async () => {
     api.showToast({ title: 'app', position: 'bottom' })
-    api.hideToast({ allType: true })
+    api.hideToast()
     await flush()
     expect(mockRoots.get('u-a-at')!.visible).toBe(false)
   })
@@ -285,7 +293,6 @@ describe('web toast controllers', () => {
     api.showToast({ title: 'first', position: 'top' })
     await flush()
     api.hideToast({
-      allType: true,
       success: () => {
         api.showToast({ title: 'replacement', position: 'bottom' })
       },
@@ -297,13 +304,13 @@ describe('web toast controllers', () => {
     })
   })
 
-  test('allType hides application toast without hiding a loading indicator', async () => {
+  test('hideToast 关闭应用级 Toast 时不关闭 Loading', async () => {
     const warn = jest.spyOn(console, 'warn').mockImplementation(() => {})
     try {
       api.showLoading({ title: 'loading' })
       api.showToast({ title: 'app', position: 'top' })
       await flush()
-      api.hideToast({ allType: true })
+      api.hideToast()
       await flush()
       expect(mockRoots.get('u-a-t')!.visible).toBe(true)
       expect(mockRoots.get('u-a-at')!.visible).toBe(false)

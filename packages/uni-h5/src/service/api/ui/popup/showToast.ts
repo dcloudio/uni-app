@@ -6,8 +6,6 @@ import {
   API_HIDE_TOAST,
   API_SHOW_LOADING,
   API_SHOW_TOAST,
-  HideToastOptions,
-  HideToastProtocol,
   ShowLoadingOptions,
   ShowLoadingProtocol,
   ShowToastOptions,
@@ -163,15 +161,11 @@ export const showLoading = defineAsyncApi<API_TYPE_SHOW_LOADING>(
 
 export const hideToast = defineAsyncApi<API_TYPE_HIDE_TOAST>(
   API_HIDE_TOAST,
-  (args, { resolve, reject }) => {
+  (_, { resolve }) => {
     hidePopup('onHideToast', pageToast)
-    if (args?.allType) {
-      hidePopup('onHideToast', appToast)
-    }
+    hidePopup('onHideToast', appToast)
     resolve()
-  },
-  HideToastProtocol,
-  HideToastOptions
+  }
 )
 
 //#if !_X_
