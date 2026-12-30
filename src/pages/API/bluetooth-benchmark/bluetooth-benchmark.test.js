@@ -1,5 +1,5 @@
 //
-// 平台策略：覆盖 Android 11 及以上和 HarmonyOS。
+// 平台策略：Android 11 及以上支持自动化；iOS 和 HarmonyOS 仅支持真机自动化。
 //
 // 前置：配置 DEVICE_NAMES，名称为空时使用 DEVICE_IDS；
 // Android 蓝牙系统权限在根套件 beforeAll 中、页面启动前静默预授权；HarmonyOS 需提前手动授权。
@@ -9,9 +9,11 @@ jest.setTimeout(120000)
 
 const platformInfo = (process.env.uniTestPlatformInfo || '').toLocaleLowerCase()
 const isAndroid = platformInfo.startsWith('android')
+const isIOS = platformInfo.startsWith('ios')
 const isHarmony = platformInfo.startsWith('harmony')
+const isSimulator = process.env.UNI_DEVICE_TYPE === '模拟器'
 const version = parseInt(platformInfo.split(' ')[1], 10)
-const skipPlatform = !isAndroid && !isHarmony
+const skipPlatform = !(isAndroid || isIOS || isHarmony)
 
 async function grantAndroidPermissions() {
 	const packageName = 'io.dcloud.uniappx'
@@ -293,8 +295,11 @@ async function resolveDeviceIds() {
 }
 
 describe('uni-bluetooth 真机接口自动化（未初始化/正常/连接/负向/并发/无效参数）', () => {
-	if (skipPlatform) {
-		it.skip(`当前平台不支持 BLE 真机用例: ${platformInfo || 'unknown'}`, () => {})
+	if (skipPlatform || ((isIOS || isHarmony) && isSimulator)) {
+		const reason = isSimulator && (isIOS || isHarmony)
+			? 'iOS 和 HarmonyOS 模拟器不支持 BLE 自动化，仅真机执行'
+			: `当前平台不支持 BLE 真机用例: ${platformInfo || 'unknown'}`
+		it.skip(reason, () => {})
 		return
 	}
 	if (isAndroid && version <= 10) {

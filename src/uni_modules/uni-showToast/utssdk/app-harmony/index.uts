@@ -105,9 +105,10 @@ export const showToast: ShowToast = defineAsyncApi<ShowToastOptions, ShowToastSu
 export const hideToast: HideToast = defineAsyncApi<HideToastOptions, HideToastSuccess>(
     API_HIDE_TOAST,
     function (options: HideToastOptions, res: ApiExecutor<HideToastSuccess>) {
-        if (options?.allType == true) {
+        /* if (options?.allType != false) {
             closeNativeToast()
-        }
+        } */
+        closeNativeToast()
         const window = UTSHarmony.getCurrentWindow();
         const uiContext = window.getUIContext()
         hideToastNative(uiContext)

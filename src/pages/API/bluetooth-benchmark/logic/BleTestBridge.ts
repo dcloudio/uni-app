@@ -2,14 +2,12 @@
 // 自动化测试桥接（两段式：启动 + 轮询结果）。
 //
 // 为什么需要它：
-//   vapor 模式下 UTS 插件 API 由编译器生成 initUTSProxyFunction 代理并内联进页面产物，
-//   不会挂到全局 uni 对象上；自动化框架的动态调用（uni[method]）找不到这些 API。
-//   本模块内全部使用 uni.xxx 静态调用，与页面业务代码走同一插件路径。
+//   与页面业务代码一样，使用 uni.xxx 静态调用内置蓝牙 API，避免依赖自动化框架的动态调用。
 //
 // 为什么不用 Promise 返回值：
 //   设备端 Page.callMethod 对返回值的跨端序列化不可靠（Promise 会被序列化成空对象），
 //   因此这里采用“两段式”：
-//     1) startBleApiForTest(payload)  同步返回 { token }，插件调用在后台进行；
+//     1) startBleApiForTest(payload)  同步返回 { token }，蓝牙 API 异步执行；
 //     2) readBleApiResult({ token })  轮询读取结果，返回普通 JSON 对象：
 //        { pending: true } 或 { ok, errCode, errMsg, data }。
 //
@@ -21,8 +19,6 @@
 //   - 未在自动化用例中使用到的可选参数（如 startBluetoothDevicesDiscovery 的
 //     powerLevel）暂不透传，如需使用在此按需增补。
 //
-
-import { BluetoothFail, BLEWriteType, BLENotifyType } from '../../../../uni_modules/uni-bluetooth/utssdk/interface.uts'
 
 const bleTestResultStore = new Map<string, UTSJSONObject>()
 let bleTestTokenSequence = 0

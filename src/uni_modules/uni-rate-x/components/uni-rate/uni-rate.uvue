@@ -1,51 +1,73 @@
 <template>
-  <text flatten v-if="props.full != true" class="active-color" :class="props.starActiveClass ?? ''">{{ stars }}</text> <!-- 高性能，单层，只读，不显示灰星，不支持小数 -->
-  <view v-else
-    <!-- #ifdef MP -->
-    :id="containerId"
-    <!-- #endif -->
-    style="position: relative; align-self: flex-start;" :class="props.readonly ? '' : 'rate-interactive'" @click="onTap"
+  <view
+    v-if="props.editable == true"
+    ref="containerRef"
+    class="rate-editable"
+    :class="isInteractive ? 'rate-interactive' : ''"
+    :style="editableContainerStyle"
+    @touchstart="onTouchStart"
+    @touchmove="onTouchMove"
+    @touchend="onTouchEnd"
+    @touchcancel="onTouchCancel"
     <!-- #ifdef WEB -->
-    :tabindex="props.readonly ? '-1' : '0'"
+    :tabindex="isInteractive ? '0' : '-1'"
     @keydown="onKeydown"
+    @mousemove="onMouseMove"
+    @mouseleave="onMouseLeave"
+    @click="onClick"
     <!-- #endif -->
-    >
-    <text flatten class="stars-pos gray-stars" style="white-space: nowrap;" :class="props.starClass ?? ''" :style="props.letterSpacing ? { letterSpacing: props.letterSpacing + 'px' } : {}">{{ stars }}</text> <!-- 背景灰星-->
-    <!-- Android/iOS平台不支持裁剪显示半个文字，需通过包裹一层view裁剪实现 -->
-    <!-- #ifdef (APP-ANDROID || APP-IOS) && !VUE3-VAPOR -->
-    <view class="stars-pos active-init-width" :style="'width:' + calculatedWidth">
-      <text flatten v-if="props.full" class="active-color" :class="props.starActiveClass ?? ''" style="white-space: nowrap; align-self: flex-start;">★★★★★</text>
-      <!-- 前景亮星，宽度根据value变化-->
-    </view>
-    <!-- #endif -->
-    <!-- #ifndef ((APP-ANDROID || APP-IOS) && !VUE3-VAPOR) -->
-    <text flatten class="stars-pos active-color" :class="props.starActiveClass ?? ''" style="white-space: nowrap; align-self: flex-start;"
-    :style="props.letterSpacing ? { width: calculatedWidth, letterSpacing: props.letterSpacing + 'px' } : { width: calculatedWidth }"
-    >★★★★★</text>
-    <!-- 前景亮星，宽度根据value变化-->
-    <!-- #endif -->
+  >
+    <text
+      v-for="index in starIndexes"
+      :key="index"
+      flatten
+      class="rate-star"
+      :class="getStarClass(index)"
+      :style="starStyle"
+    >{{ getStarChar(index) }}</text>
+  </view>
+  <text
+    v-else-if="props.showBackStar != true"
+    flatten
+    class="rate-single-active"
+    :class="props.starActiveClass ?? ''"
+  >{{ stars }}</text>
+  <view v-else class="rate-readonly" flatten>
+    <text
+      flatten
+      class="rate-readonly-back"
+      :class="props.starBackClass ?? props.starClass ?? ''"
+    >{{ backStars }}</text>
+    <text
+      flatten
+      class="rate-readonly-active"
+      :class="props.starActiveClass ?? ''"
+      :style="{ width: activeWidth }"
+    >{{ activeStars }}</text>
   </view>
 </template>
 
 <script setup lang="ts">
 /**
  * Rate 评分
- * @description 评分组件，使用 unicode 字符 ★/☆ 实现，分高性能只读版与可点击评分版
- * @property {Number} value 当前评分，取值范围 0~5
- * @property {Number} modelValue v-model 绑定值，支持双向绑定
- * @property {Boolean} full 是否显示完整 5 颗星（含灰星占位）
- * @property {Boolean} readonly 是否只读
- * @property {Boolean} plain 灰星是否使用镂空样式
- * @property {String} starClass 灰星（未选中）的自定义样式类
- * @property {String} starActiveClass 亮星（选中）的自定义样式类
- * @property {Number} letterSpacing 字间距，单位 px
+ * @description 评分组件，使用 unicode 字符 ★/☆ 实现，支持只读展示与可交互评分
+ * @property {Number} modelValue v-model 绑定值，取值范围 0~5
+ * @property {Boolean} editable 是否可交互评分，为 true 时显示 5 个星格并响应触摸、鼠标与键盘操作
+ * @property {Boolean} showBackStar 只读模式下是否显示背景灰星，仅 editable 为 false 时生效；为 false 时只显示亮星，性能更高但不支持小数
+ * @property {Boolean} backStarPlain 未选中星/背景星是否使用镂空样式（☆），选中星始终使用实心样式（★）
+ * @property {Boolean} disable 是否禁用交互，仅 editable 为 true 时生效
+ * @property {String} starBackClass 未选中星/背景灰星的自定义样式类
+ * @property {String} starActiveClass 选中星/前景亮星的自定义样式类
+ * @property {Number} value 当前评分（已废弃，请使用 modelValue），取值范围 0~5
+ * @property {Boolean} plain 未选中星/背景星是否使用镂空样式（已废弃，请使用 backStarPlain）
+ * @property {String} starClass 未选中星/背景灰星的自定义样式类（已废弃，请使用 starBackClass）
  * @event {Function} change 评分变化时触发
  * @event {Function} update:modelValue v-model 绑定值变化时触发
  * @uniPlatform {
  *   "app": {
- *     "android": {"unixVaporVer": "5.21"},
- *     "ios": {"unixVaporVer": "5.11"},
- *     "harmony": {"unixVaporVer": "5.07"}
+ *     "android": {"unixVaporVer": "5.41"},
+ *     "ios": {"unixVaporVer": "5.41"},
+ *     "harmony": {"unixVaporVer": "5.41"}
  *   },
  *   "mp": {
  *     "weixin": {"unixVer": "5.07"},
@@ -56,35 +78,18 @@
  */
 
 defineOptions({
-  externalClasses: ['star-class', 'star-active-class']
+  externalClasses: ['star-back-class', 'star-active-class', 'star-class']
 })
 
 const props = defineProps<{
   /**
-   * @description 当前评分，取值范围 0~5 的数字
+   * @description v-model 绑定值，取值范围 0~5，优先级高于 value
    * @default 0
    * @uniPlatform {
    *   "app": {
-   *     "android": {"unixVaporVer": "5.21"},
-   *     "ios": {"unixVaporVer": "5.11"},
-   *     "harmony": {"unixVaporVer": "5.07"}
-   *   },
-   *   "mp": {
-   *     "weixin": {"unixVer": "5.07"},
-   *     "alipay": {"unixVer": "5.31"}
-   *   },
-   *   "web": {"unixVer": "5.07"}
-   * }
-   */
-  value?: number,
-  /**
-   * @description v-model 绑定值，支持双向绑定，优先级高于 value
-   * @default 0
-   * @uniPlatform {
-   *   "app": {
-   *     "android": {"unixVaporVer": "5.21"},
-   *     "ios": {"unixVaporVer": "5.11"},
-   *     "harmony": {"unixVaporVer": "5.07"}
+   *     "android": {"unixVaporVer": "5.41"},
+   *     "ios": {"unixVaporVer": "5.41"},
+   *     "harmony": {"unixVaporVer": "5.41"}
    *   },
    *   "mp": {
    *     "weixin": {"unixVer": "5.07"},
@@ -95,13 +100,13 @@ const props = defineProps<{
    */
   modelValue?: number,
   /**
-   * @description 是否显示完整 5 颗星。为 true 时用灰星填充未选中位置；为 false 时仅显示亮星，性能更高但不支持点击交互
+   * @description 是否可交互评分。为 true 时显示 5 个等宽星格，支持触摸拖动预览、松手提交，web 端支持鼠标悬停预览、点击提交与键盘方向键调整；为 false 时只读展示
    * @default false
    * @uniPlatform {
    *   "app": {
-   *     "android": {"unixVaporVer": "5.21"},
-   *     "ios": {"unixVaporVer": "5.11"},
-   *     "harmony": {"unixVaporVer": "5.07"}
+   *     "android": {"unixVaporVer": "5.41"},
+   *     "ios": {"unixVaporVer": "5.41"},
+   *     "harmony": {"unixVaporVer": "5.41"}
    *   },
    *   "mp": {
    *     "weixin": {"unixVer": "5.07"},
@@ -110,15 +115,15 @@ const props = defineProps<{
    *   "web": {"unixVer": "5.07"}
    * }
    */
-  full?: boolean,
+  editable?: boolean,
   /**
-   * @description 是否只读，为 true 时不响应点击评分（full 为 false 时始终只读）
+   * @description 只读模式下是否显示背景灰星，仅 editable 为 false 时生效。为 false 时仅显示亮星，性能更高但不支持小数；为 true 时由背景灰星与前景亮星叠加，支持小数展示
    * @default false
    * @uniPlatform {
    *   "app": {
-   *     "android": {"unixVaporVer": "5.21"},
-   *     "ios": {"unixVaporVer": "5.11"},
-   *     "harmony": {"unixVaporVer": "5.07"}
+   *     "android": {"unixVaporVer": "5.41"},
+   *     "ios": {"unixVaporVer": "5.41"},
+   *     "harmony": {"unixVaporVer": "5.41"}
    *   },
    *   "mp": {
    *     "weixin": {"unixVer": "5.07"},
@@ -127,15 +132,15 @@ const props = defineProps<{
    *   "web": {"unixVer": "5.07"}
    * }
    */
-  readonly?: boolean,
+  showBackStar?: boolean,
   /**
-   * @description 灰星是否使用镂空样式（☆），为 false 时使用实心灰星（★）
+   * @description 未选中星/背景灰星是否使用镂空样式（☆），为 false 时使用实心样式（★）；选中星始终使用实心样式
    * @default false
    * @uniPlatform {
    *   "app": {
-   *     "android": {"unixVaporVer": "5.21"},
-   *     "ios": {"unixVaporVer": "5.11"},
-   *     "harmony": {"unixVaporVer": "5.07"}
+   *     "android": {"unixVaporVer": "5.41"},
+   *     "ios": {"unixVaporVer": "5.41"},
+   *     "harmony": {"unixVaporVer": "5.41"}
    *   },
    *   "mp": {
    *     "weixin": {"unixVer": "5.07"},
@@ -144,15 +149,32 @@ const props = defineProps<{
    *   "web": {"unixVer": "5.07"}
    * }
    */
-  plain?: boolean,
+  backStarPlain?: boolean,
   /**
-   * @description 灰星（未选中）的自定义样式类
+   * @description 是否禁用交互，仅 editable 为 true 时生效；禁用后外观、尺寸与灰星保持可编辑态不变
+   * @default false
+   * @uniPlatform {
+   *   "app": {
+   *     "android": {"unixVaporVer": "5.41"},
+   *     "ios": {"unixVaporVer": "5.41"},
+   *     "harmony": {"unixVaporVer": "5.41"}
+   *   },
+   *   "mp": {
+   *     "weixin": {"unixVer": "5.07"},
+   *     "alipay": {"unixVer": "5.31"}
+   *   },
+   *   "web": {"unixVer": "5.07"}
+   * }
+   */
+  disable?: boolean,
+  /**
+   * @description 未选中星/背景灰星的自定义样式类
    * @default ""
    * @uniPlatform {
    *   "app": {
-   *     "android": {"unixVaporVer": "5.21"},
-   *     "ios": {"unixVaporVer": "5.11"},
-   *     "harmony": {"unixVaporVer": "5.07"}
+   *     "android": {"unixVaporVer": "5.41"},
+   *     "ios": {"unixVaporVer": "5.41"},
+   *     "harmony": {"unixVaporVer": "5.41"}
    *   },
    *   "mp": {
    *     "weixin": {"unixVer": "5.07"},
@@ -161,15 +183,15 @@ const props = defineProps<{
    *   "web": {"unixVer": "5.07"}
    * }
    */
-  starClass?: string.ClassString,
+  starBackClass?: string.ClassString,
   /**
-   * @description 亮星（选中）的自定义样式类
+   * @description 选中星/前景亮星的自定义样式类
    * @default ""
    * @uniPlatform {
    *   "app": {
-   *     "android": {"unixVaporVer": "5.21"},
-   *     "ios": {"unixVaporVer": "5.11"},
-   *     "harmony": {"unixVaporVer": "5.07"}
+   *     "android": {"unixVaporVer": "5.41"},
+   *     "ios": {"unixVaporVer": "5.41"},
+   *     "harmony": {"unixVaporVer": "5.41"}
    *   },
    *   "mp": {
    *     "weixin": {"unixVer": "5.07"},
@@ -180,13 +202,14 @@ const props = defineProps<{
    */
   starActiveClass?: string.ClassString,
   /**
-   * @description 字间距 (px)
+   * @description 当前评分，取值范围 0~5 的数字
    * @default 0
+   * @deprecated 请使用 modelValue 替代
    * @uniPlatform {
    *   "app": {
-   *     "android": {"unixVaporVer": "5.21"},
-   *     "ios": {"unixVaporVer": "5.11"},
-   *     "harmony": {"unixVaporVer": "5.07"}
+   *     "android": {"unixVaporVer": "5.41"},
+   *     "ios": {"unixVaporVer": "5.41"},
+   *     "harmony": {"unixVaporVer": "5.41"}
    *   },
    *   "mp": {
    *     "weixin": {"unixVer": "5.07"},
@@ -195,7 +218,43 @@ const props = defineProps<{
    *   "web": {"unixVer": "5.07"}
    * }
    */
-  letterSpacing?: number
+  value?: number,
+  /**
+   * @description 未选中星/背景灰星是否使用镂空样式（☆），为 false 时使用实心样式（★）
+   * @default false
+   * @deprecated 请使用 backStarPlain 替代
+   * @uniPlatform {
+   *   "app": {
+   *     "android": {"unixVaporVer": "5.41"},
+   *     "ios": {"unixVaporVer": "5.41"},
+   *     "harmony": {"unixVaporVer": "5.41"}
+   *   },
+   *   "mp": {
+   *     "weixin": {"unixVer": "5.07"},
+   *     "alipay": {"unixVer": "5.31"}
+   *   },
+   *   "web": {"unixVer": "5.07"}
+   * }
+   */
+  plain?: boolean,
+  /**
+   * @description 未选中星/背景灰星的自定义样式类
+   * @default ""
+   * @deprecated 请使用 starBackClass 替代
+   * @uniPlatform {
+   *   "app": {
+   *     "android": {"unixVaporVer": "5.41"},
+   *     "ios": {"unixVaporVer": "5.41"},
+   *     "harmony": {"unixVaporVer": "5.41"}
+   *   },
+   *   "mp": {
+   *     "weixin": {"unixVer": "5.07"},
+   *     "alipay": {"unixVer": "5.31"}
+   *   },
+   *   "web": {"unixVer": "5.07"}
+   * }
+   */
+  starClass?: string.ClassString
 }>()
 
 const emit = defineEmits<{
@@ -204,9 +263,9 @@ const emit = defineEmits<{
    * @param {Number} value 变化后的评分值
    * @uniPlatform {
    *   "app": {
-   *     "android": {"unixVaporVer": "5.21"},
-   *     "ios": {"unixVaporVer": "5.11"},
-   *     "harmony": {"unixVaporVer": "5.07"}
+   *     "android": {"unixVaporVer": "5.41"},
+   *     "ios": {"unixVaporVer": "5.41"},
+   *     "harmony": {"unixVaporVer": "5.41"}
    *   },
    *   "mp": {
    *     "weixin": {"unixVer": "5.07"},
@@ -221,9 +280,9 @@ const emit = defineEmits<{
    * @param {Number} value 变化后的评分值
    * @uniPlatform {
    *   "app": {
-   *     "android": {"unixVaporVer": "5.21"},
-   *     "ios": {"unixVaporVer": "5.11"},
-   *     "harmony": {"unixVaporVer": "5.07"}
+   *     "android": {"unixVaporVer": "5.41"},
+   *     "ios": {"unixVaporVer": "5.41"},
+   *     "harmony": {"unixVaporVer": "5.41"}
    *   },
    *   "mp": {
    *     "weixin": {"unixVer": "5.07"},
@@ -235,82 +294,234 @@ const emit = defineEmits<{
   'update:modelValue': [value: number]
 }>()
 
-// #ifdef MP
-const instance = getCurrentInstance()
-const containerId = `uni_rate_${instance?.uid || 'default'}`
+const starIndexes = [0, 1, 2, 3, 4]
+const starChars = '★★★★★'
+
+const containerRef = ref<UniElement | null>(null)
+const isInteractive = computed<boolean>(() => props.editable == true && props.disable != true)
+const isPointerFine = ref<boolean>(false)
+const backStarPlainValue = computed<boolean>(() => props.backStarPlain == true || props.plain == true)
+
+// #ifdef WEB
+isPointerFine.value = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+let mediaQueryList : MediaQueryList | null = null
+let mediaChangeListener : ((event : MediaQueryListEvent) => void) | null = null
 // #endif
 
-const stars = computed(() => {
-  if (props.full != true) {
-    const value = Math.max(0, Math.min(5, props.modelValue ?? props.value ?? 0))
-    return '★'.repeat(Math.round(value))
-  }
-  return props.plain == true ? '☆☆☆☆☆' : '★★★★★'
-})
-
-const currentValue = ref<number>(props.modelValue ?? props.value ?? 0)
-
-watch((): number | null => props.modelValue ?? props.value ?? null, (value: number | null) => {
-  if (value != null && typeof value === 'number' && !isNaN(value)) {
-    currentValue.value = value
-  }
-}, { immediate: true })
-
-const calculatedWidth = computed(() => {
-  const rate = Math.max(0, Math.min(5, currentValue.value))
-  const percentage = `${rate / 5 * 100}%`
-
-  // #ifdef (APP && !VUE3-VAPOR) || APP-ANDROID
-  // Android 字间距前后均分；App VDOM 保留百分比裁剪。
-  return percentage
-  // #endif
-
-  // #ifdef WEB || MP || (APP-IOS && VUE3-VAPOR) || (APP-HARMONY && VUE3-VAPOR)
-  const spacing = props.letterSpacing ?? 0
-  if (spacing == 0) return percentage
-  // 字间距向后分配的平台，扣除小数星多占的间距。
-  return `calc(${percentage} - ${(rate - Math.floor(rate)) * spacing}px)`
-  // #endif
-})
-
-function updateRating(localX: number, width: number): void {
-  if (!isFinite(width) || width <= 0 || !isFinite(localX)) return
-
-  const clampedX = Math.max(0, Math.min(width, localX))
-  const value = Math.max(0, Math.min(5, Math.round(clampedX / width * 5)))
-  currentValue.value = value
-  emit('change', value)
-  emit('update:modelValue', value)
+function normalizeValue(value : number | null | undefined) : number {
+  if (value == null || typeof value != 'number' || isNaN(value)) return 0
+  return Math.max(0, Math.min(5, value))
 }
 
-async function onTap(event: UniPointerEvent): Promise<void> {
-  if (props.readonly == true) return
+const currentValue = ref<number>(normalizeValue(props.modelValue ?? props.value))
+const previewValue = ref<number | null>(null)
+const displayValue = computed<number>(() => previewValue.value ?? currentValue.value)
 
+const stars = computed<string>(() => {
+  const value = Math.round(normalizeValue(currentValue.value))
+  return '★'.repeat(value)
+})
+
+const backStars = computed<string>(() => {
+  const char = backStarPlainValue.value ? '☆' : '★'
+  return char.repeat(5)
+})
+
+const activeStars = starChars
+
+const activeWidth = computed<string>(() => {
+  const rate = normalizeValue(currentValue.value)
+  return `${rate / 5 * 100}%`
+})
+
+const editableContainerStyle = computed<string>(() => {
+  return isPointerFine.value ? '' : 'width: 200px; height: 40px;'
+})
+
+const starStyle = computed<string>(() => {
+  if (isPointerFine.value) {
+    return ''
+  }
+  return 'width: 40px; height: 40px; letter-spacing: 0px;'
+})
+
+function getStarClass(index : number) : string {
+  const active = index < displayValue.value
+  const stateClass = active ? 'rate-star-active' : 'rate-star-back'
+  const customClass = active
+    ? (props.starActiveClass ?? '')
+    : (props.starBackClass ?? props.starClass ?? '')
+  return customClass == '' ? stateClass : `${stateClass} ${customClass}`
+}
+
+function getStarChar(index : number) : string {
+  if (index < displayValue.value) return '★'
+  return backStarPlainValue.value ? '☆' : '★'
+}
+
+function valueFromX(x : number, width : number) : number {
+  if (!isFinite(x) || !isFinite(width) || width <= 0) return 1
+  const ratio = Math.max(0, Math.min(1, x / width))
+  return Math.min(5, Math.floor(ratio * 5) + 1)
+}
+
+function previewFromX(x : number, width : number) : void {
+  const next = valueFromX(x, width)
+  if (next != previewValue.value) {
+    previewValue.value = next
+  }
+}
+
+function cancelPreview() : void {
+  previewValue.value = null
+}
+
+function commitValue(value : number) : void {
+  const next = Math.max(1, Math.min(5, Math.round(value)))
+  previewValue.value = null
+  currentValue.value = next
+  emit('change', next)
+  emit('update:modelValue', next)
+}
+
+watch((): number | null => props.modelValue ?? props.value ?? null, (value : number | null) => {
+  if (value != null && typeof value == 'number' && !isNaN(value)) {
+    currentValue.value = normalizeValue(value)
+  }
+  previewValue.value = null
+}, { immediate: true })
+
+watch([() => props.editable, () => props.disable], () => {
+  previewValue.value = null
+  touchActive = false
+  pendingTouchEnd = false
+  measureSeq += 1
+})
+
+let rectLeft = 0
+let rectWidth = 0
+let hasRect = false
+let latestClientX = 0
+let touchActive = false
+let pendingTouchEnd = false
+let measureSeq = 0
+let lastTouchTime = 0
+
+function previewFromClientX(clientX : number) : void {
+  if (!hasRect || rectWidth <= 0) return
+  previewFromX(clientX - rectLeft, rectWidth)
+}
+
+function stopTouchEvent(event : UniTouchEvent) : void {
+  if (typeof event.preventDefault == 'function') {
+    event.preventDefault()
+  }
+  if (typeof event.stopPropagation == 'function') {
+    event.stopPropagation()
+  }
+}
+
+function onTouchStart(event : UniTouchEvent) : void {
+  if (isInteractive.value != true) return
+  lastTouchTime = Date.now()
+  const touch = event.touches.length > 0 ? event.touches[0] : null
+  if (touch == null) return
+  latestClientX = touch.clientX
+  touchActive = true
+  pendingTouchEnd = false
+  measureSeq += 1
+  const seq = measureSeq
+  hasRect = false
   // #ifdef MP
-  const rect = await uni.getElementById(containerId)?.getBoundingClientRectAsync()
-  if (rect == null) return
-  updateRating(event.clientX - rect.left, rect.width)
+  const element = containerRef.value
+  if (element == null) return
+  const rectPromise = element.getBoundingClientRectAsync()
+  if (rectPromise == null) return
+  rectPromise.then((rect : DOMRect | null) => {
+    if (seq != measureSeq || rect == null) return
+    rectLeft = rect.left
+    rectWidth = rect.width
+    hasRect = rectWidth > 0
+    if (!hasRect) return
+    if (pendingTouchEnd) {
+      pendingTouchEnd = false
+      commitValue(valueFromX(latestClientX - rectLeft, rectWidth))
+    } else if (touchActive) {
+      previewFromClientX(latestClientX)
+    }
+  })
   // #endif
-
   // #ifndef MP
-  const container = event.currentTarget as UniElement | null
-  if (container == null) return
+  const element = containerRef.value
+  if (element == null) return
+  const rect = element.getBoundingClientRect()
+  rectLeft = rect.left
+  rectWidth = rect.width
+  hasRect = rectWidth > 0
+  if (hasRect) previewFromClientX(latestClientX)
+  // #endif
+}
 
-  // #ifdef WEB
-  updateRating((event as PointerEvent).offsetX, container.offsetWidth)
-  // #endif
-  // #ifndef WEB
-  const rect = container.getBoundingClientRect()
-  updateRating(event.clientX - rect.left, rect.width)
-  // #endif
-  // #endif
+function onTouchMove(event : UniTouchEvent) : void {
+  if (isInteractive.value != true) return
+  stopTouchEvent(event)
+  const touch = event.touches.length > 0 ? event.touches[0] : null
+  if (touch != null) latestClientX = touch.clientX
+  if (touchActive && hasRect) previewFromClientX(latestClientX)
+}
+
+function onTouchEnd(_event : UniTouchEvent) : void {
+  if (isInteractive.value != true) return
+  lastTouchTime = Date.now()
+  touchActive = false
+  if (previewValue.value != null) {
+    commitValue(previewValue.value)
+    return
+  }
+  if (hasRect) {
+    commitValue(valueFromX(latestClientX - rectLeft, rectWidth))
+  } else {
+    pendingTouchEnd = true
+  }
+}
+
+function onTouchCancel(_event : UniTouchEvent) : void {
+  if (isInteractive.value != true) return
+  touchActive = false
+  pendingTouchEnd = false
+  measureSeq += 1
+  cancelPreview()
 }
 
 // #ifdef WEB
-function onKeydown(event : KeyboardEvent) : void {
-	if (event.ctrlKey || event.altKey || event.shiftKey || event.metaKey) return
-  if (props.readonly == true) return
+function onMouseMove(event : UniMouseEvent) : void {
+  if (!isPointerFine.value || !isInteractive.value) return
+  if (Date.now() - lastTouchTime < 500) return
+  const element = containerRef.value
+  if (element == null) return
+  const rect = element.getBoundingClientRect()
+  if (rect.width <= 0) return
+  previewFromX(event.clientX - rect.left, rect.width)
+}
 
+function onMouseLeave() : void {
+  if (!isPointerFine.value || !isInteractive.value) return
+  cancelPreview()
+}
+
+function onClick(event : UniPointerEvent) : void {
+  if (!isPointerFine.value || !isInteractive.value) return
+  if (Date.now() - lastTouchTime < 500) return
+  const element = containerRef.value
+  if (element == null) return
+  const rect = element.getBoundingClientRect()
+  if (rect.width <= 0) return
+  commitValue(valueFromX(event.clientX - rect.left, rect.width))
+}
+
+function onKeydown(event : KeyboardEvent) : void {
+  if (event.ctrlKey || event.altKey || event.shiftKey || event.metaKey) return
+  if (!isInteractive.value) return
   const key = event.key as string
   let value = Math.round(currentValue.value)
   if (key == 'ArrowRight' || key == 'ArrowUp') {
@@ -322,32 +533,74 @@ function onKeydown(event : KeyboardEvent) : void {
   } else {
     return
   }
-
   if (value === currentValue.value) return
+  previewValue.value = null
   currentValue.value = value
   emit('change', value)
   emit('update:modelValue', value)
 }
+
+onMounted(() => {
+  mediaQueryList = window.matchMedia('(hover: hover) and (pointer: fine)')
+  isPointerFine.value = mediaQueryList.matches
+  mediaChangeListener = (event : MediaQueryListEvent) => {
+    isPointerFine.value = event.matches
+    cancelPreview()
+  }
+  if (mediaQueryList.addEventListener != null) {
+    mediaQueryList.addEventListener('change', mediaChangeListener)
+  } else if (mediaQueryList.addListener != null) {
+    mediaQueryList.addListener(mediaChangeListener)
+  }
+})
+
+onUnmounted(() => {
+  if (mediaQueryList != null && mediaChangeListener != null) {
+    if (mediaQueryList.removeEventListener != null) {
+      mediaQueryList.removeEventListener('change', mediaChangeListener)
+    } else if (mediaQueryList.removeListener != null) {
+      mediaQueryList.removeListener(mediaChangeListener)
+    }
+  }
+  mediaQueryList = null
+  mediaChangeListener = null
+})
 // #endif
 </script>
 
 <style>
-.stars-pos {
-  /* 确保两个 star 的位置重叠 */
+.rate-editable {
+  flex-direction: row;
+  align-self: flex-start;
+}
+.rate-star {
+  font-size: 24px;
+  align-content: center;
+  text-align: center;
+}
+.rate-star-active,
+.rate-single-active {
+  color: var(--uni-system-yellow, #ffcc00);
+}
+.rate-star-back,
+.rate-readonly-back {
+  color: var(--uni-system-gray-3, #c7c7cc);
+}
+.rate-readonly {
+  position: relative;
+  align-self: flex-start;
+}
+.rate-readonly-back {
+  white-space: nowrap;
+}
+.rate-readonly-active {
+  color: var(--uni-system-yellow, #ffcc00);
   position: absolute;
   top: 0;
   left: 0;
-  overflow: hidden; /* 关键：裁剪点亮层 */
-}
-.gray-stars {
-  color: var(--uni-system-gray-3, #c7c7cc); /* 未点亮的占位星形 */
-  position: relative; /* 确保底层可见 */
-}
-.active-init-width {
-  width: 0px; /* full时高亮星的初始宽度 */
-}
-.active-color {
-  color: var(--uni-system-yellow, #ffcc00); /* 点亮颜色 */
+  overflow: hidden;
+  white-space: nowrap;
+  align-self: flex-start;
 }
 /* #ifdef WEB */
 .rate-interactive {
@@ -359,10 +612,13 @@ function onKeydown(event : KeyboardEvent) : void {
 }
 /* #endif */
 @media (prefers-color-scheme: dark) {
-  .gray-stars {
+  .rate-star-back,
+  .rate-readonly-back {
     color: var(--uni-system-gray-3, #606060);
   }
-  .active-color {
+  .rate-star-active,
+  .rate-single-active,
+  .rate-readonly-active {
     color: var(--uni-system-yellow, #ffd65a);
   }
   /* #ifdef WEB */

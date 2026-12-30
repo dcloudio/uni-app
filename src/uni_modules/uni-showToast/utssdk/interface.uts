@@ -1277,7 +1277,9 @@ export type HideToastCompleteCallback = (res: any) => void
 
 export type HideToastOptions = {
   /**
-   * 是否关闭所有类型的 toast，默认不关闭。仅鸿蒙平台支持。
+   * 是否关闭所有类型的 toast，默认为 true，传入 false 时不关闭系统 toast。废弃
+   * @deprecated
+   * @internal
    * @uniPlatform
     {
       "app": {

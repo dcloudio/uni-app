@@ -361,6 +361,7 @@
           }
         },
         // #ifdef WEB
+        getElement: () => proxy?.$el,
         canShowPointer: () => !props.disabled && !isChecked.value,
         setLabelHovered,
         // #endif

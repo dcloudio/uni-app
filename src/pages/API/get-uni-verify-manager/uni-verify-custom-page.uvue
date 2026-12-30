@@ -181,7 +181,9 @@
 		if (data.autoTest) {
 			nextTick(() => {
 				privacyChecked.value = true
-				loginIn()
+				setTimeout(function() {
+				  loginIn()
+				}, 500);
 			})
 		}
 		// #endif

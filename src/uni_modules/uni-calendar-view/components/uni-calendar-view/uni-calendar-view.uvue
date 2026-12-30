@@ -43,15 +43,14 @@
 						class="day-cell" :class="[
 						props.dayWrapClass,
 						props.compact == 2 ? 'day-cell-cp' : '',
-						day.rangePos == 3 && !day.isDisabled ? 'day-range' : '',
-						day.rangePos == 3 && !day.isDisabled ? 'day-range-wrap' : '',
-						day.rangePos == 3 && !day.isDisabled ? props.rangeClass : '',
-						day.isSelected && !day.isDisabled ? 'day-selected' : '',
-						day.rangePos == 1 && !day.isDisabled ? (props.compact == 2 ? 'day-range-start-wrap-cp' : 'day-range-start-wrap') : '',
-						day.rangePos == 2 && !day.isDisabled ? (props.compact == 2 ? 'day-range-end-wrap-cp' : 'day-range-end-wrap') : '',
-						day.rangePos == 4 && !day.isDisabled ? 'day-range-single-wrap' : '',
-						day.isSelected && !day.isDisabled ? props.daySelectedClass : '',
-						day.day > 0 && !day.isDisabled ? 'day-clickable' : ''
+						day.rangePos == 3 ? 'day-range day-range-wrap' : '',
+						day.rangePos == 3 ? props.rangeClass : '',
+						day.isSelected ? 'day-selected' : '',
+						day.rangePos == 1 ? (props.compact == 2 ? 'day-range-start-wrap-cp' : 'day-range-start-wrap') : '',
+						day.rangePos == 2 ? (props.compact == 2 ? 'day-range-end-wrap-cp' : 'day-range-end-wrap') : '',
+						day.rangePos == 4 ? 'day-range-single-wrap' : '',
+						day.isSelected ? props.daySelectedClass : '',
+						day.clickable ? 'day-clickable' : ''
 					]">
 						<view v-if="(day.rangePos == 1 && (hasStartSlot || props.rangeStartLabel.length > 0)) || (day.rangePos == 2 && (hasEndSlot || props.rangeEndLabel.length > 0))"
 							class="day-slot" :class="props.rangeLabelClass">
@@ -60,12 +59,12 @@
 							<slot v-else-if="day.rangePos == 2 && hasEndSlot" name="range-end" :date="day.date"
 								:start="rangeStart" :end="rangeEnd" />
 							<text flatten v-else class="day-range-label"
-								:class="day.isSelected && !day.isDisabled ? 'day-selected-text' : ''">{{ day.rangePos == 1 ? props.rangeStartLabel : props.rangeEndLabel }}</text>
+								:class="day.isSelected ? 'day-selected-text' : ''">{{ day.rangePos == 1 ? props.rangeStartLabel : props.rangeEndLabel }}</text>
 						</view>
 						<text v-else flatten class="day-extra-text" :class="[
 							props.dayTopClass,
 							day.isDisabled ? 'day-extra-disabled' : '',
-							day.isSelected && !day.isDisabled ? 'day-selected-text' : ''
+							day.isSelected ? 'day-selected-text' : ''
 						]">{{ day.topText }}</text>
 						<text flatten class="day-text day-text-inner" :class="[
 							props.dayClass,
@@ -75,12 +74,12 @@
 							day.isToday ? props.todayClass : '',
 							day.isHoliday ? 'day-holiday' : '',
 							day.isDisabled ? 'day-disabled' : '',
-							day.isSelected && !day.isDisabled ? 'day-selected-text' : ''
+							day.isSelected ? 'day-selected-text' : ''
 						]">{{ day.day > 0 ? day.day : '' }}</text>
 						<text flatten class="day-extra-text" :class="[
 							props.dayBottomClass,
 							day.isDisabled ? 'day-extra-disabled' : '',
-							day.isSelected && !day.isDisabled ? 'day-selected-text' : ''
+							day.isSelected ? 'day-selected-text' : ''
 						]">{{ day.bottomText }}</text>
 					</view>
 				</template>
@@ -89,20 +88,20 @@
 					<view v-for="(day, dayIndex) in item.days" :key="dayIndex" class="day-hit"
 						style="position: relative;"
 						flatten
-						:class="[props.compact == 1 ? 'day-hit-cp' : '', day.day > 0 && !day.isDisabled ? 'day-clickable' : '']">
+						:class="[props.compact == 1 ? 'day-hit-cp' : '', day.clickable ? 'day-clickable' : '']">
 						<text flatten class="day-text day-mark" style="position: relative;" :class="[
 							props.dayClass,
 							day.day == 0 ? 'day-empty' : '',
 							day.isToday ? 'day-today' : '',
 							day.isToday ? props.todayClass : '',
 							day.isHoliday ? 'day-holiday' : '',
-							day.rangePos == 3 && !day.isDisabled ? 'day-range day-range-normal' : '',
-							day.rangePos == 3 && !day.isDisabled ? props.rangeClass : '',
-							day.isSelected && !day.isDisabled ? 'day-selected' : '',
-							day.rangePos == 1 && !day.isDisabled ? 'day-range-start-text' : '',
-							day.rangePos == 2 && !day.isDisabled ? 'day-range-end-text' : '',
-							day.rangePos == 4 && !day.isDisabled ? 'day-range-single-text' : '',
-							day.isSelected && !day.isDisabled ? props.daySelectedClass : '',
+							day.rangePos == 3 ? 'day-range day-range-normal' : '',
+							day.rangePos == 3 ? props.rangeClass : '',
+							day.isSelected ? 'day-selected' : '',
+							day.rangePos == 1 ? 'day-range-start-text' : '',
+							day.rangePos == 2 ? 'day-range-end-text' : '',
+							day.rangePos == 4 ? 'day-range-single-text' : '',
+							day.isSelected ? props.daySelectedClass : '',
 							day.isDisabled ? 'day-disabled' : ''
 						]">{{ day.day > 0 ? day.day : '' }}</text>
 					</view>
@@ -751,6 +750,7 @@ type DayInfo = {
 	isWeekend: boolean
 	isHoliday: boolean
 	isDisabled: boolean
+	clickable: boolean
 	weekday: number
 	topText: string
 	bottomText: string
@@ -1180,6 +1180,7 @@ function createEmptyDay() : DayInfo {
 		isWeekend: false,
 		isHoliday: false,
 		isDisabled: false,
+		clickable: false,
 		weekday: 0,
 		topText: '',
 		bottomText: '',
@@ -1240,7 +1241,8 @@ function generateMonthDays(year : number, month : number) : DayInfo[] {
 		const date = new Date(year, month - 1, day)
 		const dateStr = toDateKey(year, month, day)
 		const weekday = date.getDay()
-		const rangePos = props.range ? computeRangePos(dateStr, rangeStart.value, rangeEnd.value) : 0
+		const isDisabled = isDateDisabled(dateStr)
+		const rangePos = !isDisabled && props.range ? computeRangePos(dateStr, rangeStart.value, rangeEnd.value) : 0
 
 		let topText = ''
 		let bottomText = ''
@@ -1260,10 +1262,11 @@ function generateMonthDays(year : number, month : number) : DayInfo[] {
 			day: day,
 			date: dateStr,
 			isToday: isTodayDate(year, month, day),
-			isSelected: props.range ? (rangePos == 1 || rangePos == 2 || rangePos == 4) : dateStr == selectedDate.value,
+			isSelected: !isDisabled && (props.range ? (rangePos == 1 || rangePos == 2 || rangePos == 4) : dateStr == selectedDate.value),
 			isWeekend: weekday == 0 || weekday == 6,
 			isHoliday: isHolidayDate(dateStr),
-			isDisabled: isDateDisabled(dateStr),
+			isDisabled: isDisabled,
+			clickable: !isDisabled,
 			weekday: weekday,
 			topText: topText,
 			bottomText: bottomText,
@@ -1350,7 +1353,7 @@ function updateSelectedStateOptimized(oldDate : string, newDate : string) {
 				if (oldDate.length > 0 && day.date == oldDate) {
 					day.isSelected = false
 				} else if (newDate.length > 0 && day.date == newDate) {
-					day.isSelected = true
+					day.isSelected = !day.isDisabled
 				}
 			}
 		}
@@ -1373,7 +1376,7 @@ function syncRangeState() {
 			if (day.day == 0) {
 				continue
 			}
-			const pos = computeRangePos(day.date, start, end)
+			const pos = day.isDisabled ? 0 : computeRangePos(day.date, start, end)
 			day.rangePos = pos
 			day.isSelected = pos == 1 || pos == 2 || pos == 4
 		}

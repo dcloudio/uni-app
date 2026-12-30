@@ -100,10 +100,10 @@ async function saveMediaGroupScreenshots(page, prefix, groups, componentClass) {
 		(prefix === 'media-query' || prefix === 'pointer-hover')
 	if (!isApp) {
 		// 微信小程序每次只渲染一个分组，不需要再通过 scroll-view 分段截图。
-		// 直接截取完整页面，避免截图时再次查询自定义组件内部节点导致超时。
+		// 微信单组内容在视口内，避免 scroll-view 长截图偶发无响应。
 		if (singleGroupNoScroll) {
 			await page.waitFor(600)
-			const image = await program.screenshot({ fullPage: true })
+			const image = await program.screenshot({ fullPage: !isMpWeixin })
 			expect(image).toSaveImageSnapshot({ customSnapshotIdentifier: () => `${prefix}-${groups[0]}` })
 			return
 		}

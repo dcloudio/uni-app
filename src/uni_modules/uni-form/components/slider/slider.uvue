@@ -37,16 +37,16 @@
     </view>
 
     <!-- 显示当前值 -->
-    <text flatten v-if="props.showValue" class="uni-slider-value" style="width: 35px;font-size: 14px;align-self: center;margin-left: 5px;white-space: nowrap;">
+    <text flatten v-if="props.showValue" class="uni-slider-value" style="width: 36px;font-size: 14px;align-self: center;margin-left: 4px;white-space: nowrap;">
       {{ currentValue }}
     </text>
   </view>
 </template>
 
 <script setup lang="ts">
-  import { FORM_KEY, LABEL_KEY, dispatchLabelClick, registerLabelTarget } from '../common.ts'
+  import { FORM_KEY } from '../common.ts'
   import { UniSliderChangeEvent, UniSliderElement } from './global.ts'
-  import { ActivatableChild, FormContext, LabelContext } from '../types.ts'
+  import { FormContext } from '../types.ts'
 
   defineOptions({
     name: 'slider',
@@ -349,10 +349,6 @@
      */
     thumbClass ?: string.ClassString
   }
-
-  const attrs = useAttrs()
-  const id = attrs.id ?? ''
-  let unregisterLabelTarget: (() => void) | null = null
 
   // Props 定义
   const props = withDefaults(defineProps<SliderProps>(), {
@@ -765,7 +761,7 @@
   }
 
   function handleThumbClick(e : MouseEvent) {
-    // label 和辅助技术的 click 没有 pointer 流程；指针点击已在拖动处理中完成聚焦。
+    // 辅助技术触发的 click 可能没有 pointer 流程，需单独聚焦。
     if (e.detail == 0) focusThumb()
   }
 
@@ -1049,22 +1045,6 @@
         }
       })
     }
-    // register with label if available
-    const labelCtx = inject<LabelContext | null>(LABEL_KEY, null)
-    const target: ActivatableChild = {
-      id: id.length > 0 ? id : props.name,
-      activate: (event: UniPointerEvent) => {
-        const element = thumbRef.value
-        if (element != null) dispatchLabelClick(element, event)
-      },
-      getDisabled: () => props.disabled
-    }
-    if (labelCtx != null) {
-      labelCtx.register(target)
-    }
-    if (id.length > 0) {
-      unregisterLabelTarget = registerLabelTarget(id, target)
-    }
 
     // #ifdef WEB
     // 监听窗口resize
@@ -1078,16 +1058,6 @@
     if (formCtx != null && props.name.length > 0) {
       formCtx.unregisterField(props.name)
     }
-    const labelCtx = inject<LabelContext | null>(LABEL_KEY, null)
-    if (labelCtx != null) {
-      if (id.length > 0) {
-        labelCtx.unregister(id)
-      } else if (props.name.length > 0) {
-        labelCtx.unregister(props.name)
-      }
-    }
-    unregisterLabelTarget?.()
-    unregisterLabelTarget = null
     resetInteractionState()
   })
   onBeforeUnmount(() => {

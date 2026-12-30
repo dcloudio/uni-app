@@ -81,9 +81,7 @@ export function toShowToast(options : ShowToastOptions) {
 export function toHideToast(options : HideToastOptions | null) {
 	try {
 		MCToast.mc_remove()
-		if (options?.allType == true) {
-			UniApplicationToastPresenter.remove()
-		}
+		UniApplicationToastPresenter.remove()
 		const res : HideToastSuccess = {
 			errMsg: "hideToast:ok"
 		}

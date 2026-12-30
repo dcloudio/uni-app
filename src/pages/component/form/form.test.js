@@ -156,5 +156,5 @@ async function changeData(page) {
 			comment:CHANGE_COMMENT
 		}
 	})
-	await page.waitFor(100)
+	await page.nextTick()
 }

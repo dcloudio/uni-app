@@ -1,26 +1,3 @@
-import {
-	BLECharacteristicValueChangeCallback,
-	BluetoothAdapterStateChangeCallback,
-	BluetoothDeviceFoundCallback,
-	BLEConnectionStateChangeCallback,
-	BLEMTUChangeCallback,
-	CloseBLEConnectionOptions,
-	CloseBluetoothAdapterOptions,
-	CreateBLEConnectionOptions,
-	GetBLEDeviceCharacteristicsOptions,
-	GetBLEDeviceRSSIOptions,
-	GetBLEDeviceServicesOptions,
-	GetBLEMTUOptions,
-	GetBluetoothDevicesOptions,
-	GetBluetoothAdapterStateOptions,
-	GetConnectedBluetoothDevicesOptions,
-	NotifyBLECharacteristicValueChangeOptions,
-	OpenBluetoothAdapterOptions,
-	ReadBLECharacteristicValueOptions,
-	StartBluetoothDevicesDiscoveryOptions,
-	StopBluetoothDevicesDiscoveryOptions,
-	WriteBLECharacteristicValueOptions
-} from '../../../../uni_modules/uni-bluetooth/utssdk/interface.uts'
 import { BleApiContext, BleApiTrace, BlePlatform } from './BleWorkspaceTypes.ts'
 
 export type BleApiTraceSink = (trace : BleApiTrace) => void

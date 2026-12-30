@@ -82,6 +82,15 @@
 				}
 			] as Page[],
 		},
+		// #ifdef APP-ANDROID
+		{
+			id: 'animation-perf',
+			url: 'animation-perf',
+			name: '动画性能测试',
+			open: false,
+			pages: [] as Page[],
+		},
+		// #endif
 		{
 			id: '2000-image',
 			url: '2000-image',

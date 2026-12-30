@@ -1,7 +1,10 @@
 const platform = (process.env.uniTestPlatformInfo || '').toLowerCase()
 const isWeb = platform.startsWith('web') || platform.startsWith('h5')
+const isIOS = platform.startsWith('ios')
 const isMP = platform.startsWith('mp')
 const PAGE = '/pages/component/movable-view/movable-view'
+
+if (isIOS) jest.setTimeout(30000)
 
 describe('uni-movable', () => {
 	if (isMP) {
@@ -40,6 +43,9 @@ describe('uni-movable', () => {
 	async function tap(id) {
 		if (isWeb) {
 			await (await page.$('#' + id)).tap()
+		} else if (isIOS && id === 'scale') {
+			// iOS 的 idb 每次点击都会重新连接，按钮可直接通过自动化元素触发。
+			await (await page.$('#' + id)).tap()
 		} else {
 			const { x, y } = await screenCenter(id)
 			await program.device.tap(x, y)
@@ -59,7 +65,7 @@ describe('uni-movable', () => {
 	}
 
 	async function drag(dx, dy) {
-		if (isWeb) {
+		if (isWeb || isIOS) {
 			const rect = await position()
 			const x = rect.left + rect.width / 2
 			const y = rect.top + rect.height / 2

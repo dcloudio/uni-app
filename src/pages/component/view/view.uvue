@@ -92,9 +92,9 @@
 		height : number,
 	}
 
-	// 计算自定义组件根节点在屏幕中的位置（用于自动化测试点击）
-	const get_hover_child_rect = () : HoverChildRectType | null => {
-		const el = uni.getElementById("hover-child")
+	// 获取点击态测试目标在页面中的位置
+	const get_hover_rect = (id : string) : HoverChildRectType | null => {
+		const el = uni.getElementById(id)
 		const rect = el?.getBoundingClientRect() ?? null
 		if (rect == null) {
 			return null
@@ -109,7 +109,7 @@
 
 	defineExpose({
 		data,
-		get_hover_child_rect
+		get_hover_rect
 	})
 </script>
 

@@ -39,13 +39,13 @@ describe('view-test', () => {
 	//     const win = await program.callUniMethod('getWindowInfo')
 	//     const statusTop = win.statusBarHeight || (win.safeAreaInsets && win.safeAreaInsets.top) || 0
 	//     // 元素位于 scroll-view 内，若在折叠线以下，先滚动到屏幕中部，保证可点击
-	//     let rect = await page.callMethod('get_hover_child_rect')
+	//     let rect = await page.callMethod('get_hover_rect', 'hover-child')
 	//     console.log('rect1', JSON.stringify(rect))
 	//     const delta = Math.round(statusTop + 44 + rect.top + rect.height / 2 - win.windowHeight * 0.5)
 	//     if (delta > 0) {
 	//       await page.setData({ data: { scroll_top: delta } })
 	//       await page.waitFor(300)
-	//       rect = await page.callMethod('get_hover_child_rect')
+	//       rect = await page.callMethod('get_hover_rect', 'hover-child')
 	//       console.log('rect2', JSON.stringify(rect))
 	//     }
 
@@ -95,16 +95,14 @@ describe('view-test', () => {
 				}
 			})
 			await page.waitFor(100)
-			await program.tap({ x: 150, y: 600, duration: 2000 })
-			// const systemInfo = await program.systemInfo()
-			// const devicePixelRatio = systemInfo.devicePixelRatio
-			// const positionX = systemInfo.screenWidth / 2
-			// const positionY = systemInfo.screenWidth
-			// await program.tap({
-			//   x: positionX,
-			//   y: positionY,
-			//   duration: 5000
-			// })
+			const win = await program.callUniMethod('getWindowInfo')
+			const pageTop = (win.safeAreaInsets?.top ?? win.statusBarHeight ?? 0) + (win.navigationBarHeight ?? 44)
+			const { left, top, width, height } = await page.callMethod('get_hover_rect', 'view-child1')
+			await program.tap({
+				x: Math.round(left + width / 2),
+				y: Math.round(pageTop + top + height / 2),
+				duration: 2000
+			})
 
 			// 通过检查样式来判断 hover-class 是否生效
 			const viewChild1 = await page.$('#view-child1')
