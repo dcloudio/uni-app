@@ -7337,14 +7337,6 @@ function createNormalizeUrl(type, options = {}) {
   };
 }
 const API_HIDE_TOAST = "hideToast";
-const HideToastProtocol = {
-  allType: Boolean
-};
-const HideToastOptions = {
-  formatArgs: {
-    allType: false
-  }
-};
 const API_LOAD_FONT_FACE = "loadFontFace";
 const LoadFontFaceProtocol = {
   family: {
@@ -29603,15 +29595,11 @@ const showToast = /* @__PURE__ */ defineAsyncApi(
 );
 const hideToast = /* @__PURE__ */ defineAsyncApi(
   API_HIDE_TOAST,
-  (args, { resolve, reject }) => {
+  (_, { resolve }) => {
     hidePopup("onHideToast", pageToast);
-    if (args == null ? void 0 : args.allType) {
-      hidePopup("onHideToast", appToast);
-    }
+    hidePopup("onHideToast", appToast);
     resolve();
-  },
-  HideToastProtocol,
-  HideToastOptions
+  }
 );
 function hidePopup(type, controller) {
   const { t } = useI18n();
