@@ -1,9 +1,12 @@
 import { ChooseFileOptions, ChooseFileTempFile,ChooseFileSuccess } from "../../interface.uts"
+import { MediaErrorImpl, UniError_ChooseFile } from '../../unierror.uts'
+import Activity from 'android.app.Activity';
 import Intent from 'android.content.Intent';
 import Uri from 'android.net.Uri';
 import OpenableColumns from 'android.provider.OpenableColumns';
 import File from 'java.io.File';
 const REQUEST_CODE : Int = 10
+let chooserGeneration : Int = 0
 let resultCallBack : ((requestCode : Int, resultCode : Int, data ?: Intent) => void) | null = null
 
 function getFilePathEntry(uri : Uri) : ChooseFileTempFile {
@@ -61,10 +64,13 @@ export function chooseFileUtil(options : ChooseFileOptions) {
 	intent.addCategory(Intent.CATEGORY_OPENABLE);
 	intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, options.count == 1 ? false : true);
 
+	const generation = ++chooserGeneration
 	resultCallBack = (requestCode : Int, resultCode : Int, data ?: Intent) => {
-		if (requestCode == REQUEST_CODE) {
-			UTSAndroid.offAppActivityResult(resultCallBack!);
-			if (resultCode == -1 && data != null) {
+		const listener = resultCallBack
+		if (requestCode == REQUEST_CODE && generation == chooserGeneration && listener != null) {
+			resultCallBack = null
+			UTSAndroid.offAppActivityResult(listener)
+			if (resultCode == Activity.RESULT_OK && data != null) {
 				const resData = data.getClipData();
 				const chooseFileTempFile : ChooseFileTempFile[] = []
 
@@ -88,8 +94,12 @@ export function chooseFileUtil(options : ChooseFileOptions) {
 					tempFiles:chooseFileTempFile,
 					tempFilePaths:[]
 				} as ChooseFileSuccess)
+			} else {
+				const errorCode = resultCode == Activity.RESULT_CANCELED ? 1101001 : 1101010
+				const error = new MediaErrorImpl(errorCode, UniError_ChooseFile)
+				options.fail?.(error)
+				options.complete?.(error)
 			}
-			resultCallBack = null
 		}
 	}
 
