@@ -1,4 +1,5 @@
 import type { ComponentPublicInstance } from 'vue'
+import { isFunction } from '@vue/shared'
 import {
   type UniDOMStringMap,
   type UniDOMStringMapSource,
@@ -26,6 +27,24 @@ declare module '@vue/runtime-core' {
 export interface UniElementConstructor {
   new (id: string, tagName: string): UniElement
   $vm: ComponentPublicInstance
+}
+
+function createElementQuery(vm: ComponentPublicInstance) {
+  const { $mpPlatform, $mpType, $scope } = vm as unknown as {
+    $mpPlatform: string
+    $mpType: string
+    $scope?: { createSelectorQuery?: typeof uni.createSelectorQuery }
+  }
+  if ($mpPlatform !== 'mp-alipay') {
+    return uni.createSelectorQuery().in(vm)
+  }
+  // 支付宝全局查询会命中其他组件的同名节点，优先在所属原生实例内查询。
+  if (isFunction($scope?.createSelectorQuery)) {
+    return $scope.createSelectorQuery()
+  }
+  // 旧基础库的 in 只接受原生 Component，传 Page 会查不到节点。
+  const query = uni.createSelectorQuery()
+  return $mpType === 'component' && $scope ? query.in($scope) : query
 }
 
 let uniElementScrollCommandId = 0
@@ -153,11 +172,7 @@ export class UniElement {
   }
 
   _getBoundingClientRectAsync(callback) {
-    const query =
-      (this.$vm as ComponentPublicInstance & { $mpPlatform: string })
-        .$mpPlatform === 'mp-alipay'
-        ? uni.createSelectorQuery()
-        : uni.createSelectorQuery().in(this.$vm)
+    const query = createElementQuery(this.$vm)
     query.select('#' + this.id).boundingClientRect()
     query.exec((res) => {
       const node = res[0]
