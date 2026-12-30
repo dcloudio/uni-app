@@ -46,7 +46,11 @@
 
 ### 暗黑模式
 
-App平台蒸汽模式从 5.25+ 起内置适配 radio 默认样式的暗黑模式。暗黑模式下，radio 未选中时背景色为 `#2c2c2c`，边框色为 `#656565`；选中时背景色和边框色为 `#007AFF`，图标颜色为 `#ffffff`；禁用时边框色为 `#373737`，图标颜色为 `#656565`。
+HBuilderX 5.25 起，App 蒸汽模式下的 `radio` 默认样式支持暗黑模式。
+
+HBuilderX 5.41 起，`radio` 未选中时的默认背景色在浅色模式下为 `#e9e9e9`，在暗黑模式下为 `#343434`。暗黑模式下，选中时的背景色和边框色均由 `#007aff` 改为 `#409cff`，图标颜色仍为 `#ffffff`。
+
+暗黑模式下，未选中时的边框色为 `#656565`。禁用时，边框色为 `#373737`，图标颜色为 `#656565`。
 
 ### 示例
 示例为[hello uni-app x alpha分支](https://gitcode.com/dcloud/hello-uni-app-x/blob/prod_alpha/pages/component/radio/radio.uvue)，与最新HBuilderX Alpha版同步。与最新正式版同步的master分支示例[另见](https://gitcode.com/dcloud/hello-uni-app-x/blob/master//pages/component/radio/radio.uvue) 
