@@ -65,7 +65,9 @@ export const FILTER_SET_ELEMENT_SCROLL = 'sR' // setScroll
 
 export const SCOPED_SLOT_IDENTIFIER = '__SCOPED_SLOT__'
 
-export function addUniViewAutoImportFilter(context: TransformContext) {
+export function addUniViewAutoImportFilter(
+  context: Pick<TransformContext, 'autoImportFilters'>
+) {
   const hasFilter = context.autoImportFilters.some(
     (filter) => filter.name === FILTER_MODULE_NAME
   )

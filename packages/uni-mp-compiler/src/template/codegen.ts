@@ -1,3 +1,4 @@
+import { stringLiteral } from '@babel/types'
 import { extend, hyphenate, isFunction, isPlainObject } from '@vue/shared'
 import {
   SLOT_DEFAULT_NAME,
@@ -35,15 +36,26 @@ import {
 } from '@vue/compiler-core'
 import type { TemplateCodegenOptions } from '../options'
 import type { NameScopedSlotDirectiveNode } from '../transforms/transformSlot'
-import { genExpr } from '../codegen'
+import { genBabelExpr, genExpr } from '../codegen'
+import { RENDER_SLOT } from '../runtimeHelpers'
 import { type ForElementNode, isForElementNode } from '../transforms/vFor'
 import { type IfElementNode, isIfElementNode } from '../transforms/vIf'
 import { findSlotName } from '../transforms/vSlot'
 import type { TransformContext } from '../transform'
-import { ATTR_ELEMENT_ID, ATTR_VUE_PROPS } from '../transforms/utils'
+import {
+  ATTR_ELEMENT_ID,
+  ATTR_VUE_PROPS,
+  FILTER_MODULE_NAME,
+  addUniViewAutoImportFilter,
+  filterName,
+} from '../transforms/utils'
 
 export interface TemplateCodegenContext {
   isX?: boolean
+  alipaySlot?: {
+    autoImportFilters: TemplateCodegenOptions['autoImportFilters']
+    push(code: string, nativeCode: string): void
+  }
   code: string
   directive: string
   scopeId?: string | null
@@ -77,7 +89,7 @@ const mpEscapeText = getEscaper(
 )
 
 export function generate(
-  { children }: RootNode,
+  { children, helpers }: RootNode,
   {
     slot,
     event,
@@ -111,11 +123,15 @@ export function generate(
     },
     isX,
   }
+  const isAlipayX = isX && process.env.UNI_PLATFORM === 'mp-alipay'
+  // #36115 支付宝作用域插槽的循环动态槽名会干扰其他具名槽的后备内容。
+  if (isAlipayX && filter?.generate && helpers.has(RENDER_SLOT)) {
+    context.alipaySlot = { autoImportFilters, push: context.push }
+  }
   children.forEach((node) => {
     genNode(node, context)
   })
   if (filter && filter.generate && autoImportFilters.length) {
-    const isAlipayX = isX && process.env.UNI_PLATFORM === 'mp-alipay'
     const templateCode = context.code
     // 支付宝 x 兼容钉钉：先输出 SJS 声明，再接回模板，否则动态 class 不生效。
     if (isAlipayX) {
@@ -140,9 +156,12 @@ export function generate(
   emitFile!({ type: 'asset', fileName: filename, source: context.code })
 }
 
-function isInVFor(node: SlotOutletNode): boolean {
+function isInVFor(node: SlotOutletNode, aliases?: string[]): boolean {
   while (node) {
-    if (isForElementNode(node)) {
+    if (
+      isForElementNode(node) &&
+      (!aliases || aliases.includes(node.vFor.valueAlias))
+    ) {
       return true
     }
     node = (node as any).parent
@@ -260,7 +279,21 @@ function genVFor(
   }
 }
 
+const alipaySlotIdentifiers = ['uS', FILTER_MODULE_NAME]
+
 function genSlot(node: SlotOutletNode, context: TemplateCodegenContext) {
+  if (context.alipaySlot && node.children.length) {
+    const prop = findProp(node, 'name')
+    const name = prop && isAttributeNode(prop) && prop.value?.content
+    // 循环变量遮蔽模板中的插槽列表或 SJS 模块时保留原生行为。
+    if (
+      name &&
+      name !== SLOT_DEFAULT_NAME &&
+      !isInVFor(node, alipaySlotIdentifiers)
+    ) {
+      return genAlipayNamedSlot(node, name, context)
+    }
+  }
   // 移除掉所有非name属性，即移除作用域插槽的绑定指令
   node.props = node.props.filter((prop) => {
     if (isAttributeNode(prop)) {
@@ -336,6 +369,55 @@ function genSlot(node: SlotOutletNode, context: TemplateCodegenContext) {
   if (isVIfSlot) {
     push(`</block>`)
   }
+}
+
+function genAlipayNamedSlot(
+  node: SlotOutletNode,
+  name: string,
+  context: TemplateCodegenContext
+) {
+  const { push } = context
+  const slot = context.alipaySlot!
+  addUniViewAutoImportFilter(slot)
+  if (isIfElementNode(node)) {
+    push('<block')
+    genVIfCode(node, context)
+    push('>')
+  }
+  if (isForElementNode(node)) {
+    push('<block')
+    genVFor(node, context)
+    push('>')
+  }
+
+  // 生成子节点会修改 AST，只遍历一次。原生分支保留内层 slot，
+  // 仅在外层未声明时继续展开内层判断，避免嵌套时产物逐层翻倍。
+  let fallback = ''
+  let nativeFallback: string | undefined
+  const childContext: TemplateCodegenContext = {
+    ...context,
+    push(code) {
+      fallback += code
+      if (nativeFallback !== undefined) nativeFallback += code
+    },
+    alipaySlot: {
+      autoImportFilters: slot.autoImportFilters,
+      push(code, nativeCode) {
+        nativeFallback = (nativeFallback ?? fallback) + nativeCode
+        fallback += code
+      },
+    },
+  }
+  node.children.forEach((child) => genNode(child, childContext))
+  const slotName = genBabelExpr(stringLiteral(name))
+  const condition = `${filterName('sNS')}(uS,${slotName})`
+  const nativeSlot = `<slot name="${name}">${nativeFallback ?? fallback}</slot>`
+  slot.push(
+    `<block a:if="{{${condition}}}">${nativeSlot}</block><block a:else>${fallback}</block>`,
+    nativeSlot
+  )
+  if (isForElementNode(node)) push('</block>')
+  if (isIfElementNode(node)) push('</block>')
 }
 
 function genTemplate(node: TemplateNode, context: TemplateCodegenContext) {

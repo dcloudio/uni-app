@@ -187,7 +187,26 @@ function hoverClass (value, mask) {
   return value === 'none' ? value : cls(value, mask)
 }
 
+function shouldUseNativeSlot(slots, name) {
+  // #36115 具名插槽的 v-if 为 false 时，uS 中仍可能包含该槽名。
+  // 此时会走原生插槽，若同时传入默认作用域插槽，支付宝仍可能不显示后备内容。
+  // 没有插槽声明信息时，保留原生调用方的插槽行为。
+  if (!slots || !slots.length) return true
+  for (var i = 0; i < slots.length; i++) {
+    var slot = slots[i]
+    // uni-app x 用单元素数组标记文本插槽。
+    if (
+      slot === name ||
+      (slot && typeof slot !== 'string' && slot[0] === name)
+    ) {
+      return true
+    }
+  }
+  return false
+}
+
 export default {
+  sNS: shouldUseNativeSlot,
   sS,
   sA,
   sR,
