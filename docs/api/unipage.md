@@ -387,7 +387,7 @@ pages.json里的内容是静态的，通过本API可以动态设置UniPage的Sty
 | navigationBarTitleText | String | `""` | x | x | 5.0 |
 | navigationBarTextStyle | String | `white` | x | x | 5.0 |
 | navigationBarBackgroundColor | String | `#007AFF` | x | x | 5.0 |
-| pageOrientation | String | `auto` | x | x | 5.0 |
+| pageOrientation | String | `auto` | 5.25 | x | 5.0 |
 | hideStatusBar | Boolean | `false` | x | x | 5.0 |
 
 ##### App VDOM 模式 @page-style-app-vdom
