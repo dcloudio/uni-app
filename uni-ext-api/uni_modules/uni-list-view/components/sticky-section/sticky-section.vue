@@ -41,6 +41,7 @@ defineOptions({
 
 const listViewId = inject<number>('__uni_recycle_view_id', 0)
 
+let keyList: string[] = []
 const renderRange = ref<[number, number]>([0, 0])
 const sectionId = generateUniqueId()
 
@@ -68,21 +69,17 @@ function updateIdKeyMap(ids: string[], keys: string[]) {
     }
 }
 
-const keyList = shallowRef<string[]>([])
-watch(keyList, (newList) => {
+function updateList(newList: string[]) {
+    keyList = newList
     ensureNativeChannelFn((nativeChannelFn: Function) => {
         nativeChannelFn(NATIVE_CHANNEL_ACTIONS.SECTION_UPDATE_LIST, sectionId, newList);
     })
-}, { flush: 'pre' })
-
-function updateList(newList: string[]) {
-    keyList.value = newList
     updateIdKeyMap(listIds, newList)
 }
 let listIds: string[] = []
 function updateListIds(ids: string[]) {
     listIds = ids
-    updateIdKeyMap(ids, keyList.value)
+    updateIdKeyMap(ids, keyList)
 }
 
 function resolveKeyById(id: string): string | undefined {
