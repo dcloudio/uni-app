@@ -137,15 +137,22 @@ describe('nvue-styler: DOM2 pseudo selectors', () => {
     '.parent > .editor::selection',
     '.editor:hover::selection',
     '.editor::selection.active',
-  ])('rejects unsupported DOM2 selector %s', (selector) => {
-    expect(() =>
-      objectifierWithMessages(postcss.parse(`${selector} { opacity: .5; }`), {
+  ])('warns and discards unsupported DOM2 selector %s', (selector) => {
+    const { obj, messages } = objectifierWithMessages(
+      postcss.parse(`${selector} { opacity: .5; }`),
+      {
         trim: false,
         simpleSelectorOnly: true,
         dom2: true,
         parseMessages: [],
-      })
-    ).toThrow('Unsupported pseudo-element')
+      }
+    )
+    expect(obj).toEqual({})
+    expect(messages).toHaveLength(1)
+    expect(messages[0]).toMatchObject({
+      type: 'warning',
+      text: `Unsupported pseudo-element selector: ${selector}`,
+    })
   })
 
   test('keeps existing pseudo-class conversion outside DOM2', () => {

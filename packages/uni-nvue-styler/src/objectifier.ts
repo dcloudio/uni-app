@@ -143,7 +143,8 @@ function transformSelector(
         pseudoElement !== '::selection' ||
         (hostSelector && !SIMPLE_SELECTOR_RE.test(hostSelector))
       ) {
-        throw new Error(`Unsupported pseudo-element selector: ${selector}`)
+        context.warn(node, `Unsupported pseudo-element selector: ${selector}`)
+        return
       }
       selector = hostSelector
     }
