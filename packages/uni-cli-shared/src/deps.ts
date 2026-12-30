@@ -12,7 +12,6 @@ const RESIZE_SENSOR_CSS = BASE_COMPONENTS_STYLE_PATH + 'resize-sensor.css'
 const REFRESHER_CSS = BASE_COMPONENTS_STYLE_PATH + 'refresher.css'
 
 const webVaporStyleComponents = new Set([
-  'editor',
   'icon',
   'input',
   'textarea',
