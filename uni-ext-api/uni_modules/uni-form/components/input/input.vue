@@ -739,13 +739,13 @@
 	watch(() => props.cursorSpacing, (newValue : number) => {
 		inputView?.updateCursorSpacing(newValue)
 	})
-	// 光标色：优先 cursor-color 属性，其次 CSS caret-color，都未设置时使用主题默认色
+	// 光标色：优先 cursor-color 属性，其次 CSS caret-color，auto 或未设置时使用主题默认色
 	const resolvedCursorColor = computed(() : string => {
 		if (props.cursorColor != '') {
 			return props.cursorColor
 		}
 		const caretColor = style.get('caret-color')
-		return caretColor || (isDarkTheme.value ? '#0A84FF' : '#007AFF')
+		return caretColor && caretColor != 'auto' ? caretColor : (isDarkTheme.value ? '#0A84FF' : '#007AFF')
 	})
 	watch(resolvedCursorColor, (newValue : string) => {
 		inputView?.updateCursorColor(newValue)
