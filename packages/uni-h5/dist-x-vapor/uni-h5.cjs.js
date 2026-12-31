@@ -7987,14 +7987,13 @@ class UniLoadingElement extends UniViewElement {
   }
 }
 function useLoadingStyle(targetElement, bold) {
-  const loadingSize = Vue.ref("16px");
-  const loadingBorderWidth = Vue.ref("1px");
-  Vue.ref("8px");
+  const minSide = Vue.ref(16);
+  const loadingSize = Vue.computed(() => `${minSide.value}px`);
+  const loadingBorderWidth = Vue.computed(() => `${minSide.value / 16 * (bold.value ? 2 : 1)}px`);
   return {
     width: loadingSize,
     height: loadingSize,
     borderWidth: loadingBorderWidth
-    // borderRadius: loadingBorderRadius,
   };
 }
 const t0$j = Vue.template('<div uni-loading uni-view data-v-212d40c7 class="default __uni_loading_container__" style="display: flex;"><div uni-view data-v-212d40c7>', 257);

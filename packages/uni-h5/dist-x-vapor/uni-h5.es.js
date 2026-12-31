@@ -16229,50 +16229,35 @@ class UniLoadingElement extends UniViewElement {
   }
 }
 function useLoadingStyle(targetElement, bold) {
-  const loadingSize = ref("16px");
-  const loadingBorderWidth = ref("1px");
-  const loadingBorderRadius = ref("8px");
+  const minSide = ref(16);
+  const loadingSize = computed(() => `${minSide.value}px`);
+  const loadingBorderWidth = computed(() => `${minSide.value / 16 * (bold.value ? 2 : 1)}px`);
   let observer = null;
-  const calculateLoadingWidth = (element, bold2) => {
-    const { width, height } = element.getBoundingClientRect();
-    const coefficient = bold2 ? 2 : 1;
-    const minSide = Math.min(width, height);
-    const calculatedWidth = minSide / 16 * coefficient;
-    loadingSize.value = `${minSide}px`;
-    loadingBorderWidth.value = `${calculatedWidth}px`;
-    loadingBorderRadius.value = `${minSide / 2}px`;
-  };
-  const setupObserver = (cb) => {
+  onMounted(() => {
     const el = targetElement.value;
     if (!el)
       return;
-    observer = new ResizeObserver((entries2) => {
-      cb(el);
+    const measure = (size) => {
+      minSide.value = Math.min((size == null ? void 0 : size.inlineSize) ?? el.offsetWidth, (size == null ? void 0 : size.blockSize) ?? el.offsetHeight);
+    };
+    if (typeof ResizeObserver === "undefined") {
+      measure();
+      observer = new MutationObserver(() => measure());
+      observer.observe(el, { attributeFilter: ["style", "class"] });
+      return;
+    }
+    observer = new ResizeObserver(([{ borderBoxSize }]) => {
+      measure(Array.isArray(borderBoxSize) ? borderBoxSize[0] : borderBoxSize);
     });
-    observer.observe(el);
-  };
-  onMounted(() => {
-    setupObserver((el) => {
-      calculateLoadingWidth(el, bold.value);
-    });
-    watchEffect(() => {
-      const _bold = bold.value;
-      const el = targetElement.value;
-      if (el !== null) {
-        calculateLoadingWidth(el, _bold);
-      }
-    });
+    observer.observe(el, { box: "border-box" });
   });
   onUnmounted(() => {
-    if (observer) {
-      observer.disconnect();
-    }
+    observer == null ? void 0 : observer.disconnect();
   });
   return {
     width: loadingSize,
     height: loadingSize,
     borderWidth: loadingBorderWidth
-    // borderRadius: loadingBorderRadius,
   };
 }
 const t0$r = template('<div uni-loading uni-view data-v-212d40c7 class="default __uni_loading_container__" style="display: flex;"><div uni-view data-v-212d40c7>', 257);
