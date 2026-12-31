@@ -1053,6 +1053,7 @@ Skyline 渲染配置
 | tabBar | object | 支付宝原生 tabBar 配置，会整体替换 pages.json 中 tabBar 生成的 app.json.tabBar，原生栏目列表字段为 items |
 | plugins | object | 写入 app.json 的支付宝小程序插件配置，覆盖 pages.json 中的同名字段 |
 | permission | object | 透传到 app.json 的小程序权限配置 |
+| usePrivacyCheck | boolean | 是否启用隐私授权检查 |
 | preloadRule | object | 透传到 app.json 的分包预下载规则，覆盖 pages.json 中的同名字段 |
 | subPackageBuildType | 'shared' | 编译器固定在 app.json 中写入 shared，使主包与分包共享 JS 模块 |
 | lazyCodeLoading | string | 写入 app.json 的代码按需执行配置 |
