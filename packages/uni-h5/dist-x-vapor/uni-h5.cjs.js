@@ -11340,14 +11340,14 @@ class UniSliderElement extends UniViewElement {
     return { vm: true };
   }
 }
-const t0$6 = Vue.template('<span uni-text class=uni-slider-value style="width: 36px;font-size: 14px;align-self: center;margin-left: 4px;white-space: nowrap;"> ');
+const t0$6 = Vue.template("<span uni-text> ");
 const t1$3 = Vue.template("<div uni-slider uni-view class=uni-slider><div uni-view><div uni-view><div uni-view></div></div><div uni-view class=uni-slider-handle-wrapper><div uni-view role=slider aria-orientation=horizontal></div></div></div>", 1);
 const _uniSliderElement = { value: "SLIDER" };
 const TOUCH_THRESHOLD = 4;
 const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
   ...{
     name: "slider",
-    externalClasses: ["track-class", "track-active-class", "thumb-class"],
+    externalClasses: ["track-class", "track-active-class", "thumb-class", "value-class"],
     rootElement: {
       name: "uni-slider-element",
       class: /* @__PURE__ */ Vue.initUniElementType(UniSliderElement, "slider")
@@ -11373,7 +11373,8 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
     foreColor: { default: "", type: null },
     trackClass: { default: "", type: null },
     trackActiveClass: { default: "", type: null },
-    thumbClass: { default: "", type: null }
+    thumbClass: { default: "", type: null },
+    valueClass: { default: "", type: null }
   },
   emits: ["update:modelValue", "update:value", "change", "changing"],
   setup(__props, { expose: __expose, emit: __emit }) {
@@ -11384,6 +11385,7 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
     const fillRef = Vue.ref(null);
     const handleRef = Vue.ref(null);
     const thumbRef = Vue.ref(null);
+    const showValueRef = Vue.ref(null);
     function setColor(element, color) {
       if (element == null)
         return;
@@ -11827,7 +11829,11 @@ const _sfc_main$6 = /* @__PURE__ */ Vue.defineVaporComponent({
     Vue.createIf(() => props2.showValue, () => {
       const n8 = t0$6();
       const x8 = Vue.txt(n8);
-      Vue.renderEffect(() => Vue.setText(x8, Vue.normalizeUniText(Vue.toDisplayString(Vue.unref(currentValue)))));
+      _setTemplateRef(n8, showValueRef, null, "showValueRef");
+      Vue.renderEffect(() => {
+        Vue.setClass(n8, ["uni-slider-value", props2.valueClass]);
+        Vue.setText(x8, Vue.normalizeUniText(Vue.toDisplayString(Vue.unref(currentValue))));
+      });
       return n8;
     });
     return n0;

@@ -11845,7 +11845,7 @@ const TOUCH_THRESHOLD = 4;
 const _sfc_main$6 = /* @__PURE__ */ defineComponent$2({
   ...{
     name: "slider",
-    externalClasses: ["track-class", "track-active-class", "thumb-class"],
+    externalClasses: ["track-class", "track-active-class", "thumb-class", "value-class"],
     rootElement: {
       name: "uni-slider-element",
       class: UniSliderElement
@@ -11872,7 +11872,8 @@ const _sfc_main$6 = /* @__PURE__ */ defineComponent$2({
     foreColor: { default: "", type: null },
     trackClass: { default: "", type: null },
     trackActiveClass: { default: "", type: null },
-    thumbClass: { default: "", type: null }
+    thumbClass: { default: "", type: null },
+    valueClass: { default: "", type: null }
   },
   emits: ["update:modelValue", "update:value", "change", "changing"],
   __vapor: true,
@@ -11884,6 +11885,7 @@ const _sfc_main$6 = /* @__PURE__ */ defineComponent$2({
     const fillRef = ref(null);
     ref(null);
     const thumbRef = ref(null);
+    ref(null);
     function setColor(element, color) {
       if (element == null)
         return;
@@ -12221,7 +12223,7 @@ const _sfc_main$6 = /* @__PURE__ */ defineComponent$2({
         class: "uni-slider"
       }, _attrs))}><div uni-view class="${ssrRenderClass([{ "uni-slider-track-disabled": props2.disabled }, "uni-slider-track"])}"><div uni-view class="${ssrRenderClass([props2.trackClass, "uni-slider-track-bg"])}"><div uni-view class="${ssrRenderClass([[props2.disabled ? "uni-slider-track-fill-disabled" : "", props2.trackActiveClass], "uni-slider-track-fill"])}" style="${ssrRenderStyle({ transform: `scaleX(${unref(trackActiveScaleX)})` })}"></div></div><div uni-view class="uni-slider-handle-wrapper" style="${ssrRenderStyle([{ "overflow": "visible", "align-self": "flex-start", "z-index": "2" }, { width: "100%", transform: `translateX(${unref(thumbTranslateX)}%)` }])}"><div uni-view${ssrRenderAttr("tabindex", props2.disabled ? -1 : 0)} role="slider"${ssrRenderAttr("aria-disabled", props2.disabled)} aria-orientation="horizontal"${ssrRenderAttr("aria-valuenow", unref(currentValue))}${ssrRenderAttr("aria-valuemin", Number.isFinite(props2.min) ? props2.min : 0)}${ssrRenderAttr("aria-valuemax", unref(effectiveMax))} class="${ssrRenderClass([props2.thumbClass, "uni-slider-handle"])}" style="${ssrRenderStyle({ transform: `translateX(-${unref(thumbTranslateX)}%)` })}"></div></div></div>`);
       if (props2.showValue) {
-        _push(`<span uni-text flatten class="uni-slider-value" style="width:36px;font-size:14px;align-self:center;margin-left:4px;white-space:nowrap;">${ssrInterpolate(unref(currentValue), true)}</span>`);
+        _push(`<span uni-text flatten class="${ssrRenderClass([props2.valueClass, "uni-slider-value"])}">${ssrInterpolate(unref(currentValue), true)}</span>`);
       } else {
         _push(`<!---->`);
       }

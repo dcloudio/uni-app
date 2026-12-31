@@ -11,6 +11,15 @@ export declare function initUniPageHooks(): void;
 export declare function querySelectorInComponent(instance: VaporComponentInstance, selector: string): Element | null;
 export declare function querySelectorAllInComponent(instance: VaporComponentInstance, selector: string): Element[];
 export declare function setHover(el: HTMLElement, hoverClass: unknown, stopPropagation?: unknown, startTime?: unknown, stayTime?: unknown, baseClass?: string, attrMask?: number): void;
+interface HitSlopElement extends HTMLElement {
+  $hitSlopDynamic?: boolean;
+  $hitSlopBase?: {
+    attr: string | null;
+    inset: string;
+  };
+  $hitSlopCssVars?: () => string;
+}
+export declare function setHitSlop(el: HitSlopElement, value: unknown): void;
 export declare const createVaporApp: typeof createVaporApp$1;
 export declare const createVaporSSRApp: typeof createVaporSSRApp$1;
 export declare function setViewDynamicProps(el: HTMLElement, args: any[], staticKeys?: string[], isSVG?: boolean): void;

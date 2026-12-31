@@ -23148,6 +23148,89 @@ function getController(doc) {
 	};
 	return current;
 }
+// packages/runtime-vapor-web/src/hitSlop.ts
+const HIT_SLOP_ATTRIBUTE = "hit-slop";
+const HIT_SLOP_STYLE_NAME = "--uni-hit-slop-inset";
+function hasHitSlopProps(attrs) {
+	return (0, _vue_shared.hasOwn)(attrs, HIT_SLOP_ATTRIBUTE);
+}
+function setHitSlop(el, value) {
+	const inset = stringifyHitSlop(value);
+	el.$hitSlopDynamic = true;
+	if (inset) setAttr(el, HIT_SLOP_ATTRIBUTE, value);
+	else setAttr(el, HIT_SLOP_ATTRIBUTE, null);
+	setHitSlopStyle(el, inset);
+}
+function patchHitSlopProps(el, props) {
+	if (hasHitSlopProps(props)) {
+		if (!el.$hitSlopDynamic) el.$hitSlopBase = el.hasAttribute(HIT_SLOP_ATTRIBUTE) ? {
+			attr: el.getAttribute(HIT_SLOP_ATTRIBUTE),
+			inset: el.style.getPropertyValue(HIT_SLOP_STYLE_NAME)
+		} : {
+			attr: null,
+			inset: ""
+		};
+		setHitSlop(el, props[HIT_SLOP_ATTRIBUTE]);
+		const next = (0, _vue_shared.extend)({}, props);
+		delete next[HIT_SLOP_ATTRIBUTE];
+		return next;
+	}
+	if (el.$hitSlopDynamic) {
+		if (el.$hitSlopBase) {
+			if (el.$hitSlopBase.attr == null) setAttr(el, HIT_SLOP_ATTRIBUTE, null);
+			else setAttr(el, HIT_SLOP_ATTRIBUTE, el.$hitSlopBase.attr);
+			setHitSlopStyle(el, el.$hitSlopBase.inset);
+			el.$hitSlopBase = void 0;
+			el.$hitSlopDynamic = false;
+		}
+	} else if (el.hasAttribute(HIT_SLOP_ATTRIBUTE)) installHitSlopStyleVars(el);
+	return props;
+}
+function setHitSlopStyle(el, inset) {
+	installHitSlopStyleVars(el);
+	if (inset) el.style.setProperty(HIT_SLOP_STYLE_NAME, inset);
+	else el.style.removeProperty(HIT_SLOP_STYLE_NAME);
+}
+function installHitSlopStyleVars(el) {
+	const style = el.style;
+	const previous = Object.getOwnPropertyDescriptor(style, CSS_VAR_TEXT);
+	if (el.$hitSlopCssVars && previous && previous.get === el.$hitSlopCssVars) return;
+	let cssVars = style[CSS_VAR_TEXT] || "";
+	const getter = () => {
+		const current = previous && previous.get ? previous.get.call(style) : cssVars;
+		const inset = el.style.getPropertyValue(HIT_SLOP_STYLE_NAME);
+		return inset ? current + "--uni-hit-slop-inset:" + inset + ";" : current;
+	};
+	Object.defineProperty(style, CSS_VAR_TEXT, {
+		configurable: true,
+		get: getter,
+		set(value) {
+			if (previous && previous.set) previous.set.call(style, value);
+			else cssVars = value;
+		}
+	});
+	el.$hitSlopCssVars = getter;
+}
+function stringifyHitSlop(value) {
+	const normalize = (value) => typeof value === "number" && Number.isFinite(value) ? value : 0;
+	let top = 0;
+	let right = 0;
+	let bottom = 0;
+	let left = 0;
+	if (typeof value === "number" && Number.isFinite(value)) top = right = bottom = left = value;
+	else if (typeof value === "string" && value.trim() !== "") {
+		const number = Number(value);
+		if (Number.isFinite(number)) top = right = bottom = left = number;
+	} else if (value && typeof value === "object") {
+		const input = value;
+		top = normalize(input.top);
+		right = normalize(input.right);
+		bottom = normalize(input.bottom);
+		left = normalize(input.left);
+	}
+	if (top === 0 && right === 0 && bottom === 0 && left === 0) return "";
+	return `${-top}px ${-right}px ${-bottom}px ${-left}px`;
+}
 // packages/runtime-vapor-web/src/image.ts
 const imageStates = /* @__PURE__ */ new WeakMap();
 const imageObservers = /* @__PURE__ */ new WeakMap();
@@ -23352,21 +23435,27 @@ const createVaporSSRApp = createVaporSSRApp$1;
 setFallthroughResolver((root, keys) => {
 	switch (root.localName) {
 		case "div":
-			if ((!keys || hasHoverProps(keys)) && root.hasAttribute("uni-view")) return patchHoverProps;
+			if (!root.hasAttribute("uni-view")) break;
+			if (!keys) return patchFallthroughAttrs;
+			if (root.hasAttribute("hit-slop") && "style" in keys || hasHitSlopProps(keys) || hasHoverProps(keys)) return patchFallthroughAttrs;
 			break;
 		case "span":
-			if ((!keys || "max-lines" in keys || hasHoverProps(keys)) && root.hasAttribute("uni-text")) return patchTextAttrs;
+			if (!root.hasAttribute("uni-text")) break;
+			if (!keys || "max-lines" in keys || root.hasAttribute("hit-slop") && "style" in keys || hasHoverProps(keys) || hasHitSlopProps(keys)) return patchTextAttrs;
 			break;
 		case "img": if ((!keys || hasImageProps(keys)) && root.hasAttribute("uni-image")) return patchImageAttrs;
 	}
 });
 function patchTextAttrs(el, attrs) {
 	const lines = "max-lines" in attrs;
-	if (!lines && !el.$hasLinesAttr) return patchHoverProps(el, attrs);
+	if (!lines && !el.$hasLinesAttr) return patchFallthroughAttrs(el, attrs);
 	const { "max-lines": value, ...props } = attrs;
 	el.$hasLinesAttr = lines;
-	patchHoverProps(el, props);
+	patchFallthroughAttrs(el, props);
 	setTextMaxLines(el, typeof value === "string" ? Number(value) : value);
+}
+function patchFallthroughAttrs(el, attrs) {
+	patchHoverProps(el, patchHitSlopProps(el, attrs));
 }
 // packages/runtime-vapor-web/src/view.ts
 function setViewDynamicProps(el, args, staticKeys, isSVG) {
@@ -23377,7 +23466,7 @@ function setTextDynamicProps(el, args, staticKeys, isSVG) {
 }
 function setBasicDynamicProps(el, args, staticKeys, isSVG, isText) {
 	const source = args.length > 1 ? mergeProps(...args) : args[0] || _vue_shared.EMPTY_OBJ;
-	if (!isText && !(0, _vue_shared.hasOwn)(source, "hover-class") && !(0, _vue_shared.hasOwn)(source, "flatten")) {
+	if (!isText && !(0, _vue_shared.hasOwn)(source, "hit-slop") && !(0, _vue_shared.hasOwn)(source, "hover-class") && !(0, _vue_shared.hasOwn)(source, "flatten") && !el.$hitSlopDynamic && !(el.hasAttribute("hit-slop") && (0, _vue_shared.hasOwn)(source, "style"))) {
 		setDynamicProps(el, [source], staticKeys, isSVG);
 		setHover(el, void 0);
 		return;
@@ -23389,7 +23478,7 @@ function setBasicDynamicProps(el, args, staticKeys, isSVG, isText) {
 		delete props["max-lines"];
 		setTextMaxLines(el, lines);
 	}
-	setDynamicProps(el, [props], staticKeys, isSVG);
+	setDynamicProps(el, [patchHitSlopProps(el, props)], staticKeys, isSVG);
 	setHover(el, props["hover-class"], props["hover-stop-propagation"], props["hover-start-time"], props["hover-stay-time"]);
 }
 // packages/runtime-vapor-web/src/dataset.ts
@@ -24473,6 +24562,7 @@ exports.setDynamicEvents = setDynamicEvents;
 exports.setDynamicProps = setDynamicProps;
 exports.setElementText = setElementText;
 exports.setFallthroughResolver = setFallthroughResolver;
+exports.setHitSlop = setHitSlop;
 exports.setHover = setHover;
 exports.setHtml = setHtml;
 exports.setImageDynamicEvents = setImageDynamicEvents;

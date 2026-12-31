@@ -55,6 +55,11 @@
 }
 
 .uni-slider-value {
+  width: 34px;
+  font-size: 14px;
+  align-self: center;
+  margin-left: 4px;
+  white-space: nowrap;
   color: var(--uni-secondary-text);
 }
 

@@ -31410,12 +31410,148 @@ function createUniElementTransform() {
 		}
 	};
 }
+// packages/compiler-vapor-web/src/transforms/transformHitSlop.ts
+const HIT_SLOP_ATTRIBUTE = "hit-slop";
+const HIT_SLOP_STYLE = "--uni-hit-slop-inset";
+function createHitSlopTransform() {
+	const operations = /* @__PURE__ */ new WeakSet();
+	return {
+		transform(node) {
+			transformStaticHitSlop(node);
+		},
+		transformElementProps(props, node, context, getEffectIndex) {
+			if (!isHitSlopElement(node) || props[0]) return;
+			const hitSlop = props[1].find((prop) => prop.key.content === HIT_SLOP_ATTRIBUTE);
+			if (!hitSlop || hitSlop.values[0].isStatic) return;
+			props[1] = props[1].filter((prop) => prop !== hitSlop);
+			hitSlop.modifier = void 0;
+			const operation = {
+				type: 3,
+				element: context.reference(),
+				tag: node.tag,
+				isSVG: false,
+				prop: hitSlop
+			};
+			operations.add(operation);
+			context.registerEffect(hitSlop.values, operation, getEffectIndex);
+		},
+		genOperation(operation, context) {
+			if (operation.type !== 3 || !operations.has(operation)) return;
+			return [NEWLINE, ...genCall(context.helper("setHitSlop"), `n${operation.element}`, genExpression(operation.prop.values[0], context))];
+		}
+	};
+}
+const transformSSRHitSlop = (node) => {
+	var _style$exp;
+	if (!isHitSlopSourceElement(node)) return;
+	const hitSlop = findHitSlopProp(node);
+	if (!hitSlop) return;
+	if (hitSlop.type === 6) {
+		var _hitSlop$value;
+		const inset = stringifyStaticHitSlop((_hitSlop$value = hitSlop.value) === null || _hitSlop$value === void 0 ? void 0 : _hitSlop$value.content);
+		if (inset) addStaticStyle(node, inset);
+		else removeHitSlopProps(node);
+		return;
+	}
+	if (!hitSlop.exp || hitSlop.exp.type !== 4) return;
+	removeHitSlopProps(node);
+	node.props.push({
+		type: 6,
+		name: HIT_SLOP_ATTRIBUTE,
+		nameLoc: hitSlop.loc,
+		loc: hitSlop.loc,
+		value: void 0
+	});
+	const expression = createSimpleExpression(stringifyDynamicHitSlop(hitSlop.exp.content), false, hitSlop.exp.loc);
+	const style = node.props.find((prop) => {
+		var _prop$arg;
+		return prop.type === 7 && prop.name === "bind" && ((_prop$arg = prop.arg) === null || _prop$arg === void 0 ? void 0 : _prop$arg.type) === 4 && prop.arg.isStatic && prop.arg.content === "style";
+	});
+	if ((style === null || style === void 0 || (_style$exp = style.exp) === null || _style$exp === void 0 ? void 0 : _style$exp.type) === 4) style.exp = createSimpleExpression(`[${style.exp.content},${expression.content}]`, false, style.exp.loc);
+	else node.props.push({
+		type: 7,
+		name: "bind",
+		arg: createSimpleExpression("style", true, hitSlop.loc),
+		exp: expression,
+		modifiers: [],
+		loc: hitSlop.loc
+	});
+};
+function transformStaticHitSlop(node) {
+	var _hitSlop$value2;
+	if (!isHitSlopSourceElement(node)) return;
+	const hitSlop = findHitSlopProp(node);
+	if (!hitSlop) return;
+	if (hitSlop.type === 7) return;
+	const inset = stringifyStaticHitSlop((_hitSlop$value2 = hitSlop.value) === null || _hitSlop$value2 === void 0 ? void 0 : _hitSlop$value2.content);
+	if (inset) {
+		if (hasDynamicObjectBinding(node)) hitSlop.__uniTemplate = true;
+		addStaticStyle(node, inset);
+	} else removeHitSlopProps(node);
+}
+function hasDynamicObjectBinding(node) {
+	return node.props.some((prop) => prop.type === 7 && prop.name === "bind" && !prop.arg && !!prop.exp);
+}
+function isHitSlopElement(node) {
+	return node.type === 1 && (node.tag === "div" && node.props.some((prop) => prop.type === 6 && prop.name === "uni-view") || node.tag === "span" && isUniTextElement(node));
+}
+function isHitSlopSourceElement(node) {
+	return node.type === 1 && (node.tag === "view" || node.tag === "text" || isHitSlopElement(node));
+}
+function findHitSlopProp(node) {
+	for (let i = 0; i < node.props.length; i++) {
+		const prop = node.props[i];
+		if (prop.type === 6 && prop.name === HIT_SLOP_ATTRIBUTE || prop.type === 7 && isHitSlopBinding(prop)) return prop;
+	}
+}
+function isHitSlopBinding(prop) {
+	var _prop$arg2;
+	return prop.name === "bind" && ((_prop$arg2 = prop.arg) === null || _prop$arg2 === void 0 ? void 0 : _prop$arg2.type) === 4 && prop.arg.isStatic && prop.arg.content === HIT_SLOP_ATTRIBUTE;
+}
+function removeHitSlopProps(node) {
+	node.props = node.props.filter((prop) => !(prop.type === 6 && prop.name === HIT_SLOP_ATTRIBUTE || prop.type === 7 && isHitSlopBinding(prop)));
+}
+function stringifyDynamicHitSlop(value) {
+	const expression = `(${value})`;
+	const scalar = "(typeof value === 'number' && Number.isFinite(value) ? value : (typeof value === 'string' && value.trim() !== '' && Number.isFinite(Number(value)) ? Number(value) : null))";
+	const side = (name) => `(value && typeof value === 'object' && typeof value.${name} === 'number' && Number.isFinite(value.${name}) ? value.${name} : 0)`;
+	return `((value) => { const number = ${scalar}; const top = number !== null ? number : ${side("top")}; const right = number !== null ? number : ${side("right")}; const bottom = number !== null ? number : ${side("bottom")}; const left = number !== null ? number : ${side("left")}; return top || right || bottom || left ? '--uni-hit-slop-inset:' + (-top) + 'px ' + (-right) + 'px ' + (-bottom) + 'px ' + (-left) + 'px' : '' })(${expression})`;
+}
+function stringifyStaticHitSlop(value) {
+	if (value == null) return "";
+	const number = Number(value.trim());
+	if (!Number.isFinite(number) || number === 0) return "";
+	const inset = `${-number}px`;
+	return `${HIT_SLOP_STYLE}:${inset} ${inset} ${inset} ${inset}`;
+}
+function addStaticStyle(node, value) {
+	const style = node.props.find((prop) => prop.type === 6 && prop.name === "style");
+	if (style) {
+		style.value = style.value || {
+			type: 2,
+			content: "",
+			loc: style.loc
+		};
+		style.value.content = style.value.content ? `${style.value.content};${value}` : value;
+	} else node.props.push({
+		type: 6,
+		name: "style",
+		nameLoc: node.loc,
+		value: {
+			type: 2,
+			content: value,
+			loc: node.loc
+		},
+		loc: node.loc
+	});
+}
 // packages/compiler-vapor-web/src/transforms/transformUniAppXWeb.ts
 function createUniAppXWebTransform(options = {}) {
 	if (options.ssr) {
 		const transform = (node, context) => {
 			transformListView(node, context.onWarn);
 			transformWaterflow(node, context.onWarn);
+			transformSSRHitSlop(node, context);
 			transformView(node);
 			transformSSRText(node, context);
 			transformSSRImage(node, context);
@@ -31431,12 +31567,14 @@ function createUniAppXWebTransform(options = {}) {
 	const componentId = createComponentIdTransform(recycle);
 	const dataset = createDatasetTransform();
 	const element = createUniElementTransform();
+	const hitSlop = createHitSlopTransform();
 	return {
 		transform: (node, context) => {
 			transformListView(node, context.options.onWarn);
 			transformWaterflow(node, context.options.onWarn);
 			const exitRecycle = recycle.transform(node, context);
 			const exitComponentId = componentId.transform(node, context);
+			hitSlop.transform(node, context);
 			transformView(node);
 			text.transform(node);
 			transformImage(node);
@@ -31446,13 +31584,14 @@ function createUniAppXWebTransform(options = {}) {
 		transformUniElement: element.transform,
 		transformElementProps: (props, node, context, getEffectIndex) => {
 			dataset.transformElementProps(props, node, context, getEffectIndex);
+			hitSlop.transformElementProps(props, node, context, getEffectIndex);
 			hover.transformElementProps(props, node, context, getEffectIndex);
 			image.transformElementProps(props, node, context, getEffectIndex);
 			text.transformElementProps(props, node, context, getEffectIndex);
 		},
 		genOperation: (operation, context, loc) => {
-			var _componentId$genOpera, _element$genOperation, _dataset$genOperation, _text$genOperation, _hover$genOperation, _image$genOperation;
-			return ((_componentId$genOpera = componentId.genOperation) === null || _componentId$genOpera === void 0 ? void 0 : _componentId$genOpera.call(componentId, operation, context, loc)) || ((_element$genOperation = element.genOperation) === null || _element$genOperation === void 0 ? void 0 : _element$genOperation.call(element, operation, context)) || ((_dataset$genOperation = dataset.genOperation) === null || _dataset$genOperation === void 0 ? void 0 : _dataset$genOperation.call(dataset, operation, context)) || ((_text$genOperation = text.genOperation) === null || _text$genOperation === void 0 ? void 0 : _text$genOperation.call(text, operation, context)) || ((_hover$genOperation = hover.genOperation) === null || _hover$genOperation === void 0 ? void 0 : _hover$genOperation.call(hover, operation, context)) || ((_image$genOperation = image.genOperation) === null || _image$genOperation === void 0 ? void 0 : _image$genOperation.call(image, operation, context));
+			var _componentId$genOpera, _element$genOperation, _dataset$genOperation, _text$genOperation, _hitSlop$genOperation, _hover$genOperation, _image$genOperation;
+			return ((_componentId$genOpera = componentId.genOperation) === null || _componentId$genOpera === void 0 ? void 0 : _componentId$genOpera.call(componentId, operation, context, loc)) || ((_element$genOperation = element.genOperation) === null || _element$genOperation === void 0 ? void 0 : _element$genOperation.call(element, operation, context)) || ((_dataset$genOperation = dataset.genOperation) === null || _dataset$genOperation === void 0 ? void 0 : _dataset$genOperation.call(dataset, operation, context)) || ((_text$genOperation = text.genOperation) === null || _text$genOperation === void 0 ? void 0 : _text$genOperation.call(text, operation, context)) || ((_hitSlop$genOperation = hitSlop.genOperation) === null || _hitSlop$genOperation === void 0 ? void 0 : _hitSlop$genOperation.call(hitSlop, operation, context)) || ((_hover$genOperation = hover.genOperation) === null || _hover$genOperation === void 0 ? void 0 : _hover$genOperation.call(hover, operation, context)) || ((_image$genOperation = image.genOperation) === null || _image$genOperation === void 0 ? void 0 : _image$genOperation.call(image, operation, context));
 		},
 		genEventHandler: image.genEventHandler
 	};
