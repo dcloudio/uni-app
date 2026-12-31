@@ -51,6 +51,7 @@ font-family: <family-name>;
 | [button](/component/button.md) | √ |
 | [input](/component/input.md) | √ |
 | [textarea](/component/textarea.md) | √ |
+| [rich-text](/component/rich-text.md) | √ |
 
 
 
