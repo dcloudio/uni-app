@@ -20,6 +20,9 @@ import {
   ICON_PATH_TARGET,
   MapType,
   type Point,
+  getBMapLocation,
+  getBMapNamespace,
+  getBMapPoint,
   getMapInfo,
 } from '../../../../helpers/location'
 import { Map } from '../../../../view/components'
@@ -211,6 +214,62 @@ function useList(state: State) {
         )
         listState.loading = false
       })
+    } else if (mapInfo.type === MapType.BMAP) {
+      // 定位结果回来前坐标是 (0, 0)，不发无意义的检索
+      if (!state.latitude && !state.longitude) {
+        return
+      }
+      const BMap = getBMapNamespace()
+      const center = getBMapPoint(BMap, state.latitude, state.longitude)
+      const pushPois = (pois: any[]) => {
+        pois.forEach((poi) => {
+          const { latitude, longitude } = getBMapLocation(poi.point)
+          list.push({
+            name: poi.title,
+            address: poi.address || '',
+            distance: 0,
+            latitude,
+            longitude,
+          })
+        })
+      }
+      if (state.searching) {
+        // 检索城市取中心点所在城市，传 '全国' 时周边检索没有结果
+        const localSearch = new BMap.LocalSearch(center, {
+          pageCapacity: listState.pageSize,
+          onSearchComplete(result: any) {
+            listState.loading = false
+            // BMAP_STATUS_SUCCESS
+            if (localSearch.getStatus() !== 0 || !result) {
+              listState.hasNextPage = false
+              return
+            }
+            const pois: any[] = []
+            for (let i = 0; i < result.getCurrentNumPois(); i++) {
+              pois.push(result.getPoi(i))
+            }
+            pushPois(pois)
+            if (result.getPageIndex() + 1 >= result.getNumPages()) {
+              listState.hasNextPage = false
+            }
+          },
+        })
+        localSearch.setPageNum(listState.pageIndex - 1)
+        localSearch.searchNearby(state.keyword, center, 50000)
+      } else {
+        // 逆地理编码只返回一页周边 POI
+        new BMap.Geocoder().getLocation(
+          center,
+          (result: any) => {
+            listState.loading = false
+            listState.hasNextPage = false
+            if (result && result.surroundingPois) {
+              pushPois(result.surroundingPois)
+            }
+          },
+          { poiRadius: 1000, numPois: listState.pageSize }
+        )
+      }
     }
   }
   function loadMore() {

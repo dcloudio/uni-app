@@ -136,6 +136,19 @@ export default /*#__PURE__*/ defineSystemComponent({
         url = `https://uri.amap.com/navigation?${from}to=${props.longitude},${
           props.latitude
         },${encodeURIComponent(props.name || '目的地')}`
+      } else if (mapInfo.type === MapType.BMAP) {
+        const origin = state.location.latitude
+          ? `latlng:${state.location.latitude},${
+              state.location.longitude
+            }|name:${encodeURIComponent('我的位置')}`
+          : ''
+        url = `https://api.map.baidu.com/direction?origin=${origin}&destination=latlng:${
+          props.latitude
+        },${props.longitude}|name:${encodeURIComponent(
+          props.name || '目的地'
+        )}&coord_type=gcj02&mode=driving&region=${encodeURIComponent(
+          '全国'
+        )}&output=html&src=webapp.dcloud.uniapp`
       }
       window.open(url)
     }

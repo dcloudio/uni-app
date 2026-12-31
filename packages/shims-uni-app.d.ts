@@ -95,6 +95,7 @@ declare namespace UniNamespace {
     subPackages?: { root: string }[]
     qqMapKey?: string
     bMapKey?: string
+    bMapVersion?: string
     googleMapKey?: string
     aMapKey?: string
     aMapServiceHost?: string
