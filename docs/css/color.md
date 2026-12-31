@@ -38,12 +38,7 @@ color: <color>;
 
 
 ### 默认值 @default-value 
- | 平台 | 默认值 |
-| :- | :- |
-| uvue-app | #000000 |
-| uvue-web | canvastext |
-
- **注意**：W3C 默认值为：canvastext
+ `canvastext`
 
 - HBuilder5.41及以上版本适配暗黑模式，浅色（light）时默认值为 `#000000`，深色（dark）时默认值为 `#e5e5e5`
 - HBuilder5.41以下版本 app平台 默认值为 `#000000`
