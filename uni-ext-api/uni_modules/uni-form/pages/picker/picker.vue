@@ -175,6 +175,7 @@
 	const windowWidth = ref(0)
 	const windowHeight = ref(0)
 	let trigger = document.activeElement
+	let openedByKeyboard = false
 	const containerRef = ref<HTMLElement | null>(null)
 	const selectRef = ref<HTMLElement | null>(null)
 	const SELECT_MAX_HEIGHT = 200
@@ -281,17 +282,20 @@
 	watch(isSelect, (select) => {
 		if (!select) value.value = eventValue.value.slice()
 	})
-	watch([show, isSelect], () => {
+	watch([show, isSelect], (_, [wasShown]) => {
 		if (!show.value) return
 		nextTick(() => {
 			const panel = containerRef.value?.querySelector<HTMLElement>('.uni-picker__inner-box')
 			if (!panel || closing) return
-			let target = panel.querySelector<HTMLElement>('.picker-view-column')
+			let target: HTMLElement | null = null
 			if (isSelect.value) {
 				const items = panel.querySelectorAll<HTMLElement>('.uni-picker__select-item')
 				const index = Math.max(0, Math.min(eventValue.value[0] ?? 0, items.length - 1))
 				target = items[index]
 				if (target && selectRef.value) selectRef.value.scrollTop = target.offsetTop - items[0].offsetTop
+			} else if (openedByKeyboard || wasShown) {
+				// 鼠标首次展开时先聚焦弹层，让第一次 Tab 进入首列。
+				target = panel.querySelector<HTMLElement>('.picker-view-column')
 			}
 			(target ?? panel).focus({ preventScroll: true })
 		})
@@ -701,6 +705,7 @@
 				return
 			}
 			if (data['selectorType'] != null) {
+				openedByKeyboard = data['byKeyboard'] === true
 				selectorType.value = data['selectorType'] as string
 				popover.value = data['popover'] as PickerPopover | null
 			}
@@ -914,6 +919,11 @@
 
 	.uni-picker__container--desktop .uni-picker__mask {
 		background-color: transparent;
+	}
+
+	/* Esc 回焦后再次点击触发器时，浏览器仍可能为弹层绘制焦点框。 */
+	.uni-picker__inner-box:focus {
+		outline: none;
 	}
 
 	.uni-picker__inner-box--desktop {
