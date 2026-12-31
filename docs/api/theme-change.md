@@ -16,12 +16,14 @@
 Web和小程序注意：
 - 没有能力获取os的主题。只能获取浏览器或小程序宿主的主题，即hostTheme。
 - 可以选择不响应hostTheme（darkmode设置为false），也可以根据hostTheme调整自身的表现（darkmode设置为true）。
-- 一旦在manifest里开启darkmode，pages.json的tabbar、导航栏、页面背景色，某些浏览器或小程序自带的组件和涉及UI的API，都会跟随hostTheme变化，开发者的应用无法控制这些ui的主题。比如浏览器的alert()、小程序的showModal。
+- 一旦在manifest里开启darkmode，pages.json的tabbar、导航栏、页面背景色，某些浏览器或小程序自带的组件和涉及UI的API，都会跟随hostTheme变化，开发者的应用无法控制这些ui的主题。比如浏览器的alert()、小程序的showModal。但一些小程序自身暗黑适配不完善，pages.json的内容仍然建议显式设置theme.json，不依赖小程序自身的暗黑适配。
 
 一般情况下，独立设置主题的场景常见于App平台，所以App平台新增了appTheme的概念。appTheme有几个用途：
 1. 独立于osTheme设置主题
 2. 方便开发者和插件作者协作。推荐各个插件作者在涉及UI时，支持主题适配，响应App的主题变化
-3. uni-app x框架自带的一些UI页面，比如showActionSheet、比如pages.json的页面设置，会响应appTheme的变化
+3. uni-app x 框架默认适配了暗黑
+	- 在5.41以前，自带的一些UI页面，比如showActionSheet会响应appTheme的变化。
+	- 从5.41+，uni-app x 的所有UI，包括内置组件、扩展组件、涉及UI的API，均自动适配了暗黑。
 
 开发者做主题适配时需要先明确需求，这3种做法，需要做的事情都不一样：
 1. 只做dark，不做light
@@ -149,7 +151,9 @@ theme.json 里的变量仅能用于 pages.json。uvue页面不能引用。
 </style>
 ```
 
-媒体查询和page选择器，可以在app.uvue里使用，从而实现所有页面的效果批量控制。除非页面配置了禁止全局样式影响。
+媒体查询、page选择器、以及:root伪类，可以在app.uvue里使用，从而实现所有页面的效果批量控制。除非页面配置了禁止全局样式影响。
+
+全局css变量推荐在:root伪类中控制。在app.uvue中写page选择器也可以实现全局控制，但涉及每个页面的样式合并，性能弱于:root伪类。
 
 如果App平台需要为用户提供light、dark、auto选项，直接调用`uni.setAppTheme`即可。appTheme变化后，媒体查询会自动更新匹配的样式。
 
@@ -262,19 +266,28 @@ onLaunch(() => {
 
 #### 内置组件和UI相关的API的说明
 
-uni-app x的App和Web平台框架中自带的界面，均已适配暗黑模式（小程序平台由小程序宿主自行适配）
+uni-app x的App和Web平台框架中涉及界面的API，均已适配暗黑模式（小程序平台由小程序宿主自行适配）
 - uni.showActionSheet（HBuilderX 4.51+）
 - uni.showModal （HBuilderX 4.61+）
 - uni.chooseLocation （HBuilderX 4.33+）
 - uni.openLocation （HBuilderX 4.41+）
 - uni.chooseImage/chooseVideo/chooseMedia/chooseFile，当调用系统的选择界面时，该界面的主题跟随osTheme，应用层无法干预
 
-uni-app x的内置组件，在App和Web平台均支持css设置所有样式，这样就可以在所有样式控制中使用css变量。但小程序平台的内置组件，依赖其自身实现，有的组件需要通过属性控制样式，此时无法使用css变量。
+uni-app x 的内置组件，在App和Web平台均支持css设置所有样式。但小程序平台的内置组件，依赖其自身实现，有的组件需要通过属性控制样式，此时无法使用css变量。
+
+从 HBuilder 5.41 起，uni-app x 在全平台（蒸汽模式）内置了一批css变量，内置组件、uni ui、涉及界面的API，均重构为使用这些内置css变量，从而实现了自动暗黑适配，并可以通过修改css变量值实现主题控制。
+
+详见：[内置css颜色变量](https://doc.dcloud.net.cn/uni-app-x/css/common/function.html#var-color)。这里可以看到dark下页面背景色默认为#191919，文字颜色默认为#e5e5e5。
+
+这有点像浏览器的内置用户代理样式表。
+
+通过在 [uni.css](../collocation/uni-css.md) 中的 :root 中修改这些css变量的值，会影响内置组件、uni ui、以及涉及界面的API。但也并非全部，比如App平台出于性能考虑，文字样式不跟随css变量的定制而变化。
+
+所谓的自动适配暗黑，前提仍然是应用允许开启暗黑。web和小程序需要manifest打开暗黑，app需要用setAppTheme设置暗黑。
 
 ### 示例项目
 
-1. hello uni-app x示例目前使用媒体查询适配主题。其`app.uvue`、页面和组件样式中使用`@media (prefers-color-scheme: light)`和`@media (prefers-color-scheme: dark)`定义不同主题下的样式，`pages/CSS/prefers-color-scheme`页面提供了完整示例。
-2. [test-theme](https://gitcode.com/dcloud/test-theme)，是一个基于无媒体查询的、动态切换class的示例项目，演示主题设置。
+hello uni-app x示例目前使用媒体查询适配主题。其`app.uvue`、页面和组件样式中使用`@media (prefers-color-scheme: light)`和`@media (prefers-color-scheme: dark)`定义不同主题下的样式，`pages/CSS/prefers-color-scheme`页面提供了完整示例。
 
 
 <!-- ## uni.setAppTheme(options) @setapptheme -->
@@ -514,7 +527,7 @@ val callbackId = uni.onOsThemeChange((res: OsThemeChangeResult)=> {
 
 **注意：**
 + android 10、iOS 13 才开始支持深色模式主题 `dark`，更低版本无法获取、监听OS的主题。
-+ iOS平台应用在进入后台时，会分别截取 app 在 light 和 dark 模式下的截图，用于系统主题切换的同时对后台 app 预览视图进行切换，所以会切换多次 light/dark 模式，程序正常响应 change 事件即可，否则系统截取的图片可能会出现异常，如果确实有必要忽略这种情况下的 change 事件可以在 onHide 后自行忽略。
++ iOS平台应用在进入后台时，系统会分别截取 app 在 light 和 dark 模式下的截图，用于系统主题切换的同时对后台 app 预览视图进行切换，所以会切换多次 light/dark 模式，程序正常响应 change 事件即可，否则系统截取的图片可能会出现异常，如果确实有必要忽略这种情况下的 change 事件可以在 onHide 后自行忽略。
 
 <!-- ## uni.offOsThemeChange(id) @offosthemechange -->
 
