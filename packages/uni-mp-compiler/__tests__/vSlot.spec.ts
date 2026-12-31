@@ -1,5 +1,9 @@
 import { compile } from '../src'
 import { assert, miniProgram } from './testUtils'
+import {
+  createIsCustomElement,
+  isMiniProgramUVueNativeTag,
+} from '@dcloudio/uni-shared'
 
 describe('compiler: transform v-slot', () => {
   test('default slot', () => {
@@ -79,7 +83,7 @@ describe('compiler: transform v-slot', () => {
       `<custom><template v-slot:default="slotProps"><view>{{ slotProps.item }}</view></template></custom>`,
       `<custom u-s="{{['d']}}" u-i="2a9ec0b0-0"><view wx:for="{{a}}" wx:for-item="slotProps" wx:key="b" slot="{{slotProps.c}}" style="overflow: visible" class="uni__inherit_flex_box_style"><view>{{slotProps.a}}</view></view></custom>`,
       `(_ctx, _cache) => { "raw js"
-  const __returned__ = { a: _w((slotProps, s0, i0) => { return { a: _t(slotProps.item), b: i0, c: s0 }; }, { name: 'd', path: 'a', vueId: '2a9ec0b0-0' }) }
+  const __returned__ = { a: _w((slotProps, s0, i0) => { return { a: _t(slotProps.item), b: i0, c: s0 }; }, { name: 'd', path: 'a', vueId: '2a9ec0b0-0', indexed: true }) }
   return __returned__
 }`,
       {
@@ -95,6 +99,18 @@ describe('compiler: transform v-slot', () => {
       `(_ctx, _cache) => {
   return { a: _w((slotProps, s0, i0) => { return { a: _w((slotProps1, s1, i1) => { return { a: _t(slotProps1.item), b: i1, c: s1 }; }, { name: 'd', path: 'a[' + i0 + '].' + 'a', vueId: '2a9ec0b0-1' + '-' + i0 + ',' + '2a9ec0b0-0' }), b: _t(slotProps.item), c: '2a9ec0b0-1' + '-' + i0 + ',' + '2a9ec0b0-0', d: i0, e: s0 }; }, { name: 'd', path: 'a', vueId: '2a9ec0b0-0' }) }
 }`
+    )
+
+    assert(
+      `<custom><template v-slot:default="slotProps"><custom1><template v-slot:default="slotProps1">{{ slotProps.item }}{{ slotProps1.item }}</template></custom1></template></custom>`,
+      `<custom u-s="{{['d']}}" u-i="2a9ec0b0-0"><view wx:for="{{a}}" wx:for-item="slotProps" wx:key="d" slot="{{slotProps.e}}" style="overflow: visible" class="uni__inherit_flex_box_style"><custom1 u-s="{{[['d']]}}" u-i="{{slotProps.c}}"><view wx:for="{{slotProps.a}}" wx:for-item="slotProps1" wx:key="b" slot="{{slotProps1.c}}" style="overflow: visible" class="uni__inherit_flex_box_style">{{slotProps.b}}{{slotProps1.a}}</view></custom1></view></custom>`,
+      `(_ctx, _cache) => { "raw js"
+  const __returned__ = { a: _w((slotProps, s0, i0, p0) => { return { a: _w((slotProps1, s1, i1) => { return { a: _t(slotProps1.item), b: i1, c: s1 }; }, { name: 'd', path: 'a[' + p0 + '].' + 'a', vueId: '2a9ec0b0-1' + '-' + i0 + ',' + '2a9ec0b0-0', indexed: true }), b: _t(slotProps.item), c: '2a9ec0b0-1' + '-' + i0 + ',' + '2a9ec0b0-0', d: i0, e: s0 }; }, { name: 'd', path: 'a', vueId: '2a9ec0b0-0', indexed: true }) }
+  return __returned__
+}`,
+      {
+        isX: true,
+      }
     )
   })
 
@@ -190,6 +206,25 @@ describe('compiler: transform v-slot', () => {
   return {}
 }`
     )
+  })
+
+  test('uni-app x scoped slot position parameter avoids descendant identifiers', () => {
+    const result = compile(
+      `<custom><template v-slot:default="slotProps"><view v-for="p0 in items"><custom1><template v-slot:default="slotProps1">{{ p0 }}{{ slotProps1.item }}</template></custom1></view></template></custom>`,
+      {
+        root: '',
+        mode: 'module',
+        filename: 'foo.uvue',
+        prefixIdentifiers: true,
+        inline: true,
+        isX: true,
+        isNativeTag: isMiniProgramUVueNativeTag,
+        isCustomElement: createIsCustomElement([]),
+        miniProgram,
+      }
+    )
+    expect(result.code).toContain('(slotProps, s0, i0, p1)')
+    expect(result.code).toContain("path: 'a[' + p1 + '].'")
   })
 })
 

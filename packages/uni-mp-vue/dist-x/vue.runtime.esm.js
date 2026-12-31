@@ -6628,9 +6628,13 @@ function findScopedSlotInvoker(vueId, instance) {
     }
 }
 
-function withScopedSlot(fn, { name, path, vueId, }) {
+const scopedSlotPositionStates = new WeakMap();
+function withScopedSlot(fn, { name, path, vueId, indexed = false, }) {
     const instance = getCurrentInstance();
     fn.path = path;
+    {
+        fn.indexed = indexed;
+    }
     const scopedSlots = (instance.$ssi ||
         (instance.$ssi = {}));
     const invoker = scopedSlots[vueId] ||
@@ -6647,6 +6651,7 @@ function withScopedSlot(fn, { name, path, vueId, }) {
 }
 function createScopedSlotInvoker(instance) {
     const invoker = (slotName, args, index) => {
+        var _a;
         const slot = invoker.slots[slotName];
         if (!slot) {
             // slot 可能不存在 https://github.com/dcloudio/uni-app/issues/3346
@@ -6654,20 +6659,73 @@ function createScopedSlotInvoker(instance) {
         }
         const hasIndex = typeof index !== 'undefined';
         index = index || 0;
+        const nativeSlotName = slotName + (hasIndex ? '-' + index : '');
+        const indexed = slot.fn.indexed === true;
+        let rowId = index;
+        let position;
+        let state;
+        let scopedSlotsData = instance.$scopedSlotsData;
+        if (indexed) {
+            rowId = hasIndex ? `k${encodeScopedSlotKey(String(index))}` : 'd';
+            state = getScopedSlotPositionState(instance, slot.fn.path);
+            scopedSlotsData = (instance.$scopedSlotsData ||
+                (instance.$scopedSlotsData = []));
+            const oldData = getValueByDataPath(instance.ctx.$scope.data, slot.fn.path);
+            const hasPending = state.lastQueuedIndex >= 0 &&
+                ((_a = scopedSlotsData[state.lastQueuedIndex]) === null || _a === void 0 ? void 0 : _a.path) === slot.fn.path;
+            if ((oldData == null || (Array.isArray(oldData) && oldData.length === 0)) &&
+                !hasPending) {
+                state.map.clear();
+            }
+            position = state.map.get(rowId);
+            if (position === undefined) {
+                position = state.map.size;
+            }
+        }
         // 确保当前 slot 的上下文，类似 withCtx
         const prevInstance = setCurrentRenderingInstance(instance);
-        const data = slot.fn(args, slotName + (hasIndex ? '-' + index : ''), index);
+        const data = slot.fn(args, nativeSlotName, rowId, position)
+            ;
         const path = slot.fn.path;
         setCurrentRenderingInstance(prevInstance);
-        (instance.$scopedSlotsData || (instance.$scopedSlotsData = [])).push({
+        if (indexed &&
+            state &&
+            position !== undefined &&
+            !state.map.has(rowId)) {
+            state.map.set(rowId, position);
+        }
+        scopedSlotsData =
+            scopedSlotsData ||
+                (instance.$scopedSlotsData ||
+                    (instance.$scopedSlotsData = []));
+        scopedSlotsData.push({
             path,
-            index,
+            index: indexed ? position : index,
             data,
         });
+        if (indexed && state) {
+            state.lastQueuedIndex = scopedSlotsData.length - 1;
+        }
         instance.$updateScopedSlots();
     };
     invoker.slots = {};
     return invoker;
+}
+function getScopedSlotPositionState(instance, path) {
+    let states = scopedSlotPositionStates.get(instance);
+    if (!states) {
+        states = new Map();
+        scopedSlotPositionStates.set(instance, states);
+    }
+    let state = states.get(path);
+    if (!state) {
+        state = { map: new Map(), lastQueuedIndex: -1 };
+        states.set(path, state);
+    }
+    return state;
+}
+function encodeScopedSlotKey(value) {
+    return value.replace(/[^A-Za-z0-9]/g, (char) => `_${char.charCodeAt(0).toString(16)}_`);
 }
 
 /**

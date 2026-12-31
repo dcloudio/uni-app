@@ -1,11 +1,14 @@
 import {
   type BinaryExpression,
+  type Identifier,
   binaryExpression,
+  booleanLiteral,
   callExpression,
   identifier,
   objectExpression,
   objectProperty,
   stringLiteral,
+  traverseFast,
 } from '@babel/types'
 import { isString } from '@vue/shared'
 import {
@@ -42,6 +45,7 @@ import type { CodegenScope, CodegenVForScope } from '../options'
 import {
   type NodeTransform,
   type TransformContext,
+  isScopedSlotVFor,
   isVForScope,
 } from '../transform'
 import {
@@ -423,31 +427,54 @@ function findCurrentSlotName(source: ExpressionNode) {
 
 function createPathBinaryExpr(
   scope: CodegenVForScope,
-  computed: boolean = true
+  computed: boolean = true,
+  indexed: boolean = false
 ) {
+  const index =
+    indexed && isScopedSlotVFor(scope)
+      ? getScopedSlotPositionIdentifier(scope)
+      : identifier(scope.indexAlias)
   return binaryExpression(
     '+',
     binaryExpression(
       '+',
       stringLiteral(parseVForPath(scope.sourceAlias) + (computed ? '[' : '.')),
-      identifier(scope.indexAlias)
+      index
     ),
     stringLiteral(computed ? '].' : '.')
   )
 }
 
-export function findCurrentPath(id: string, scope: CodegenScope) {
+const scopedSlotPositionIdentifiers = new WeakMap<
+  CodegenVForScope,
+  Identifier
+>()
+
+function getScopedSlotPositionIdentifier(scope: CodegenVForScope) {
+  let identifierNode = scopedSlotPositionIdentifiers.get(scope)
+  if (!identifierNode) {
+    identifierNode = identifier('__scopedSlotPosition')
+    scopedSlotPositionIdentifiers.set(scope, identifierNode)
+  }
+  return identifierNode
+}
+
+export function findCurrentPath(
+  id: string,
+  scope: CodegenScope,
+  indexed: boolean = false
+) {
   let parent = scope.parent
   let binaryExpr: BinaryExpression | null = null
   while (parent) {
     if (isVForScope(parent)) {
       // const computed = !isScopedSlotVFor(parent)
       if (!binaryExpr) {
-        binaryExpr = createPathBinaryExpr(parent)
+        binaryExpr = createPathBinaryExpr(parent, true, indexed)
       } else {
         binaryExpr = binaryExpression(
           '+',
-          createPathBinaryExpr(parent),
+          createPathBinaryExpr(parent, true, indexed),
           binaryExpr
         )
       }
@@ -503,17 +530,38 @@ export function createVSlotCallExpression(
 ) {
   const { source, sourceAlias } = vForScope
   const id = parseVForPath(sourceAlias)
+  const path = findCurrentPath(id, vForScope, context.isX)
+  const render = createVForArrowFunctionExpression(vForScope)
+  const positionIdentifier = scopedSlotPositionIdentifiers.get(vForScope)
+  if (positionIdentifier) {
+    const identifiers = new Set<string>()
+    traverseFast(render, (node) => {
+      if (node.type === 'Identifier' && node !== positionIdentifier) {
+        identifiers.add(node.name)
+      }
+    })
+    let positionName = 'p0'
+    let positionIndex = 0
+    while (identifiers.has(positionName)) {
+      positionName = `p${++positionIndex}`
+    }
+    positionIdentifier.name = positionName
+    render.params.push(identifier(positionName))
+  }
   return callExpression(identifier(context.helperString(WITH_SCOPED_SLOT)), [
-    createVForArrowFunctionExpression(vForScope),
+    render,
     objectExpression([
       // 插槽名称，数据更新 path，vueId
       objectProperty(identifier('name'), findCurrentSlotName(source)),
       // 暂不生成 path
-      objectProperty(identifier('path'), findCurrentPath(id, vForScope)),
+      objectProperty(identifier('path'), path),
       objectProperty(
         identifier('vueId'),
         findCurrentVueIdExpr(slotComponent, context)
       ),
+      ...(context.isX
+        ? [objectProperty(identifier('indexed'), booleanLiteral(true))]
+        : []),
     ]),
   ])
 }

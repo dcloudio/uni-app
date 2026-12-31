@@ -5818,7 +5818,7 @@ function findScopedSlotInvoker(vueId, instance) {
     }
 }
 
-function withScopedSlot(fn, { name, path, vueId, }) {
+function withScopedSlot(fn, { name, path, vueId, indexed = false, }) {
     const instance = getCurrentInstance();
     fn.path = path;
     const scopedSlots = (instance.$ssi ||
@@ -5844,14 +5844,19 @@ function createScopedSlotInvoker(instance) {
         }
         const hasIndex = typeof index !== 'undefined';
         index = index || 0;
+        let scopedSlotsData = instance.$scopedSlotsData;
         // 确保当前 slot 的上下文，类似 withCtx
         const prevInstance = setCurrentRenderingInstance(instance);
         const data = slot.fn(args, slotName + (hasIndex ? '-' + index : ''), index);
         const path = slot.fn.path;
         setCurrentRenderingInstance(prevInstance);
-        (instance.$scopedSlotsData || (instance.$scopedSlotsData = [])).push({
+        scopedSlotsData =
+            scopedSlotsData ||
+                (instance.$scopedSlotsData ||
+                    (instance.$scopedSlotsData = []));
+        scopedSlotsData.push({
             path,
-            index,
+            index: index,
             data,
         });
         instance.$updateScopedSlots();
