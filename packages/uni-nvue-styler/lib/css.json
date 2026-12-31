@@ -7638,6 +7638,31 @@
         "color"
       ],
       "syntax": "<color>",
+      "values": [
+        {
+          "name": "currentcolor",
+          "description": "继承父元素的 color 颜色值。",
+          "uniPlatform": {
+            "app": {
+              "android": {
+                "unixVer": "x",
+                "unixVaporVer": "x"
+              },
+              "ios": {
+                "unixVer": "x",
+                "unixVaporVer": "x"
+              },
+              "harmony": {
+                "unixVer": "x",
+                "unixVaporVer": "x"
+              }
+            },
+            "web": {
+              "unixVer": "4.0"
+            }
+          }
+        }
+      ],
       "uniPlatform": {
         "app": {
           "android": {
@@ -7665,7 +7690,9 @@
         "text",
         "button",
         "input",
-        "textarea"
+        "textarea",
+        "rich-text",
+        "loading"
       ],
       "flatten": {
         "app": {
@@ -7680,11 +7707,7 @@
           }
         }
       },
-      "defaultValue": {
-        "uvue-app": "#000000",
-        "uvue-web": "canvastext",
-        "w3c": "canvastext"
-      }
+      "defaultValue": "canvastext"
     },
     {
       "name": "font-size",
@@ -7733,7 +7756,8 @@
         "text",
         "button",
         "input",
-        "textarea"
+        "textarea",
+        "rich-text"
       ],
       "defaultValue": {
         "uvue": "16px",
@@ -9085,7 +9109,8 @@
         "text",
         "button",
         "input",
-        "textarea"
+        "textarea",
+        "rich-text"
       ]
     },
     {
@@ -9266,7 +9291,8 @@
       "unixTags": [
         "text",
         "button",
-        "textarea"
+        "textarea",
+        "rich-text"
       ],
       "defaultValue": "normal"
     },
