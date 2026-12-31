@@ -53,6 +53,16 @@ color: <color>;
 
 
 
+### 平台差异
+#### app平台
+仅`使用组件`支持设置 `color` 样式，且不支持继承。
+
+#### web平台
+所有元素都支持设置 `color` 样式，并支持继承。  
+设置后会更新 `currentcolor` 值，`currentcolor` 可以用作其他属性的间接值，且为其他颜色属性（如 border-color）的默认值。  
+
+HBuilder 5.41+，Web 蒸汽模式下的 [view](../component/view.md#text-color) 和 [text](../component/text.md#text-color) 组件默认使用 `color: var(--uni-text)`，不会自动继承父节点的文字颜色。
+
 ### 示例 
  示例为[hello uni-app x alpha分支](https://gitcode.com/dcloud/hello-uni-app-x/blob/prod_alpha/pages/CSS/text/color.uvue)，与最新HBuilderX Alpha版同步。与最新正式版同步的master分支示例[另见](https://gitcode.com/dcloud/hello-uni-app-x/blob/master//pages/CSS/text/color.uvue) 
 ::: preview https://hellouniappx.dcloud.net.cn/web/#/pages/CSS/text/color
@@ -214,15 +224,6 @@ color: <color>;
 ```
 
 :::
-
-#### App平台
-App端 color 样式不支持继承，
-
-#### 浏览器或webview平台
-所有元素都支持设置 color 样式，并支持继承。
-同时会设置 `currentcolor` 值，`currentcolor` 可以用作其他属性的间接值，且为其他颜色属性（如 border-color）的默认值。
-
-HBuilder 5.41+，Web 蒸汽模式下的 [view](../component/view.md#text-color) 和 [text](../component/text.md#text-color) 组件默认使用 `color: var(--uni-text)`，不会自动继承父节点的文字颜色。
 
 
 ### 参见
