@@ -49,6 +49,7 @@ line-height: normal | <number> | <length> | <percentage>;
 | [text](/component/text.md) | √ |
 | [button](/component/button.md) | √ |
 | [textarea](/component/textarea.md) | √ |
+| [rich-text](/component/rich-text.md) | √ |
 
 
 

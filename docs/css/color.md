@@ -32,9 +32,9 @@ color: <color>;
 
 
 ### color 的属性值
-| 名称 | 描述 |
-| :- | :- |
-| currentcolor | 将颜色设置为元素的 color 属性值。但是，如果设置为 color 的值，currentcolor 将被视为 inherit。 |
+| 名称 | 兼容性 | 描述 |
+| :- | :- | :- |
+| currentcolor | Web: 4.0; Android: x; iOS: x; HarmonyOS: x | 继承父元素的 color 颜色值。 |
 
 
 ### 默认值 @default-value 
@@ -50,6 +50,8 @@ color: <color>;
 | [button](/component/button.md) | √ |
 | [input](/component/input.md) | √ |
 | [textarea](/component/textarea.md) | √ |
+| [rich-text](/component/rich-text.md) | √ |
+| [loading](/component/loading.md) | √ |
 
 
 
