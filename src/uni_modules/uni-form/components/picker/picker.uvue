@@ -340,12 +340,16 @@
     }
 
     // #ifdef WEB
+    let openedByKeyboard = false
+
     function handleKeydown(event: KeyboardEvent) {
         if (props.disabled || event.target !== event.currentTarget || event.defaultPrevented ||
             event.isComposing || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return
         if (event.key !== 'Enter' && event.key !== 'ArrowDown') return
         event.preventDefault()
-        if (!event.repeat) handleClick()
+        if (event.repeat || isOpening.value) return
+        openedByKeyboard = true
+        handleClick()
     }
 
     function getPopover(): PickerPopover | null {
@@ -372,6 +376,8 @@
         baseParams.selectorType = props.selectorType === 'picker' || props.selectorType === 'select'
             ? props.selectorType : (isAppleTouchDevice ? 'picker' : 'select')
         baseParams.popover = getPopover()
+        baseParams.byKeyboard = openedByKeyboard
+        openedByKeyboard = false
         // #endif
         const currentValue = innerValue.value
         switch (props.mode) {

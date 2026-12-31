@@ -61,4 +61,16 @@ describe('/pages/CSS/transition/transition-transform.uvue', () => {
 		})
 		expect(image).toSaveImageSnapshot()
 	})
+
+	if (isIos) {
+		it('issue #36696 重置 transform 后不残留图层变换', async () => {
+			await page.callMethod('runIssue36696Regression')
+			const result = await page.data('data.issue36696')
+
+			expect(result.completed).toBe(true)
+			expect(result.transform).toBe('rotate(0deg)')
+			expect(result.width).toBeCloseTo(100, 0)
+			expect(result.height).toBeCloseTo(50, 0)
+		})
+	}
 });

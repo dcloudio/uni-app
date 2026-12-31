@@ -6,12 +6,12 @@
 	"isExt": true,
 	"extUrl": "https://ext.dcloud.net.cn/plugin?id=27845",
 	"keywords": [
-				"uni-drag-cell",
-				"uni-app-x",
-				"uni-app",
-				"x",
-				"组件"
-		],
+        "uni-drag-cell",
+        "uni-app-x",
+        "uni-app",
+        "x",
+        "组件"
+    ],
 	"repository": "https://gitcode.com/dcloud/uni-ui-x",
 	"engines": {
 		"HBuilderX": "^5.08",
@@ -46,7 +46,9 @@
 		"vapor": "√"
 	},
 	"uni_modules": {
-		"dependencies": [],
+		"dependencies": [
+			"uni-icons-x"
+		],
 		"encrypt": [],
 		"platforms": {
 			"cloud": {
@@ -66,8 +68,8 @@
 						"harmony": "√"
 					},
 					"mp": {
-												"weixin": "√",
-												"alipay": "√"
+                        "weixin": "√",
+                        "alipay": "√"
 					}
 				}
 			}

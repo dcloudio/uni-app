@@ -231,7 +231,7 @@ describe('rate', () => {
 			styledRateValue: 2
 		})
 		const host = await getHost('rate-styled')
-		const allStars = await host.$$('.rate-star')
+		const allStars = await host.$$('.uni-rate-editable')
 		expect(allStars.length).toBe(5)
 
 		const activeStars = await host.$$('.rate-star-active')

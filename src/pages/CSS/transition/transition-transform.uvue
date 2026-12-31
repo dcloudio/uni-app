@@ -138,7 +138,14 @@
 		transitionTransformActualImage: '',
 		transitionTransformActualFlat: '',
 		transitionTransformActualTextFlat: '',
-		transitionTransformActualImageFlat: ''
+		transitionTransformActualImageFlat: '',
+		// 仅自动化测试使用，不渲染到页面。
+		issue36696: {
+			completed: false,
+			width: 0,
+			height: 0,
+			transform: ''
+		}
 	})
 	const viewRefDynamic = ref(null as UniElement | null)
 	const textRefDynamic = ref(null as UniTextElement | null)
@@ -332,6 +339,41 @@
 		}
 	}
 
+	// 回归 #36696：flatten 元素同时进行布局和 transform 动画时，
+	// 在布局动画进行中重置 transform，最终不能残留旧的图层变换。
+	// 该方法只由自动化测试调用，测试状态不展示在页面上。
+	const runIssue36696Regression = async (): Promise<void> => {
+		const element = viewRefDynamicFlat.value
+		if (element == null) {
+			return
+		}
+
+		data.issue36696.completed = false
+		data.issue36696.width = 0
+		data.issue36696.height = 0
+		data.issue36696.transform = ''
+		element.style.setProperty('transition-property', 'transform, width')
+		element.style.setProperty('transition-duration', '300ms')
+		element.style.setProperty('transition-timing-function', 'linear')
+		element.style.setProperty('width', '50px')
+		element.style.setProperty('transform', 'rotate(0deg)')
+		await nextTick()
+		await new Promise<void>((resolve) => setTimeout(resolve, 50))
+
+		// 同时启动布局和 transform 动画，然后在布局动画尚未结束时重置 transform。
+		element.style.setProperty('width', '100px')
+		element.style.setProperty('transform', 'rotate(45deg)')
+		await new Promise<void>((resolve) => setTimeout(resolve, 80))
+		element.style.setProperty('transform', 'rotate(0deg)')
+		await new Promise<void>((resolve) => setTimeout(resolve, 500))
+
+		const rect = element.getBoundingClientRect()
+		data.issue36696.completed = true
+		data.issue36696.width = rect.width
+		data.issue36696.height = rect.height
+		data.issue36696.transform = element.style.getPropertyValue('transform')
+	}
+
 	onReady(() => {
 		// 设置初始的 transition-property 和 transition-duration
 		if (viewRefDynamic.value != null) {
@@ -373,7 +415,8 @@
 
 	defineExpose({
 		open,
-		data
+		data,
+		runIssue36696Regression
 	})
 
 </script>

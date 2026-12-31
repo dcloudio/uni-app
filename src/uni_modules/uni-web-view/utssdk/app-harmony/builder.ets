@@ -187,7 +187,7 @@ export struct WebView {
       .attributeModifier(this.attributeUpdater)
       .backgroundColor(Color.Transparent)
       .overScrollMode(this.bounces ? OverScrollMode.ALWAYS : OverScrollMode.NEVER)
-      .keyboardAvoidMode(WebKeyboardAvoidMode.RESIZE_VISUAL)
+      .keyboardAvoidMode(this.getAvoidMode())
       .geolocationAccess(true)
       .domStorageAccess(true)
       .fileAccess(true)
@@ -509,6 +509,12 @@ export struct WebView {
       this.controller.deleteJavaScriptRegister('__uniapp_x_')
     } catch (e) {
     }
+  }
+
+  private getAvoidMode(): WebKeyboardAvoidMode {
+    return deviceInfo.sdkApiVersion >= 22 ?
+      WebKeyboardAvoidMode.RETURN_TO_UICONTEXT :
+      WebKeyboardAvoidMode.RESIZE_VISUAL;
   }
 
   setSrc() {

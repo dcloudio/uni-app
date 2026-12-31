@@ -16,28 +16,35 @@
 		>{{ indexs }}</text>
 	<!-- #endif -->
 	<!-- indicator with arrow -->
-	<view v-show="touching" class="indicator" :class="indicatorViewClass" :style="indicatorStyle">
+	<view v-show="touching" class="indicator" :class="indicatorViewClass"
+		<!-- #ifdef MP -->
+		:style="indicatorStyle"
+		<!-- #endif -->
+		<!-- #ifndef MP -->
+		ref="indicatorRef"
+		<!-- #endif -->
+	>
 		<text class="indicator-text" :class="indicatorTextClass">{{ currentIndex }}</text>
 	</view>
 </template>
 
 <script lang="ts" setup>
-	/**
-	 * 索引列表
-	 * @description 索引列表组件
-	 * @uniPlatform {
-	 *   "app": {
-	 *     "android": {"unixVaporVer": "5.21"},
-	 *     "ios": {"unixVaporVer": "5.11"},
-	 *     "harmony": {"unixVaporVer": "5.07"}
-	 *   },
-	 *   "mp": {
-	 *     "weixin": {"unixVer": "5.08"},
-	 *     "alipay": {"unixVer": "5.31"}
-	 *   },
-	 *   "web": {"unixVer": "5.07"}
-	 * }
-	 */
+  /**
+   * 索引列表
+   * @description 索引列表组件
+   * @uniPlatform {
+   *   "app": {
+   *     "android": {"unixVaporVer": "5.21"},
+   *     "ios": {"unixVaporVer": "5.11"},
+   *     "harmony": {"unixVaporVer": "5.07"}
+   *   },
+   *   "mp": {
+   *     "weixin": {"unixVer": "5.08"},
+   *     "alipay": {"unixVer": "5.31"}
+   *   },
+   *   "web": {"unixVer": "5.07"}
+   * }
+   */
 
 	defineOptions({
 		externalClasses: ['indicator-view-class', 'indicator-text-class']
@@ -127,11 +134,14 @@
 
 	const currentIndex = ref('')
 	const touching = ref(false)
-	const indicatorTop = ref(0)
+
+	// #ifdef MP
+	const indicatorTranslateY = ref(0)
 
 	const indicatorStyle = computed(() : string => {
-		return `top: ${indicatorTop.value}px;`
+		return `transform: translateY(${indicatorTranslateY.value}px) rotate(225deg);`
 	})
+	// #endif
 
 	// 布局缓存变量
 	let textTop = 0
@@ -142,6 +152,7 @@
 
 	// #ifndef MP
 	const indexTextRef = ref<UniTextElement | null>(null)
+	const indicatorRef = ref<UniElement | null>(null)
 	// #endif
 
 	// 更新布局信息
@@ -207,7 +218,16 @@
 
 	// 更新指示器位置
 	const updateIndicator = (idx : number) => {
-		indicatorTop.value = textTop + idx * itemHeight + itemHeight / 2 - 25 - navBarHeight
+		const top = textTop + idx * itemHeight + itemHeight / 2 - 25 - navBarHeight
+		// #ifdef MP
+		indicatorTranslateY.value = top
+		// #endif
+		// #ifndef MP
+		const el = indicatorRef.value
+		if (el != null) {
+			el.style.setProperty('transform', `translateY(${top}px) rotate(225deg)`)
+		}
+		// #endif
 	}
 
 	const onTouchStart = (e : UniTouchEvent) => {

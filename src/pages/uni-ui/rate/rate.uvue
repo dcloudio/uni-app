@@ -6,7 +6,7 @@
 	</text>
 
 	<text class="uni-h4">只读（默认）：单层亮星，高性能，不支持小数（3.6 取整显示 4 颗）</text>
-		<uni-rate id="rate-readonly-single" :model-value="3.6" />
+		<uni-rate id="rate-readonly-single" :model-value="3.6"/>
 
 	<text class="uni-h4">只读，显示灰星（show-back-star）默认 0 分（0 分只能由外部赋值，触摸/点击最小为 1 分）</text>
 		<uni-rate id="rate-readonly-zero" show-back-star />
@@ -147,6 +147,7 @@
   @import '../../../common/uni-ui-common.css';
 .offset-rate {
   margin-left: 100px;
+	overflow: visible;
   align-self: flex-start;
 }
 .rate-custom-back {

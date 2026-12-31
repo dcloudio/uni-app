@@ -37,11 +37,7 @@ export function showToastImpl(style : ShowToastOptions) {
 
 export function hideToastImpl(options : HideToastOptions | null) {
 	try {
-		if (options?.allType == true) {
-			closeToast("toast")
-		} else {
-			closePageRelatedToast("toast")
-		}
+		closeToast("toast")
 		const res : HideToastSuccess = {
 			errMsg: "hideToast:ok"
 		}
@@ -52,28 +48,6 @@ export function hideToastImpl(options : HideToastOptions | null) {
 		options?.fail?.(err)
 		options?.complete?.(err)
 	}
-}
-
-function closePageRelatedToast(type : string | null) {
-	if (type != null && type !== toastType) {
-		return
-	}
-	// #ifdef UNI-APP-X && !VUE3-VAPOR
-	let pages = getCurrentPages();
-	if (pages.length > 0) {
-		let page = pages[pages.length - 1].vm!;
-		onReadyToast.remove(page)
-	}
-	// #endif
-	if (timeout != null && (timeout as number) > 0) {
-		clearTimeout(timeout as number)
-		timeout = null
-	}
-	if (toast != null) {
-		(toast as WaitingView).close()
-		toast = null
-	}
-	toastType = null
 }
 
 export function showLoadingImpl(option : ShowLoadingOptions) {
@@ -100,11 +74,7 @@ function closeToast(type : string | null, closeSystemToast : boolean = true, clo
 	}
 	if (closeCustomToast) {
 		// #ifdef UNI-APP-X && !VUE3-VAPOR
-		let pages = getCurrentPages();
-		if (pages.length > 0) {
-			let page = pages[pages.length - 1].vm!;
-			onReadyToast.remove(page)
-		}
+		onReadyToast.clear()
 		// #endif
 		if (timeout != null && (timeout as number) > 0) {
 			clearTimeout(timeout as number)

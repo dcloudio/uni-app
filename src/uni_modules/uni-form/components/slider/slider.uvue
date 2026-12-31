@@ -37,8 +37,13 @@
     </view>
 
     <!-- 显示当前值 -->
-    <text flatten v-if="props.showValue" class="uni-slider-value" style="width: 36px;font-size: 14px;align-self: center;margin-left: 4px;white-space: nowrap;">
+    <text flatten v-if="props.showValue" ref="showValueRef" class="uni-slider-value" :class="props.valueClass">
+      <!-- #ifndef APP -->
       {{ currentValue }}
+      <!-- #endif -->
+      <!-- #ifdef APP -->
+      {{ initialValue }}
+      <!-- #endif -->
     </text>
   </view>
 </template>
@@ -50,7 +55,7 @@
 
   defineOptions({
     name: 'slider',
-    externalClasses: ['track-class', 'track-active-class', 'thumb-class'],
+    externalClasses: ['track-class', 'track-active-class', 'thumb-class', 'value-class'],
     rootElement: {
       name: 'uni-slider-element',
       class: UniSliderElement
@@ -231,6 +236,11 @@
          "harmony": {
            "unixVaporVer": "5.41"
          }
+       },
+       "mp": {
+         "alipay": {
+           "unixVer": "5.31"
+         }
        }
      }
     */
@@ -265,6 +275,11 @@
          "harmony": {
            "unixVaporVer": "5.41"
          }
+       },
+       "mp": {
+         "alipay": {
+           "unixVer": "5.31"
+         }
        }
      }
     */
@@ -272,6 +287,13 @@
     /**
      * 滑块的颜色 (使用foreColor替代)
      * @defaultValue #ffffff
+     * @uniPlatform {
+       "mp": {
+         "alipay": {
+           "unixVer": "5.31"
+         }
+       }
+     }
      */
     blockColor ?: string.ColorString
     /** 滑块的颜色
@@ -286,6 +308,11 @@
          },
          "harmony": {
            "unixVaporVer": "5.41"
+         }
+       },
+       "mp": {
+         "alipay": {
+           "unixVer": "5.31"
          }
        }
      }
@@ -348,6 +375,10 @@
      }
      */
     thumbClass ?: string.ClassString
+    /**
+     * slider 右侧当前值的样式类名，show-value 为 true 时生效
+     */
+    valueClass ?: string.ClassString
   }
 
   // Props 定义
@@ -367,6 +398,7 @@
     trackClass: '',
     trackActiveClass: '',
     thumbClass: '',
+    valueClass: '',
     // 已废弃
     activeColor: '',
     blockColor: '',
@@ -378,6 +410,7 @@
   const fillRef = ref<UniElement | null>(null)
   const handleRef = ref<UniElement | null>(null)
   const thumbRef = ref<UniElement | null>(null)
+  const showValueRef = ref<UniTextElement | null>(null)
 
   function setColor(element : UniElement | null, color : string) {
     if (element == null) return
@@ -433,6 +466,13 @@
   // #ifndef WEB
   let thumbTranslateX = 0
   let trackActiveScaleX = 0
+
+  function setTextValue() {
+    const showValueEl = showValueRef.value
+    if (props.showValue && showValueEl != null) {
+      showValueEl.value = currentValue.value + ''
+    }
+  }
   // #endif
 
   // 计算有效的最大值（考虑 step）
@@ -573,6 +613,9 @@
     const visualMax = Number.isFinite(props.max) ? props.max : min
     const clampedValue = Number.isFinite(newValue) ? Math.max(min, Math.min(newValue, valueMax)) : min
     currentValue.value = clampedValue
+    // #ifdef APP
+    setTextValue()
+    // #endif
 
     // 2. 使用原始 max 计算比例，使未被 step 整除的 max 保留末端空白
     const range = visualMax - min
@@ -1133,6 +1176,11 @@
   }
 
   .uni-slider-value {
+    width: 34px;
+    font-size: 14px;
+    align-self: center;
+    margin-left: 4px;
+    white-space: nowrap;
     color: var(--uni-secondary-text);
   }
 

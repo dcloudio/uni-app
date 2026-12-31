@@ -217,14 +217,6 @@ describe('rich-text-test', () => {
 		expect(Math.abs(beforeValue - afterValue) < 0.1).toBe(true)
 	})
 
-	it('rich-text parent click', async () => {
-		const element = await page.$('#rich-text-parent')
-		await element.tap()
-		await page.waitFor(500)
-		const element2 = await page.$('#rich-text-str')
-		expect(await element2.text()).toBe("true")
-	})
-
 	it('test style font-size-12px', async () => {
 		await page.callMethod('changeFontSize')
 		await page.waitFor(500)

@@ -300,8 +300,8 @@
 			</view>
 			<view class="uni-title">外部样式类（externalClass）</view>
 			<view>
-				<slider id="slider-custom-color-and-size" @change="sliderChange" :value="data.sliderValue"
-					track-class="custom-track" track-active-class="custom-track-active" thumb-class="custom-thumb"/>
+				<slider id="slider-custom-color-and-size" @change="sliderChange" :value="data.sliderValue" :show-value="true"
+					track-class="custom-track" track-active-class="custom-track-active" thumb-class="custom-thumb" value-class="custom-value" />
 			</view>
 			<view class="uni-title">暗黑模式</view>
 			<view>
@@ -390,6 +390,12 @@
 		height: 16px;
 		background-color: #8A6DE9;
 		border-radius: 8px;
+	}
+
+	.custom-value {
+		width: 40px;
+		font-size: 16px;
+		color: #8A6DE9;
 	}
 
 	/* 暗黑模式样式 */

@@ -57,6 +57,36 @@
 		</view>
 	</view>
 
+	<view class="section">
+		<text class="section-title">transform 旋转对比（32px）</text>
+		<view class="row">
+			<view class="item">
+				<text class="label">未旋转</text>
+				<view class="transform-box">
+					<loading class="transform-loading rotate-bg" paused />
+				</view>
+			</view>
+			<view class="item">
+				<text class="label">自身旋转</text>
+				<view class="transform-box">
+					<loading class="transform-loading rotate-bg" paused :style="rotateStyle" />
+				</view>
+			</view>
+			<view class="item">
+				<text class="label">父级旋转</text>
+				<view class="transform-box">
+					<view class="rotate-bg" :style="rotateStyle">
+						<loading class="transform-loading" paused />
+					</view>
+				</view>
+			</view>
+		</view>
+		<view class="row">
+			<button v-for="angle in [0, 30, 45, 90]" :key="angle" size="mini"
+				:type="rotation == angle ? 'primary' : 'default'" @click="() => rotation = angle">{{ angle }}°</button>
+		</view>
+	</view>
+
 	<!-- 一、Class 实现 -->
 	<view class="section">
 		<text class="section-title">Class 自定义样式</text>
@@ -128,6 +158,8 @@ const colors = ['blue', 'red', 'green', 'yellow']
 const colorIndex = ref(0)
 const paused = ref(false)
 const iosSpinner = ref(false)
+const rotation = ref(45)
+const rotateStyle = computed(() => ({ transform: 'rotate(' + rotation.value + 'deg)' }))
 
 const dynamicStyle = computed(() => {
 	return {
@@ -251,6 +283,22 @@ page {
 
 .box {
 	border-style: none;
+}
+
+.transform-box {
+	width: 72px;
+	height: 72px;
+	align-items: center;
+	justify-content: center;
+}
+
+.transform-loading {
+	width: 32px;
+	height: 32px;
+}
+
+.rotate-bg {
+	background-color: rgba(0, 122, 255, 0.16);
 }
 
 /* NOTE mp-weixin 类名需要加上父级以提高优先级，否则 class 样式无法生效 */

@@ -3,7 +3,7 @@
     v-if="props.editable == true"
     ref="containerRef"
     class="rate-editable"
-    :class="isInteractive ? 'rate-interactive' : ''"
+    :class="isInteractive ? 'rate-interactive' : (props.disable == true ? 'rate-disabled' : '')"
     :style="editableContainerStyle"
     @touchstart="onTouchStart"
     @touchmove="onTouchMove"
@@ -21,7 +21,7 @@
       v-for="index in starIndexes"
       :key="index"
       flatten
-      class="rate-star"
+      class="uni-rate-editable"
       :class="getStarClass(index)"
       :style="starStyle"
     >{{ getStarChar(index) }}</text>
@@ -48,9 +48,11 @@
 </template>
 
 <script setup lang="ts">
+import { loadUniRateIconFont } from './uni-rate-font.ts'
+
 /**
  * Rate 评分
- * @description 评分组件，使用 unicode 字符 ★/☆ 实现，支持只读展示与可交互评分
+ * @description 评分组件，只读模式使用 unicode 字符 ★/☆ 实现，editable 模式使用内置图标字体的实心星（U+E68F）实现，支持只读展示与可交互评分
  * @property {Number} modelValue v-model 绑定值，取值范围 0~5
  * @property {Boolean} editable 是否可交互评分，为 true 时显示 5 个星格并响应触摸、鼠标与键盘操作
  * @property {Boolean} showBackStar 只读模式下是否显示背景灰星，仅 editable 为 false 时生效；为 false 时只显示亮星，性能更高但不支持小数
@@ -134,7 +136,7 @@ const props = defineProps<{
    */
   showBackStar?: boolean,
   /**
-   * @description 未选中星/背景灰星是否使用镂空样式（☆），为 false 时使用实心样式（★）；选中星始终使用实心样式
+   * @description 未选中星/背景灰星是否使用镂空样式（☆），为 false 时使用实心样式（★），仅 editable 为 false 时生效；选中星始终使用实心样式
    * @default false
    * @uniPlatform {
    *   "app": {
@@ -296,11 +298,28 @@ const emit = defineEmits<{
 
 const starIndexes = [0, 1, 2, 3, 4]
 const starChars = '★★★★★'
+const starIconChar = '\ue68f'
 
 const containerRef = ref<UniElement | null>(null)
 const isInteractive = computed<boolean>(() => props.editable == true && props.disable != true)
 const isPointerFine = ref<boolean>(false)
+const iconFontReady = ref<boolean>(false)
 const backStarPlainValue = computed<boolean>(() => props.backStarPlain == true || props.plain == true)
+
+// #ifdef MP
+iconFontReady.value = true
+// #endif
+
+function ensureIconFont() : void {
+  if (props.editable != true || iconFontReady.value) return
+  loadUniRateIconFont().then((ready : boolean) => {
+    iconFontReady.value = ready
+  })
+}
+
+watch(() => props.editable, (editable : boolean | undefined) => {
+  if (editable == true) ensureIconFont()
+})
 
 // #ifdef WEB
 isPointerFine.value = window.matchMedia('(hover: hover) and (pointer: fine)').matches
@@ -355,9 +374,11 @@ function getStarClass(index : number) : string {
 }
 
 function getStarChar(index : number) : string {
+  if (iconFontReady.value) return starIconChar
   if (index < displayValue.value) return '★'
   return backStarPlainValue.value ? '☆' : '★'
 }
+
 
 function valueFromX(x : number, width : number) : number {
   if (!isFinite(x) || !isFinite(width) || width <= 0) return 1
@@ -541,6 +562,7 @@ function onKeydown(event : KeyboardEvent) : void {
 }
 
 onMounted(() => {
+  ensureIconFont()
   mediaQueryList = window.matchMedia('(hover: hover) and (pointer: fine)')
   isPointerFine.value = mediaQueryList.matches
   mediaChangeListener = (event : MediaQueryListEvent) => {
@@ -566,6 +588,11 @@ onUnmounted(() => {
   mediaChangeListener = null
 })
 // #endif
+// #ifdef APP
+onMounted(() => {
+  ensureIconFont()
+})
+// #endif
 </script>
 
 <style>
@@ -573,7 +600,14 @@ onUnmounted(() => {
   flex-direction: row;
   align-self: flex-start;
 }
-.rate-star {
+/* #ifdef WEB || MP */
+@font-face {
+	font-family: UniIconsFontFamily;
+	src: url('../../../uni-icons-x/static/uniicons.woff2') format('woff2');
+}
+/* #endif */
+.uni-rate-editable {
+  font-family: UniIconsFontFamily;
   font-size: 24px;
   align-content: center;
   text-align: center;
@@ -609,6 +643,9 @@ onUnmounted(() => {
 }
 .rate-interactive:focus-visible {
   box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
+}
+.rate-disabled {
+  cursor: not-allowed;
 }
 /* #endif */
 @media (prefers-color-scheme: dark) {

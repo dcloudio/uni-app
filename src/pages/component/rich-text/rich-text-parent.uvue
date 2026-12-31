@@ -1,0 +1,33 @@
+<template>
+  <view class="uni-padding-wrap uni-common-mt">
+    <text class="uni-theme-text">点击 rich-text，测试父元素的 click 事件</text>
+
+    <text class="uni-title-text uni-common-mt">mode="{{ mode }}"</text>
+    <view class="parent-box" @click="count++">
+      <rich-text :id="'rich-text-' + mode" class="uni-theme-text" :mode="mode" :nodes="nodes"></rich-text>
+    </view>
+    <text class="uni-theme-text">父元素点击次数：<text id="count">{{ count }}</text></text>
+  </view>
+</template>
+
+<script setup lang="ts">
+  const nodes = '<span>hello uni-app x!</span><br/><span>uni-app x，终极跨平台方案</span>'
+  const count = ref(0)
+  // iOS web-view 仅在 VDOM 下转发普通文字的点击事件。
+  // #ifdef APP-IOS && !VUE3-VAPOR
+  const mode = 'web'
+  // #endif
+  // #ifdef !APP-IOS || VUE3-VAPOR
+  const mode = 'native'
+  // #endif
+</script>
+
+<style>
+  .parent-box {
+    margin: 8px 0;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background-color: var(--active-background-color);
+  }
+</style>

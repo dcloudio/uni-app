@@ -1,5 +1,5 @@
 import { UTSiOS } from "DCloudUTSFoundation"
-import { UIImage } from 'UIKit'
+import { UIImage, UIView } from 'UIKit'
 import { ShowToastOptions, ShowLoadingOptions, ShowToastSuccess, ShowToastFail, ShowLoadingSuccess, ShowLoadingFail, HideToastOptions, HideToastSuccess } from '../interface.uts'
 import { PromptErrorImpl } from "../unierror.uts"
 
@@ -50,6 +50,37 @@ export function toShowToast(options : ShowToastOptions) {
 			MCToastConfig.shared.icon.successImage = successImage
 			MCToastConfig.shared.icon.failureImage = failureImage
 
+			// #ifdef UNI-APP-X
+			// 页面级 Toast 挂到当前 UniPage 的原生容器，页面销毁时由页面视图树一并移除。
+			let pages = getCurrentPages()
+			let pageView : UIView | null = null
+			if (pages.length > 0) {
+				pageView = pages[pages.length - 1].getIOSView()
+			}
+			var iconImage : UIImage | null = null
+			var loading = false
+			if (options.image != null) {
+				const imagePath = UTSiOS.getResourcePath(options.image!)
+				iconImage = new UIImage(contentsOfFile = imagePath)
+			} else if (options.icon == "success") {
+				iconImage = successImage
+			} else if (options.icon == "error") {
+				iconImage = failureImage
+			} else if (options.icon == "loading") {
+				loading = true
+			} else if (options.icon == null) {
+				iconImage = successImage
+			}
+			UniApplicationToastPresenter.showPage(
+				text = options.title,
+				pageView = pageView,
+				iconImage = iconImage,
+				loading = loading,
+				duration = CGFloat(duration.toFloat()),
+				mask = options.mask == true
+			)
+			// #endif
+			// #ifndef UNI-APP-X
 			if (options.image != null) {
 				const imagePath = UTSiOS.getResourcePath(options.image!)
 				const image = new UIImage(contentsOfFile = imagePath)
@@ -68,6 +99,7 @@ export function toShowToast(options : ShowToastOptions) {
 			} else {
 				MCToast.mc_success(options.title, duration = CGFloat(duration.toFloat()), respond = mask)
 			}
+			// #endif
 		}
 		const res : ShowToastSuccess = {
 		}
@@ -81,7 +113,13 @@ export function toShowToast(options : ShowToastOptions) {
 export function toHideToast(options : HideToastOptions | null) {
 	try {
 		MCToast.mc_remove()
+		// #ifdef UNI-APP-X
+		UniApplicationToastPresenter.removePage()
 		UniApplicationToastPresenter.remove()
+		// #endif
+		// #ifndef UNI-APP-X
+		UniApplicationToastPresenter.remove()
+		// #endif
 		const res : HideToastSuccess = {
 			errMsg: "hideToast:ok"
 		}

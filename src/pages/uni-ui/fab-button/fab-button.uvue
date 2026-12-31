@@ -11,7 +11,7 @@
 	<view class="uni-row">
 		<switch :checked="data.moveable" @change="changeMoveable"></switch>
 	</view>
-	<text style="padding-top: 400px;">占位以触发页面滚动</text>
+	<text style="padding-top: 700px;">占位以触发页面滚动</text>
 	<view
 		id="move-fab"
 		class="move-fab"

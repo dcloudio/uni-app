@@ -2807,19 +2807,13 @@ watch(() => [active.value, anchoredMode.value, contentRef.value, headerRef.value
 
 	/* #ifdef WEB */
 	.cp-popup-dropdown.cp-popup-active { opacity: 1; }
-	.uni-calendar-picker:not(.uni-bare) .cp-trigger:not(.uni-field-disabled):focus-visible .uni-field-default:not(.uni-bare) {
-		box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
-	}
 	@media (prefers-reduced-motion: reduce) {
 		.cp-popup, .cp-mask { transition-duration: 0ms; }
 	}
 	/* #endif */
 
 	/* #ifdef WEB || MP */
-	.uni-calendar-picker.uni-bare .uni-field-default {
-		background-color: transparent;
-		border-width: 0;
-	}
+	.uni-calendar-picker.uni-bare .uni-field-default,
 	/* #endif */
 	.uni-field-default.uni-bare {
 		background-color: transparent;
@@ -2843,12 +2837,6 @@ watch(() => [active.value, anchoredMode.value, contentRef.value, headerRef.value
 		.uni-value-disabled {
 			color: var(--uni-disabled-text, rgba(255, 255, 255, 0.4));
 		}
-
-		/* #ifdef WEB */
-		.uni-calendar-picker:not(.uni-bare) .cp-trigger:not(.uni-field-disabled):focus-visible .uni-field-default:not(.uni-bare) {
-			box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
-		}
-		/* #endif */
 
 		/* #ifdef uniVersion <5.36 */
 		.cp-close-line { background-color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6)); }

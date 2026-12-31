@@ -1,38 +1,32 @@
 <template>
 	<text class="uni-h4">示例 1：标签拖拽排序</text>
 	<text class="uni-info">长按标签后可拖拽排序，点击标签可拿到 item 和 index</text>
-	<uni-drag-cell v-model="data.tagList" @change="onTagChange">
+	<uni-drag-cell v-model="data.tagList" style="gap: 10px;" @change="onTagChange">
 		<template #default="{ item, index }">
-			<view class="tag-slot">
-				<view class="tag-item" @click="clickItem(item as string, index as number)">
-					<text class="tag-text">{{ item as string }}</text>
-				</view>
+			<view class="tag-item" @click="clickItem(item as string, index as number)">
+				<text class="tag-text">{{ item as string }}</text>
 			</view>
 		</template>
 	</uni-drag-cell>
 	<text class="uni-log">当前顺序：{{ data.tagList.join(', ') }}</text>
 
 	<text class="uni-h4">示例 2：宫格拖拽排序（3 列）</text>
-	<text class="uni-info">长按宫格项后可拖拽排序</text>
-	<uni-drag-cell v-model="data.gridList3" :column="3" @change="onGridChange">
+	<text class="uni-info">通过样式设置 display: grid 与 grid-template-columns 实现 3 列宫格，长按宫格项后可拖拽排序</text>
+	<uni-drag-cell v-model="data.gridList3" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;" @change="onGridChange">
 		<template #default="{ item }">
-			<view class="grid-slot">
-				<view class="grid-item">
-					<text class="grid-text">{{ (item as UTSJSONObject)['name'] }}</text>
-				</view>
+			<view class="grid-item">
+				<text class="grid-text">{{ (item as UTSJSONObject)['name'] }}</text>
 			</view>
 		</template>
 	</uni-drag-cell>
 	<text class="uni-log">当前顺序：{{ getGridNames(data.gridList3) }}</text>
 
 	<text class="uni-h4">示例 3：列表拖拽排序（1 列）</text>
-	<text class="uni-info">长按列表项后可拖拽排序</text>
-	<uni-drag-cell v-model="data.gridList4" :column="1" @change="onGridChange">
+	<text class="uni-info">通过样式设置 display: grid 与单列 grid-template-columns 实现列表布局，长按列表项后可拖拽排序</text>
+	<uni-drag-cell v-model="data.gridList4" style="display: grid; grid-template-columns: 1fr; gap: 8px;" @change="onGridChange">
 		<template #default="{ item }">
-			<view class="grid-slot-small">
-				<view class="grid-item-small">
-					<text class="grid-text-small">{{ (item as UTSJSONObject)['name'] }}</text>
-				</view>
+			<view class="grid-item-small">
+				<text class="grid-text-small">{{ (item as UTSJSONObject)['name'] }}</text>
 			</view>
 		</template>
 	</uni-drag-cell>
@@ -40,19 +34,15 @@
 
 	<text class="uni-h4">示例 4：可新增并删除的标签</text>
 	<text class="uni-info">长按标签可排序，拖到底部可删除，点击 + 可输入并新增标签</text>
-	<uni-drag-cell v-model="data.deleteList" :show-close="true" :show-append="true" @change="onDeleteChange">
+	<uni-drag-cell v-model="data.deleteList" :show-close="true" :show-append="true" style="gap: 10px;" @change="onDeleteChange">
 		<template #default="{ item }">
-			<view class="tag-slot">
-				<view class="tag-item-delete">
-					<text class="tag-text">{{ item as string }}</text>
-				</view>
+			<view class="tag-item-delete">
+				<text class="tag-text">{{ item as string }}</text>
 			</view>
 		</template>
 		<template #append>
-			<view class="tag-slot">
-				<view class="tag-item-add" @click="promptAddDeleteTag">
-					<text class="tag-plus-text">+</text>
-				</view>
+			<view class="tag-item-add" @click="promptAddDeleteTag">
+				<text class="tag-plus-text">+</text>
 			</view>
 		</template>
 	</uni-drag-cell>
@@ -61,15 +51,13 @@
 
 	<text class="uni-h4">示例 5：带删除功能的图标宫格</text>
 	<text class="uni-info">长按后可拖动图标宫格项，并支持拖到底部删除</text>
-	<uni-drag-cell v-model="data.iconGridList" :column="3" :show-close="true" @change="onIconGridChange">
+	<uni-drag-cell v-model="data.iconGridList" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;" :show-close="true" @change="onIconGridChange">
 		<template #default="{ item }">
-			<view class="icon-grid-slot">
-				<view class="icon-grid-item">
-					<view class="icon-box">
-						<text class="icon-emoji">{{ (item as UTSJSONObject)['icon'] }}</text>
-					</view>
-					<text class="icon-label">{{ (item as UTSJSONObject)['label'] }}</text>
+			<view class="icon-grid-item">
+				<view class="icon-box">
+					<text class="icon-emoji">{{ (item as UTSJSONObject)['icon'] }}</text>
 				</view>
+				<text class="icon-label">{{ (item as UTSJSONObject)['label'] }}</text>
 			</view>
 		</template>
 	</uni-drag-cell>
@@ -77,20 +65,16 @@
 
 	<text class="uni-h4">示例 6：九宫格图片选择</text>
 	<text class="uni-info">点击 + 选择图片，支持拖拽排序，也支持拖到底部删除</text>
-	<uni-drag-cell v-model="data.imageList" :column="3" :show-close="true"
+	<uni-drag-cell v-model="data.imageList" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;" :show-close="true"
 		:show-append="data.imageList.length < maxImageCount" @change="onImageChange">
 		<template #default="{ item, index }">
-			<view class="image-grid-slot">
-				<view class="image-grid-item" @click="previewImages(index as number)">
-					<image class="image-grid-img" :src="item" mode="aspectFill"></image>
-				</view>
+			<view class="image-grid-item" @click="previewImages(index as number)">
+				<image class="image-grid-img" :src="item" mode="aspectFill"></image>
 			</view>
 		</template>
 		<template #append>
-			<view class="image-grid-slot">
-				<view class="image-grid-plus" @click="chooseImages">
-					<text class="image-grid-plus-icon">+</text>
-				</view>
+			<view class="image-grid-plus" @click="chooseImages">
+				<text class="image-grid-plus-icon">+</text>
 			</view>
 		</template>
 	</uni-drag-cell>
@@ -98,13 +82,11 @@
 
 	<text class="uni-h4">示例 7：手柄拖拽排序</text>
 	<text class="uni-info">开启手柄模式后，不需要长按，只能拖动右侧手柄进行排序</text>
-	<uni-drag-cell v-model="data.handleList" :column="1" :handle-mode="true" @change="onHandleListChange">
+	<uni-drag-cell v-model="data.handleList" style="display: grid; grid-template-columns: 1fr; gap: 8px;" :handle-mode="true" @change="onHandleListChange">
 		<template #default="{ item, index }">
-			<view class="handle-demo-slot">
-				<view class="handle-demo-item">
-					<text class="handle-demo-index">{{ (index as number) + 1 }}</text>
-					<text class="handle-demo-text">{{ item as string }}</text>
-				</view>
+			<view class="handle-demo-item">
+				<text class="handle-demo-index">{{ (index as number) + 1 }}</text>
+				<text class="handle-demo-text">{{ item as string }}</text>
 			</view>
 		</template>
 		<template #handle="{ item }">
@@ -117,12 +99,10 @@
 
 	<text class="uni-h4">示例 8：update:modelValue 事件</text>
 	<text class="uni-info">排序或删除后除 change 外也会触发 update:modelValue</text>
-	<uni-drag-cell v-model="data.updateModelList" @update:modelValue="onUpdateModelValue">
+	<uni-drag-cell v-model="data.updateModelList" style="gap: 10px;" @update:modelValue="onUpdateModelValue">
 		<template #default="{ item }">
-			<view class="tag-slot">
-				<view class="tag-item">
-					<text class="tag-text">{{ item as string }}</text>
-				</view>
+			<view class="tag-item">
+				<text class="tag-text">{{ item as string }}</text>
 			</view>
 		</template>
 	</uni-drag-cell>
@@ -338,11 +318,6 @@
 
 <style>
   @import '../../../common/uni-ui-common.css';
-.tag-slot {
-		padding-right: 10px;
-		padding-bottom: 10px;
-	}
-
 	.tag-item {
 		display: flex;
 		flex-direction: column;
@@ -385,11 +360,6 @@
 		font-weight: normal;
 	}
 
-	.grid-slot {
-		width: 100%;
-		padding: 5px;
-	}
-
 	.grid-item {
 		width: 100%;
 		display: flex;
@@ -406,15 +376,10 @@
 		font-size: 14px;
 	}
 
-	.grid-slot-small {
+	.grid-item-small {
 		width: 90%;
 		/* 避免scale放大1.12倍时被裁剪*/
-		padding: 3px;
 		align-self: center;
-	}
-
-	.grid-item-small {
-		width: 100%;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
@@ -427,11 +392,6 @@
 	.grid-text-small {
 		color: #333333;
 		font-size: 14px;
-	}
-
-	.icon-grid-slot {
-		width: 100%;
-		padding: 5px;
 	}
 
 	.icon-grid-item {
@@ -467,11 +427,6 @@
 	.icon-label {
 		color: var(--uni-text, #000000);
 		font-size: 12px;
-	}
-
-	.image-grid-slot {
-		width: 100%;
-		padding: 5px;
 	}
 
 	.image-grid-item {
@@ -510,11 +465,6 @@
 		font-size: 36px;
 		font-weight: normal;
 		color: var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
-	}
-
-	.handle-demo-slot {
-		width: 100%;
-		padding: 4px 0;
 	}
 
 	.handle-demo-item {

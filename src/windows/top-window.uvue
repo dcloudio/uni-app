@@ -1,7 +1,7 @@
 <template>
 	<view class="top-window-header">
 		<view class="left-header">
-			<navigator class="left-header" open-type="reLaunch" url="/pages/component/view/view">
+			<navigator class="left-header-link" open-type="reLaunch" url="/pages/component/view/view">
 				<image src="/static/test-image/logo.png" class="logo" mode="heightFix"></image>
 				<text>hello uni-app x</text>
 			</navigator>
@@ -106,6 +106,10 @@
 		flex-direction: row;
 		align-items: center;
 		flex: 1;
+	}
+	.left-header-link {
+	  flex-direction: row;
+	  align-items: center;
 	}
 
 	.logo {

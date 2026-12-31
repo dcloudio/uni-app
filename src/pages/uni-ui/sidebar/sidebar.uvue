@@ -36,8 +36,8 @@
 					<text class="food__price">￥{{ food.price }}</text>
 				</view>
 			</view>
-			<view class="list-footer" v-if="data.loading || !hasMore">
-				<text class="list-footer__text">{{ data.loading ? '加载中...' : '没有更多了' }}</text>
+			<view class="list-footer" :style="'height:' + data.footerHeight + 'px'">
+				<text class="list-footer__text" v-if="data.loading || !hasMore">{{ data.loading ? '加载中...' : '没有更多了' }}</text>
 			</view>
 			<!-- #endif -->
 			<!-- 其他平台（App / Web）及小程序 5.41+：list-view + sticky-section 原生分段吸顶 -->
@@ -62,8 +62,8 @@
 				</list-item>
 			</sticky-section>
 			<list-item>
-				<view class="list-footer" v-if="data.loading || !hasMore">
-					<text class="list-footer__text">{{ data.loading ? '加载中...' : '没有更多了' }}</text>
+				<view class="list-footer" :style="'height:' + data.footerHeight + 'px'">
+					<text class="list-footer__text" v-if="data.loading || !hasMore">{{ data.loading ? '加载中...' : '没有更多了' }}</text>
 				</view>
 			</list-item>
 			<!-- #endif -->
@@ -169,7 +169,8 @@
 		cartVisible: false,
 		activeIndex: 0,
 		scrollTarget: '',
-		scrollTop: 0
+		scrollTop: 0,
+		footerHeight: 350
 	})
 	const categoryNames = computed<string[]>(() => data.categories.map((category : Category) : string => category.name))
 
@@ -438,6 +439,22 @@
 
 	// #endregion
 
+	// #region 底部占位
+
+	// 取列表可视高度的一半作为底部占位高度，缓解末尾分类内容不足一屏时无法吸顶
+	const measureFooterHeight = () => {
+		uni.createSelectorQuery().select('#food-list').boundingClientRect().exec((res) => {
+			if (res.length > 0 && res[0] != null) {
+				const r = res[0] as NodeInfo
+				if (r.height != null && (r.height as number) > 0) {
+					data.footerHeight = Math.round((r.height as number) * 0.5)
+				}
+			}
+		})
+	}
+
+	// #endregion
+
 	// #region 动态数据与布局变化
 
 	// 数据变化（首次加载 / 分页追加）后，等新分段渲染完成再测量其内容坐标：
@@ -461,6 +478,7 @@
 	})
 
 	onReady(() => {
+		measureFooterHeight()
 		// 左侧分类一次性完整加载
 		loadCategories()
 		// 右侧列表首屏加载 20 条，后续滚动触底继续加载
@@ -654,7 +672,7 @@
 	.list-footer {
 		padding: 16px;
 		align-items: center;
-		justify-content: center;
+		justify-content: flex-start;
 	}
 
 	.list-footer__text {

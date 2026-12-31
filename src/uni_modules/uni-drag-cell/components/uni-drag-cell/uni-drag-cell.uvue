@@ -1,5 +1,4 @@
 <template>
-	<view class="drag-cell-host">
 	<view
 		class="drag-cell"
 		<!-- #ifdef WEB -->
@@ -26,29 +25,35 @@
 			@touchcancel="onItemTouchEnd($event, index)"
 			<!-- #endif -->
 			>
-			<view class="drag-cell-item-inner" :style="getInnerStyle(index)">
-				<view class="drag-cell-slot-content">
-					<slot :item="item" :index="index"></slot>
-				</view>
-				<view
-					v-if="handleModeEnabled"
-					class="drag-cell-handle"
-					:class="getHandleClass(index)"
-					<!-- #ifdef WEB -->
-					@pointerdown="onHandleTouchStart($event, index)"
-					@pointerup="onHandleTouchEnd($event, index)"
-					@pointercancel="onHandleTouchEnd($event, index)"
-					<!-- #endif -->
-					<!-- #ifndef WEB -->
-					@touchstart="onHandleTouchStart($event, index)"
-					@touchend="onHandleTouchEnd($event, index)"
-					@touchcancel="onHandleTouchEnd($event, index)"
-					<!-- #endif -->
-					>
-					<!-- 此处item、index参数除传递参数之外，还会激活编译到小程序的scopedSlot特殊处理逻辑，使外部使用时能正常循环创建插槽内容。需要注意的是使用此插槽是也需要声明参数来激活特殊逻辑 -->
-					<slot name="handle" :item="item" :index="index"></slot>
-				</view>
+			<slot :item="item" :index="index"></slot>
+			<view
+				v-if="handleModeEnabled"
+				class="drag-cell-handle"
+				:class="getHandleClass(index)"
+				<!-- #ifdef WEB -->
+				@pointerdown="onHandleTouchStart($event, index)"
+				@pointerup="onHandleTouchEnd($event, index)"
+				@pointercancel="onHandleTouchEnd($event, index)"
+				<!-- #endif -->
+				<!-- #ifndef WEB -->
+				@touchstart="onHandleTouchStart($event, index)"
+				@touchend="onHandleTouchEnd($event, index)"
+				@touchcancel="onHandleTouchEnd($event, index)"
+				<!-- #endif -->
+				>
+				<!-- 此处item、index参数除传递参数之外，还会激活编译到小程序的scopedSlot特殊处理逻辑，使外部使用时能正常循环创建插槽内容。需要注意的是使用此插槽是也需要声明参数来激活特殊逻辑 -->
+				<slot name="handle" :item="item" :index="index"></slot>
 			</view>
+			<!-- #ifdef WEB -->
+			<view
+				v-if="showClose && dragging != true"
+				class="drag-cell-remove"
+				@pointerdown.stop="noop"
+				@click.stop="onRemoveItem(index)"
+				>
+				<uni-icons type="closeempty" class="drag-cell-remove-icon"></uni-icons>
+			</view>
+			<!-- #endif -->
 		</view>
 		<view v-if="showAppendSlot && dragging != true" class="drag-cell-append" :style="getAppendStyle()">
 			<slot name="append"></slot>
@@ -66,7 +71,6 @@
 			</view>
 		</view>
 		<!-- #endif -->
-	</view>
 	</view>
 </template>
 
@@ -152,6 +156,7 @@
 		/**
 		 * @description 网格列数。大于 0 时按网格排布，等于 0 时按一行流式排布
 		 * @default 0
+		 * @deprecated 已废弃，请通过样式设置拖拽容器为 display: grid 并配置 grid-template-columns 实现宫格布局
 		 * @uniPlatform {
 		 *   "app": {
 		 *     "android": {"unixVaporVer": "5.21"},
@@ -170,7 +175,7 @@
 			default: 0
 		},
 		/**
-		 * @description 是否显示拖拽到底部删除栏，开启后可将 item 拖入底部删除
+		 * @description 是否启用删除能力，开启后可将 item 拖入底部删除栏删除；Web 端鼠标操作时通过 item 右上角删除按钮删除
 		 * @default false
 		 * @uniPlatform {
 		 *   "app": {
@@ -281,6 +286,7 @@
 	const previewItemIds = ref<number[]>([])
 	const dragging = ref(false)
 	const releasing = ref(false)
+	const isMouseDrag = ref(false)
 	// TODO XXXIndex存的太多了，后续优化
 	const activeIndex = ref(-1)
 	const hoverIndex = ref(-1)
@@ -309,9 +315,11 @@
 	class TouchContext {
 		index : number
 		version : number
-		constructor(index : number) {
+		isMouse : boolean
+		constructor(index : number, isMouse : boolean = false) {
 			this.index = index
 			this.version = touchVersion
+			this.isMouse = isMouse
 		}
 	}
 
@@ -326,7 +334,7 @@
 	const showClose = computed(() : boolean => props.showClose == true)
 	const showAppendSlot = computed(() : boolean => props.showAppend == true && slots['append'] != null)
 	const handleModeEnabled = computed(() : boolean => props.handleMode == true && slots['handle'] != null)
-	const showDeleteBar = computed(() : boolean => showClose.value && dragging.value)
+	const showDeleteBar = computed(() : boolean => showClose.value && dragging.value && isMouseDrag.value != true)
 	const activeDragScale = computed(() : number => {
 		return handleModeEnabled.value ? 1 : dragActiveScale
 	})
@@ -336,7 +344,7 @@
 	useDeleteProxyForDeleteDrag = true
 	// #endif
 	const showDeleteProxy = computed(() : boolean => {
-		return useDeleteProxyForDeleteDrag && showClose.value == true && dragging.value == true && activeIndex.value >= 0 && activeIndex.value < innerList.value.length
+		return useDeleteProxyForDeleteDrag && showDeleteBar.value == true && activeIndex.value >= 0 && activeIndex.value < innerList.value.length
 	})
 	const containerStyle = computed(() : string => {
 		const currentContainerLayout = containerLayout.value
@@ -352,8 +360,8 @@
 		const sourceLayout = layouts.value[activeIndex.value]
 		return `position: fixed; left: ${activeViewLeft.value}px; top: ${activeViewTop.value}px; width: ${sourceLayout.width}px; height: ${sourceLayout.height}px; z-index: 30; transform: translateX(${dragOffsetX.value}px) translateY(${dragOffsetY.value}px) scale(${activeDragScale.value});`
 	}
-	const getFixedActiveItemStyle = (sourceLayout : ItemLayout) : string => {
-		return `position: fixed; left: ${activeViewLeft.value}px; top: ${activeViewTop.value}px; width: ${sourceLayout.width}px; height: ${sourceLayout.height}px; z-index: 30; transition-duration: 0ms; transform: translateX(${dragOffsetX.value}px) translateY(${dragOffsetY.value}px);`
+	const getFixedActiveItemStyle = (sourceLayout : ItemLayout, scaleStyle : string, transitionDuration : number) : string => {
+		return `position: fixed; left: ${activeViewLeft.value}px; top: ${activeViewTop.value}px; width: ${sourceLayout.width}px; height: ${sourceLayout.height}px; z-index: 30; transition-duration: ${transitionDuration}ms; transform: translateX(${dragOffsetX.value}px) translateY(${dragOffsetY.value}px) ${scaleStyle};`
 	}
 	const getDeletePlaceholderStyle = (baseLeft : number, baseTop : number, sourceLayout : ItemLayout) : string => {
 		return `position: absolute; left: ${baseLeft}px; top: ${baseTop}px; width: ${sourceLayout.width}px; height: ${sourceLayout.height}px; z-index: 0; transition-duration: 0ms; opacity: 0; transform: translateX(0px) translateY(0px);`
@@ -454,6 +462,7 @@
 		}
 		releasing.value = false
 		dragging.value = false
+		isMouseDrag.value = false
 		activeIndex.value = -1
 		hoverIndex.value = -1
 		pendingIndex.value = -1
@@ -744,7 +753,8 @@
 		}
 	}
 
-	function beginDrag(index : number, clientX : number, clientY : number) : void {
+	function beginDrag(context : TouchContext, clientX : number, clientY : number) : void {
+		const index = context.index
 		if (layouts.value.length != innerList.value.length || index >= layouts.value.length) {
 			cancelPendingPress()
 			return
@@ -757,6 +767,7 @@
 		dragOffsetY.value = 0
 		dragCoordOffsetX.value = layouts.value[index].left - activeViewLeft.value
 		dragCoordOffsetY.value = layouts.value[index].pageTop - activeViewTop.value
+		isMouseDrag.value = context.isMouse
 		dragging.value = true
 		activeIndex.value = index
 		hoverIndex.value = index
@@ -770,12 +781,12 @@
 				return
 			}
 			setDragContext(context.index, clientX, clientY)
-			beginDrag(context.index, clientX, clientY)
+			beginDrag(context, clientX, clientY)
 		})
 	}
 
 	const updateDeleteBarState = () => {
-		if (showClose.value != true || dragging.value != true || activeIndex.value < 0 || activeIndex.value >= layouts.value.length) {
+		if (showDeleteBar.value != true || activeIndex.value < 0 || activeIndex.value >= layouts.value.length) {
 			overDeleteBar.value = false
 			return
 		}
@@ -802,7 +813,7 @@
 				return
 			}
 			setDragContext(context.index, clientX, clientY)
-			beginDrag(context.index, clientX, clientY)
+			beginDrag(context, clientX, clientY)
 		})
 	}
 
@@ -930,7 +941,6 @@
 		if (dragging.value == true) {
 			return
 		}
-		currentTouchContext = new TouchContext(index)
 		const touch = getDragPoint(event)
 		let isMouse = false
 		// #ifdef WEB
@@ -939,10 +949,12 @@
 			isMouse = true
 		}
 		// #endif
+		const context = new TouchContext(index, isMouse)
+		currentTouchContext = context
 		if (isMouse) {
-			startDrag(currentTouchContext!, touch.clientX, touch.clientY)
+			startDrag(context, touch.clientX, touch.clientY)
 		} else {
-			scheduleLongPress(currentTouchContext!, touch.clientX, touch.clientY)
+			scheduleLongPress(context, touch.clientX, touch.clientY)
 		}
 	}
 
@@ -997,8 +1009,15 @@
 		}
 		// #endif
 		const touch = getDragPoint(event)
-		currentTouchContext = new TouchContext(index)
-		beginHandleDrag(currentTouchContext!, touch.clientX, touch.clientY)
+		let isMouse = false
+		// #ifdef WEB
+		if (event.pointerType === 'mouse') {
+			isMouse = true
+		}
+		// #endif
+		const context = new TouchContext(index, isMouse)
+		currentTouchContext = context
+		beginHandleDrag(context, touch.clientX, touch.clientY)
 	}
 
 	const onHandleTouchEnd = (_event : any, index : number) => {
@@ -1030,11 +1049,22 @@
 		let zIndexStyle = 'z-index: 1;'
 		let transitionStyle = 'transition-duration: 200ms;'
 		let transformStyle = 'translateX(0px) translateY(0px)'
+		let scaleStyle = 'scale(1)'
 
 		// #ifdef APP-ANDROID && !VUE3-VAPOR
 		// TODO 安卓平台transition动画过程中新设置的属性不生效，暂时在安卓平台屏蔽transition动画，待安卓平台修复后移除此条件编译
 		transitionStyle = 'transition-duration: 0ms;'
 		// #endif
+
+		const isActiveDragging = dragging.value == true && activeIndex.value == index
+		let releaseTransitionDuration = -1
+		if (isActiveDragging) {
+			if (releasing.value == true) {
+				releaseTransitionDuration = releaseAnimationDuration
+			} else {
+				scaleStyle = `scale(${activeDragScale.value})`
+			}
+		}
 
 		const currentContainerLayout = containerLayout.value
 		if (dragging.value == true && index < layouts.value.length && currentContainerLayout != null) {
@@ -1044,12 +1074,15 @@
 			widthStyle = ''
 			if (activeIndex.value == index) {
 				positionStyle = `position: absolute; left: ${baseLeft}px; top: ${baseTop}px; width: ${sourceLayout.width}px; height: ${sourceLayout.height}px;`
-				transitionStyle = 'transition-duration: 0ms;'
+				transitionStyle = releaseTransitionDuration >= 0
+					? `transition-duration: ${releaseTransitionDuration}ms;`
+					: 'transition-duration: 0ms;'
 				if (showClose.value == true) {
 					if (useDeleteProxyForDeleteDrag) {
 						return `${widthStyle}${getDeletePlaceholderStyle(baseLeft, baseTop, sourceLayout)}`
 					}
-					return `${widthStyle}${getFixedActiveItemStyle(sourceLayout)}`
+					const fixedTransitionDuration = releaseTransitionDuration >= 0 ? releaseTransitionDuration : 0
+					return `${widthStyle}${getFixedActiveItemStyle(sourceLayout, scaleStyle, fixedTransitionDuration)}`
 				}
 				zIndexStyle = 'z-index: 30;'
 				transformStyle = `translateX(${dragOffsetX.value}px) translateY(${dragOffsetY.value}px)`
@@ -1070,17 +1103,23 @@
 			transitionStyle = 'transition-duration: 0ms;'
 		}
 
-		return `${widthStyle}${positionStyle}${zIndexStyle}${transitionStyle}transform: ${transformStyle};`
+		return `${widthStyle}${positionStyle}${zIndexStyle}${transitionStyle}transform: ${transformStyle} ${scaleStyle};`
 	}
-	const getInnerStyle = (index : number) : string => {
-		if (dragging.value == true && activeIndex.value == index) {
-			if (releasing.value == true) {
-				return `transition-duration: ${releaseAnimationDuration}ms; transform: scale(1);`
-			}
-			return `transform: scale(${activeDragScale.value});`
+
+	const onRemoveItem = (index : number) => {
+		if (dragging.value == true || index < 0 || index >= innerList.value.length) {
+			return
 		}
-		return 'transform: scale(1);'
+		const nextList = innerList.value.slice()
+		nextList.splice(index, 1)
+		resetDragState()
+		innerList.value = nextList
+		itemIds.value.splice(index, 1)
+		emitChange()
 	}
+
+	const noop = () => {}
+
 	const getAppendStyle = () : string => {
 		if (columnCount.value > 0) {
 			return `width: ${100 / columnCount.value}%;`
@@ -1104,12 +1143,6 @@
 </script>
 
 <style>
-	.drag-cell-host {
-		position: relative;
-		width: 100%;
-		overflow: visible;
-	}
-
 	.drag-cell {
 		display: flex;
 		flex-direction: row;
@@ -1139,6 +1172,37 @@
 	.drag-cell-item-draggable {
 		cursor: grab;
 	}
+
+	.drag-cell-remove {
+		position: absolute;
+		right: 4px;
+		top: 4px;
+		z-index: 3;
+		display: none;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		width: 16px;
+		height: 16px;
+		border-radius: 8px;
+		background-color: rgba(60, 60, 67, 0.6);
+		cursor: pointer;
+	}
+
+	.drag-cell-remove-icon {
+		width: 12px;
+		height: 12px;
+		line-height: 12px;
+		font-size: 12px;
+		text-align: center;
+		color: #ffffff;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.drag-cell-item:hover .drag-cell-remove {
+			display: flex;
+		}
+	}
 	/* #endif */
 
 	.drag-cell-append {
@@ -1146,25 +1210,6 @@
 		display: flex;
 		flex-direction: column;
 		overflow: visible;
-	}
-
-	.drag-cell-item-inner {
-		position: relative;
-		display: flex;
-		flex-direction: column;
-		width: 100%;
-		height: 100%;
-		transition-property: transform;
-		transition-duration: 100ms;
-		transition-timing-function: ease;
-		transform-origin: center center;
-	}
-
-	.drag-cell-slot-content {
-		display: flex;
-		flex-direction: column;
-		width: 100%;
-		height: 100%;
 	}
 
 	.drag-cell-handle {

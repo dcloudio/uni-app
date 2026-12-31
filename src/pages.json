@@ -358,6 +358,12 @@
 				"navigationBarTitleText": "rich-text-highlight"
 			}
 		},
+		{
+			"path": "pages/component/rich-text/rich-text-parent",
+			"style": {
+				"navigationBarTitleText": "rich-text 父容器点击测试"
+			}
+		},
 		// #ifndef MP-ALIPAY
 		{
 			"path": "pages/component/rich-text/rich-text-list",

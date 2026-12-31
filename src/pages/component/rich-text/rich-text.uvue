@@ -9,6 +9,9 @@
       <navigator url="/pages/component/rich-text/rich-text-highlight" class="uni-btn-v">
         <button>rich-text高亮覆盖测试</button>
       </navigator>
+      <navigator url="/pages/component/rich-text/rich-text-parent" class="uni-btn-v">
+        <button>rich-text父容器点击事件测试</button>
+      </navigator>
       <!-- #ifndef MP-ALIPAY -->
         <navigator url="/pages/template/long-rich-text/long-rich-text" class="uni-btn-v">
           <button class="uni-btn">组件性能测试</button>
@@ -29,13 +32,9 @@
 			<view class="uni-title">
 				<button type="default" @click="changeFontFamily">切换 font-family ({{ data.currentFontFamily }})</button>
 			</view>
-			<view class="text-box" id="rich-text-parent" @click="richTextParentClick">
+			<view class="text-box">
 				<view class="rich-text-preview">
 					<rich-text id="rich-text" :style="data.richTextStyle" :nodes="data.text" mode="native"></rich-text>
-				</view>
-				<view class="click-result">
-					<text class="uni-theme-text">rich-text-parent</text>
-					<text id="rich-text-str" class="uni-theme-text">{{ data.richTextStr }}</text>
 				</view>
 			</view>
 			<view class="uni-title">
@@ -82,7 +81,6 @@
 		text : string;
 		richTextHeight : number;
 		richTextElement : UniElement | null;
-		richTextStr : boolean;
 		richTextStyle : string;
 		currentFontSize : string;
 		currentColor : string;
@@ -115,7 +113,6 @@
 		text: "<span>hello uni-app x!</span><br/><span>uni-app x，终极跨平台方案</span>",
 		richTextHeight: 0,
 		richTextElement: null,
-		richTextStr: false,
 		richTextStyle: "",
 		currentFontSize: "默认",
 		currentColor: "默认",
@@ -238,10 +235,6 @@
 		return uni.getElementById('test-rich-text')?.getBoundingClientRect()!;
 	}
 
-	const richTextParentClick = () => {
-		data.richTextStr = true;
-	}
-
 	const testOpenDialogPage = () => {
 		uni.openDialogPage({
 			url: '/pages/API/dialog-page/rich-text-in-dialog-page'
@@ -329,10 +322,6 @@
 		border: 1px solid var(--border-color);
 		border-radius: 4px;
 		background-color: var(--active-background-color);
-	}
-
-	.click-result {
-		margin-top: 8px;
 	}
 
 	/* #ifdef APP || WEB */

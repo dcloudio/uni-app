@@ -1,74 +1,42 @@
-import { type Ref, onMounted, onUnmounted, ref, watchEffect } from 'vue'
+import { type Ref, computed, onMounted, onUnmounted, ref } from 'vue'
 
-// #ifdef WEB
 export type _Element = HTMLElement
-type _ResizeObserver = ResizeObserver
-// #endif
-
-// #ifdef APP
-export type _Element = UniElement
-type _ResizeObserver = UniResizeObserver
-// #endif
 
 export function useLoadingStyle(targetElement : Ref<_Element | null>, bold : Ref<boolean>) {
-  const loadingSize = ref('16px')
-  const loadingBorderWidth = ref('1px')
-  const loadingBorderRadius = ref('8px')
-  let observer : _ResizeObserver | null = null
-
-  const calculateLoadingWidth = (element : _Element, bold : boolean) => {
-    const { width, height } = element.getBoundingClientRect()
-
-    const coefficient = bold ? 2 : 1
-    const minSide = Math.min(width, height)
-
-    // (最小边 / 16) * 系数
-    const calculatedWidth = (minSide / 16) * coefficient
-
-    loadingSize.value = `${minSide}px`
-    loadingBorderWidth.value = `${calculatedWidth}px`
-    loadingBorderRadius.value = `${minSide / 2}px`
-  }
-
-  const setupObserver = (cb : (el : _Element) => void) => {
-    const el = targetElement.value as _Element
-    if (!el) return
-    // #ifdef WEB
-    observer = new ResizeObserver((entries) => {
-      cb(el)
-    })
-    // #endif
-    // #ifdef APP && VUE3-VAPOR
-    observer = new UniResizeObserver((entries) => {
-      cb(el)
-    })
-    // #endif
-    observer!.observe(el)
-  }
+  const minSide = ref(16)
+  const loadingSize = computed(() => `${minSide.value}px`)
+  const loadingBorderWidth = computed(() => `${minSide.value / 16 * (bold.value ? 2 : 1)}px`)
+  let observer : ResizeObserver | MutationObserver | null = null
 
   onMounted(() => {
-    setupObserver((el) => {
-      calculateLoadingWidth(el, bold.value)
+    const el = targetElement.value
+    if (!el) return
+
+    // getBoundingClientRect 返回旋转后的外接矩形，圆环直径和线宽应取变换前的布局短边。
+    const measure = (size ?: ResizeObserverSize) => {
+      minSide.value = Math.min(size?.inlineSize ?? el.offsetWidth, size?.blockSize ?? el.offsetHeight)
+    }
+    if (typeof ResizeObserver === 'undefined') {
+      measure()
+      observer = new MutationObserver(() => measure())
+      observer.observe(el, { attributeFilter: ['style', 'class'] })
+      return
+    }
+
+    observer = new ResizeObserver(([{ borderBoxSize }]) => {
+      // 旧版 Firefox 返回单个尺寸对象，其他浏览器通常返回数组。
+      measure(Array.isArray(borderBoxSize) ? borderBoxSize[0] : borderBoxSize)
     })
-    watchEffect(() => {
-      const _bold = bold.value
-      const el = targetElement.value
-      if (el !== null) {
-        calculateLoadingWidth(el, _bold)
-      }
-    })
+    observer.observe(el, { box: 'border-box' })
   })
 
   onUnmounted(() => {
-    if (observer) {
-      observer.disconnect()
-    }
+    observer?.disconnect()
   })
 
   return {
     width: loadingSize,
     height: loadingSize,
     borderWidth: loadingBorderWidth,
-    // borderRadius: loadingBorderRadius,
   }
 }

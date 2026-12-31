@@ -12,7 +12,7 @@
 
 组件通过 v-model 绑定了一个数组，通过插槽渲染绑定数组的内容，通过拖拽调整数组项的顺序。
 
-组件提供了show-close属性，显示底部删除条，拖到删除条即可删除。
+组件提供了show-close属性，用于开启删除能力：触屏操作时显示底部删除条，拖到删除条即可删除；Web 端使用鼠标操作时，鼠标悬停在 item 上会出现右上角删除按钮，点击即可删除，且鼠标拖拽过程中不显示底部删除条。
 
 组件提供了show-append属性，显示尾部的添加插槽。该插槽不参与拖拽排序，始终在最后一个。（添加数组项的逻辑需自行实现）
 
@@ -101,7 +101,9 @@
 ### 2. 宫格排序
 
 ```vue
-<uni-drag-cell v-model="gridList" :column="3">
+<uni-drag-cell
+  v-model="gridList"
+  style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
   <template #default="{ item }">
     <view class="grid-item">
       <text>{{ item.name }}</text>
@@ -114,6 +116,10 @@
 - 应用图标
 - 功能入口宫格
 - 九宫格类布局
+
+说明：
+- 宫格布局通过样式设置拖拽容器为 `display: grid`，并自行配置 `grid-template-columns` 与 `gap`
+- 原 `column` 属性已废弃，请改用上述样式方式
 
 ### 3. 带删除条的拖拽
 
@@ -158,7 +164,7 @@
 ```vue
 <uni-drag-cell
   v-model="imageList"
-  :column="3"
+  style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;"
   :show-close="true"
   :show-append="imageList.length < 9">
   <template #default="{ item, index }">
@@ -182,7 +188,10 @@
 ### 6. 手柄拖拽排序
 
 ```vue
-<uni-drag-cell v-model="list" :column="1" :handle-mode="true">
+<uni-drag-cell
+  v-model="list"
+  style="display: grid; grid-template-columns: 1fr; gap: 8px;"
+  :handle-mode="true">
   <template #default="{ item }">
     <view class="cell-item">
       <text>{{ item }}</text>

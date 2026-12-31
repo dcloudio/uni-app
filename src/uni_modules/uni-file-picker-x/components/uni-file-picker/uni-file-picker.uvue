@@ -11,7 +11,7 @@
 			:model-value="filesList"
 			:column="3"
 			:show-append="filesList.length < limitLength"
-			:show-close="isSmallScreen"
+			:show-close="!hasMouse"
 			@update:modelValue="onReorder"
 		>
       <template #default="{ item, index }">
@@ -23,10 +23,6 @@
               mode="aspectFill"
               @click="previewImage(item, index)"
             ></image>
-						<view v-if="!isSmallScreen" class="icon-del-box" :class="delIconClass ?? ''" @click.stop="delFile(index)">
-							<view flatten class="icon-del"></view>
-							<view flatten class="icon-del rotate"></view>
-						</view>
             <view v-if="showProgress(item)" class="file-picker__progress" :class="progressClass ?? ''">
               <progress
                 class="file-picker__progress-item"
@@ -43,6 +39,20 @@
             >
               <text class="file-picker__mask-text">{{ i18n.retry }}</text>
             </view>
+						<view
+							class="icon-del-box"
+							:class="delIconClass ?? ''"
+							@click.stop="delFile(index)"
+							<!-- #ifdef WEB -->
+							@pointerdown.stop="noop"
+							<!-- #endif -->
+							<!-- #ifndef WEB -->
+							@touchstart.stop="noop"
+							<!-- #endif -->
+						>
+							<view flatten class="icon-del"></view>
+							<view flatten class="icon-del rotate"></view>
+						</view>
           </view>
         </view>
       </template>
@@ -88,14 +98,32 @@
 				:model-value="filesList"
 				:column="1"
 				:show-append="false"
-				:show-close="isSmallScreen"
+				:show-close="!hasMouse"
 				@update:modelValue="onReorder"
 			>
         <template #default="{ item, index }">
           <view class="uni-file-picker__lists-box" :class="index != 0 ? 'files-border' : ''">
             <view class="uni-file-picker__item" :class="itemClass ?? ''">
 							<text class="files__name">{{ item.name }}</text>
-							<view v-if="!isSmallScreen" class="icon-del-box-list" :class="delIconClass ?? ''" @click.stop="delFile(index)">
+              <view
+                v-if="(item.errMsg ?? '') != ''"
+                class="file-picker__mask file-picker__mask-list"
+                :class="errorClass ?? ''"
+                @click="retryUpload(item)"
+              >
+                <text class="file-picker__mask-text">{{ i18n.retry }}</text>
+              </view>
+							<view
+								class="icon-del-box-list"
+								:class="delIconClass ?? ''"
+								@click.stop="delFile(index)"
+								<!-- #ifdef WEB -->
+								@pointerdown.stop="noop"
+								<!-- #endif -->
+								<!-- #ifndef WEB -->
+								@touchstart.stop="noop"
+								<!-- #endif -->
+							>
 								<view flatten class="icon-del icon-del-list"></view>
 								<view flatten class="icon-del rotate icon-del-list"></view>
 							</view>
@@ -107,14 +135,6 @@
                 :stroke-width="4"
                 :backgroundColor="(item.errMsg ?? '') != '' ? '#ff5a5f' : '#EBEBEB'"
               />
-            </view>
-            <view
-              v-if="(item.errMsg ?? '') != ''"
-              class="file-picker__mask file-picker__mask-list"
-              :class="errorClass ?? ''"
-              @click="retryUpload(item)"
-            >
-              <text class="file-picker__mask-text">{{ i18n.retry }}</text>
             </view>
           </view>
         </template>
@@ -142,7 +162,7 @@
    * @property {Array|Object} modelValue 组件数据，支持 v-model，格式由 return-type 决定，默认值为空数组
    * @property {Array|Object} value 不使用 v-model 时传入的组件数据，格式由 return-type 决定，默认值为空数组
    * @property {String} returnType 限制 value 格式，array 时返回数组，object 时只能单选且会覆盖，默认值 array
-   * @property {Boolean} autoUpload 是否自动上传，false 时仅选择不触发上传，默认值 true
+   * @property {Boolean} autoUpload 是否自动上传，false 时仅选择不触发上传，默认值 false
    * @property {Number|String} limit 最大选择个数，默认值 9
    * @property {String} mode 选择图片后的文件列表样式，grid 宫格显示，list 列表显示，默认值 grid
    * @property {String} fileMediatype 选择文件类型，image 只选图片，video 只选视频，all 选择任意文件，mix 同时选择图片和视频（仅 App），默认值 image
@@ -220,7 +240,7 @@
     returnType ?: string,
     /**
      * @description 是否自动上传，false 时仅选择不触发上传
-     * @default true
+     * @default false
      */
     autoUpload ?: boolean,
     /**
@@ -347,7 +367,7 @@
 
   const props = withDefaults(defineProps<Props>(), {
     returnType: 'array',
-    autoUpload: true,
+    autoUpload: false,
     limit: 9,
     mode: 'grid',
     fileMediatype: 'image',
@@ -569,21 +589,35 @@
 
 	const useGrid = computed<boolean>(() : boolean => showType.value == 'grid')
 
-	// 小屏幕使用拖拽到底部删除，大屏幕使用图标按钮删除
-	const DELETE_BAR_MAX_WIDTH = 700
-	const windowWidth = ref<number>(uni.getWindowInfo().windowWidth)
-	const isSmallScreen = computed<boolean>(() : boolean => windowWidth.value > 0 && windowWidth.value < DELETE_BAR_MAX_WIDTH)
-	const onWindowResizeHandler = (res : UniNamespace.WindowResizeResult) => {
-		windowWidth.value = res.size.windowWidth
-	}
+	// 有鼠标指针时使用图标按钮删除，否则通过拖拽到底部删除
+	const hasMouse = ref<boolean>(false)
 	// #ifdef WEB
-	uni.onWindowResize(onWindowResizeHandler)
-	// #endif
-	onUnmounted(() => {
-		// #ifdef WEB
-		uni.offWindowResize(onWindowResizeHandler)
-		// #endif
+	let pointerMediaQuery : MediaQueryList | null = null
+	let pointerMediaChangeListener : ((event : MediaQueryListEvent) => void) | null = null
+	onMounted(() => {
+		pointerMediaQuery = window.matchMedia('(hover: hover) and (pointer: fine)')
+		hasMouse.value = pointerMediaQuery.matches
+		pointerMediaChangeListener = (event : MediaQueryListEvent) => {
+			hasMouse.value = event.matches
+		}
+		if (pointerMediaQuery.addEventListener != null) {
+			pointerMediaQuery.addEventListener('change', pointerMediaChangeListener)
+		} else if (pointerMediaQuery.addListener != null) {
+			pointerMediaQuery.addListener(pointerMediaChangeListener)
+		}
 	})
+	onUnmounted(() => {
+		if (pointerMediaQuery != null && pointerMediaChangeListener != null) {
+			if (pointerMediaQuery.removeEventListener != null) {
+				pointerMediaQuery.removeEventListener('change', pointerMediaChangeListener)
+			} else if (pointerMediaQuery.removeListener != null) {
+				pointerMediaQuery.removeListener(pointerMediaChangeListener)
+			}
+		}
+		pointerMediaQuery = null
+		pointerMediaChangeListener = null
+	})
+	// #endif
 
 	const limitLength = computed<number>(() : number => {
     if (props.returnType == 'object') {
@@ -935,6 +969,9 @@
     uploadFiles([item])
   }
 
+  function noop() {
+  }
+
   function delFile(index : number) {
     const file = files.value[index]
     emit('delete', {
@@ -1106,6 +1143,7 @@
     top: 0;
     bottom: 0;
     left: 0;
+    z-index: 1;
     background-color: rgba(0, 0, 0, 0.4);
   }
 
@@ -1135,6 +1173,7 @@
   }
 
   .icon-del-box {
+    display: none;
     flex-direction: row;
     align-items: center;
     justify-content: center;
@@ -1145,7 +1184,7 @@
     width: 26px;
     border-radius: 50%;
     background-color: rgba(0, 0, 0, 0.5);
-    z-index: 2;
+    z-index: 3;
     transform: rotate(-45deg);
   }
 
@@ -1200,10 +1239,12 @@
   }
 
   .icon-del-box-list {
+    display: none;
     flex-direction: row;
     align-items: center;
     justify-content: center;
     position: relative;
+    z-index: 3;
     height: 26px;
     width: 26px;
     transform: rotate(-45deg);
@@ -1238,6 +1279,12 @@
   .is-add:focus-visible,
   .files-button:focus-visible {
     box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .file-picker__box-content:hover .icon-del-box {
+      display: flex;
+    }
   }
   /* #endif */
 

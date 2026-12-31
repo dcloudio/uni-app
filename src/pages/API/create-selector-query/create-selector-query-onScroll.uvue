@@ -22,12 +22,9 @@
 	function onScroll() {
 		count.value++
 		console.log("scroll: ", count.value)
-		// #ifdef MP-ALIPAY
-		uni.createSelectorQuery().selectAll('.content-item')
-		// #endif
-		// #ifndef MP-ALIPAY
-		uni.createSelectorQuery().in(instance).selectAll('content-item')
-		// #endif
+		uni.createSelectorQuery()
+			.in(instance)
+			.selectAll('.content-item')
 			.boundingClientRect()
 			.exec((result) => {
 				count.value--
