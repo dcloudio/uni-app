@@ -22,6 +22,21 @@ body {
   flex-direction: column;
 }
 
+/*
+ * hit-slop 建立定位上下文并放开自身 overflow，伪元素才能越过自身边界；
+ * 父级 overflow 仍会裁剪。
+ */
+:where([hit-slop]) {
+  position: relative;
+  overflow: visible;
+}
+
+:where([hit-slop])::before {
+  content: '';
+  position: absolute;
+  inset: var(--uni-hit-slop-inset);
+}
+
 #app,
 uni-app,
 uni-app uni-main {
