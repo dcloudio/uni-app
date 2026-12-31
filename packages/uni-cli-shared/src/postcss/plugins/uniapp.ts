@@ -15,6 +15,7 @@ import { isUniAppXWebVapor } from '../../x'
 import { parseVueRequest } from '../../vite/utils/url'
 import {
   UNI_MP_WEIXIN_PAGE_SELECTOR,
+  createUniCSSPageColor,
   createUniCSSVariables,
 } from '../uniCSSVariables'
 
@@ -359,6 +360,12 @@ const uniapp = (opts?: UniAppCssProcessorOptions) => {
                   : ':root',
                 root
               )
+              if (
+                opts?.transformRoot &&
+                (platform === 'mp-weixin' || platform === 'mp-alipay')
+              ) {
+                builtinVariables.append(createUniCSSPageColor())
+              }
             }
           }
           filterPrefersColorScheme(root)

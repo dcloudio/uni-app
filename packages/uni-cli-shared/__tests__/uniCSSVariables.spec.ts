@@ -23,6 +23,20 @@ function values(root: Root) {
   return result
 }
 
+function pageDarkColorValues(root: Root) {
+  const values: string[] = []
+  root.walkAtRules('media', (media) => {
+    if (media.params !== '(prefers-color-scheme: dark)') return
+    media.walkRules((rule) => {
+      if (rule.selector !== 'page') return
+      rule.walkDecls('color', (decl) => {
+        values.push(decl.value)
+      })
+    })
+  })
+  return values
+}
+
 describe('uni-app x 内置 CSS 变量', () => {
   const env = { ...process.env }
   beforeEach(() => {
@@ -103,6 +117,46 @@ describe('uni-app x 内置 CSS 变量', () => {
       default: variables.default,
       dark: {},
     })
+  })
+
+  test.each(['mp-weixin', 'mp-alipay'] as const)(
+    '%s 默认注入暗黑模式下 page 的文字颜色',
+    async (platform) => {
+      process.env.UNI_PLATFORM = platform
+      const result = await postcss([
+        uniappPlugin({ transformRoot: true }),
+      ]).process('', {
+        from: '/project/App.uvue?vue&type=style&index=0&componentType=app',
+      })
+
+      expect(pageDarkColorValues(result.root)).toEqual(['var(--uni-text)'])
+    }
+  )
+
+  test.each(['h5', 'web', 'mp-baidu'] as const)(
+    '%s 不注入微信、支付宝之外的 page 暗黑模式文字颜色',
+    async (platform) => {
+      process.env.UNI_PLATFORM = platform
+      const result = await postcss([
+        uniappPlugin({ transformRoot: true }),
+      ]).process('', {
+        from: '/project/App.uvue?vue&type=style&index=0&componentType=app',
+      })
+
+      expect(pageDarkColorValues(result.root)).toEqual([])
+    }
+  )
+
+  test('未开启 darkmode 时不注入小程序 page 的暗黑模式文字颜色', async () => {
+    process.env.UNI_PLATFORM = 'mp-weixin'
+    process.env.VUE_APP_DARK_MODE = 'false'
+    const result = await postcss([
+      uniappPlugin({ transformRoot: true }),
+    ]).process('', {
+      from: '/project/App.uvue?vue&type=style&index=0&componentType=app',
+    })
+
+    expect(pageDarkColorValues(result.root)).toEqual([])
   })
 
   test.each(['h5', 'web', 'mp-weixin', 'mp-alipay'] as const)(

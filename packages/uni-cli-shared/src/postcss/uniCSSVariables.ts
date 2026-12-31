@@ -9,6 +9,29 @@ export function getBuiltinCSSVariables(): {
   return require('../../lib/uni-spec.json')
 }
 
+/**
+ * 创建小程序暗黑模式下页面的默认文字颜色。
+ *
+ * 微信、支付宝小程序的 `page` 不是普通 DOM 节点，需要显式设置页面颜色，
+ * 才能让未设置颜色的文本在暗黑模式下使用内置主题变量。
+ */
+export function createUniCSSPageColor(): Root {
+  const postcss: typeof import('postcss') = require('postcss')
+  const root = postcss.root()
+  if (process.env.VUE_APP_DARK_MODE !== 'true') return root
+
+  root.append(
+    postcss
+      .atRule({ name: 'media', params: '(prefers-color-scheme: dark)' })
+      .append(
+        postcss
+          .rule({ selector: 'page' })
+          .append(postcss.decl({ prop: 'color', value: 'var(--uni-text)' }))
+      )
+  )
+  return root
+}
+
 export function createUniCSSVariables(
   selector: ':root' | 'page' | typeof UNI_MP_WEIXIN_PAGE_SELECTOR,
   source?: Root
