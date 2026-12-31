@@ -29,7 +29,8 @@ module.exports = {
     if (typeof value === 'number' && isFinite(value)) {
       top = right = bottom = left = value
     } else if (typeof value === 'string' && value !== '') {
-      var number = Number(value)
+      // WXS 不支持调用 Number，用一元加号转换整个字符串。
+      var number = +value
       if (isFinite(number)) top = right = bottom = left = number
     } else if (value && typeof value === 'object') {
       top = hitSlopValue(value.top)

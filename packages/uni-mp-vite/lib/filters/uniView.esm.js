@@ -128,7 +128,7 @@ function hs (value) {
   if (typeof value === 'number' && isFinite(value)) {
     top = right = bottom = left = value
   } else if (typeof value === 'string' && value !== '') {
-    var number = Number(value)
+    var number = +value
     if (isFinite(number)) top = right = bottom = left = number
   } else if (value && typeof value === 'object') {
     top = hitSlopValue(value.top)
