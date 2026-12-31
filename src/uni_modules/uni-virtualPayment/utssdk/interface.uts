@@ -15,8 +15,6 @@ export interface Uni {
      *		}
      *	});
      * ```
-     * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/virtual-payment.html#requestvirtualpayment
-     * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/plugins/virtualPayment.html
      * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/virtual-payment.html#requestvirtualpayment
      * @uniPlatform {
      *    "app": {
@@ -25,51 +23,36 @@ export interface Uni {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
      *    },
      *  "mp": {
      *    "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "5.31"
      *    },
      *    "baidu": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "toutiao": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "lark": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "qq": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "kuaishou": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "jd": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    }
      *  },
      *    "web": {
@@ -91,7 +74,6 @@ export interface Uni {
     *      "unixVer": "x"
     *    },
     *    "ios": {
-    *      "osVer": "15.0",
     *      "uniVer": "√",
     *      "unixVer": "4.25"
     *    },
@@ -133,7 +115,6 @@ export interface VirtualPaymentManager {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -166,7 +147,6 @@ export interface VirtualPaymentManager {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -198,7 +178,6 @@ export interface VirtualPaymentManager {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -226,7 +205,6 @@ export type RequestVirtualPaymentErrorCode =
         *            "unixVer": "x"
         *        },
         *        "ios": {
-        *            "osVer": "15.0",
         *            "uniVer": "√",
         *            "unixVer": "4.25"
         *        }
@@ -247,7 +225,6 @@ export type RequestVirtualPaymentErrorCode =
         *            "unixVer": "x"
         *        },
         *        "ios": {
-        *            "osVer": "15.0",
         *            "uniVer": "√",
         *            "unixVer": "4.25"
         *        }
@@ -268,7 +245,6 @@ export type RequestVirtualPaymentErrorCode =
         *            "unixVer": "x"
         *        },
         *        "ios": {
-        *            "osVer": "15.0",
         *            "uniVer": "√",
         *            "unixVer": "4.25"
         *        }
@@ -289,7 +265,6 @@ export type RequestVirtualPaymentErrorCode =
         *            "unixVer": "x"
         *        },
         *        "ios": {
-        *            "osVer": "15.0",
         *            "uniVer": "√",
         *            "unixVer": "4.25"
         *        }
@@ -310,7 +285,6 @@ export type RequestVirtualPaymentErrorCode =
         *            "unixVer": "x"
         *        },
         *        "ios": {
-        *            "osVer": "15.0",
         *            "uniVer": "√",
         *            "unixVer": "4.25"
         *        }
@@ -331,7 +305,6 @@ export type RequestVirtualPaymentErrorCode =
         *            "unixVer": "x"
         *        },
         *        "ios": {
-        *            "osVer": "15.0",
         *            "uniVer": "√",
         *            "unixVer": "4.25"
         *        }
@@ -352,7 +325,6 @@ export type RequestVirtualPaymentErrorCode =
         *            "unixVer": "x"
         *        },
         *        "ios": {
-        *            "osVer": "15.0",
         *            "uniVer": "√",
         *            "unixVer": "4.25"
         *        }
@@ -373,7 +345,6 @@ export type RequestVirtualPaymentErrorCode =
         *            "unixVer": "x"
         *        },
         *        "ios": {
-        *            "osVer": "15.0",
         *            "uniVer": "√",
         *            "unixVer": "4.25"
         *        }
@@ -394,7 +365,6 @@ export type RequestVirtualPaymentErrorCode =
         *            "unixVer": "x"
         *        },
         *        "ios": {
-        *            "osVer": "15.0",
         *            "uniVer": "√",
         *            "unixVer": "4.25"
         *        }
@@ -420,7 +390,6 @@ export type AppleIAPPromotionalOffer = {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -441,7 +410,6 @@ export type AppleIAPPromotionalOffer = {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -462,7 +430,6 @@ export type AppleIAPPromotionalOffer = {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -483,7 +450,6 @@ export type AppleIAPPromotionalOffer = {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -504,7 +470,6 @@ export type AppleIAPPromotionalOffer = {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -528,7 +493,6 @@ export type AppleIAPTransactionOptions = {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -549,7 +513,6 @@ export type AppleIAPTransactionOptions = {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -570,7 +533,6 @@ export type AppleIAPTransactionOptions = {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -591,7 +553,6 @@ export type AppleIAPTransactionOptions = {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -612,7 +573,6 @@ export type AppleIAPTransactionOptions = {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -633,7 +593,6 @@ export type AppleIAPTransactionOptions = {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -654,7 +613,6 @@ export type AppleIAPTransactionOptions = {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -675,7 +633,6 @@ export type AppleIAPTransactionOptions = {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -702,13 +659,16 @@ export type RequestVirtualPaymentSuccess = {
     /**
      * 支付成功返回结果
      * @uniPlatform {
+     *   "mp": {
+     *     "weixin": { "uniVer": "x", "unixVer": "x" },
+     *     "alipay": { "uniVer": "x", "unixVer": "x" }
+     *   },
      *    "app": {
      *        "android": {
      *            "uniVer": "x",
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -731,13 +691,16 @@ export interface IRequestVirtualPaymentFail extends IUniError {
     /**
      * 错误码
      * @uniPlatform {
+     *   "mp": {
+     *     "weixin": { "uniVer": "x", "unixVer": "x" },
+     *     "alipay": { "uniVer": "x", "unixVer": "x" }
+     *   },
      *    "app": {
      *        "android": {
      *            "uniVer": "x",
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -763,7 +726,6 @@ export type AppleIAPOptions = {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -784,7 +746,6 @@ export type AppleIAPOptions = {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -805,7 +766,6 @@ export type AppleIAPOptions = {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -826,7 +786,6 @@ export type AppleIAPOptions = {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -852,13 +811,16 @@ export type RequestVirtualPaymentOptions = {
     /**
      * 苹果IAP的参数
      * @uniPlatform {
+     *   "mp": {
+     *     "weixin": { "uniVer": "x", "unixVer": "x" },
+     *     "alipay": { "uniVer": "x", "unixVer": "x" }
+     *   },
      *    "app": {
      *        "android": {
      *            "uniVer": "x",
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -891,51 +853,36 @@ export type RequestVirtualPaymentOptions = {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
      *    },
      *  "mp": {
      *    "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "5.31"
      *    },
      *    "baidu": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "toutiao": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "lark": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "qq": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "kuaishou": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "jd": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    }
      *  },
      *    "web": {
@@ -954,51 +901,36 @@ export type RequestVirtualPaymentOptions = {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
      *    },
      *  "mp": {
      *    "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "5.31"
      *    },
      *    "baidu": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "toutiao": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "lark": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "qq": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "kuaishou": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "jd": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    }
      *  },
      *    "web": {
@@ -1017,51 +949,36 @@ export type RequestVirtualPaymentOptions = {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
      *    },
      *  "mp": {
      *    "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "5.31"
      *    },
      *    "baidu": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "toutiao": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "lark": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "qq": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "kuaishou": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "jd": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    }
      *  },
      *    "web": {
@@ -1086,7 +1003,6 @@ export type AppleIAPRestoreSuccess = {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -1112,7 +1028,6 @@ export interface IAppleIAPRestoreFail extends IUniError {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -1140,7 +1055,6 @@ export type AppleIAPRestoreErrorCode =
         *            "unixVer": "x"
         *        },
         *        "ios": {
-        *            "osVer": "15.0",
         *            "uniVer": "√",
         *            "unixVer": "4.25"
         *        }
@@ -1161,7 +1075,6 @@ export type AppleIAPRestoreErrorCode =
         *            "unixVer": "x"
         *        },
         *        "ios": {
-        *            "osVer": "15.0",
         *            "uniVer": "√",
         *            "unixVer": "4.25"
         *        }
@@ -1182,7 +1095,6 @@ export type AppleIAPRestoreErrorCode =
         *            "unixVer": "x"
         *        },
         *        "ios": {
-        *            "osVer": "15.0",
         *            "uniVer": "√",
         *            "unixVer": "4.25"
         *        }
@@ -1203,7 +1115,6 @@ export type AppleIAPRestoreErrorCode =
         *            "unixVer": "x"
         *        },
         *        "ios": {
-        *            "osVer": "15.0",
         *            "uniVer": "√",
         *            "unixVer": "4.25"
         *        }
@@ -1227,7 +1138,6 @@ export type AppleIAPRestoreOptions = {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -1248,7 +1158,6 @@ export type AppleIAPRestoreOptions = {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -1269,7 +1178,6 @@ export type AppleIAPRestoreOptions = {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -1297,7 +1205,6 @@ export type AppleIAPUnfinishedTransactionSuccess = {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -1323,7 +1230,6 @@ export interface IAppleIAPUnfinishedTransactionFail extends IUniError {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -1354,7 +1260,6 @@ export type AppleIAPUnfinishedTransactionOptions = {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -1375,7 +1280,6 @@ export type AppleIAPUnfinishedTransactionOptions = {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -1396,7 +1300,6 @@ export type AppleIAPUnfinishedTransactionOptions = {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -1424,7 +1327,6 @@ export type AppleIAPFinishTransactionSuccess = {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -1450,7 +1352,6 @@ export interface IAppleIAPFinishTransactionFail extends IUniError {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -1478,7 +1379,6 @@ export type AppleIAPFinishTransactionFailErrorCode =
         *            "unixVer": "x"
         *        },
         *        "ios": {
-        *            "osVer": "15.0",
         *            "uniVer": "√",
         *            "unixVer": "4.25"
         *        }
@@ -1499,7 +1399,6 @@ export type AppleIAPFinishTransactionFailErrorCode =
         *            "unixVer": "x"
         *        },
         *        "ios": {
-        *            "osVer": "15.0",
         *            "uniVer": "√",
         *            "unixVer": "4.25"
         *        }
@@ -1523,7 +1422,6 @@ export type AppleIAPFinishTransactionOptions = {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -1544,7 +1442,6 @@ export type AppleIAPFinishTransactionOptions = {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -1565,7 +1462,6 @@ export type AppleIAPFinishTransactionOptions = {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }
@@ -1586,7 +1482,6 @@ export type AppleIAPFinishTransactionOptions = {
      *            "unixVer": "x"
      *        },
      *        "ios": {
-     *            "osVer": "15.0",
      *            "uniVer": "√",
      *            "unixVer": "4.25"
      *        }

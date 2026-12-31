@@ -6,7 +6,7 @@
 		v-model="data.basicValue"
 		clearable
 		placeholder="请输入内容"
-		input-class="test-basic-input"
+		value-class="test-basic-input"
 		icon-class="test-clear-icon"
 		@clear="onClear"
 		@change="onChange"
@@ -36,9 +36,9 @@
 		placeholder="点击下方按钮控制焦点"
 	/>
 	<view class="button-row">
-		<button class="small-button" size="mini" @click="toggleFocus">切换 focus 属性（当前：{{ data.focusEnabled ? 'true' : 'false' }}）</button>
-		<button class="small-button" size="mini" @click="callFocusInput">focusInput() 方法</button>
-		<button class="small-button" size="mini" @click="callBlurInput">blurInput() 方法</button>
+		<button class="small-button" size="mini" @click="toggleFocus">focus：{{ data.focusEnabled ? 'true' : 'false' }}</button>
+		<button class="small-button" size="mini" @click="callFocusInput">focusInput()</button>
+		<button class="small-button" size="mini" @click="callBlurInput">blurInput()</button>
 	</view>
 
 	<text class="uni-h4">confirm-type / cursor-spacing / adjust-position</text>
@@ -55,7 +55,7 @@
 		v-model="data.externalValue"
 		value="后备值"
 		placeholder="观察外部值同步"
-		input-class="test-external-input"
+		value-class="test-external-input"
 	/>
 	<text class="uni-log">当前值：{{ data.externalValue == null ? 'null' : data.externalValue }}</text>
 
@@ -63,7 +63,7 @@
 	<uni-easyinput
 		v-model.trim="data.modifierValue"
 		placeholder="首尾空格由 v-model.trim 处理"
-		input-class="test-modifier-input"
+		value-class="test-modifier-input"
 	/>
 	<text class="uni-log">当前值：[{{ data.modifierValue }}]</text>
 
@@ -74,7 +74,7 @@
 		password-icon
 		clearable
 		placeholder="请输入密码"
-		input-class="test-password-input"
+		value-class="test-password-input"
 		icon-class="test-password-icon"
 		@eyes="onEyes"
 	/>
@@ -86,11 +86,21 @@
 		type="textarea"
 		auto-height
 		placeholder="请输入多行内容"
-		input-class="demo-textarea test-textarea"
+		value-class="test-textarea"
 	/>
 	<text class="uni-log">当前值：{{ data.textareaValue }}</text>
 
-	<text class="uni-h4">状态</text>
+	<text class="uni-h4">disable状态</text>
+	<uni-easyinput
+		class="state-input"
+		value="disabled-secret"
+		clearable
+		disabled
+		value-class="test-disabled-input"
+		icon-class="test-disabled-icon"
+	/>
+
+	<text class="uni-h4">disable状态密码框</text>
 	<uni-easyinput
 		class="state-input"
 		value="disabled-secret"
@@ -98,13 +108,16 @@
 		password-icon
 		clearable
 		disabled
-		input-class="test-disabled-input"
+		value-class="test-disabled-input"
 		icon-class="test-disabled-icon"
 	/>
+
+	<text class="uni-h4">无边框（uni-bare）</text>
 	<uni-easyinput
-		class="state-input state-borderless"
+		class="state-input"
+		field-class="uni-bare"
 		v-model="data.borderlessValue"
-		placeholder="无边框（class 覆盖）"
+		placeholder="无边框（uni-bare）"
 	/>
 
 	<text class="uni-h4">左右插槽</text>
@@ -117,18 +130,18 @@
 		</template>
 	</uni-easyinput>
 
-	<text class="uni-h4">自定义样式与窄布局</text>
+	<text class="uni-h4">样式定制：260px 窄布局与方角</text>
 	<uni-easyinput
 		class="custom-root"
 		v-model="data.customValue"
 		clearable
 		placeholder="宽度受限时保持输入区域可用"
-		input-class="custom-field"
+		value-class="custom-field"
 		placeholder-class="custom-placeholder"
 		icon-class="custom-icon"
 	/>
 
-	<text class="uni-h4">自定义图标颜色（自定义样式）</text>
+	<text class="uni-h4">样式定制：紫色清空图标</text>
 	<uni-easyinput
 		v-model="data.iconColorValue"
 		clearable
@@ -281,131 +294,107 @@ defineExpose({
 </script>
 
 <style>
-page {
-	padding: 12px 16px 24px;
-	box-sizing: border-box;
-	--list-background-color: #ffffff;
-	--active-color: #a0a0a0;
-	--active-background-color: #f8f8f8;
-	--text-color: #333333;
-	--arrow-color: #999999;
-	--content-background-color: #ffffff;
-	--secondary-text-color: #657180;
-	--input-border-color: #dcdfe6;
-}
-
-.uni-h4 {
-	margin-top: 22px;
-}
-
-.uni-info {
-	line-height: 20px;
-}
-
-.uni-log {
-	width: 100%;
-	line-height: 18px;
-	box-sizing: border-box;
-}
-
+  @import '../../../common/uni-ui-common.css';
 .button-row {
-	margin-top: 10px;
-	margin-bottom: 10px;
-	flex-direction: row;
-	flex-wrap: wrap;
-}
+		margin-top: 10px;
+		margin-bottom: 10px;
+		flex-direction: row;
+		flex-wrap: wrap;
+		/* #ifdef WEB */
+		overflow: visible;
+		/* #endif */
+	}
 
-.small-button {
-	margin: 0 8px 6px 0;
-	color: var(--text-color, #333333);
-	background-color: var(--active-background-color, #f8f8f8);
-}
+	.small-button {
+		font-size: 14px;
+		max-width: 100%;
+		white-space: normal;
+		margin: 0 8px 6px 0;
+	}
 
-.state-input {
-	margin-bottom: 10px;
-}
+	.state-input {
+		margin-bottom: 10px;
+	}
 
-.state-borderless {
-	border-width: 0;
-}
+	.slot-prefix,
+	.slot-suffix {
+		font-size: 13px;
+		color: var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
+	}
 
-.slot-prefix,
-.slot-suffix {
-	padding: 0 8px;
-	font-size: 13px;
-	color: var(--secondary-text-color, #657180);
-}
+	.slot-prefix {
+		padding: 0 8px 0 0;
+		border-right-width: 1px;
+		border-right-style: solid;
+		border-right-color: var(--uni-border, #e5e5e5);
+	}
 
-.slot-prefix {
-	border-right-width: 1px;
-	border-right-style: solid;
-	border-right-color: var(--input-border-color, #dcdfe6);
-}
-
-.slot-suffix {
-	border-left-width: 1px;
-	border-left-style: solid;
-	border-left-color: var(--input-border-color, #dcdfe6);
-}
-
-.demo-textarea {
-	min-height: 96px;
-}
-
-.custom-root {
-	width: 260px;
-	border-color: #0f766e;
-	border-radius: 0;
-	background-color: #f0fdfa;
-}
-
-.custom-field {
-	color: #115e59;
-	font-size: 15px;
-}
-
-.custom-placeholder {
-	color: #5f8f89;
-}
-
-.custom-icon {
-	color: #0f766e;
-}
-
-.custom-icon-purple {
-	color: #7c3aed;
-}
-
-@media (prefers-color-scheme: dark) {
-	page {
-		--list-background-color: #2d2d2d;
-		--active-color: rgba(255, 255, 255, 0.35);
-		--active-background-color: #3b3b3b;
-		--text-color: #ffffff;
-		--arrow-color: #a0a0a0;
-		--content-background-color: #2d2d2d;
-		--secondary-text-color: rgba(255, 255, 255, 0.65);
-		--input-border-color: rgba(255, 255, 255, 0.18);
+	.slot-suffix {
+		padding: 0 0 0 8px;
+		border-left-width: 1px;
+		border-left-style: solid;
+		border-left-color: var(--uni-border, #e5e5e5);
 	}
 
 	.custom-root {
-		background-color: #12312d;
+		width: 260px;
+		border-color: var(--uni-primary-color, #007aff);
+		border-radius: 0;
+		background-color: var(--uni-secondary-bg, #f2f2f7);
 	}
 
 	.custom-field {
-		color: #99f6e4;
+		color: var(--uni-text, #000000);
+		font-size: 15px;
 	}
 
 	.custom-placeholder {
-		color: #5f8f89;
+		color: var(--uni-placeholder-text, rgba(60, 60, 67, 0.3));
 	}
 
 	.custom-icon {
-		color: #5eead4;
+		color: var(--uni-primary-color, #007aff);
 	}
 
 	.custom-icon-purple {
-		color: #a78bfa;
+		color: #7c3aed;
 	}
-}
+
+	/* #ifdef WEB */
+
+	.small-button {
+		cursor: pointer;
+	}
+
+	/* #endif */
+
+	@media (prefers-color-scheme: dark) {
+		.custom-root {
+			background-color: var(--uni-secondary-bg, #222222);
+			border-color: var(--uni-primary-color, #409cff);
+		}
+		.custom-field {
+			color: var(--uni-text, #e5e5e5);
+		}
+		.custom-placeholder {
+			color: var(--uni-placeholder-text, rgba(255, 255, 255, 0.35));
+		}
+		.custom-icon {
+			color: var(--uni-primary-color, #409cff);
+		}
+		.custom-icon-purple {
+			color: #a78bfa;
+		}
+		.slot-prefix,
+	.slot-suffix {
+			color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6));
+		}
+		.slot-prefix {
+			border-right-color: var(--uni-border, #383838);
+		}
+		.slot-suffix {
+			border-left-color: var(--uni-border, #383838);
+		}
+
+	}
 </style>

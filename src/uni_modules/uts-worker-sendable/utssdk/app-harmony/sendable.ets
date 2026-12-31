@@ -1,4 +1,4 @@
 @Sendable
 export class SendableObject {
-  a: number = 45;
+	a: number = 45;
 }

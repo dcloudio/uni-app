@@ -1,10 +1,8 @@
 <template>
-	<view class="uni-padding-wrap">
-    <view class="uni-title">最大值溢出测试（不能滑动到最右侧）</view>
-    <view>
-      <slider id="slider" :value="0" :min="0" :max="10.5" :step="1" :show-value="true" @change="valueChange"/>
-    </view>
-	</view>
+		<view class="uni-title">最大值溢出测试（不能滑动到最右侧）</view>
+		<view>
+			<slider id="slider" :value="0" :min="0" :max="10.5" :step="1" :show-value="true" @change="valueChange"/>
+		</view>
 </template>
 
 <script setup lang="ts">
@@ -48,3 +46,9 @@
 		data
 	})
 </script>
+
+<style>
+page {
+	padding: 0px 15px;
+}
+</style>

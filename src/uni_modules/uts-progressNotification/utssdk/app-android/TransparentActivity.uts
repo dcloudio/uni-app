@@ -13,15 +13,15 @@ export class TransparentActivity extends Activity {
 		super()
 	}
 
-  @Suppress("DEPRECATION")
+	@Suppress("DEPRECATION")
 	override onCreate(savedInstanceState : Bundle | null) {
 		super.onCreate(savedInstanceState)
 		this.fullScreen(this)
 		const action = this.getIntent().getAction()
 		if (action == ACTION_DOWNLOAD_FINISH) {
 			setTimeout(() => {
-        getGlobalNotificationProgressFinishCallBack()?.()
-        setGlobalNotificationProgressFinishCallBack(() => { })
+				getGlobalNotificationProgressFinishCallBack()?.()
+				setGlobalNotificationProgressFinishCallBack(() => { })
 			}, 100)
 			this.overridePendingTransition(0, 0)
 		}
@@ -29,7 +29,7 @@ export class TransparentActivity extends Activity {
 		if (action == ACTION_DOWNLOAD_PROGRESS) {
 			setTimeout(() => {
 				getGlobalNotificationProgressCallBack()?.()
-        setGlobalNotificationProgressCallBack(() => { })
+				setGlobalNotificationProgressCallBack(() => { })
 			}, 100)
 			this.overridePendingTransition(0, 0)
 		}

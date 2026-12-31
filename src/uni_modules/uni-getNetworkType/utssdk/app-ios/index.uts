@@ -30,74 +30,22 @@ export const getNetworkType : GetNetworkType = function (options : GetNetworkTyp
 	options.complete?.(result);
 }
 
-const onNetworkStatusChangeCallbacks : Map<number, OnNetworkStatusChangeCallback> = new Map()
-let semaphore = DispatchSemaphore(value = 1)
-let onNetworkStatusChangeIndex : number = 0
-
 export const onNetworkStatusChange : OnNetworkStatusChange = function (listener : OnNetworkStatusChangeCallback) : number {
-	semaphore.wait()
-	onNetworkStatusChangeIndex++
-	semaphore.signal()
-	onNetworkStatusChangeCallbacks[onNetworkStatusChangeIndex] = listener
-
-	getNetworkType({
-		success: (res : GetNetworkTypeSuccess) => {
-			let result : OnNetworkStatusChangeCallbackResult = {
-				isConnected: res.networkType != 'none',
-				networkType: res.networkType
-			}
-			onNetworkStatusChangeCallbacks.forEach((value : OnNetworkStatusChangeCallback, key : number) => {
-				value(result)
-			})
-		},
-		fail: (err : UniError) => {
-			let result : OnNetworkStatusChangeCallbackResult = {
-				isConnected: false,
-				networkType: 'unknown'
-			}
-			onNetworkStatusChangeCallbacks.forEach((value : OnNetworkStatusChangeCallback, key : number) => {
-				value(result)
-			})
+	return UniNetWorkManager.shared.addNetworkStatusListener((isConnected : boolean, networkType : string) : void => {
+		let result : OnNetworkStatusChangeCallbackResult = {
+			isConnected: isConnected,
+			networkType: networkType
 		}
+		listener(result)
 	})
-
-
-	UniNetWorkManager.shared.startNetworkTypeMonitoring()
-	UniNetWorkManager.shared.startNetworkPermissionMonitoring()
-	UniNetWorkManager.shared.onNetworkPermissionChange((permission : boolean) : void => {
-		let res : OnNetworkStatusChangeCallbackResult = {
-			isConnected: permission && UniNetWorkManager.shared.isNetworkAvailable,
-			networkType: permission ? UniNetWorkManager.shared.currentNetworkType.description() : UniNetConnectionType.unknown.description()
-		}
-		onNetworkStatusChangeCallbacks.forEach((value : OnNetworkStatusChangeCallback, key : number) => {
-			value(res)
-		})
-	})
-
-	UniNetWorkManager.shared.onNetworkTypeChanged = (oldType : UniNetConnectionType, newType : UniNetConnectionType) => {
-		let res : OnNetworkStatusChangeCallbackResult = {
-			isConnected: UniNetWorkManager.shared.isNetworkAvailable,
-			networkType: newType.description()
-		}
-		onNetworkStatusChangeCallbacks.forEach((value : OnNetworkStatusChangeCallback, key : number) => {
-			value(res)
-		})
-	}
-
-	return onNetworkStatusChangeIndex
 }
 
 export const offNetworkStatusChange : OffNetworkStatusChange = function (listener ?: number | OnNetworkStatusChangeCallback | null) {
 	if (listener != null && typeof listener! == "number") {
-		const id = listener as number
-		onNetworkStatusChangeCallbacks.delete(id)
+		UniNetWorkManager.shared.removeNetworkStatusListener(listener as number)
 	} else {
-		onNetworkStatusChangeCallbacks.clear()
+		UniNetWorkManager.shared.removeAllNetworkStatusListeners()
 	}
-	UniNetWorkManager.shared.stopNetworkTypeMonitoring()
-	UniNetWorkManager.shared.stopNetworkPermissionMonitoring()
-	UniNetWorkManager.shared.clearNetworkHistory()
-	UniNetWorkManager.shared.clearAllCallbacks()
 }
 
 
@@ -159,12 +107,8 @@ function getInternalNetworkType() : string {
 				status = "3g"
 			} else if (typeStrings4G.indexOf(carrierTypeName!) != -1) {
 				status = "4g"
-			} else {
-				if (UTSiOS.available("iOS 14.1, *")) {
-					if (carrierTypeName != CTRadioAccessTechnologyNRNSA || carrierTypeName != CTRadioAccessTechnologyNR) {
-						status = "5g"
-					}
-				}
+			} else if (carrierTypeName == CTRadioAccessTechnologyNRNSA || carrierTypeName == CTRadioAccessTechnologyNR) {
+				status = "5g"
 			}
 		}
 	} else {

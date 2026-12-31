@@ -1,5 +1,5 @@
 <template>
-	<text class="uni-info">本页默认引用页面同级的本地 Valibot 1.5.0 运行时创建 schema，再通过 uni-forms 的 schema 属性接入；业务项目可以改用 npm 安装。legacy validate.js 示例仍在“完整校验”页面。</text>
+	<text class="uni-info">使用 Valibot schema 校验表单，查看同步、异步与嵌套字段的错误反馈。</text>
 
 	<text class="uni-h4">1. 引入与 schema 组成</text>
 	<text class="code-text">import * as v from './valibot-local.mjs'</text>
@@ -19,31 +19,31 @@
 			border
 			@validate="onValidate"
 		>
-			<uni-forms-item name="username" label="用户名" required label-class="demo-label" error-message-class="demo-error">
+			<uni-forms-item name="username" label="用户名" required>
 				<uni-easyinput v-model="formData.username" placeholder="3-16 个字符" clearable />
 			</uni-forms-item>
 
-			<uni-forms-item name="email" label="邮箱" required label-class="demo-label" error-message-class="demo-error">
+			<uni-forms-item name="email" label="邮箱" required>
 				<uni-easyinput v-model="formData.email" placeholder="name@example.com" />
 			</uni-forms-item>
 
-			<uni-forms-item name="password" label="密码" required label-class="demo-label" error-message-class="demo-error">
+			<uni-forms-item name="password" label="密码" required>
 				<uni-easyinput v-model="formData.password" type="password" placeholder="至少 8 位" />
 			</uni-forms-item>
 
-			<uni-forms-item name="confirmPassword" label="确认密码" required label-class="demo-label" error-message-class="demo-error">
+			<uni-forms-item name="confirmPassword" label="确认密码" required>
 				<uni-easyinput v-model="formData.confirmPassword" type="password" placeholder="需要与密码一致" />
 			</uni-forms-item>
 
-			<uni-forms-item name="profile.age" label="年龄" required label-class="demo-label" error-message-class="demo-error">
+			<uni-forms-item name="profile.age" label="年龄" required>
 				<input class="native-input" type="number" v-model="ageInput" placeholder="18-120" :adjust-position="false" @input="onAgeInput" />
 			</uni-forms-item>
 
-			<uni-forms-item name="profile.bio" label="个人简介" label-class="demo-label" error-message-class="demo-error">
+			<uni-forms-item name="profile.bio" label="个人简介">
 				<textarea class="native-textarea" v-model="formData.profile.bio" placeholder="可选；会先 trim 再校验" />
 			</uni-forms-item>
 
-			<uni-forms-item name="role" label="角色枚举" required label-class="demo-label" error-message-class="demo-error">
+			<uni-forms-item name="role" label="角色枚举" required>
 				<view class="choice-list">
 					<view v-for="item in roleOptions" :key="item.value" class="choice-item" :class="formData.role == item.value ? 'choice-active' : ''" @click="formData.role = item.value">
 						<text class="choice-text">{{ item.label }}</text>
@@ -51,7 +51,7 @@
 				</view>
 			</uni-forms-item>
 
-			<uni-forms-item name="tags" label="标签数组" required label-class="demo-label" error-message-class="demo-error">
+			<uni-forms-item name="tags" label="标签数组" required>
 				<view class="choice-list">
 					<view v-for="tag in tagOptions" :key="tag" class="choice-item" :class="formData.tags.indexOf(tag) >= 0 ? 'choice-active' : ''" @click="toggleTag(tag)">
 						<text class="choice-text">{{ tag }}</text>
@@ -59,11 +59,13 @@
 				</view>
 			</uni-forms-item>
 
-			<uni-forms-item name="termsAccepted" label="布尔同意项" required label-class="demo-label" error-message-class="demo-error">
-				<switch :checked="formData.termsAccepted" @change="onTermsChange" />
+			<uni-forms-item name="termsAccepted" label="布尔同意项" required>
+				<view class="uni-row">
+					<switch :checked="formData.termsAccepted" @change="onTermsChange" />
+				</view>
 			</uni-forms-item>
 
-			<uni-forms-item name="contact.value" label="联系信息" required label-class="demo-label" error-message-class="demo-error">
+			<uni-forms-item name="contact.value" label="联系信息" required>
 				<uni-easyinput v-model="formData.contact.value" :placeholder="formData.contact.kind == 'email' ? '邮箱格式' : '手机号格式'" />
 			</uni-forms-item>
 	</uni-forms>
@@ -89,7 +91,7 @@
 	<text class="uni-h4">4. 异步 schema 与唯一性校验</text>
 	<text class="uni-info">asyncSchema 使用 checkAsync 模拟服务端唯一性查询。输入 taken 会失败，输入其它非空用户名会通过。</text>
 	<uni-forms ref="asyncFormRef" v-model="asyncData" :schema="asyncSchema" err-show-type="undertext" label-position="left" label-width="112" border>
-		<uni-forms-item name="username" label="异步用户名" required label-class="demo-label" error-message-class="demo-error">
+		<uni-forms-item name="username" label="异步用户名" required>
 			<uni-easyinput v-model="asyncData.username" placeholder="taken 表示已被占用" />
 		</uni-forms-item>
 	</uni-forms>
@@ -349,53 +351,26 @@ watch(() : number | null => formData.value.profile.age, (value : number | null) 
 	}
 })
 
-defineExpose({ formData, validateForm, validateAsyncForm, runSafeParse })
+defineExpose({ validateForm, validateAsyncForm, runSafeParse })
 </script>
 
 <style>
-page {
-	padding: 12px 16px 24px;
-	box-sizing: border-box;
-	--list-background-color: #ffffff;
-	--active-color: #a0a0a0;
-	--active-background-color: #f8f8f8;
-	--text-color: #333333;
-	--arrow-color: #999999;
-	--tips-color: #0958d9;
-	--tips-background-color: #e6f4ff;
-	--content-background-color: #ffffff;
-	--secondary-text-color: #657180;
-	--input-border-color: #dcdfe6;
-	--divider-color: #e5e5e5;
-	--forms-error-background-color: #fff2f0;
-}
-
-.uni-h4 {
-	margin-top: 24px;
-}
-
-.uni-info {
-	line-height: 20px;
-}
-
-.uni-log,
+  @import '../../../common/uni-ui-common.css';
 .code-text {
 	width: 100%;
 	box-sizing: border-box;
 }
 
-.uni-log {
-	line-height: 18px;
-}
-
 .code-text {
+	white-space: pre-wrap;
+	word-break: break-all;
 	margin: 5px 0;
 	padding: 8px;
 	font-family: monospace;
 	font-size: 12px;
 	line-height: 18px;
-	color: var(--tips-color, #245b8f);
-	background-color: var(--tips-background-color, #f1f6fb);
+	color: var(--uni-primary-color, #007aff);
+	background-color: var(--uni-secondary-bg, #f2f2f7);
 	border-radius: 4px;
 }
 
@@ -404,27 +379,28 @@ page {
 	flex: 1;
 	width: 100%;
 	font-size: 14px;
-	color: var(--text-color, #333333);
+	color: var(--uni-text, #000000);
 	box-sizing: border-box;
-	background-color: var(--list-background-color, #ffffff);
+	background-color: var(--uni-field-fill, #ffffff);
 }
 
 .native-input {
-	min-height: 38px;
-	padding: 0 10px;
+	height: var(--uni-field-min-height, 32px);
+	min-height: var(--uni-field-min-height, 32px);
+	padding: 0 var(--uni-field-padding-left, 8px);
 	border-width: 1px;
 	border-style: solid;
-	border-color: var(--input-border-color, #d8dfe8);
-	border-radius: 4px;
+	border-color: var(--uni-border, #e5e5e5);
+	border-radius: var(--uni-field-border-radius, 5px);
 }
 
 .native-textarea {
 	min-height: 76px;
-	padding: 8px 10px;
+	padding: 8px var(--uni-field-padding-left, 8px);
 	border-width: 1px;
 	border-style: solid;
-	border-color: var(--input-border-color, #d8dfe8);
-	border-radius: 4px;
+	border-color: var(--uni-border, #e5e5e5);
+	border-radius: var(--uni-field-border-radius, 5px);
 }
 
 .choice-list {
@@ -433,14 +409,18 @@ page {
 }
 
 .choice-item {
-	padding: 7px 12px;
+	padding: 6px 11px;
+	border-width: 1px;
+	border-style: solid;
+	border-color: transparent;
+	box-sizing: border-box;
 	margin: 0 8px 8px 0;
 	border-radius: 14px;
-	background-color: var(--active-background-color, #eef2f7);
+	background-color: var(--uni-button-fill, #f8f8f8);
 }
 
 .choice-active {
-	background-color: var(--tips-background-color, #d9edff);
+	border-color: var(--uni-primary-color, #007aff);
 }
 
 /* #ifdef WEB */
@@ -451,7 +431,7 @@ page {
 
 .choice-text {
 	font-size: 13px;
-	color: var(--text-color, #3b4b5d);
+	color: var(--uni-text, #000000);
 }
 
 .button-grid {
@@ -462,56 +442,37 @@ page {
 }
 
 .action-button {
+	max-width: 100%;
+	white-space: normal;
 	width: 49%;
 	margin: 0 0 8px;
 	color: #ffffff;
-	background-color: #007aff;
+	background-color: var(--uni-primary-color, #007aff);
 }
 
 .secondary-button {
-	color: var(--text-color, #333333);
-	background-color: var(--active-background-color, #e9eef5);
+	color: var(--uni-text, #000000);
+	background-color: var(--uni-button-fill, #f8f8f8);
 }
-
-.demo-label {
-	font-weight: bold;
-	color: #007aff;
-}
-
-.demo-error {
-	font-weight: bold;
-	color: #dd524d;
-}
-
-/* #ifdef WEB */
-.uni-log,
-.code-text {
-	word-break: break-all;
-}
-
-@media (min-width: 768px) {
-	page {
-		max-width: 760px;
-		margin-left: auto;
-		margin-right: auto;
-	}
-}
-/* #endif */
 
 @media (prefers-color-scheme: dark) {
-	page {
-		--list-background-color: #2d2d2d;
-		--active-color: #8f8f8f;
-		--active-background-color: #3b3b3b;
-		--text-color: #ffffff;
-		--arrow-color: #ffffff;
-		--tips-color: #91caff;
-		--tips-background-color: #0b1b3a;
-		--content-background-color: #2d2d2d;
-		--secondary-text-color: rgba(255, 255, 255, 0.65);
-		--input-border-color: rgba(255, 255, 255, 0.18);
-		--divider-color: rgba(255, 255, 255, 0.12);
-		--forms-error-background-color: #3a1a1c;
+
+	.native-input,
+	.native-textarea {
+		background-color: var(--uni-field-fill, #232323);
+		border-color: var(--uni-border, #383838);
+		color: var(--uni-text, #e5e5e5);
 	}
+
+	.choice-active {
+		border-color: var(--uni-primary-color, #409cff);
+	}
+
+	.code-text { color: var(--uni-primary-color, #409cff); }
+	.code-text { background-color: var(--uni-secondary-bg, #222222); }
+	.choice-item, .action-button.secondary-button { background-color: var(--uni-button-fill, #343434); }
+	.choice-text, .action-button.secondary-button { color: var(--uni-text, #e5e5e5); }
+	.action-button { background-color: var(--uni-primary-color, #409cff); }
 }
+
 </style>

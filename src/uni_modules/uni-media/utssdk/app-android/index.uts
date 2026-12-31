@@ -347,7 +347,7 @@ function getExif(src : string, options : GetImageInfoOptions, bitmapOption : Bit
 }
 
 export const saveImageToPhotosAlbum : SaveImageToPhotosAlbum = function (options : SaveImageToPhotosAlbumOptions) {
-	if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+	if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
 		let requestPermissionList : Array<string> = [Manifest.permission.WRITE_EXTERNAL_STORAGE]
 		UTSAndroid.requestSystemPermission(UTSAndroid.getUniActivity()!, requestPermissionList, (a : boolean, b : string[]) => {
 			loadFile(options, true)
@@ -416,14 +416,7 @@ function getInputStream(fromFilePath : string) : InputStream | null {
 }
 
 function copyFileToPublicPath(fromFilePath : string, toFilePath : string, isVideo : boolean) : boolean {
-	if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
-		try {
-			return copyFile(fromFilePath, toFilePath)
-		} catch (e) {
-			return false
-		}
-	}
-	if ((Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && UTSAndroid.getAppContext()!.getApplicationInfo().targetSdkVersion >= 29) || (Build.VERSION.SDK_INT >= 30)) {
+	if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
 		try {
 			var fis = getInputStream(fromFilePath)
 			if (fis == null) {
@@ -581,7 +574,7 @@ export const getVideoInfo : GetVideoInfo = function (options : GetVideoInfoOptio
 
 
 export const saveVideoToPhotosAlbum : SaveVideoToPhotosAlbum = function (options : SaveVideoToPhotosAlbumOptions) {
-	if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+	if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
 		let requestPermissionList : Array<string> = [Manifest.permission.WRITE_EXTERNAL_STORAGE];
 		UTSAndroid.requestSystemPermission(UTSAndroid.getUniActivity()!, requestPermissionList, (a : boolean, b : string[]) => {
 			loadFile(options);

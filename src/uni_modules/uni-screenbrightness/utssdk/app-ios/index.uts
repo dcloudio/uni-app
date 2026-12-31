@@ -1,4 +1,7 @@
 import { UIApplication, UIScreen } from 'UIKit'
+import { UTSiOS } from 'DCloudUTSFoundation'
+import { Thread } from 'Foundation'
+import { DispatchQueue } from 'Dispatch'
 import {
 	SetScreenBrightness,
 	SetScreenBrightnessOptions,
@@ -21,19 +24,42 @@ function normalizeBrightness(value : number) : number {
 	return value
 }
 
+// iPhone Duo 折叠或展开后，当前窗口所在的屏幕可能变化，每次读写时重新获取。
+function currentScreen() : UIScreen {
+	if (UTSiOS.available('iOS 13.0, *')) {
+		const window = UTSiOS.getCurrentViewController().viewIfLoaded?.window
+		return window?.windowScene?.screen ?? UTSiOS.getKeyWindow().windowScene?.screen ?? UIScreen.main
+	}
+	return UIScreen.main
+}
+
+function withCurrentScreen(action : (screen : UIScreen) => void) {
+	if (Thread.isMainThread) {
+		action(currentScreen())
+	} else {
+		DispatchQueue.main.async(execute = () : void => {
+			action(currentScreen())
+		})
+	}
+}
+
 export const setScreenBrightness : SetScreenBrightness = function (options : SetScreenBrightnessOptions) {
-	UIScreen.main.brightness = CGFloat(normalizeBrightness(options.value).toFloat())
-	const result : SetScreenBrightnessSuccess = {}
-	options.success?.(result)
-	options.complete?.(result)
+	withCurrentScreen((screen : UIScreen) => {
+		screen.brightness = CGFloat(normalizeBrightness(options.value).toFloat())
+		const result : SetScreenBrightnessSuccess = {}
+		options.success?.(result)
+		options.complete?.(result)
+	})
 }
 
 export const getScreenBrightness : GetScreenBrightness = function (options : GetScreenBrightnessOptions) {
-	const result : GetScreenBrightnessSuccess = {
-		value: Number(UIScreen.main.brightness)
-	}
-	options.success?.(result)
-	options.complete?.(result)
+	withCurrentScreen((screen : UIScreen) => {
+		const result : GetScreenBrightnessSuccess = {
+			value: Number(screen.brightness)
+		}
+		options.success?.(result)
+		options.complete?.(result)
+	})
 }
 
 export const setKeepScreenOn : SetKeepScreenOn = function (options : SetKeepScreenOnOptions) {

@@ -1,44 +1,28 @@
 <template>
-  <text style="text-decoration-line: underline" @click="openURL">
+  <text class="uni-link__anchor" hover-class="uni-press-bg" hover-stay-time="70" hover-start-time="20" @click="openURL"
+    <!-- #ifdef WEB -->
+    :tabindex="'0'"
+    @keydown="onKeydown"
+    <!-- #endif -->
+  >
     <slot></slot>
   </text>
 </template>
 <script lang="ts" setup>
   /**
    * 链接
-   * @description 链接组件
+   * @description 点击后通过内置或外部浏览器打开链接，加载 href 属性中配置的 URL
    * @uniPlatform {
    *   "app": {
-   *     "android": {
-   *       "uniVer": "x",
-   *       "unixVer": "5.07",
-   *       "unixVaporVer": "5.21"
-   *     },
-   *     "ios": {
-   *       "uniVer": "x",
-   *       "unixVer": "5.07",
-   *       "unixVaporVer": "5.11"
-   *     },
-   *     "harmony": {
-   *       "uniVer": "x",
-   *       "unixVer": "5.07",
-   *       "unixVaporVer": "5.07"
-   *     }
+   *     "android": {"unixVaporVer": "5.21"},
+   *     "ios": {"unixVaporVer": "5.11"},
+   *     "harmony": {"unixVaporVer": "5.07"}
    *   },
    *   "mp": {
-   *     "weixin": {
-   *       "uniVer": "x",
-   *       "unixVer": "5.07"
-   *     },
-   *     "alipay": {
-   *       "uniVer": "x",
-   *       "unixVer": "5.31"
-   *     }
+   *     "weixin": {"unixVer": "5.07"},
+   *     "alipay": {"unixVer": "5.31"}
    *   },
-   *   "web": {
-   *     "uniVer": "x",
-   *     "unixVer": "5.07"
-   *   }
+   *   "web": {"unixVer": "5.07"}
    * }
    */
   // #ifdef APP
@@ -46,7 +30,6 @@
   // #endif
 
   defineOptions({
-    name: 'UniLink',
     styleIsolation: 'app'
   })
 
@@ -56,36 +39,15 @@
      * @default ""
      * @uniPlatform {
      *   "app": {
-     *     "android": {
-     *       "uniVer": "x",
-     *       "unixVer": "5.07",
-     *       "unixVaporVer": "5.21"
-     *     },
-     *     "ios": {
-     *       "uniVer": "x",
-     *       "unixVer": "5.07",
-     *       "unixVaporVer": "5.11"
-     *     },
-     *     "harmony": {
-     *       "uniVer": "x",
-     *       "unixVer": "5.07",
-     *       "unixVaporVer": "5.07"
-     *     }
+     *     "android": {"unixVaporVer": "5.21"},
+     *     "ios": {"unixVaporVer": "5.11"},
+     *     "harmony": {"unixVaporVer": "5.07"}
      *   },
      *   "mp": {
-     *     "weixin": {
-     *       "uniVer": "x",
-     *       "unixVer": "5.07"
-     *     },
-     *     "alipay": {
-     *       "uniVer": "x",
-     *       "unixVer": "5.31"
-     *     }
+     *     "weixin": {"unixVer": "5.07"},
+     *     "alipay": {"unixVer": "5.31"}
      *   },
-     *   "web": {
-     *     "uniVer": "x",
-     *     "unixVer": "5.07"
-     *   }
+     *   "web": {"unixVer": "5.07"}
      * }
      */
     href?: string
@@ -94,36 +56,15 @@
      * @default "_self"
      * @uniPlatform {
      *   "app": {
-     *     "android": {
-     *       "uniVer": "x",
-     *       "unixVer": "5.07",
-     *       "unixVaporVer": "5.21"
-     *     },
-     *     "ios": {
-     *       "uniVer": "x",
-     *       "unixVer": "5.07",
-     *       "unixVaporVer": "5.11"
-     *     },
-     *     "harmony": {
-     *       "uniVer": "x",
-     *       "unixVer": "5.07",
-     *       "unixVaporVer": "5.07"
-     *     }
+     *     "android": {"unixVaporVer": "5.21"},
+     *     "ios": {"unixVaporVer": "5.11"},
+     *     "harmony": {"unixVaporVer": "5.07"}
      *   },
      *   "mp": {
-     *     "weixin": {
-     *       "uniVer": "x",
-     *       "unixVer": "5.07"
-     *     },
-     *     "alipay": {
-     *       "uniVer": "x",
-     *       "unixVer": "5.31"
-     *     }
+     *     "weixin": {"unixVer": "5.07"},
+     *     "alipay": {"unixVer": "5.31"}
      *   },
-     *   "web": {
-     *     "uniVer": "x",
-     *     "unixVer": "5.07"
-     *   }
+     *   "web": {"unixVer": "5.07"}
      * }
      */
     target?: '_blank' | '_self'
@@ -132,36 +73,15 @@
      * @default "turn-self"
      * @uniPlatform {
      *   "app": {
-     *     "android": {
-     *       "uniVer": "x",
-     *       "unixVer": "5.07",
-     *       "unixVaporVer": "5.21"
-     *     },
-     *     "ios": {
-     *       "uniVer": "x",
-     *       "unixVer": "5.07",
-     *       "unixVaporVer": "5.11"
-     *     },
-     *     "harmony": {
-     *       "uniVer": "x",
-     *       "unixVer": "5.07",
-     *       "unixVaporVer": "5.07"
-     *     }
+     *     "android": {"unixVaporVer": "5.21"},
+     *     "ios": {"unixVaporVer": "5.11"},
+     *     "harmony": {"unixVaporVer": "5.07"}
      *   },
      *   "mp": {
-     *     "weixin": {
-     *       "uniVer": "x",
-     *       "unixVer": "5.07"
-     *     },
-     *     "alipay": {
-     *       "uniVer": "x",
-     *       "unixVer": "5.31"
-     *     }
+     *     "weixin": {"unixVer": "5.07"},
+     *     "alipay": {"unixVer": "5.31"}
      *   },
-     *   "web": {
-     *     "uniVer": "x",
-     *     "unixVer": "5.07"
-     *   }
+     *   "web": {"unixVer": "5.07"}
      * }
      */
     blankFallback?: 'turn-self' | 'copy-link-modal' | 'none'
@@ -356,7 +276,44 @@
       // #endif
     }
   }
+
+  // #ifdef WEB
+  function onKeydown(event : KeyboardEvent) {
+	if (event.ctrlKey || event.altKey || event.shiftKey || event.metaKey) return
+    const key = event.key as string
+    if (key == 'Enter' || key == ' ') {
+      event.preventDefault()
+      openURL()
+    }
+  }
+  // #endif
 </script>
 
 <style>
+	.uni-link__anchor {
+		text-decoration-line: underline;
+	  align-self: flex-start;
+		padding: 1px; /* 在未设置组件高度的时候,可以适当的扩大一点点点击区域*/
+	}
+	.uni-press-bg{
+		background-color: var(--uni-pressed-bg);
+	}
+  /* #ifdef WEB */
+  .uni-link__anchor {
+    cursor: pointer;
+    outline: none;
+  }
+
+  .uni-link__anchor:focus-visible {
+    box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
+  }
+  /* #endif */
+
+  /* #ifdef WEB */
+  @media (prefers-color-scheme: dark) {
+    .uni-link__anchor:focus-visible {
+      box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
+    }
+  }
+  /* #endif */
 </style>

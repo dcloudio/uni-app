@@ -1,182 +1,182 @@
 <script setup lang="ts">
-  import { state, updateGlobalData, setLifeCycleNum } from '@/store/index.ts'
+	import { state, updateGlobalData, setLifeCycleNum } from '@/store/index.ts'
 
-  // #ifdef APP-ANDROID || APP-HARMONY
-  let firstBackTime = 0
-  // #endif
+	// #ifdef APP-ANDROID || APP-HARMONY
+	let firstBackTime = 0
+	// #endif
 
-  onLaunch((res : OnLaunchOptions) => {
-    updateGlobalData('launchOptions', res)
+	onLaunch((res : OnLaunchOptions) => {
+		updateGlobalData('launchOptions', res)
 
-    // 自动化测试
-    setLifeCycleNum(state.lifeCycleNum + 1000)
-    console.log('App Launch')
+		// 自动化测试
+		setLifeCycleNum(state.lifeCycleNum + 1000)
+		console.log('App Launch')
 
-    // 页面性能分析
-      // const performance = uni.getPerformance()
-      // const observer1: PerformanceObserver = performance.createObserver(
-      //   (entryList: PerformanceObserverEntryList) => {
-      //     console.log('observer1:entryList.getEntries()' +JSON.stringify(entryList.getEntries()))
-      //   }
-      // )
-      // observer1.observe({
-      //   entryTypes: ['render', 'navigation'],
-      // } as PerformanceObserverOptions)
-      // #ifdef APP
-    if (process.env.NODE_ENV !== 'development') { //真机运行可以注释此条件
-      uni.getPrivacySetting({
-        success(res1){
-            if(res1.needAuthorization){
-              uni.openDialogPage({ url: '/pages/component/button/privacy' })
-            }
-        }
-      })
-    }
-    // #endif
-  })
+		// 页面性能分析
+			// const performance = uni.getPerformance()
+			// const observer1: PerformanceObserver = performance.createObserver(
+			//   (entryList: PerformanceObserverEntryList) => {
+			//     console.log('observer1:entryList.getEntries()' +JSON.stringify(entryList.getEntries()))
+			//   }
+			// )
+			// observer1.observe({
+			//   entryTypes: ['render', 'navigation'],
+			// } as PerformanceObserverOptions)
+			// #ifdef APP
+		if (process.env.NODE_ENV !== 'development') { //真机运行可以注释此条件
+			uni.getPrivacySetting({
+				success(res1){
+						if(res1.needAuthorization){
+							uni.openDialogPage({ url: '/pages/component/button/privacy' })
+						}
+				}
+			})
+		}
+		// #endif
+	})
 
-  const getRedirectUrl = (scheme : string | null, ulink : string | null) : string | null => {
-    //解析scheme或universal link启动直达页面：
-    //scheme格式：uniappx://redirect/pages/component/view/view?key=value  //其中redirect后为页面路径
-    //universal link格式：https://uniappx.dcloud.net.cn/ulink/redirect.html?url=%2Fpages%2Fcomponent%2Fview%2Fview%3Fkey%3Dvalue  //通用链接路径需固定，?后面的url参数为直达页面路径，注意url字段值需做url编码（可使用encodeURIComponent方法）
-    let url : string | null = null;
-    if (null != scheme && scheme.length > 0) {
-      const PATHPRE = 'redirect';
-      let parts : string | null = null;
-      let pos = scheme.search('//');
-      if (pos > 0) {
-        parts = scheme.substring(pos + 2);
-      }
-      if (null != parts && parts.startsWith(PATHPRE)) {
-        url = parts.substring(PATHPRE.length);
-      }
-    } else if (null != ulink && ulink.length > 0) {
-      const PATH = 'ulink/redirect.html';
-      let parts = ulink.split('?');
-      if (parts.length > 1 && parts[0].endsWith(PATH) && parts[1].length > 0) {
-        parts[1].split('&').forEach((e) => {
-          let params = e.split('=');
-          if (params.length > 1 && params[0].length > 0 && params[1].length > 0) {
-            if ('url' == params[0]) {
-              if (null == url) {
-                url = decodeURIComponent(params[1]);
-              }
-            }
-          }
-        });
-      }
-    }
-    return url;
-  }
+	const getRedirectUrl = (scheme : string | null, ulink : string | null) : string | null => {
+		//解析scheme或universal link启动直达页面：
+		//scheme格式：uniappx://redirect/pages/component/view/view?key=value  //其中redirect后为页面路径
+		//universal link格式：https://uniappx.dcloud.net.cn/ulink/redirect.html?url=%2Fpages%2Fcomponent%2Fview%2Fview%3Fkey%3Dvalue  //通用链接路径需固定，?后面的url参数为直达页面路径，注意url字段值需做url编码（可使用encodeURIComponent方法）
+		let url : string | null = null;
+		if (null != scheme && scheme.length > 0) {
+			const PATHPRE = 'redirect';
+			let parts : string | null = null;
+			let pos = scheme.search('//');
+			if (pos > 0) {
+				parts = scheme.substring(pos + 2);
+			}
+			if (null != parts && parts.startsWith(PATHPRE)) {
+				url = parts.substring(PATHPRE.length);
+			}
+		} else if (null != ulink && ulink.length > 0) {
+			const PATH = 'ulink/redirect.html';
+			let parts = ulink.split('?');
+			if (parts.length > 1 && parts[0].endsWith(PATH) && parts[1].length > 0) {
+				parts[1].split('&').forEach((e) => {
+					let params = e.split('=');
+					if (params.length > 1 && params[0].length > 0 && params[1].length > 0) {
+						if ('url' == params[0]) {
+							if (null == url) {
+								url = decodeURIComponent(params[1]);
+							}
+						}
+					}
+				});
+			}
+		}
+		return url;
+	}
 
-  onAppShow((res : OnShowOptions) => {
-    updateGlobalData('showOptions', res)
+	onAppShow((res : OnShowOptions) => {
+		updateGlobalData('showOptions', res)
 
-    // 处理scheme或通用链接直达
-    let url = getRedirectUrl(res.appScheme, res.appLink);
-    if (null != url) {
-      uni.navigateTo({
-        url: url
-      })
-    }
+		// 处理scheme或通用链接直达
+		let url = getRedirectUrl(res.appScheme, res.appLink);
+		if (null != url) {
+			uni.navigateTo({
+				url: url
+			})
+		}
 
-    // 自动化测试
-    setLifeCycleNum(state.lifeCycleNum + 100)
-    console.log('App Show')
+		// 自动化测试
+		setLifeCycleNum(state.lifeCycleNum + 100)
+		console.log('App Show')
 
-  })
-  onAppHide(() => {
-    // 自动化测试
-    setLifeCycleNum(state.lifeCycleNum - 100)
-    console.log('App Hide')
-  })
-  // #ifdef APP-ANDROID || APP-HARMONY
-  onLastPageBackPress(() => {
-    // 自动化测试
-    setLifeCycleNum(state.lifeCycleNum - 1000)
-    console.log('App LastPageBackPress')
-    if (firstBackTime == 0) {
-      uni.showToast({
-        title: '再按一次退出应用',
-        position: 'bottom',
-      })
-      firstBackTime = Date.now()
-      setTimeout(() => {
-        firstBackTime = 0
-      }, 2000)
-    } else if (Date.now() - firstBackTime < 2000) {
-      firstBackTime = Date.now()
-      uni.exit()
-    }
-  })
-  onExit(() => {
-    console.log('App Exit')
-  })
-  // #endif
-  onError((err : any) => {
-    console.log('App Error', err)
-    setLifeCycleNum(state.lifeCycleNum + 100)
-  })
-  const increaseLifeCycleNum = () => {
-    setLifeCycleNum(state.lifeCycleNum + 100)
-    console.log('App increaseLifeCycleNum')
-  }
+	})
+	onAppHide(() => {
+		// 自动化测试
+		setLifeCycleNum(state.lifeCycleNum - 100)
+		console.log('App Hide')
+	})
+	// #ifdef APP-ANDROID || APP-HARMONY
+	onLastPageBackPress(() => {
+		// 自动化测试
+		setLifeCycleNum(state.lifeCycleNum - 1000)
+		console.log('App LastPageBackPress')
+		if (firstBackTime == 0) {
+			uni.showToast({
+				title: '再按一次退出应用',
+				position: 'bottom',
+			})
+			firstBackTime = Date.now()
+			setTimeout(() => {
+				firstBackTime = 0
+			}, 2000)
+		} else if (Date.now() - firstBackTime < 2000) {
+			firstBackTime = Date.now()
+			uni.exit()
+		}
+	})
+	onExit(() => {
+		console.log('App Exit')
+	})
+	// #endif
+	onError((err : any) => {
+		console.log('App Error', err)
+		setLifeCycleNum(state.lifeCycleNum + 100)
+	})
+	const increaseLifeCycleNum = () => {
+		setLifeCycleNum(state.lifeCycleNum + 100)
+		console.log('App increaseLifeCycleNum')
+	}
 
-  defineExpose({
-    increaseLifeCycleNum,
-  })
+	defineExpose({
+		increaseLifeCycleNum,
+	})
 </script>
 
 <style>
-  /*每个页面公共css */
-  @import "./common/uni.css";
+	/*每个页面公共css */
+	@import "./common/uni.css";
 
-  /* #ifdef WEB */
-  page {
-    --page-body-scope-test-color: #00cbbb;
-  }
-  /* #endif */
+	/* #ifdef WEB */
+	page {
+		--page-body-scope-test-color: #00cbbb;
+	}
+	/* #endif */
 
-  /* #ifdef VUE3-VAPOR || WEB || MP-WEIXIN */
-  page {
-    --page-padding: 16px;
-  }
-  /* #endif */
+	/* #ifdef VUE3-VAPOR || WEB || MP-WEIXIN */
+	page {
+		--page-padding: 16px;
+	}
+	/* #endif */
 
-  /* page 选择器背景色测试：light/dark 与公共页面背景仅保留 1 个通道的差异 */
-  page {
-    --selector-page-background: #f0eff4;
-  }
+	/* page 选择器背景色测试：light/dark 与公共页面背景仅保留 1 个通道的差异 */
+	page {
+		--selector-page-background: #f0eff4;
+	}
 
-  @media (prefers-color-scheme: dark) {
-    page {
-      --selector-page-background: #1a1a1b;
-    }
-  }
+	@media (prefers-color-scheme: dark) {
+		page {
+			--selector-page-background: #1a1a1b;
+		}
+	}
 
-  /* 全局样式测试 - 验证是否会影响所有页面和组件 */
-  .global-text {
-  	color: #007AFF;
-  	font-size: 18px;
-  	font-weight: bold;
-  }
+	/* 全局样式测试 - 验证是否会影响所有页面和组件 */
+	.global-text {
+		color: #007AFF;
+		font-size: 18px;
+		font-weight: bold;
+	}
 
-  .global-box {
-  	background-color: #E1F5FF;
-  	padding: 10px;
-  	margin: 10px;
-  	border-radius: 8px;
-  	border: 2px solid #007AFF;
-  }
+	.global-box {
+		background-color: #E1F5FF;
+		padding: 10px;
+		margin: 10px;
+		border-radius: 8px;
+		border: 2px solid #007AFF;
+	}
 
-  /* 全局样式使用!important覆盖组件样式 */
-  .global-important-class {
-    background-color: #c6deff !important;
-    border-color: #3d7cf5 !important;
-  }
+	/* 全局样式使用!important覆盖组件样式 */
+	.global-important-class {
+		background-color: #c6deff !important;
+		border-color: #3d7cf5 !important;
+	}
 
-  .global-important-box {
-    background-color: #fff6c2 !important;
-    border: #fcdf02 solid 3px !important;
-  }
+	.global-important-box {
+		background-color: #fff6c2 !important;
+		border: #fcdf02 solid 3px !important;
+	}
 </style>

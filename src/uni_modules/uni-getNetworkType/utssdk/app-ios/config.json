@@ -3,5 +3,5 @@
 		"CoreTelephony.framework",
 		"SystemConfiguration.framework"
 	],
-	"deploymentTarget": "12.0"
+	"deploymentTarget": "15.0"
 }

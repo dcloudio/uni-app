@@ -26,8 +26,6 @@ export interface Uni {
 	 *		}
 	 *	});
 	 * ```
-	 * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/plugins/payment.html#requestpayment
-	 * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/request-payment.html#requestpayment
 	 * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/request-payment.html#requestpayment
 	 * @uniPlatform {
 	 *    "app": {
@@ -47,44 +45,30 @@ export interface Uni {
 	 *    },
 		*  "mp": {
 		*    "weixin": {
-		*        "hostVer": "√",
 		*        "uniVer": "√",
 		*        "unixVer": "4.41"
 		*    },
 		*    "alipay": {
-		*        "hostVer": "√",
 		*        "uniVer": "√",
 		*        "unixVer": "5.31"
 		*    },
 		*    "baidu": {
-		*        "hostVer": "√",
-		*        "uniVer": "√",
-		*        "unixVer": "x"
+		*        "uniVer": "√"
 		*    },
 		*    "toutiao": {
-		*        "hostVer": "√",
-		*        "uniVer": "√",
-		*        "unixVer": "x"
+		*        "uniVer": "√"
 		*    },
 		*    "lark": {
-		*        "hostVer": "√",
-		*        "uniVer": "√",
-		*        "unixVer": "x"
+		*        "uniVer": "√"
 		*    },
 		*    "qq": {
-		*        "hostVer": "√",
-		*        "uniVer": "√",
-		*        "unixVer": "x"
+		*        "uniVer": "√"
 		*    },
 		*    "kuaishou": {
-		*        "hostVer": "√",
-		*        "uniVer": "√",
-		*        "unixVer": "x"
+		*        "uniVer": "√"
 		*    },
 		*    "jd": {
-		*        "hostVer": "√",
-		*        "uniVer": "√",
-		*        "unixVer": "x"
+		*        "uniVer": "√"
 		*    }
 		*  },
 	 *    "web": {
@@ -446,44 +430,30 @@ export type RequestPaymentSuccess = {
 	 *    },
 		*  "mp": {
 		*    "weixin": {
-		*        "hostVer": "√",
 		*        "uniVer": "√",
 		*        "unixVer": "4.41"
 		*    },
 		*    "alipay": {
-		*        "hostVer": "√",
 		*        "uniVer": "√",
 		*        "unixVer": "5.31"
 		*    },
 		*    "baidu": {
-		*        "hostVer": "√",
-		*        "uniVer": "√",
-		*        "unixVer": "x"
+		*        "uniVer": "√"
 		*    },
 		*    "toutiao": {
-		*        "hostVer": "√",
-		*        "uniVer": "√",
-		*        "unixVer": "x"
+		*        "uniVer": "√"
 		*    },
 		*    "lark": {
-		*        "hostVer": "√",
-		*        "uniVer": "√",
-		*        "unixVer": "x"
+		*        "uniVer": "√"
 		*    },
 		*    "qq": {
-		*        "hostVer": "√",
-		*        "uniVer": "√",
-		*        "unixVer": "x"
+		*        "uniVer": "√"
 		*    },
 		*    "kuaishou": {
-		*        "hostVer": "√",
-		*        "uniVer": "√",
-		*        "unixVer": "x"
+		*        "uniVer": "√"
 		*    },
 		*    "jd": {
-		*        "hostVer": "√",
-		*        "uniVer": "√",
-		*        "unixVer": "x"
+		*        "uniVer": "√"
 		*    }
 		*  },
 	 *    "web": {
@@ -499,6 +469,20 @@ export type RequestPaymentFail = IRequestPaymentFail;
 export type RequestPaymentFailCallback = (result: RequestPaymentFail) => void;
 export type RequestPaymentComplete = any
 export interface IRequestPaymentFail extends IUniError {
+	/**
+	 * @uniPlatform {
+	 *   "app": {
+	 *     "android": { "uniVer": "√", "unixVer": "4.02" },
+	 *     "ios": { "uniVer": "√", "unixVer": "4.18" },
+	 *     "harmony": { "uniVer": "4.25", "unixVer": "4.61", "unixVaporVer": "5.0" }
+	 *   },
+	 *   "mp": {
+	 *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+	 *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+	 *   },
+	 *   "web": { "uniVer": "x", "unixVer": "x" }
+	 * }
+	 */
 	errCode: RequestPaymentErrorCode
 };
 export type RequestPaymentCompleteCallback = (result: RequestPaymentComplete) => void;
@@ -506,6 +490,10 @@ export type RequestPaymentOptions = {
 	/**
 	 * 支付服务提供商，通过 [uni.getProvider](https://doc.dcloud.net.cn/uni-app-x/api/provider.html) 获取,目前支持支付宝支付(alipay),微信支付(wxpay)
 	 * @uniPlatform {
+	 *   "mp": {
+	 *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+	 *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+	 *   },
 	 *    "app": {
 	 *        "android": {
 	 *            "uniVer": "√",
@@ -548,44 +536,30 @@ export type RequestPaymentOptions = {
 	 *    },
 		*  "mp": {
 		*    "weixin": {
-		*        "hostVer": "√",
 		*        "uniVer": "√",
 		*        "unixVer": "x"
 		*    },
 		*    "alipay": {
-		*        "hostVer": "√",
 		*        "uniVer": "√",
 		*        "unixVer": "x"
 		*    },
 		*    "baidu": {
-		*        "hostVer": "√",
-		*        "uniVer": "√",
-		*        "unixVer": "x"
+		*        "uniVer": "√"
 		*    },
 		*    "toutiao": {
-		*        "hostVer": "√",
-		*        "uniVer": "√",
-		*        "unixVer": "x"
+		*        "uniVer": "√"
 		*    },
 		*    "lark": {
-		*        "hostVer": "√",
-		*        "uniVer": "√",
-		*        "unixVer": "x"
+		*        "uniVer": "√"
 		*    },
 		*    "qq": {
-		*        "hostVer": "√",
-		*        "uniVer": "√",
-		*        "unixVer": "x"
+		*        "uniVer": "√"
 		*    },
 		*    "kuaishou": {
-		*        "hostVer": "√",
-		*        "uniVer": "√",
-		*        "unixVer": "x"
+		*        "uniVer": "√"
 		*    },
 		*    "jd": {
-		*        "hostVer": "√",
-		*        "uniVer": "√",
-		*        "unixVer": "x"
+		*        "uniVer": "√"
 		*    }
 		*  },
 	 *    "web": {
@@ -615,44 +589,30 @@ export type RequestPaymentOptions = {
 	 *    },
 		*  "mp": {
 		*    "weixin": {
-		*        "hostVer": "√",
 		*        "uniVer": "√",
 		*        "unixVer": "4.41"
 		*    },
 		*    "alipay": {
-		*        "hostVer": "√",
 		*        "uniVer": "√",
 		*        "unixVer": "5.31"
 		*    },
 		*    "baidu": {
-		*        "hostVer": "√",
-		*        "uniVer": "√",
-		*        "unixVer": "x"
+		*        "uniVer": "√"
 		*    },
 		*    "toutiao": {
-		*        "hostVer": "√",
-		*        "uniVer": "√",
-		*        "unixVer": "x"
+		*        "uniVer": "√"
 		*    },
 		*    "lark": {
-		*        "hostVer": "√",
-		*        "uniVer": "√",
-		*        "unixVer": "x"
+		*        "uniVer": "√"
 		*    },
 		*    "qq": {
-		*        "hostVer": "√",
-		*        "uniVer": "√",
-		*        "unixVer": "x"
+		*        "uniVer": "√"
 		*    },
 		*    "kuaishou": {
-		*        "hostVer": "√",
-		*        "uniVer": "√",
-		*        "unixVer": "x"
+		*        "uniVer": "√"
 		*    },
 		*    "jd": {
-		*        "hostVer": "√",
-		*        "uniVer": "√",
-		*        "unixVer": "x"
+		*        "uniVer": "√"
 		*    }
 		*  },
 	 *    "web": {
@@ -682,44 +642,30 @@ export type RequestPaymentOptions = {
 	 *    },
 		*  "mp": {
 		*    "weixin": {
-		*        "hostVer": "√",
 		*        "uniVer": "√",
 		*        "unixVer": "4.41"
 		*    },
 		*    "alipay": {
-		*        "hostVer": "√",
 		*        "uniVer": "√",
 		*        "unixVer": "5.31"
 		*    },
 		*    "baidu": {
-		*        "hostVer": "√",
-		*        "uniVer": "√",
-		*        "unixVer": "x"
+		*        "uniVer": "√"
 		*    },
 		*    "toutiao": {
-		*        "hostVer": "√",
-		*        "uniVer": "√",
-		*        "unixVer": "x"
+		*        "uniVer": "√"
 		*    },
 		*    "lark": {
-		*        "hostVer": "√",
-		*        "uniVer": "√",
-		*        "unixVer": "x"
+		*        "uniVer": "√"
 		*    },
 		*    "qq": {
-		*        "hostVer": "√",
-		*        "uniVer": "√",
-		*        "unixVer": "x"
+		*        "uniVer": "√"
 		*    },
 		*    "kuaishou": {
-		*        "hostVer": "√",
-		*        "uniVer": "√",
-		*        "unixVer": "x"
+		*        "uniVer": "√"
 		*    },
 		*    "jd": {
-		*        "hostVer": "√",
-		*        "uniVer": "√",
-		*        "unixVer": "x"
+		*        "uniVer": "√"
 		*    }
 		*  },
 	 *    "web": {
@@ -749,44 +695,30 @@ export type RequestPaymentOptions = {
 	 *    },
 		*  "mp": {
 		*    "weixin": {
-		*        "hostVer": "√",
 		*        "uniVer": "√",
 		*        "unixVer": "4.41"
 		*    },
 		*    "alipay": {
-		*        "hostVer": "√",
 		*        "uniVer": "√",
 		*        "unixVer": "5.31"
 		*    },
 		*    "baidu": {
-		*        "hostVer": "√",
-		*        "uniVer": "√",
-		*        "unixVer": "x"
+		*        "uniVer": "√"
 		*    },
 		*    "toutiao": {
-		*        "hostVer": "√",
-		*        "uniVer": "√",
-		*        "unixVer": "x"
+		*        "uniVer": "√"
 		*    },
 		*    "lark": {
-		*        "hostVer": "√",
-		*        "uniVer": "√",
-		*        "unixVer": "x"
+		*        "uniVer": "√"
 		*    },
 		*    "qq": {
-		*        "hostVer": "√",
-		*        "uniVer": "√",
-		*        "unixVer": "x"
+		*        "uniVer": "√"
 		*    },
 		*    "kuaishou": {
-		*        "hostVer": "√",
-		*        "uniVer": "√",
-		*        "unixVer": "x"
+		*        "uniVer": "√"
 		*    },
 		*    "jd": {
-		*        "hostVer": "√",
-		*        "uniVer": "√",
-		*        "unixVer": "x"
+		*        "uniVer": "√"
 		*    }
 		*  },
 	 *    "web": {

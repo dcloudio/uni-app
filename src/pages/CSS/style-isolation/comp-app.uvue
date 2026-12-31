@@ -4,9 +4,9 @@
 			<text class="com-text">多样式，只显示组件自身样式（紫色）</text>
 		</view>
 		<view class="global-box">
-      <!-- TODO 目前 app 端相同权重的 class 是根据class值域的书写顺序决定的，标准web是根据定义的顺序决定，先调整书写顺序，后续统一拉齐 -->
-      <!-- 原来书写顺序：com-text global-text -->
-      <!-- 临时调整书写顺序：global-text com-text -->
+			<!-- TODO 目前 app 端相同权重的 class 是根据class值域的书写顺序决定的，标准web是根据定义的顺序决定，先调整书写顺序，后续统一拉齐 -->
+			<!-- 原来书写顺序：com-text global-text -->
+			<!-- 临时调整书写顺序：global-text com-text -->
 			<text class="global-text com-text">全局样式(预期字体大小18px)</text>
 		</view>
 		<view class="page-box">
@@ -37,9 +37,9 @@
 		color: #9e4ef7;
 	}
 
-  .font-size{
-    font-size: 16px;
-  }
+	.font-size{
+		font-size: 16px;
+	}
 
 	.component-container {
 		margin: 10px;

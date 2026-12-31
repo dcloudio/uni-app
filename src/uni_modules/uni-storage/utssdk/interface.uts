@@ -23,22 +23,82 @@ export type SetStorageCompleteCallback = (res: any) => void
 export type SetStorageOptions = {
     /**
      * 本地存储中的指定的 key
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "2.0.3", "unixVer": "3.9.0" },
+     *     "ios": { "uniVer": "2.0.3", "unixVer": "4.11" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
      */
     key: string,
     /**
      * 需要存储的内容，只支持能通过 JSON.stringify 序列化的对象
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "2.0.3", "unixVer": "3.9.0" },
+     *     "ios": { "uniVer": "2.0.3", "unixVer": "4.11" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
      */
     data: any,
     /**
      * 接口调用成功的回调函数
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "2.0.3", "unixVer": "3.9.0" },
+     *     "ios": { "uniVer": "2.0.3", "unixVer": "4.11" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
      */
     success?: SetStorageSuccessCallback | null,
     /**
      * 接口调用失败的回调函数
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "2.0.3", "unixVer": "3.9.0" },
+     *     "ios": { "uniVer": "2.0.3", "unixVer": "4.11" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
      */
     fail?: SetStorageFailCallback | null,
     /**
      * 接口调用结束的回调函数（调用成功、失败都会执行）
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "2.0.3", "unixVer": "3.9.0" },
+     *     "ios": { "uniVer": "2.0.3", "unixVer": "4.11" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
      */
     complete?: SetStorageCompleteCallback | null
 }
@@ -54,6 +114,18 @@ export type SetStorageSync = (key: string, data: any) => void
 export type GetStorageSuccess = {
     /**
      * key 对应的内容
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "2.0.3", "unixVer": "3.9.0" },
+     *     "ios": { "uniVer": "2.0.3", "unixVer": "4.11" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
      */
     data: any | null
 }
@@ -76,18 +148,66 @@ export type GetStorageCompleteCallback = (res: any) => void
 export type GetStorageOptions = {
     /**
      * 本地存储中的指定的 key
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "2.0.3", "unixVer": "3.9.0" },
+     *     "ios": { "uniVer": "2.0.3", "unixVer": "4.11" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
      */
     key: string,
     /**
      * 接口调用成功的回调函数
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "2.0.3", "unixVer": "3.9.0" },
+     *     "ios": { "uniVer": "2.0.3", "unixVer": "4.11" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
      */
     success?: GetStorageSuccessCallback | null,
     /**
      * 接口调用失败的回调函数
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "2.0.3", "unixVer": "3.9.0" },
+     *     "ios": { "uniVer": "2.0.3", "unixVer": "4.11" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
      */
     fail?: GetStorageFailCallback | null,
     /**
      * 接口调用结束的回调函数（调用成功、失败都会执行）
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "2.0.3", "unixVer": "3.9.0" },
+     *     "ios": { "uniVer": "2.0.3", "unixVer": "4.11" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
      */
     complete?: GetStorageCompleteCallback | null
 }
@@ -105,14 +225,50 @@ export type GetStorageSync = (key: string) => any | null
 export type GetStorageInfoSuccess = {
     /**
      * 当前 storage 中所有的 key
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "2.0.3", "unixVer": "3.9.0" },
+     *     "ios": { "uniVer": "2.0.3", "unixVer": "4.11" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
      */
     keys: Array<string>,
     /**
      * 当前占用的空间大小, 单位：kb
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "2.0.3", "unixVer": "3.9.0" },
+     *     "ios": { "uniVer": "2.0.3", "unixVer": "4.11" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
      */
     currentSize: number,
     /**
      * 限制的空间大小, 单位：kb
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "2.0.3", "unixVer": "3.9.0" },
+     *     "ios": { "uniVer": "2.0.3", "unixVer": "4.11" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
      */
     limitSize: number,
 }
@@ -135,14 +291,50 @@ export type GetStorageInfoCompleteCallback = (res: any) => void
 export type GetStorageInfoOptions = {
     /**
      * 接口调用成功的回调函数
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "2.0.3", "unixVer": "3.9.0" },
+     *     "ios": { "uniVer": "2.0.3", "unixVer": "4.11" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
      */
     success?: GetStorageInfoSuccessCallback | null,
     /**
      * 接口调用失败的回调函数
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "2.0.3", "unixVer": "3.9.0" },
+     *     "ios": { "uniVer": "2.0.3", "unixVer": "4.11" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
      */
     fail?: GetStorageInfoFailCallback | null,
     /**
      * 接口调用结束的回调函数（调用成功、失败都会执行）
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "2.0.3", "unixVer": "3.9.0" },
+     *     "ios": { "uniVer": "2.0.3", "unixVer": "4.11" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
      */
     complete?: GetStorageInfoCompleteCallback | null
 }
@@ -176,18 +368,66 @@ export type RemoveStorageCompleteCallback = (res: any) => void
 export type RemoveStorageOptions = {
     /**
      * 本地存储中的指定的 key
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "2.0.3", "unixVer": "3.9.0" },
+     *     "ios": { "uniVer": "2.0.3", "unixVer": "4.11" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
      */
     key: string,
     /**
      * 接口调用的回调函数
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "2.0.3", "unixVer": "3.9.0" },
+     *     "ios": { "uniVer": "2.0.3", "unixVer": "4.11" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
      */
     success?: RemoveStorageSuccessCallback | null,
     /**
      * 接口调用失败的回调函数
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "2.0.3", "unixVer": "3.9.0" },
+     *     "ios": { "uniVer": "2.0.3", "unixVer": "4.11" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
      */
     fail?: RemoveStorageFailCallback | null,
     /**
      * 接口调用结束的回调函数（调用成功、失败都会执行）
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "2.0.3", "unixVer": "3.9.0" },
+     *     "ios": { "uniVer": "2.0.3", "unixVer": "4.11" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
      */
     complete?: RemoveStorageCompleteCallback | null
 }
@@ -224,14 +464,50 @@ export type ClearStorageCompleteCallback = (res: any) => void
 export type ClearStorageOptions = {
     /**
      * 接口调用的回调函数
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "2.0.3", "unixVer": "3.9.0" },
+     *     "ios": { "uniVer": "2.0.3", "unixVer": "4.11" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
      */
     success?: ClearStorageSuccessCallback | null,
     /**
      * 接口调用失败的回调函数
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "2.0.3", "unixVer": "3.9.0" },
+     *     "ios": { "uniVer": "2.0.3", "unixVer": "4.11" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
      */
     fail?: ClearStorageFailCallback | null,
     /**
      * 接口调用结束的回调函数（调用成功、失败都会执行）
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "2.0.3", "unixVer": "3.9.0" },
+     *     "ios": { "uniVer": "2.0.3", "unixVer": "4.11" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
      */
     complete?: ClearStorageCompleteCallback | null
 }
@@ -247,8 +523,6 @@ export interface Uni {
      * 将数据存储在本地storage存储中指定的 key 中，会覆盖掉原来该 key 对应的内容，这是一个异步接口。
      *
      * @param {SetStorageOptions} options
-     * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/storage/storage.html#setstorage
-     * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/storage.html#setstorage
      * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/storage.html#setstorage
      * @uniPlatform {
      *    "app": {
@@ -268,44 +542,30 @@ export interface Uni {
      *    },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
      *    "web": {
@@ -323,8 +583,6 @@ export interface Uni {
      *
      * @param {string} key  本地storage存储中的指定的 key
      * @param {any} data  需要存储的内容，只支持能通过 JSON.stringify 序列化的对象
-     * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/storage/storage.html#setstoragesync
-     * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/storage.html#setstoragesync
      * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/storage.html#setstoragesync
      * @uniPlatform {
      *    "app": {
@@ -344,44 +602,30 @@ export interface Uni {
      *    },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
      *    "web": {
@@ -398,8 +642,6 @@ export interface Uni {
      * 从本地存储中异步获取指定 key 对应的内容。
      *
      * @param {GetStorageOptions} options
-     * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/storage/storage.html#getstorage
-     * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/storage.html#getstorage
      * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/storage.html#getstorage
      * @uniPlatform {
      *    "app": {
@@ -419,44 +661,30 @@ export interface Uni {
      *    },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
      *    "web": {
@@ -473,8 +701,6 @@ export interface Uni {
      * 从本地存储中同步获取指定 key 对应的内容。
      *
      * @param {string} key  本地存储中的指定的 key
-     * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/storage/storage.html#getstoragesync
-     * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/storage.html#getstoragesync
      * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/storage.html#getstoragesync
      * @uniPlatform {
      *    "app": {
@@ -494,44 +720,30 @@ export interface Uni {
      *    },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
      *    "web": {
@@ -548,8 +760,6 @@ export interface Uni {
      * 异步获取当前 storage 的相关信息。
      *
      * @param {GetStorageInfoOptions} options
-     * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/storage/storage.html#getstorageinfo
-     * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/storage.html#getstorageinfo
      * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/storage.html#getstorageinfo
      * @uniPlatform {
      *    "app": {
@@ -569,44 +779,30 @@ export interface Uni {
      *    },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
      *    "web": {
@@ -622,8 +818,6 @@ export interface Uni {
      * uni.getStorageInfoSync函数定义
      * 同步获取当前 storage 的相关信息。
      *
-     * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/storage/storage.html#getstorageinfosync
-     * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/storage.html#getstorageinfosync
      * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/storage.html#getstorageinfosync
      *
      * @uniPlatform {
@@ -644,44 +838,30 @@ export interface Uni {
      *    },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
      *    "web": {
@@ -699,8 +879,6 @@ export interface Uni {
      *
      * @param {RemoveStorageOptions} options
      *
-     * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/storage/storage.html#removestorage
-     * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/storage.html#removestorage
      * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/storage.html#removestorage
      *
      * @uniPlatform {
@@ -721,44 +899,30 @@ export interface Uni {
      *    },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
      *    "web": {
@@ -776,8 +940,6 @@ export interface Uni {
      *
      * @param {string} key  本地存储中的指定的 key
      *
-     * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/storage/storage.html#removestoragesync
-     * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/storage.html#removestoragesync
      * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/storage.html#removestoragesync
      *
      * @uniPlatform {
@@ -798,44 +960,30 @@ export interface Uni {
      *    },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
      *    "web": {
@@ -851,8 +999,6 @@ export interface Uni {
      * uni.clearStorage函数定义
      * 清除本地数据存储。
      *
-     * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/storage/storage.html#clearstorage
-     * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/storage.html#clearstorage
      * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/storage.html#clearstorage
      *
      * @uniPlatform {
@@ -873,44 +1019,30 @@ export interface Uni {
      *    },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
      *    "web": {
@@ -926,8 +1058,6 @@ export interface Uni {
      * uni.clearStorageSync函数定义
      * 清除本地数据存储。
      *
-     * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/storage/storage.html#clearstoragesync
-     * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/storage.html#clearstoragesync
      * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/storage.html#clearstoragesync
      *
      * @uniPlatform {
@@ -948,44 +1078,30 @@ export interface Uni {
      *    },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
      *    "web": {

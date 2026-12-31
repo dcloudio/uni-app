@@ -36,8 +36,7 @@
 		在日期数字上方、下方显示节日、节气、农历等文字。示例按当前显示月份前后各一个月动态生成数据：农历、节气、节日由算法生成（支持任意年份），中国法定节假日通过单独数据按年追加。切换月份时整体替换数组，组件自动刷新。上方、下方文字样式由
 		day-top-class、day-bottom-class 定制，单元格样式由 day-wrap-class 定制。</text>
 	<uni-calendar-view v-model="data.extraDate" :day-extras="dayExtras" @month-change="onExtrasMonthChange"
-		day-wrap-class="custom-day-wrap" today-class="custom-today" day-top-class="custom-day-top"
-		day-bottom-class="custom-day-bottom" />
+		day-wrap-class="custom-day-wrap" today-class="custom-today" day-top-class="custom-day-top"/>
 	<text class="uni-log">选中日期：{{ data.extraDate }}</text>
 	<text class="uni-log">当前 day-extras 覆盖范围：{{ extrasRangeText }}</text>
 
@@ -690,6 +689,7 @@
 </script>
 
 <style>
+  @import '../../../common/uni-ui-common.css';
 	.option-row {
 		flex-direction: row;
 		flex-wrap: wrap;
@@ -697,18 +697,17 @@
 	}
 
 	.option-item {
-		margin-right: 8px;
-		margin-bottom: 8px;
-		padding: 6px 14px;
-		border-radius: 14px;
-		font-size: 12px;
-		color: var(--text-color, #555555);
-		background-color: var(--active-background-color, #f2f3f5);
+		margin: 0 8px 8px 0;
+		padding: 6px 12px;
+		border-radius: var(--uni-field-border-radius, 5px);
+		font-size: 14px;
+		color: var(--uni-text);
+		background-color: var(--uni-button-fill);
 	}
 
 	.option-item--active {
 		color: #ffffff;
-		background-color: #ff5500;
+		background-color: var(--uni-primary-color);
 	}
 
 	.locale-list {
@@ -718,62 +717,62 @@
 	}
 
 	.locale-item {
-		margin-right: 8px;
-		margin-bottom: 8px;
-		padding: 6px 10px;
-		border-radius: 14px;
-		font-size: 12px;
-		color: var(--text-color, #555555);
-		background-color: var(--active-background-color, #f2f3f5);
+		margin: 0 8px 8px 0;
+		padding: 6px 12px;
+		border-radius: var(--uni-field-border-radius, 5px);
+		font-size: 14px;
+		color: var(--uni-text);
+		background-color: var(--uni-button-fill);
 	}
 
 	.locale-item--active {
 		color: #ffffff;
-		background-color: #1976d2;
+		background-color: var(--uni-primary-color);
 	}
 
 	.button-row {
 		flex-direction: row;
 		flex-wrap: wrap;
-		margin-bottom: 8px;
+		margin: 8px 0;
+		/* #ifdef WEB */
+		overflow: visible;
+		/* #endif */
 	}
 
 	.demo-btn {
-		margin-right: 8px;
-		margin-bottom: 8px;
-		font-size: 12px;
+		align-self: flex-start;
+		margin: 0 8px 6px 0;
 	}
 
 	/* externalClass 自定义样式 */
 	.custom-year-month {
-		font-size: 19px;
+		font-size: 14px;
 		font-weight: bold;
-		color: #7c3aed;
+		color: var(--uni-primary-color);
 	}
 
 	.custom-arrow {
-		font-size: 24px;
-		color: #7c3aed;
+		font-size: 18px;
+		color: var(--uni-primary-color);
 	}
 
 	.custom-week {
-		border-radius: 6px;
-		background-color: #f3e8ff;
+		border-radius: var(--uni-field-border-radius, 5px);
+		background-color: var(--uni-secondary-bg);
 	}
 
 	.custom-week-item {
 		font-weight: bold;
-		color: #7c3aed;
-		opacity: 1;
+		color: var(--uni-primary-color);
 	}
 
 	.custom-day {
-		font-size: 15px;
+		font-size: 14px;
 	}
 
 	.custom-day-selected {
-		border-radius: 8px;
-		background-color: #7c3aed;
+		border-radius: var(--uni-field-border-radius, 5px);
+		background-color: var(--uni-primary-color);
 		color: #ffffff;
 	}
 
@@ -783,27 +782,31 @@
 	}
 
 	.custom-day-wrap {
-		height: 72px;
+		height: 56px;
 	}
 
 	.custom-day-top {
 		font-size: 10px;
-		color: #ff5500;
+		color: var(--uni-system-orange);
 	}
 
 	.custom-day-bottom {
 		font-size: 10px;
-		color: #999999;
-		opacity: 1;
+		color: var(--uni-secondary-text, #999999);
 	}
 
 	/* 范围选择 externalClass */
 	.custom-range {
-		background-color: rgba(124, 58, 237, 0.16);
+		background-color: rgba(0, 122, 255, 0.16);
+	}
+	@media (prefers-color-scheme: dark) {
+		.custom-range {
+			background-color: rgba(64, 156, 255, 0.36);
+		}
 	}
 
 	.custom-range-label {
-		color: #7c3aed;
+		color: var(--uni-primary-color);
 		font-weight: bold;
 	}
 
@@ -824,13 +827,17 @@
 		color: #ffffff;
 	}
 
-	@media (prefers-color-scheme: dark) {
-		.custom-range {
-			background-color: rgba(167, 139, 250, 0.28);
-		}
+	/* #ifdef WEB */
+	.option-item,
+	.locale-item {
+		cursor: pointer;
+	}
 
-		.custom-range-label {
-			color: #a78bfa;
+	@media (hover: hover) and (pointer: fine) {
+		.option-item:not(.option-item--active):hover,
+		.locale-item:not(.locale-item--active):hover {
+			background-color: var(--uni-hover-bg);
 		}
 	}
+	/* #endif */
 </style>

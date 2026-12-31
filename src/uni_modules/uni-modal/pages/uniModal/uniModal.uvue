@@ -461,7 +461,12 @@
 		width: 100%;
 		justify-content: center;
 		align-items: center;
-		background-color: rgba(0, 0, 0, 0.55);
+		/* #ifdef VUE3-VAPOR */
+    background-color: var(--uni-modal-overlay);
+		/* #endif */
+		/* #ifndef VUE3-VAPOR */
+    background-color: rgba(0, 0, 0, 0.55);
+		/* #endif */
 		/* #ifndef VUE3-VAPOR */
 		transition-property: opacity;
 		/* #endif */
@@ -517,7 +522,12 @@
 		width: 80%;
 		max-width: 90%;
 		max-height: 90%;
+		/* #ifdef VUE3-VAPOR */
+		background-color: var(--uni-modal-bg);
+		/* #endif */
+		/* #ifndef VUE3-VAPOR */
 		background-color: #ffffff;
+		/* #endif */
 		box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 		border-radius: 16px;
 		opacity: 0;
@@ -584,7 +594,12 @@
 	.uni-modal-dialog__inner {
 		width: 100%;
 		height: 100%;
+		/* #ifdef VUE3-VAPOR */
+		background-color: var(--uni-modal-bg);
+		/* #endif */
+		/* #ifndef VUE3-VAPOR */
 		background-color: #ffffff;
+		/* #endif */
 		border-radius: 8px;
 	}
 
@@ -650,7 +665,12 @@
 	.uni-modal-dialog__textarea {
 		font-size: 17px;
 		background-color: #f6f6f6;
+		/* #ifdef VUE3-VAPOR */
+		color: var(--uni-text);
+		/* #endif */
+		/* #ifndef VUE3-VAPOR */
 		color: #000000;
+		/* #endif */
 		width: 96%;
 		padding: 5px;
 		margin-top: 2px;
@@ -717,7 +737,12 @@
 	/* #endif */
 
 	.uni-modal-dialog__action-text {
+		/* #ifdef VUE3-VAPOR */
+		color: var(--uni-text);
+		/* #endif */
+		/* #ifndef VUE3-VAPOR */
 		color: #000000;
+		/* #endif */
 		letter-spacing: 1px;
 		font-size: 17px;
 		text-align: center;
@@ -755,10 +780,6 @@
 
 	/* #ifdef VUE3-VAPOR */
 	@media (prefers-color-scheme: dark) {
-		.uni-modal-dialog,
-		.uni-modal-dialog__inner {
-			background-color: #272727;
-		}
 		.uni-modal-dialog__title {
 			color: #cfcfcf;
 		}

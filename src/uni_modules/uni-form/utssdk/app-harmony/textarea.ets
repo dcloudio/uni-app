@@ -39,17 +39,20 @@ class TextareaDirectionModifier implements AttributeModifier<TextAreaAttribute> 
 
 @Builder
 export function TextareaBuilder(options: UniTextareaOptions) {
-  TextArea({ text: options.value, placeholder: options.placeholder, controller: options.controller })
+	TextArea({ text: options.value, placeholder: options.placeholder, controller: options.controller })
 		.width('100%')
 		.height(options.height)
 		.key(options.key)
 		.padding(options.padding ?? 0)
-    .borderRadius(0)
+		.borderRadius(0)
 		.backgroundColor(Color.Transparent)
 		.enterKeyType(options.enterKeyType)
-		.enabled(options.enabled)
+		.focusable(options.enabled !== false)
+		.hitTestBehavior(options.enabled === false ? HitTestMode.None : HitTestMode.Default)
+		.copyOption(options.enabled === false ? CopyOptions.None : CopyOptions.LocalDevice)
 		.maxLength(options.maxLength)
-		.caretColor(options.caretColor)
+		.caretStyle({ color: options.caretColor })
+		.selectedBackgroundColor(options.selectedBackgroundColor)
 		.barState(options.autoHeight ? BarState.Off : BarState.Auto)
 		.fontSize(options.fontSize)
 		.fontColor(options.color)
@@ -66,6 +69,9 @@ export function TextareaBuilder(options: UniTextareaOptions) {
 		.onBlur(() => {
 			options.handleBlur?.()
 		})
+		.onPaste((_: string, event: PasteEvent) => {
+			if (options.enabled === false) event.preventDefault?.()
+		})
 		.onChange((value: string, previewText: PreviewText, opt: TextChangeOptions) => {
 			options.dispatchInput?.(value, opt?.rangeAfter?.end)
 		})
@@ -73,9 +79,9 @@ export function TextareaBuilder(options: UniTextareaOptions) {
 			options.handleMountedFocus?.()
 		})
 		.onSubmit((_: EnterKeyType, event: SubmitEvent) => {
-      if (options.confirmHold) {
-        event.keepEditableState()
-      }
-      options.dispatchConfirm?.(event.text)
-    })
+			if (options.confirmHold) {
+				event.keepEditableState()
+			}
+			options.dispatchConfirm?.(event.text)
+		})
 }

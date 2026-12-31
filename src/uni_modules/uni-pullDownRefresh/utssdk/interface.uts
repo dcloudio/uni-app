@@ -5,6 +5,20 @@
 export type PullDownRefreshErrorCode = 4
 
 export interface StartPullDownRefreshFail extends IUniError {
+    /**
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "√", "unixVer": "3.91", "unixVaporVer": "5.21" },
+     *     "ios": { "uniVer": "√", "unixVer": "4.11", "unixVaporVer": "5.11" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
+     */
     errCode: PullDownRefreshErrorCode
 }
 
@@ -20,14 +34,50 @@ export class StartPullDownRefreshFailImpl extends UniError implements StartPullD
 export type StartPullDownRefreshOptions = {
     /**
      * 接口调用成功的回调函数
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "√", "unixVer": "3.91", "unixVaporVer": "5.21" },
+     *     "ios": { "uniVer": "√", "unixVer": "4.11", "unixVaporVer": "5.11" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
      */
     success?: StartPullDownRefreshSuccessCallback
     /**
      * 接口调用失败的回调函数
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "√", "unixVer": "3.91", "unixVaporVer": "5.21" },
+     *     "ios": { "uniVer": "√", "unixVer": "4.11", "unixVaporVer": "5.11" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
      */
     fail?: StartPullDownRefreshFailCallback
     /**
      * 接口调用结束的回调函数（调用成功、失败都会执行）
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "√", "unixVer": "3.91", "unixVaporVer": "5.21" },
+     *     "ios": { "uniVer": "√", "unixVer": "4.11", "unixVaporVer": "5.11" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
      */
     complete?: StartPullDownRefreshCompleteCallback
 }
@@ -56,8 +106,6 @@ export interface Uni {
     /**
      * 开始下拉刷新
      *
-     * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/ui/pulldown.html#startpulldownrefresh
-     * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/pull-down-refresh.html#startpulldownrefresh
      * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/pull-down-refresh.html#startpulldownrefresh
      * @uniPlatform {
      *  "app": {
@@ -79,44 +127,30 @@ export interface Uni {
      *  },
      *  "mp": {
      *    "weixin": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "5.31"
      *    },
      *    "baidu": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "toutiao": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "lark": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "qq": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "kuaishou": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "jd": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    }
      *  },
      *  "web": {
@@ -131,8 +165,6 @@ export interface Uni {
     /**
      * 停止当前页面下拉刷新
      *
-     * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/ui/pulldown.html#stoppulldownrefresh
-     * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/pull-down-refresh.html#stoppulldownrefresh
      * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/pull-down-refresh.html#stoppulldownrefresh
      * @uniPlatform {
      *  "app": {
@@ -154,44 +186,30 @@ export interface Uni {
      *  },
      *  "mp": {
      *    "weixin": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "5.31"
      *    },
      *    "baidu": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "toutiao": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "lark": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "qq": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "kuaishou": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "jd": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    }
      *  },
      *  "web": {

@@ -1,9 +1,19 @@
+import { supportsVaporWgt } from './platform-capabilities'
+
 export type StoreListItem = {
   enable : boolean
   id : string
   name : string
   scheme : string
   priority : number // 优先级
+}
+
+export type WgtDiffInfo = {
+  protocol : number
+  base_version : string
+  url : string
+  sha256 : string
+  size : number
 }
 
 export type UniUpgradeCenterResult = {
@@ -36,6 +46,7 @@ export type UniUpgradeCenterResult = {
   isVapor ?: boolean | null // 已废弃：旧版记录字段，仅用于读取历史数据兼容（云函数返回的历史记录可能带该字段）
   sha256 : string | null // 安装包 SHA256（蒸汽模式 wgt 或开启 verify_sha256 的 APK 安装前完整性校验用）
   verify_sha256 ?: boolean | null // 发布端开关：是否校验安装包 SHA256（仅 uni-app x 客户端安装 APK 前校验，uni1 忽略）
+  wgt_diff ?: WgtDiffInfo | null // WGT 差量信息；存在时顶层 url/sha256 指向差量包
 }
 
 /**
@@ -48,13 +59,9 @@ export function isWgtPackage(packageInfo : UniUpgradeCenterResult | null) : bool
 
 // #ifdef UNI-APP-X
 // vapor 模式无运行时判断 API，使用编译期条件编译区分
-// vapor-harmony 暂不支持 wgt 热更新（uni.installWgt 不支持鸿蒙），条件编译中排除，避免误上报
+// vapor-harmony 仅 JSVM 支持 wgt 热更新
 function isVaporRuntime() : boolean {
-  let isVapor = false
-  // #ifdef VUE3-VAPOR && APP && !APP-HARMONY
-  isVapor = true
-  // #endif
-  return isVapor
+  return supportsVaporWgt
 }
 // #endif
 

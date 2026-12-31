@@ -1,355 +1,321 @@
 <template>
-	<scroll-view class="page">
-		<view class="section">
-			<text class="page-title">uni-combobox 组合框</text>
-			<text class="page-desc">默认单选模式只能从候选项中选择；传入 input 插槽后，可输入并按左侧匹配过滤候选项。</text>
-		</view>
+	<text class="uni-h4">仅选择 options：候选字符串数组</text>
+	<uni-combobox class="test-grade" :options="gradeOptions" placeholder="请选择年级" v-model="optionsValue" />
+	<text class="uni-log test-grade-result">当前选择：{{ optionsValue }}</text>
 
-		<view class="section">
-			<text class="group-title">属性示例</text>
-		</view>
+	<text class="uni-h4">仅选择 placeholder演示</text>
+	<text class="uni-info">未选择时展示占位文字</text>
+	<uni-combobox :options="cityOptions" placeholder="这里展示 placeholder" v-model="placeholderValue" />
 
-		<view class="section">
-			<text class="section-title">options：候选字符串数组</text>
+	<text class="uni-h4">仅选择 modelValue / v-model：双向绑定</text>
+	<uni-combobox :options="cityOptions" v-model="modelValue" placeholder="请选择城市" />
+	<text class="uni-log">当前选择：{{ modelValue }}</text>
+
+	<text class="uni-h4">disabled：禁用状态</text>
+	<uni-combobox class="test-disabled" :options="gradeOptions" v-model="disabledValue" disabled />
+	<text class="uni-log test-disabled-result">禁用时不可展开或修改：{{ disabledValue }}</text>
+
+	<text class="uni-h4">input 插槽：可输入可选择</text>
+	<text class="uni-info">插槽提供 value、input、focus、disabled 四个参数，输入时按包含关系过滤候选。</text>
+	<uni-combobox class="test-city" ref="cityComboboxRef" :options="cityOptions" v-model="city" @selectChange="onCityChange">
+		<template #input="{ value, input, focus, disabled }">
+			<input class="custom-input test-city-input" placeholder-class="custom-placeholder" :value="value" :disabled="disabled"
+				:confirm-hold="true" placeholder="选择或输入城市" @focus="focus" @input="input" />
+		</template>
+	</uni-combobox>
+	<text class="uni-log test-city-result">当前输入：{{ city }}</text>
+
+	<text class="uni-h4">bare：透明无边框</text>
+	<uni-forms v-model="bareForm">
+		<uni-forms-item class="bare-form-item" name="city" label="城市" label-class="bare-form-label">
 			<uni-combobox
-				:options="gradeOptions"
-				placeholder="请选择年级"
-				v-model="optionsValue"
-			/>
-			<text class="result-text">当前选择：{{ optionsValue }}</text>
-		</view>
-
-		<view class="section">
-			<text class="section-title">input 插槽：可输入可选择</text>
-			<uni-combobox
+				bare
 				:options="cityOptions"
-				v-model="city"
-				placeholder="选择或输入城市"
-				@selectchange="onCityChange"
-			>
-				<template #input="{ value, input, focus, disabled }">
-					<input
-						class="custom-input"
-						:value="value"
-						:disabled="disabled"
-						placeholder="选择或输入城市"
-						@focus="focus"
-						@input="input"
-					/>
-				</template>
-			</uni-combobox>
-			<text class="result-text">当前输入：{{ city }}</text>
-		</view>
-
-		<view class="section">
-			<text class="section-title">placeholder：占位文字</text>
-			<uni-combobox
-				:options="cityOptions"
-				placeholder="这里展示 placeholder"
-				v-model="placeholderValue"
-			/>
-			<text class="result-text">未选择时展示占位文字</text>
-		</view>
-
-		<view class="section">
-			<text class="section-title">disabled：禁用状态</text>
-			<uni-combobox
-				:options="gradeOptions"
-				v-model="disabledValue"
-				disabled
-			/>
-			<text class="result-text">禁用时不可展开或修改：{{ disabledValue }}</text>
-		</view>
-
-		<view class="section">
-			<text class="section-title">无边框：class 覆盖</text>
-			<uni-combobox
-				field-class="borderless-combobox"
-				:options="cityOptions"
-				v-model="borderlessValue"
-				placeholder="无边框组合框"
-			/>
-			<text class="result-text">当前选择：{{ borderlessValue }}</text>
-		</view>
-
-		<view class="section">
-			<text class="section-title">arrow-class：右侧箭头样式</text>
-			<uni-combobox
-				:options="statusOptions"
-				placeholder="请选择状态"
-				v-model="arrowClassValue"
-				arrow-class="demo-arrow"
-			/>
-			<text class="result-text">当前选择：{{ arrowClassValue }}</text>
-		</view>
-
-		<view class="section">
-			<text class="section-title">options-view-class：候选浮层样式</text>
-			<uni-combobox
-				:options="cityOptions"
-				placeholder="打开查看浮层样式"
-				v-model="optionsViewClassValue"
-				options-view-class="demo-options-view"
-			/>
-			<text class="result-text">当前选择：{{ optionsViewClassValue }}</text>
-		</view>
-
-		<view class="section">
-			<text class="section-title">option-text-class：候选项文字样式</text>
-			<uni-combobox
-				:options="statusOptions"
-				placeholder="打开查看候选文字"
-				v-model="optionTextClassValue"
-				option-text-class="demo-option-text"
-			/>
-			<text class="result-text">当前选择：{{ optionTextClassValue }}</text>
-		</view>
-
-		<view class="section">
-			<text class="section-title">option-text-highlight-class：高亮项文字样式</text>
-			<uni-combobox
-				:options="cityOptions"
-				v-model="optionTextHighlightClassValue"
-				option-text-highlight-class="demo-option-highlight"
-			/>
-			<text class="result-text">打开后当前匹配项会使用高亮文字样式：{{ optionTextHighlightClassValue }}</text>
-		</view>
-
-		<view class="section">
-			<text class="section-title">option-row-highlight-class：高亮项背景样式</text>
-			<uni-combobox
-				:options="cityOptions"
-				v-model="optionRowHighlightValue"
-				options-content-class="demo-full-highlight-content"
-				option-row-highlight-class="demo-option-row-highlight"
-			/>
-			<text class="result-text">打开后当前选中项背景铺满候选区域并去除圆角：{{ optionRowHighlightValue }}</text>
-		</view>
-
-		<view class="section">
-			<text class="section-title">result-text-class：单选结果文字样式</text>
-			<uni-combobox
-				:options="gradeOptions"
-				v-model="resultTextClassValue"
-				result-text-class="demo-result-text"
-			/>
-			<text class="result-text">当前选择：{{ resultTextClassValue }}</text>
-		</view>
-
-		<view class="section">
-			<text class="section-title">大量候选</text>
-			<uni-combobox
-				:options="largeOptions"
-				placeholder="请选择编号"
-				v-model="largeValue"
-			/>
-			<text class="result-text">当前选择：{{ largeValue }}</text>
-		</view>
-
-		<view class="section">
-			<text class="group-title">事件示例</text>
-		</view>
-
-		<view class="section">
-			<text class="section-title">update:modelValue：值更新时触发</text>
-			<uni-combobox
-				:options="cityOptions"
-				v-model="updateEventValue"
+				v-model="bareForm.city"
 				placeholder="请选择城市"
-				@update:modelValue="onUpdateModelValue"
+				placeholder-class="bare-form-placeholder"
 			/>
-			<text class="result-text">事件值：{{ updateEventText }}</text>
-		</view>
+		</uni-forms-item>
+	</uni-forms>
+	<text class="uni-log">当前选择：{{ bareForm.city }}</text>
 
-		<view class="section">
-			<text class="section-title">selectchange：从候选项选中时触发</text>
-			<uni-combobox
-				:options="statusOptions"
-				v-model="selectEventValue"
-				placeholder="请选择状态"
-				@selectchange="onSelectChange"
-			/>
-			<text class="result-text">事件值：{{ selectEventText }}</text>
-		</view>
+	<text class="uni-h4">bare + input 插槽：透明无边框，可输入可选择</text>
+	<uni-combobox bare :options="cityOptions" v-model="bareInputValue">
+		<template #input="{ value, input, focus, disabled }">
+			<input class="custom-input" placeholder-class="custom-placeholder" :value="value" :disabled="disabled"
+				:confirm-hold="true" placeholder="选择或输入城市" @focus="focus" @input="input" />
+		</template>
+	</uni-combobox>
+	<text class="uni-log">当前输入：{{ bareInputValue }}</text>
 
-	</scroll-view>
+	<text class="uni-h4">field-class：选择框样式</text>
+	<uni-combobox field-class="borderless-combobox" :options="cityOptions" v-model="borderlessValue"
+		placeholder="无边框组合框" />
+	<text class="uni-log">当前选择：{{ borderlessValue }}</text>
+
+	<text class="uni-h4">arrow-class：右侧箭头样式</text>
+	<uni-combobox :options="statusOptions" placeholder="请选择状态" v-model="arrowClassValue" arrow-class="demo-arrow" />
+	<text class="uni-log">当前选择：{{ arrowClassValue }}</text>
+
+	<text class="uni-h4">dropdown-class：候选浮层样式</text>
+	<uni-combobox :options="cityOptions" placeholder="打开查看浮层样式" v-model="dropdownClassValue"
+		dropdown-class="demo-dropdown" />
+	<text class="uni-log">当前选择：{{ dropdownClassValue }}</text>
+
+	<text class="uni-h4">option-text-class：候选项文字样式</text>
+	<uni-combobox :options="statusOptions" placeholder="打开查看候选文字" v-model="optionTextClassValue"
+		option-text-class="demo-option-text" />
+	<text class="uni-log">当前选择：{{ optionTextClassValue }}</text>
+
+	<text class="uni-h4">option-text-highlight-class：高亮项文字和背景样式</text>
+	<uni-combobox :options="cityOptions" v-model="optionTextHighlightClassValue"
+		option-text-highlight-class="demo-option-highlight" />
+	<text class="uni-log">打开后当前匹配项会同时使用高亮文字和背景样式：{{ optionTextHighlightClassValue }}</text>
+
+	<text class="uni-h4">value-class：单选结果文字样式</text>
+	<uni-combobox :options="gradeOptions" v-model="valueClassValue" value-class="demo-result-text" />
+	<text class="uni-log">当前选择：{{ valueClassValue }}</text>
+
+	<text class="uni-h4">大量候选</text>
+	<uni-combobox :options="largeOptions" placeholder="请选择编号" v-model="largeValue" />
+	<text class="uni-log">当前选择：{{ largeValue }}</text>
+
+	<text class="uni-h4">update:modelValue：值更新时触发</text>
+	<uni-combobox class="test-update" :options="cityOptions" :model-value="updateEventValue" placeholder="请选择城市"
+		@update:modelValue="onUpdateModelValue" />
+	<text class="uni-log test-update-result">事件值：{{ updateEventText }}</text>
+
+	<text class="uni-h4">selectChange：从候选项选中时触发</text>
+	<uni-combobox class="test-select" :options="statusOptions" v-model="selectEventValue" placeholder="请选择状态"
+		@selectChange="onSelectChange" />
+	<text class="uni-log test-select-result">事件值：{{ selectEventText }}</text>
+
+	<text class="uni-h4">组件方法：setInputValue / openOptions / closeOptions</text>
+	<text class="uni-info">通过 ref 调用 openOptions 打开候选、closeOptions 关闭候选、setInputValue 设置值并以过滤模式打开。</text>
+	<view class="button-row">
+		<button class="demo-btn" size="mini" @click="callOpenOptions">打开候选</button>
+		<button class="demo-btn" size="mini" @click="callCloseOptions">关闭候选</button>
+		<button class="demo-btn" size="mini" @click="callSetInputValue">设为杭州</button>
+	</view>
+	<uni-combobox class="test-method" ref="comboboxRef" :options="cityOptions" v-model="methodValue" placeholder="通过方法控制" />
+	<text class="uni-log test-method-result">当前值：{{ methodValue }}</text>
 </template>
 
 <script setup lang="ts">
-const optionsValue = ref<string>('')
-const placeholderValue = ref<string>('')
-const disabledValue = ref<string>('三年级')
-const borderlessValue = ref<string>('')
-const arrowClassValue = ref<string>('')
-const optionsViewClassValue = ref<string>('')
-const optionTextClassValue = ref<string>('')
-const optionTextHighlightClassValue = ref<string>('杭州')
-const optionRowHighlightValue = ref<string>('杭州')
-const resultTextClassValue = ref<string>('三年级')
-const updateEventValue = ref<string>('')
-const updateEventText = ref<string>('未触发')
-const selectEventValue = ref<string>('')
-const selectEventText = ref<string>('未触发')
-const city = ref<string>('杭州')
-const largeValue = ref<string>('')
+	const optionsValue = ref<string>('')
+	const placeholderValue = ref<string>('')
+	const modelValue = ref<string>('')
+	const disabledValue = ref<string>('三年级')
+	const bareForm = ref({ city: '' })
+	const bareInputValue = ref<string>('')
+	const borderlessValue = ref<string>('')
+	const arrowClassValue = ref<string>('')
+	const dropdownClassValue = ref<string>('')
+	const optionTextClassValue = ref<string>('')
+	const optionTextHighlightClassValue = ref<string>('杭州')
+	const valueClassValue = ref<string>('三年级')
+	const updateEventValue = ref<string>('')
+	const updateEventText = ref<string>('未触发')
+	const selectEventValue = ref<string>('')
+	const selectEventText = ref<string>('未触发')
+	const city = ref<string>('杭州')
+	const largeValue = ref<string>('')
+	const methodValue = ref<string>('')
 
-const gradeOptions: string[] = [
-	'一年级',
-	'二年级',
-	'三年级',
-	'四年级',
-	'五年级',
-	'六年级',
-	'初一',
-	'初二',
-	'初三'
-]
+	const cityComboboxRef = ref<CallEasyMethodComponentPublicInstance | null>(null)
+	const comboboxRef = ref<CallEasyMethodComponentPublicInstance | null>(null)
 
-const cityOptions: string[] = [
-	'北京',
-	'上海',
-	'广州',
-	'深圳',
-	'杭州',
-	'南京',
-	'苏州',
-	'成都',
-	'重庆',
-	'武汉',
-	'西安',
-	'郑州'
-]
+	const gradeOptions : string[] = [
+		'一年级',
+		'二年级',
+		'三年级',
+		'四年级',
+		'五年级',
+		'六年级',
+		'初一',
+		'初二',
+		'初三'
+	]
 
-const statusOptions: string[] = [
-	'待处理',
-	'处理中',
-	'已完成',
-	'已取消'
-]
+	const cityOptions : string[] = [
+		'北京',
+		'上海',
+		'广州',
+		'深圳',
+		'杭州',
+		'南昌',
+		'南京',
+		'苏州',
+		'成都',
+		'重庆',
+		'武汉',
+		'西安',
+		'郑州'
+	]
 
-const largeOptions = computed(() : string[] => {
-	const list: string[] = []
-	for (let i = 1; i <= 120; i++) {
-		const value = i < 10 ? `编号 00${i}` : (i < 100 ? `编号 0${i}` : `编号 ${i}`)
-		list.push(value)
+	const statusOptions : string[] = [
+		'待处理',
+		'处理中',
+		'已完成',
+		'已取消'
+	]
+
+	const largeOptions = computed(() : string[] => {
+		const list : string[] = []
+		for (let i = 1; i <= 120; i++) {
+			const value = i < 10 ? `编号 00${i}` : (i < 100 ? `编号 0${i}` : `编号 ${i}`)
+			list.push(value)
+		}
+		return list
+	})
+
+	function onUpdateModelValue(value : string) {
+		updateEventValue.value = value
+		updateEventText.value = value == '' ? '空字符串' : value
+		console.log('combobox update:modelValue:', value)
 	}
-	return list
-})
 
-function onUpdateModelValue(value : string) {
-	updateEventText.value = value == '' ? '空字符串' : value
-	console.log('combobox update:modelValue:', value)
-}
+	function onSelectChange(value : string) {
+		selectEventText.value = value
+		console.log('combobox selectChange:', value)
+	}
 
-function onSelectChange(value : string) {
-	selectEventText.value = value
-	console.log('combobox selectchange:', value)
-}
+	function onCityChange(value : string) {
+		console.log('city selectChange:', value)
+	}
 
-function onCityChange(value : string) {
-	console.log('city selectchange:', value)
-}
+	function callOpenOptions() {
+		comboboxRef.value?.openOptions()
+	}
+
+	function callCloseOptions() {
+		comboboxRef.value?.closeOptions()
+	}
+
+	function callSetInputValue() {
+		comboboxRef.value?.setInputValue('杭州')
+	}
+
+	function setCityInputForTest(value : string) {
+		cityComboboxRef.value?.setInputValue(value)
+	}
+
+	defineExpose({ setCityInputForTest, callCloseOptions })
 </script>
 
 <style>
-.page {
-	flex: 1;
-	padding: 16px;
-}
-
-.section {
-	margin-bottom: 24px;
-}
-
-.page-title {
-	font-size: 20px;
-	font-weight: bold;
-	color: var(--text-color, #1f2937);
-	margin-bottom: 8px;
-}
-
-.page-desc {
-	font-size: 14px;
-	line-height: 22px;
-	color: var(--text-color, #64748b);
-	opacity: 0.7;
-}
-
-.group-title {
-	font-size: 18px;
-	font-weight: bold;
-	color: var(--text-color, #111827);
-	margin-top: 4px;
-}
-
-.section-title {
-	font-size: 16px;
-	font-weight: bold;
-	color: var(--text-color, #1f2937);
-	margin-bottom: 10px;
-}
-
-.result-text {
-	font-size: 13px;
-	color: var(--text-color, #64748b);
-	opacity: 0.7;
-	margin-top: 8px;
-}
-
-.custom-input {
-	flex: 1;
-	width: 100%;
-	height: 22px;
-	font-size: 14px;
-	color: var(--text-color, #1f2937);
-	background-color: transparent;
-}
-
-.borderless-combobox {
-	border-width: 0;
-}
-
-.demo-arrow {
-	border-right-color: var(--tips-color, #16a34a);
-	border-bottom-color: var(--tips-color, #16a34a);
-	border-right-width: 2px;
-	border-bottom-width: 2px;
-}
-
-.demo-options-view {
-	border-color: var(--tips-border-color, #2563eb);
-	border-width: 2px;
-	background-color: var(--tips-background-color, #eff6ff);
-}
-
-.demo-option-text {
-	color: var(--tips-color, #7c3aed);
-	font-weight: bold;
-}
-
-.demo-option-highlight {
-	color: var(--tips-color, #dc2626);
-	font-weight: bold;
-}
-
-.demo-full-highlight-content {
-	padding-left: 0;
-	padding-right: 0;
-}
-
-.demo-option-row-highlight {
-	border-radius: 0;
-	background-color: #dbeafe;
-}
-
-@media (prefers-color-scheme: dark) {
-	.demo-option-row-highlight {
-		background-color: #3b3b3b;
+  @import '../../../common/uni-ui-common.css';
+	.custom-input {
+		flex: 1;
+		width: 100%;
+		font-size: 14px;
+		/* #ifdef uniVersion <5.41 */
+		/* 新版本组件默认会适配暗黑，无需手动控制 */
+		color: var(--uni-text, #000000);
+		/* #endif */
+		background-color: transparent;
 	}
-}
 
-.demo-result-text {
-	color: var(--tips-color, #2563eb);
-	font-weight: bold;
-}
+	.custom-placeholder {
+		color: var(--uni-placeholder-text, rgba(60, 60, 67, 0.3));
+	}
+
+	.bare-form-item {
+		padding: 0 0 0 12px;
+		border-radius: 5px;
+	}
+
+	.bare-form-label {
+		font-size: 14px;
+	}
+
+	.borderless-combobox {
+		border-width: 0;
+	}
+
+	.demo-arrow {
+		color: var(--uni-primary-color, #007aff);
+		/* #ifdef uniVersion <5.36 */
+		border-right-color: var(--uni-primary-color, #007aff);
+		border-bottom-color: var(--uni-primary-color, #007aff);
+		/* #endif */
+	}
+
+	.demo-dropdown {
+		border-color: var(--uni-primary-color, #007aff);
+		border-width: 2px;
+		background-color: var(--uni-dropdown-bg, #ffffff);
+	}
+
+	.demo-option-text {
+		color: var(--uni-primary-color, #007aff);
+		font-weight: bold;
+	}
+
+	.demo-option-highlight {
+		color: var(--uni-primary-color, #007aff);
+		font-weight: bold;
+		background-color: var(--uni-hover-bg, rgba(0, 0, 0, 0.04));
+	}
+
+	.demo-result-text {
+		color: var(--uni-primary-color, #007aff);
+		font-weight: bold;
+	}
+
+	.button-row {
+		flex-direction: row;
+		flex-wrap: wrap;
+		margin-bottom: 8px;
+		/* #ifdef WEB */
+		overflow: visible;
+		/* #endif */
+	}
+
+	.demo-btn {
+		margin-right: 8px;
+		margin-bottom: 8px;
+	}
+
+	/* #ifdef WEB */
+
+	.demo-btn {
+		cursor: pointer;
+	}
+
+	.demo-btn:focus-visible {
+		box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
+	}
+
+	/* #endif */
+
+	@media (prefers-color-scheme: dark) {
+		.custom-placeholder {
+			color: var(--uni-placeholder-text, rgba(255, 255, 255, 0.35));
+		}
+		.demo-option-highlight {
+			background-color: var(--uni-hover-bg, rgba(255, 255, 255, 0.06));
+		}
+		.demo-arrow,
+		.demo-option-text,
+		.demo-option-highlight,
+		.demo-result-text {
+			color: var(--uni-primary-color, #409cff);
+		}
+		.demo-arrow {
+			/* #ifdef uniVersion <5.36 */
+			border-right-color: var(--uni-primary-color, #409cff);
+			border-bottom-color: var(--uni-primary-color, #409cff);
+			/* #endif */
+		}
+		.demo-dropdown {
+			border-color: var(--uni-primary-color, #409cff);
+			background-color: var(--uni-dropdown-bg, #252525);
+		}
+		/* #ifdef WEB */
+		.demo-btn:focus-visible {
+			box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
+		}
+		/* #endif */
+	}
 </style>

@@ -35,44 +35,30 @@ export type RouteErrorCode = 4
     },
     "mp": {
       "weixin": {
-        "hostVer": "√",
         "uniVer": "x",
         "unixVer": "x"
       },
       "alipay": {
-        "hostVer": "√",
         "uniVer": "x",
         "unixVer": "x"
       },
       "baidu": {
-        "hostVer": "√",
-        "uniVer": "x",
-        "unixVer": "x"
+        "uniVer": "x"
       },
       "toutiao": {
-        "hostVer": "√",
-        "uniVer": "x",
-        "unixVer": "x"
+        "uniVer": "x"
       },
       "lark": {
-        "hostVer": "√",
-        "uniVer": "x",
-        "unixVer": "x"
+        "uniVer": "x"
       },
       "qq": {
-        "hostVer": "√",
-        "uniVer": "x",
-        "unixVer": "x"
+        "uniVer": "x"
       },
       "kuaishou": {
-        "hostVer": "√",
-        "uniVer": "x",
-        "unixVer": "x"
+        "uniVer": "x"
       },
       "jd": {
-        "hostVer": "√",
-        "uniVer": "x",
-        "unixVer": "x"
+        "uniVer": "x"
       }
     },
     "web": {
@@ -84,6 +70,20 @@ export type RouteErrorCode = 4
 export interface OpenDialogPageSuccess extends AsyncApiSuccessResult {}
 type OpenDialogPageSuccessCallback = (result : OpenDialogPageSuccess) => void
 export interface OpenDialogPageFail extends IUniError {
+  /**
+   * @uniPlatform {
+   *   "app": {
+   *     "android": { "uniVer": "x", "uniUtsPlugin": "x", "unixVer": "4.31", "unixVaporVer": "5.21" },
+   *     "ios": { "uniVer": "x", "uniUtsPlugin": "x", "unixVer": "4.31", "unixUtsPlugin": "4.31", "unixVaporVer": "5.11" },
+   *     "harmony": { "uniVer": "x", "unixVer": "4.61", "unixVaporVer": "5.0" }
+   *   },
+   *   "mp": {
+   *     "weixin": { "uniVer": "x", "unixVer": "x" },
+   *     "alipay": { "uniVer": "x", "unixVer": "x" }
+   *   },
+   *   "web": { "uniVer": "x", "unixVer": "4.31" }
+   * }
+   */
   errCode: RouteErrorCode
 }
 type OpenDialogPageFailCallback = (result : OpenDialogPageFail) => void
@@ -116,44 +116,30 @@ type OpenDialogPageCompleteCallback = (result: OpenDialogPageComplete) => void
     },
     "mp": {
       "weixin": {
-        "hostVer": "√",
         "uniVer": "x",
         "unixVer": "x"
       },
       "alipay": {
-        "hostVer": "√",
         "uniVer": "x",
         "unixVer": "x"
       },
       "baidu": {
-        "hostVer": "√",
-        "uniVer": "x",
-        "unixVer": "x"
+        "uniVer": "x"
       },
       "toutiao": {
-        "hostVer": "√",
-        "uniVer": "x",
-        "unixVer": "x"
+        "uniVer": "x"
       },
       "lark": {
-        "hostVer": "√",
-        "uniVer": "x",
-        "unixVer": "x"
+        "uniVer": "x"
       },
       "qq": {
-        "hostVer": "√",
-        "uniVer": "x",
-        "unixVer": "x"
+        "uniVer": "x"
       },
       "kuaishou": {
-        "hostVer": "√",
-        "uniVer": "x",
-        "unixVer": "x"
+        "uniVer": "x"
       },
       "jd": {
-        "hostVer": "√",
-        "uniVer": "x",
-        "unixVer": "x"
+        "uniVer": "x"
       }
     },
     "web": {
@@ -189,44 +175,30 @@ export type OpenDialogPageOptions = {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "x",
           "unixVer": "x"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "x",
           "unixVer": "x"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         }
       },
       "web": {
@@ -264,44 +236,30 @@ export type OpenDialogPageOptions = {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "x",
           "unixVer": "x"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "x",
           "unixVer": "x"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         }
       },
       "web": {
@@ -373,44 +331,30 @@ export type OpenDialogPageOptions = {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "x",
           "unixVer": "x"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "x",
           "unixVer": "x"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         }
       },
       "web": {
@@ -447,44 +391,30 @@ export type OpenDialogPageOptions = {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "x",
           "unixVer": "x"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "x",
           "unixVer": "x"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         }
       },
       "web": {
@@ -521,44 +451,30 @@ export type OpenDialogPageOptions = {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "x",
           "unixVer": "x"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "x",
           "unixVer": "x"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         }
       },
       "web": {
@@ -596,44 +512,30 @@ export type OpenDialogPageOptions = {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "x",
           "unixVer": "x"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "x",
           "unixVer": "x"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         }
       },
       "web": {
@@ -670,44 +572,30 @@ export type OpenDialogPageOptions = {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "x",
           "unixVer": "x"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "x",
           "unixVer": "x"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         }
       },
       "web": {
@@ -743,44 +631,30 @@ export type OpenDialogPageOptions = {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "x",
           "unixVer": "x"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "x",
           "unixVer": "x"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         }
       },
       "web": {
@@ -816,44 +690,30 @@ export type OpenDialogPageOptions = {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "x",
           "unixVer": "x"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "x",
           "unixVer": "x"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         }
       },
       "web": {
@@ -893,44 +753,30 @@ type CloseDialogPageSuccessCallback = (result: CloseDialogPageSuccess) => void
     },
     "mp": {
       "weixin": {
-        "hostVer": "√",
         "uniVer": "x",
         "unixVer": "x"
       },
       "alipay": {
-        "hostVer": "√",
         "uniVer": "x",
         "unixVer": "x"
       },
       "baidu": {
-        "hostVer": "√",
-        "uniVer": "x",
-        "unixVer": "x"
+        "uniVer": "x"
       },
       "toutiao": {
-        "hostVer": "√",
-        "uniVer": "x",
-        "unixVer": "x"
+        "uniVer": "x"
       },
       "lark": {
-        "hostVer": "√",
-        "uniVer": "x",
-        "unixVer": "x"
+        "uniVer": "x"
       },
       "qq": {
-        "hostVer": "√",
-        "uniVer": "x",
-        "unixVer": "x"
+        "uniVer": "x"
       },
       "kuaishou": {
-        "hostVer": "√",
-        "uniVer": "x",
-        "unixVer": "x"
+        "uniVer": "x"
       },
       "jd": {
-        "hostVer": "√",
-        "uniVer": "x",
-        "unixVer": "x"
+        "uniVer": "x"
       }
     },
     "web": {
@@ -940,6 +786,20 @@ type CloseDialogPageSuccessCallback = (result: CloseDialogPageSuccess) => void
   }
  */
 export interface CloseDialogPageFail extends IUniError {
+  /**
+   * @uniPlatform {
+   *   "app": {
+   *     "android": { "uniVer": "x", "uniUtsPlugin": "x", "unixVer": "4.31", "unixVaporVer": "5.21" },
+   *     "ios": { "uniVer": "x", "uniUtsPlugin": "x", "unixVer": "4.31", "unixUtsPlugin": "4.31", "unixVaporVer": "5.11" },
+   *     "harmony": { "uniVer": "x", "unixVer": "4.61", "unixVaporVer": "5.0" }
+   *   },
+   *   "mp": {
+   *     "weixin": { "uniVer": "x", "unixVer": "x" },
+   *     "alipay": { "uniVer": "x", "unixVer": "x" }
+   *   },
+   *   "web": { "uniVer": "x", "unixVer": "4.31" }
+   * }
+   */
   errCode: RouteErrorCode
 }
 type CloseDialogPageFailCallback = (result: CloseDialogPageFail) => void
@@ -971,44 +831,30 @@ type CloseDialogPageCompleteCallback = (result: CloseDialogPageComplete) => void
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "x",
           "unixVer": "x"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "x",
           "unixVer": "x"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         }
       },
       "web": {
@@ -1044,44 +890,30 @@ export type CloseDialogPageOptions = {
    *   },
    *   "mp": {
    *     "weixin": {
-   *       "hostVer": "√",
    *       "uniVer": "x",
    *       "unixVer": "x"
    *     },
    *     "alipay": {
-   *       "hostVer": "√",
    *       "uniVer": "x",
    *       "unixVer": "x"
    *     },
    *     "baidu": {
-   *       "hostVer": "√",
-   *       "uniVer": "x",
-   *       "unixVer": "x"
+   *       "uniVer": "x"
    *     },
    *     "toutiao": {
-   *       "hostVer": "√",
-   *       "uniVer": "x",
-   *       "unixVer": "x"
+   *       "uniVer": "x"
    *     },
    *     "lark": {
-   *       "hostVer": "√",
-   *       "uniVer": "x",
-   *       "unixVer": "x"
+   *       "uniVer": "x"
    *     },
    *     "qq": {
-   *       "hostVer": "√",
-   *       "uniVer": "x",
-   *       "unixVer": "x"
+   *       "uniVer": "x"
    *     },
    *     "kuaishou": {
-   *       "hostVer": "√",
-   *       "uniVer": "x",
-   *       "unixVer": "x"
+   *       "uniVer": "x"
    *     },
    *     "jd": {
-   *       "hostVer": "√",
-   *       "uniVer": "x",
-   *       "unixVer": "x"
+   *       "uniVer": "x"
    *     }
    *   },
    *   "web": {
@@ -1119,44 +951,30 @@ export type CloseDialogPageOptions = {
    *   },
    *   "mp": {
    *     "weixin": {
-   *       "hostVer": "√",
    *       "uniVer": "x",
    *       "unixVer": "x"
    *     },
    *     "alipay": {
-   *       "hostVer": "√",
    *       "uniVer": "x",
    *       "unixVer": "x"
    *     },
    *     "baidu": {
-   *       "hostVer": "√",
-   *       "uniVer": "x",
-   *       "unixVer": "x"
+   *       "uniVer": "x"
    *     },
    *     "toutiao": {
-   *       "hostVer": "√",
-   *       "uniVer": "x",
-   *       "unixVer": "x"
+   *       "uniVer": "x"
    *     },
    *     "lark": {
-   *       "hostVer": "√",
-   *       "uniVer": "x",
-   *       "unixVer": "x"
+   *       "uniVer": "x"
    *     },
    *     "qq": {
-   *       "hostVer": "√",
-   *       "uniVer": "x",
-   *       "unixVer": "x"
+   *       "uniVer": "x"
    *     },
    *     "kuaishou": {
-   *       "hostVer": "√",
-   *       "uniVer": "x",
-   *       "unixVer": "x"
+   *       "uniVer": "x"
    *     },
    *     "jd": {
-   *       "hostVer": "√",
-   *       "uniVer": "x",
-   *       "unixVer": "x"
+   *       "uniVer": "x"
    *     }
    *   },
    *   "web": {
@@ -1192,44 +1010,30 @@ export type CloseDialogPageOptions = {
    * },
    * "mp": {
    *   "weixin": {
-   *     "hostVer": "√",
    *     "uniVer": "x",
    *     "unixVer": "x"
    *   },
    *   "alipay": {
-   *     "hostVer": "√",
    *     "uniVer": "x",
    *     "unixVer": "x"
    *   },
    *   "baidu": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "toutiao": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "lark": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "qq": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "kuaishou": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "jd": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   }
    * },
    * "web": {
@@ -1265,44 +1069,30 @@ export type CloseDialogPageOptions = {
    * },
    * "mp": {
    *   "weixin": {
-   *     "hostVer": "√",
    *     "uniVer": "x",
    *     "unixVer": "x"
    *   },
    *   "alipay": {
-   *     "hostVer": "√",
    *     "uniVer": "x",
    *     "unixVer": "x"
    *   },
    *   "baidu": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "toutiao": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "lark": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "qq": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "kuaishou": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "jd": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   }
    * },
    * "web": {
@@ -1338,44 +1128,30 @@ export type CloseDialogPageOptions = {
    * },
    * "mp": {
    *   "weixin": {
-   *     "hostVer": "√",
    *     "uniVer": "x",
    *     "unixVer": "x"
    *   },
    *   "alipay": {
-   *     "hostVer": "√",
    *     "uniVer": "x",
    *     "unixVer": "x"
    *   },
    *   "baidu": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "toutiao": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "lark": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "qq": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "kuaishou": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "jd": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   }
    * },
    * "web": {
@@ -1411,44 +1187,30 @@ export type CloseDialogPageOptions = {
    * },
    * "mp": {
    *   "weixin": {
-   *     "hostVer": "√",
    *     "uniVer": "x",
    *     "unixVer": "x"
    *   },
    *   "alipay": {
-   *     "hostVer": "√",
    *     "uniVer": "x",
    *     "unixVer": "x"
    *   },
    *   "baidu": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "toutiao": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "lark": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "qq": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "kuaishou": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "jd": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   }
    * },
    * "web": {
@@ -1484,44 +1246,30 @@ export type CloseDialogPageOptions = {
    * },
    * "mp": {
    *   "weixin": {
-   *     "hostVer": "√",
    *     "uniVer": "x",
    *     "unixVer": "x"
    *   },
    *   "alipay": {
-   *     "hostVer": "√",
    *     "uniVer": "x",
    *     "unixVer": "x"
    *   },
    *   "baidu": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "toutiao": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "lark": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "qq": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "kuaishou": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "jd": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   }
    * },
    * "web": {
@@ -1557,44 +1305,30 @@ export type CloseDialogPageOptions = {
    * },
    * "mp": {
    *   "weixin": {
-   *     "hostVer": "√",
    *     "uniVer": "x",
    *     "unixVer": "x"
    *   },
    *   "alipay": {
-   *     "hostVer": "√",
    *     "uniVer": "x",
    *     "unixVer": "x"
    *   },
    *   "baidu": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "toutiao": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "lark": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "qq": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "kuaishou": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "jd": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   }
    * },
    * "web": {
@@ -1630,44 +1364,30 @@ export type CloseDialogPageOptions = {
    * },
    * "mp": {
    *   "weixin": {
-   *     "hostVer": "√",
    *     "uniVer": "x",
    *     "unixVer": "x"
    *   },
    *   "alipay": {
-   *     "hostVer": "√",
    *     "uniVer": "x",
    *     "unixVer": "x"
    *   },
    *   "baidu": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "toutiao": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "lark": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "qq": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "kuaishou": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "jd": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   }
    * },
    * "web": {
@@ -1703,44 +1423,30 @@ export type CloseDialogPageOptions = {
    * },
    * "mp": {
    *   "weixin": {
-   *     "hostVer": "√",
    *     "uniVer": "x",
    *     "unixVer": "x"
    *   },
    *   "alipay": {
-   *     "hostVer": "√",
    *     "uniVer": "x",
    *     "unixVer": "x"
    *   },
    *   "baidu": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "toutiao": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "lark": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "qq": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "kuaishou": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "jd": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   }
    * },
    * "web": {
@@ -1776,44 +1482,30 @@ export type CloseDialogPageOptions = {
    * },
    * "mp": {
    *   "weixin": {
-   *     "hostVer": "√",
    *     "uniVer": "x",
    *     "unixVer": "x"
    *   },
    *   "alipay": {
-   *     "hostVer": "√",
    *     "uniVer": "x",
    *     "unixVer": "x"
    *   },
    *   "baidu": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "toutiao": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "lark": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "qq": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "kuaishou": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   },
    *   "jd": {
-   *     "hostVer": "√",
-   *     "uniVer": "x",
-   *     "unixVer": "x"
+   *     "uniVer": "x"
    *   }
    * },
    * "web": {
@@ -1849,44 +1541,30 @@ export type CloseDialogPageOptions = {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "x",
           "unixVer": "x"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "x",
           "unixVer": "x"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         }
       },
       "web": {
@@ -1923,44 +1601,30 @@ export type CloseDialogPageOptions = {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "x",
           "unixVer": "x"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "x",
           "unixVer": "x"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         }
       },
       "web": {
@@ -1996,44 +1660,30 @@ export type CloseDialogPageOptions = {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "x",
           "unixVer": "x"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "x",
           "unixVer": "x"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         }
       },
       "web": {
@@ -2069,44 +1719,30 @@ export type CloseDialogPageOptions = {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "x",
           "unixVer": "x"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "x",
           "unixVer": "x"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         }
       },
       "web": {
@@ -2147,44 +1783,30 @@ export interface Uni {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "x",
           "unixVer": "x"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "x",
           "unixVer": "x"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         }
       },
       "web": {
@@ -2223,44 +1845,30 @@ export interface Uni {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "x",
           "unixVer": "x"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "x",
           "unixVer": "x"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "x",
-          "unixVer": "x"
+          "uniVer": "x"
         }
       },
       "web": {

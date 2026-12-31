@@ -5,20 +5,20 @@ const isWeb = platformInfo.startsWith('web')
 const isIos = platformInfo.startsWith('ios')
 
 describe('list-view-multiplex-video', () => {
-  if (isMP || isAppWebView || isWeb || isIos) {
-  	it('skip', () => {
-  		expect(1).toBe(1)
-  	})
-  	return
-  }
+	if (isMP || isAppWebView || isWeb || isIos) {
+		it('skip', () => {
+			expect(1).toBe(1)
+		})
+		return
+	}
 
-  it('screenshot', async () => {
-    const page = await program.reLaunch('/pages/component/list-view/list-view-multiplex-video')
-    await page.waitFor('list-view')
-    await page.waitFor(4000)
+	it('screenshot', async () => {
+		const page = await program.reLaunch('/pages/component/list-view/list-view-multiplex-video')
+		await page.waitFor('list-view')
+		await page.waitFor(4000)
 
-    await page.setData({ data: { isTesting: true } })
-    const image = await program.screenshot({ fullPage: true });
-    expect(image).toSaveImageSnapshot()
-  })
+		await page.setData({ data: { isTesting: true } })
+		const image = await program.screenshot({ fullPage: true });
+		expect(image).toSaveImageSnapshot()
+	})
 })

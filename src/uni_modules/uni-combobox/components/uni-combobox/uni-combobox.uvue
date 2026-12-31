@@ -1,155 +1,159 @@
 <template>
-	<view :id="anchorId" class="uni-combobox">
+	<view
+		ref="anchorRef"
+		class="uni-field-default"
+		style="position: relative;"
+		:class="[
+			$attrs.class,
+			fieldClass,
+			inputMode ? 'uni-combobox__field--input' : '',
+			disabled ? 'uni-field-disabled' : '',
+			bare ? 'uni-combobox__field--bare' : ''
+		]"
+		@click.stop="onFieldClick"
+		<!-- #ifdef WEB -->
+		:style="[$attrs.style, webAnchorStyle]"
+		:tabindex="disabled ? '-1' : '0'"
+		:aria-disabled="disabled"
+		@keydown="onInputKeydown"
+		<!-- #endif -->
+		<!-- #ifndef WEB -->
+		:style="$attrs.style"
+		<!-- #endif -->
+		<!-- #ifdef MP-ALIPAY -->
+		:id="anchorId"
+		<!-- #endif -->
+	>
+		<view v-if="inputMode" class="uni-combobox__input-slot" flatten>
+			<slot
+				name="input"
+				:value="currentValue"
+				:input="onInput"
+				:focus="onInputFocus"
+				:disabled="disabled"
+			></slot>
+		</view>
+		<text
+			v-else
+			class="uni-value-default"
+			:class="[
+				valueClass,
+				currentValue == '' ? 'uni-placeholder' : '',
+				disabled ? 'uni-value-disabled' : '',
+				currentValue == '' ? placeholderClass : ''
+			]"
+			flatten
+		>{{ displayText }}</text>
+		<view class="uni-downarrow-wrap" @click.stop="toggleOptions">
+			<!-- #ifdef uniVersion >=5.36 -->
+			<text class="uni-down-arrow" :class="[arrowClass, disabled ? 'uni-field-arrow-disabled' : '']" flatten>{{ '\uE601' }}</text>
+			<!-- #endif -->
+			<!-- #ifdef uniVersion <5.36 -->
+			<view class="uni-down-arrow" :class="[arrowClass, disabled ? 'uni-field-arrow-disabled' : '']" flatten></view>
+			<!-- #endif -->
+		</view>
+		<!-- <view v-if="disabled" class="uni-combobox__disabled-mask"></view> -->
+	</view>
+	<teleport v-if="popupReady" to="page">
+	<!-- #ifdef MP -->
+	<view v-if="opened" class="uni-combobox__mask" @click="closeOptions"></view>
+	<!-- #endif -->
+		<!-- Web直接承载外部类与滚动，避免reserved scroll-view根丢失页面作用域；不增加层级。 -->
+		<!-- #ifdef WEB -->
 		<view
-			class="uni-combobox__field"
-			:class="[fieldClass, disabled ? 'uni-combobox__field--disabled' : '']"
-			@click="onFieldClick"
+		<!-- #endif -->
+		<!-- #ifndef WEB -->
+		<scroll-view
+		<!-- #endif -->
+			<!-- #ifdef APP || WEB -->
+			ref="popupRef"
+			<!-- #endif -->
+			class="uni-dropdown"
+			:class="[dropdownClass, opened ? 'uni-dropdown--visible' : '']"
+			:style="optionsStyle"
+			<!-- #ifndef WEB -->
+			:scroll-into-view="scrollIntoViewId"
+			<!-- #endif -->
+			@click.stop
 			<!-- #ifdef WEB -->
-			:tabindex="disabled ? '-1' : '0'"
-			@keydown="onInputKeydown"
+			style="overflow-y: auto;"
+			:aria-hidden="!opened"
 			<!-- #endif -->
 		>
-			<view v-if="inputMode" class="uni-combobox__input-slot">
-				<slot
-					name="input"
-					:value="currentValue"
-					:input="onInput"
-					:focus="onInputFocus"
-					:disabled="disabled"
-				></slot>
-			</view>
-			<text
-				v-else
-				class="uni-combobox__result"
-				:class="[
-					resultTextClass,
-					currentValue == '' ? 'uni-combobox__result--placeholder' : '',
-					disabled ? 'uni-combobox__result--disabled' : ''
-				]"
-				max-lines="1"
-			>{{ displayText }}</text>
-			<view class="uni-combobox__arrow-wrap" @click.stop="toggleOptionsByArrow">
-				<view class="uni-combobox__arrow" :class="[arrowClass, opened ? 'uni-combobox__arrow--open' : '']"></view>
-			</view>
-			<view v-if="disabled" class="uni-combobox__disabled-mask"></view>
-		</view>
-        <!-- #ifdef WEB || (APP-ANDROID && !VUE3-VAPOR) -->
-        <teleport v-if="opened && popupReady" to="body">
-		<!-- #endif -->
-		<!-- #ifndef WEB || (APP-ANDROID && !VUE3-VAPOR) -->
-        <teleport v-if="opened && popupReady" to="page">
-		<!-- #endif -->
-			<view class="uni-combobox__mask" @click="closeOptions">
+			<view class="uni-combobox-pop__content">
+				<text
+					v-if="visibleOptions.length == 0"
+					class="uni-combobox-pop__empty"
+					:class="optionTextClass"
+					flatten
+				>{{ emptyText }}</text>
 				<view
-					class="uni-combobox__options"
-					:class="optionsViewClass"
-					:style="optionsStyle"
-					@click.stop="noop"
+					v-for="(item, index) in visibleOptions"
+					:id="getOptionId(index)"
+					:key="item + '_' + index.toString()"
+					hover-class="uni-press-bg" hover-stay-time="70" hover-start-time="20"
+					class="uni-combobox-pop__item"
+					:class="[
+						item == currentValue && currentValue != '' ? 'uni-combobox-pop__item--selected' : '',
+						index == highlightedIndex ? 'uni-combobox-pop__item--highlight' : '',
+						index == highlightedIndex ? optionTextHighlightClass : ''
+					]"
+					@click.stop="selectOption(index)"
 				>
-					<scroll-view
-						direction="vertical"
-						class="uni-combobox__options-scroll"
-						:scroll-into-view="scrollIntoViewId"
-					>
-						<view class="uni-combobox__options-content" :class="optionsContentClass">
-							<view
-								v-if="visibleOptions.length == 0"
-								class="uni-combobox__option-row"
-							>
-								<text
-									class="uni-combobox__option uni-combobox__option--empty"
-									:class="optionTextClass"
-									max-lines="1"
-								>无匹配项</text>
-							</view>
-							<view
-								v-for="(item, index) in visibleOptions"
-								:id="getOptionId(index)"
-								:key="item + '_' + index.toString()"
-								class="uni-combobox__option-row"
-								:class="[
-									index == highlightedIndex ? 'uni-combobox__option-row--highlight' : '',
-									index == highlightedIndex ? optionRowHighlightClass : ''
-								]"
-								@click.stop="selectOption(index)"
-							>
-								<text
-									class="uni-combobox__option"
-									:class="[optionTextClass, index == highlightedIndex ? optionTextHighlightClass : '']"
-									max-lines="1"
-								>{{ item }}</text>
-							</view>
-						</view>
-					</scroll-view>
+					<text class="uni-combobox-pop__item-text" :class="[optionTextClass, index == highlightedIndex ? optionTextHighlightClass : '']" style="background-color: transparent;" flatten>{{ item }}</text>
+					<text class="uni-combobox-pop__check" :class="[
+						item != currentValue || currentValue == '' ? 'uni-combobox-pop__check--hidden' : '',
+						index == highlightedIndex ? 'uni-combobox-pop__check--highlight' : ''
+					]" flatten>{{ item == currentValue && currentValue != '' ? '\uEA08' : '' }}</text>
 				</view>
 			</view>
-		</teleport>
-	</view>
+		<!-- #ifdef WEB -->
+		</view>
+		<!-- #endif -->
+		<!-- #ifndef WEB -->
+		</scroll-view>
+		<!-- #endif -->
+	</teleport>
 </template>
 
 <script setup lang="ts">
+import { activatePopup, deactivatePopup } from './active-popup'
+import type { ComboboxPopup } from './active-popup'
+import { getComboboxPopupHeight, getComboboxPopupPlacement } from './uni-combobox-layout'
+// #ifdef APP-ANDROID
+import { getComboboxContentHeight } from './uni-combobox-layout'
+// #endif
+// #ifdef APP
+import { listenToPopupPage } from './active-popup'
+// #endif
+
 /**
  * Combox 组合框
  * @description 默认是单选选择框，通过 input 具名插槽切换为可输入、可选择的组合框。
  * @uniPlatform {
  *   "app": {
- *     "android": {
- *       "uniVer": "x",
- *       "unixVer": "5.31",
- *       "unixVaporVer": "5.31"
- *     },
- *     "ios": {
- *       "uniVer": "x",
- *       "unixVer": "x",
- *       "unixVaporVer": "5.31"
- *     },
- *     "harmony": {
- *       "uniVer": "x",
- *       "unixVer": "x",
- *       "unixVaporVer": "5.31"
- *     }
+ *     "android": {"unixVaporVer": "5.31"},
+ *     "ios": {"unixVaporVer": "5.31"},
+ *     "harmony": {"unixVaporVer": "5.31"}
  *   },
  *   "mp": {
- *     "weixin": {
- *       "uniVer": "x",
- *       "unixVer": "5.31"
- *     },
- *     "alipay": {
- *       "uniVer": "x",
- *       "unixVer": "5.31"
- *     }
+ *     "weixin": {"unixVer": "5.31"},
+ *     "alipay": {"unixVer": "5.31"}
  *   },
- *   "web": {
- *     "uniVer": "x",
- *     "unixVer": "5.31"
- *   }
+ *   "web": {"unixVer": "5.31"}
  * }
- * @property {Array<String>} options 候选字符串数组
- * @property {String} modelValue 当前值，支持 v-model
- * @property {String} placeholder 占位文字
- * @property {Boolean} disabled 是否禁用，默认值 false
- * @property {String} arrowClass 右侧箭头自定义样式类
- * @property {String} fieldClass 非弹出区域自定义样式类
- * @property {String} optionsViewClass 候选浮层外层自定义样式类
- * @property {String} optionsContentClass 候选浮层内容自定义样式类
- * @property {String} optionTextClass 候选项文字自定义样式类
- * @property {String} optionTextHighlightClass 候选项高亮自定义样式类
- * @property {String} optionRowHighlightClass 候选项高亮行自定义样式类
- * @property {String} resultTextClass 单选模式结果文字自定义样式类
- * @event {Function} update:modelValue 值更新时触发
- * @event {Function} selectchange 从候选项选中时触发
  */
 
 defineOptions({
+	inheritAttrs: false,
 	externalClasses: [
 		'arrow-class',
 		'field-class',
-		'options-view-class',
-		'options-content-class',
+		'placeholder-class',
+		'dropdown-class',
 		'option-text-class',
 		'option-text-highlight-class',
-		'option-row-highlight-class',
-		'result-text-class'
+		'value-class'
 	]
 })
 
@@ -159,36 +163,15 @@ type Props = {
 	 * @default []
 	 * @uniPlatform {
 	 *   "app": {
-	 *     "android": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31",
-	 *       "unixVaporVer": "5.31"
-	 *     },
-	 *     "ios": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "x",
-	 *       "unixVaporVer": "5.31"
-	 *     },
-	 *     "harmony": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "x",
-	 *       "unixVaporVer": "5.31"
-	 *     }
+	 *     "android": {"unixVaporVer": "5.31"},
+	 *     "ios": {"unixVaporVer": "5.31"},
+	 *     "harmony": {"unixVaporVer": "5.31"}
 	 *   },
 	 *   "mp": {
-	 *     "weixin": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31"
-	 *     },
-	 *     "alipay": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31"
-	 *     }
+	 *     "weixin": {"unixVer": "5.31"},
+	 *     "alipay": {"unixVer": "5.31"}
 	 *   },
-	 *   "web": {
-	 *     "uniVer": "x",
-	 *     "unixVer": "5.31"
-	 *   }
+	 *   "web": {"unixVer": "5.31"}
 	 * }
 	 */
 	options? : string[],
@@ -197,118 +180,101 @@ type Props = {
 	 * @default ""
 	 * @uniPlatform {
 	 *   "app": {
-	 *     "android": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31",
-	 *       "unixVaporVer": "5.31"
-	 *     },
-	 *     "ios": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "x",
-	 *       "unixVaporVer": "5.31"
-	 *     },
-	 *     "harmony": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "x",
-	 *       "unixVaporVer": "5.31"
-	 *     }
+	 *     "android": {"unixVaporVer": "5.31"},
+	 *     "ios": {"unixVaporVer": "5.31"},
+	 *     "harmony": {"unixVaporVer": "5.31"}
 	 *   },
 	 *   "mp": {
-	 *     "weixin": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31"
-	 *     },
-	 *     "alipay": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31"
-	 *     }
+	 *     "weixin": {"unixVer": "5.31"},
+	 *     "alipay": {"unixVer": "5.31"}
 	 *   },
-	 *   "web": {
-	 *     "uniVer": "x",
-	 *     "unixVer": "5.31"
-	 *   }
+	 *   "web": {"unixVer": "5.31"}
 	 * }
 	 */
 	modelValue? : string,
 	/**
-	 * @description 占位文字
+	 * @description 单选模式下无选中值时的占位文字；使用 input 插槽时请在输入组件上设置
 	 * @default ""
 	 * @uniPlatform {
 	 *   "app": {
-	 *     "android": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31",
-	 *       "unixVaporVer": "5.31"
-	 *     },
-	 *     "ios": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "x",
-	 *       "unixVaporVer": "5.31"
-	 *     },
-	 *     "harmony": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "x",
-	 *       "unixVaporVer": "5.31"
-	 *     }
+	 *     "android": {"unixVaporVer": "5.31"},
+	 *     "ios": {"unixVaporVer": "5.31"},
+	 *     "harmony": {"unixVaporVer": "5.31"}
 	 *   },
 	 *   "mp": {
-	 *     "weixin": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31"
-	 *     },
-	 *     "alipay": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31"
-	 *     }
+	 *     "weixin": {"unixVer": "5.31"},
+	 *     "alipay": {"unixVer": "5.31"}
 	 *   },
-	 *   "web": {
-	 *     "uniVer": "x",
-	 *     "unixVer": "5.31"
-	 *   }
+	 *   "web": {"unixVer": "5.31"}
 	 * }
 	 */
 	placeholder? : string,
+	/**
+	 * @description 单选模式下无选中值时，占位文字的自定义样式类
+	 * @default ""
+	 * @uniPlatform {
+	 *   "app": {
+	 *     "android": {"unixVaporVer": "5.31"},
+	 *     "ios": {"unixVaporVer": "5.31"},
+	 *     "harmony": {"unixVaporVer": "5.31"}
+	 *   },
+	 *   "mp": {
+	 *     "weixin": {"unixVer": "5.31"},
+	 *     "alipay": {"unixVer": "5.31"}
+	 *   },
+	 *   "web": {"unixVer": "5.31"}
+	 * }
+	 */
+	placeholderClass? : string.ClassString,
 	/**
 	 * @description 是否禁用
 	 * @default false
 	 * @uniPlatform {
 	 *   "app": {
-	 *     "android": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31",
-	 *       "unixVaporVer": "5.31"
-	 *     },
-	 *     "ios": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "x",
-	 *       "unixVaporVer": "5.31"
-	 *     },
-	 *     "harmony": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "x",
-	 *       "unixVaporVer": "5.31"
-	 *     }
+	 *     "android": {"unixVaporVer": "5.31"},
+	 *     "ios": {"unixVaporVer": "5.31"},
+	 *     "harmony": {"unixVaporVer": "5.31"}
 	 *   },
 	 *   "mp": {
-	 *     "weixin": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31"
-	 *     },
-	 *     "alipay": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31"
-	 *     }
+	 *     "weixin": {"unixVer": "5.31"},
+	 *     "alipay": {"unixVer": "5.31"}
 	 *   },
-	 *   "web": {
-	 *     "uniVer": "x",
-	 *     "unixVer": "5.31"
-	 *   }
+	 *   "web": {"unixVer": "5.31"}
 	 * }
 	 */
 	disabled? : boolean,
 	/**
+	 * @description 是否让选择框使用透明背景，并去掉边框和聚焦样式
+	 * @default false
+	 * @uniPlatform {
+	 *   "app": {
+	 *     "android": {"unixVaporVer": "5.31"},
+	 *     "ios": {"unixVaporVer": "5.31"},
+	 *     "harmony": {"unixVaporVer": "5.31"}
+	 *   },
+	 *   "mp": {
+	 *     "weixin": {"unixVer": "5.31"},
+	 *     "alipay": {"unixVer": "5.31"}
+	 *   },
+	 *   "web": {"unixVer": "5.31"}
+	 * }
+	 */
+	bare? : boolean,
+	/**
 	 * @description 非弹出区域自定义样式类
 	 * @default ""
+	 * @uniPlatform {
+	 *   "app": {
+	 *     "android": {"unixVaporVer": "5.31"},
+	 *     "ios": {"unixVaporVer": "5.31"},
+	 *     "harmony": {"unixVaporVer": "5.31"}
+	 *   },
+	 *   "mp": {
+	 *     "weixin": {"unixVer": "5.31"},
+	 *     "alipay": {"unixVer": "5.31"}
+	 *   },
+	 *   "web": {"unixVer": "5.31"}
+	 * }
 	 */
 	fieldClass? : string.ClassString,
 	/**
@@ -316,330 +282,158 @@ type Props = {
 	 * @default ""
 	 * @uniPlatform {
 	 *   "app": {
-	 *     "android": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31",
-	 *       "unixVaporVer": "5.31"
-	 *     },
-	 *     "ios": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "x",
-	 *       "unixVaporVer": "5.31"
-	 *     },
-	 *     "harmony": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "x",
-	 *       "unixVaporVer": "5.31"
-	 *     }
+	 *     "android": {"unixVaporVer": "5.31"},
+	 *     "ios": {"unixVaporVer": "5.31"},
+	 *     "harmony": {"unixVaporVer": "5.31"}
 	 *   },
 	 *   "mp": {
-	 *     "weixin": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31"
-	 *     },
-	 *     "alipay": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31"
-	 *     }
+	 *     "weixin": {"unixVer": "5.31"},
+	 *     "alipay": {"unixVer": "5.31"}
 	 *   },
-	 *   "web": {
-	 *     "uniVer": "x",
-	 *     "unixVer": "5.31"
-	 *   }
+	 *   "web": {"unixVer": "5.31"}
 	 * }
 	 */
 	arrowClass? : string.ClassString,
 	/**
-	 * @description 候选浮层外层自定义样式类
+	 * @description 下拉浮层自定义样式类
 	 * @default ""
 	 * @uniPlatform {
 	 *   "app": {
-	 *     "android": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31",
-	 *       "unixVaporVer": "5.31"
-	 *     },
-	 *     "ios": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "x",
-	 *       "unixVaporVer": "5.31"
-	 *     },
-	 *     "harmony": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "x",
-	 *       "unixVaporVer": "5.31"
-	 *     }
+	 *     "android": {"unixVaporVer": "5.31"},
+	 *     "ios": {"unixVaporVer": "5.31"},
+	 *     "harmony": {"unixVaporVer": "5.31"}
 	 *   },
 	 *   "mp": {
-	 *     "weixin": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31"
-	 *     },
-	 *     "alipay": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31"
-	 *     }
+	 *     "weixin": {"unixVer": "5.31"},
+	 *     "alipay": {"unixVer": "5.31"}
 	 *   },
-	 *   "web": {
-	 *     "uniVer": "x",
-	 *     "unixVer": "5.31"
-	 *   }
+	 *   "web": {"unixVer": "5.31"}
 	 * }
 	 */
-	optionsViewClass? : string.ClassString,
-	/**
-	 * @description 候选浮层内容自定义样式类
-	 * @default ""
-	 */
-	optionsContentClass? : string.ClassString,
+	dropdownClass? : string.ClassString,
 	/**
 	 * @description 候选项文字自定义样式类
 	 * @default ""
 	 * @uniPlatform {
 	 *   "app": {
-	 *     "android": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31",
-	 *       "unixVaporVer": "5.31"
-	 *     },
-	 *     "ios": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "x",
-	 *       "unixVaporVer": "5.31"
-	 *     },
-	 *     "harmony": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "x",
-	 *       "unixVaporVer": "5.31"
-	 *     }
+	 *     "android": {"unixVaporVer": "5.31"},
+	 *     "ios": {"unixVaporVer": "5.31"},
+	 *     "harmony": {"unixVaporVer": "5.31"}
 	 *   },
 	 *   "mp": {
-	 *     "weixin": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31"
-	 *     },
-	 *     "alipay": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31"
-	 *     }
+	 *     "weixin": {"unixVer": "5.31"},
+	 *     "alipay": {"unixVer": "5.31"}
 	 *   },
-	 *   "web": {
-	 *     "uniVer": "x",
-	 *     "unixVer": "5.31"
-	 *   }
+	 *   "web": {"unixVer": "5.31"}
 	 * }
 	 */
 	optionTextClass? : string.ClassString,
 	/**
-	 * @description 候选项高亮自定义样式类
+	 * @description 候选项高亮自定义样式类，同时作用于选项行和文字，可设置整行背景和文字样式
 	 * @default ""
 	 * @uniPlatform {
 	 *   "app": {
-	 *     "android": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31",
-	 *       "unixVaporVer": "5.31"
-	 *     },
-	 *     "ios": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "x",
-	 *       "unixVaporVer": "5.31"
-	 *     },
-	 *     "harmony": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "x",
-	 *       "unixVaporVer": "5.31"
-	 *     }
+	 *     "android": {"unixVaporVer": "5.31"},
+	 *     "ios": {"unixVaporVer": "5.31"},
+	 *     "harmony": {"unixVaporVer": "5.31"}
 	 *   },
 	 *   "mp": {
-	 *     "weixin": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31"
-	 *     },
-	 *     "alipay": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31"
-	 *     }
+	 *     "weixin": {"unixVer": "5.31"},
+	 *     "alipay": {"unixVer": "5.31"}
 	 *   },
-	 *   "web": {
-	 *     "uniVer": "x",
-	 *     "unixVer": "5.31"
-	 *   }
+	 *   "web": {"unixVer": "5.31"}
 	 * }
 	 */
 	optionTextHighlightClass? : string.ClassString,
-	/**
-	 * @description 候选项高亮行自定义样式类
-	 * @default ""
-	 */
-	optionRowHighlightClass? : string.ClassString,
 	/**
 	 * @description 单选模式结果文字自定义样式类
 	 * @default ""
 	 * @uniPlatform {
 	 *   "app": {
-	 *     "android": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31",
-	 *       "unixVaporVer": "5.31"
-	 *     },
-	 *     "ios": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "x",
-	 *       "unixVaporVer": "5.31"
-	 *     },
-	 *     "harmony": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "x",
-	 *       "unixVaporVer": "5.31"
-	 *     }
+	 *     "android": {"unixVaporVer": "5.31"},
+	 *     "ios": {"unixVaporVer": "5.31"},
+	 *     "harmony": {"unixVaporVer": "5.31"}
 	 *   },
 	 *   "mp": {
-	 *     "weixin": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31"
-	 *     },
-	 *     "alipay": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31"
-	 *     }
+	 *     "weixin": {"unixVer": "5.31"},
+	 *     "alipay": {"unixVer": "5.31"}
 	 *   },
-	 *   "web": {
-	 *     "uniVer": "x",
-	 *     "unixVer": "5.31"
-	 *   }
+	 *   "web": {"unixVer": "5.31"}
 	 * }
 	 */
-	resultTextClass? : string.ClassString
+	valueClass? : string.ClassString
 }
 
 const props = withDefaults(defineProps<Props>(), {
 	options: () : string[] => [] as string[],
 	modelValue: '',
 	placeholder: '',
+	placeholderClass: '',
 	disabled: false,
+	bare: false,
 	arrowClass: '',
 	fieldClass: '',
-	optionsViewClass: '',
-	optionsContentClass: '',
+	dropdownClass: '',
 	optionTextClass: '',
 	optionTextHighlightClass: '',
-	optionRowHighlightClass: '',
-	resultTextClass: ''
+	valueClass: ''
 })
 
 const emit = defineEmits<{
 	/**
-	 * @description 值更新时触发，参数为当前值，类型为 string
+	 * @description 值更新时触发
+	 * @param {String} value 当前值
 	 * @uniPlatform {
 	 *   "app": {
-	 *     "android": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31",
-	 *       "unixVaporVer": "5.31"
-	 *     },
-	 *     "ios": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "x",
-	 *       "unixVaporVer": "5.31"
-	 *     },
-	 *     "harmony": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "x",
-	 *       "unixVaporVer": "5.31"
-	 *     }
+	 *     "android": {"unixVaporVer": "5.31"},
+	 *     "ios": {"unixVaporVer": "5.31"},
+	 *     "harmony": {"unixVaporVer": "5.31"}
 	 *   },
 	 *   "mp": {
-	 *     "weixin": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31"
-	 *     },
-	 *     "alipay": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31"
-	 *     }
+	 *     "weixin": {"unixVer": "5.31"},
+	 *     "alipay": {"unixVer": "5.31"}
 	 *   },
-	 *   "web": {
-	 *     "uniVer": "x",
-	 *     "unixVer": "5.31"
-	 *   }
+	 *   "web": {"unixVer": "5.31"}
 	 * }
 	 */
 	'update:modelValue': [value : string],
 	/**
-	 * @description 从候选项选中时触发，参数为选中的值，类型为 string
+	 * @description 从候选项选中时触发
+	 * @param {String} value 选中的候选值
 	 * @uniPlatform {
 	 *   "app": {
-	 *     "android": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31",
-	 *       "unixVaporVer": "5.31"
-	 *     },
-	 *     "ios": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "x",
-	 *       "unixVaporVer": "5.31"
-	 *     },
-	 *     "harmony": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "x",
-	 *       "unixVaporVer": "5.31"
-	 *     }
+	 *     "android": {"unixVaporVer": "5.31"},
+	 *     "ios": {"unixVaporVer": "5.31"},
+	 *     "harmony": {"unixVaporVer": "5.31"}
 	 *   },
 	 *   "mp": {
-	 *     "weixin": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31"
-	 *     },
-	 *     "alipay": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31"
-	 *     }
+	 *     "weixin": {"unixVer": "5.31"},
+	 *     "alipay": {"unixVer": "5.31"}
 	 *   },
-	 *   "web": {
-	 *     "uniVer": "x",
-	 *     "unixVer": "5.31"
-	 *   }
+	 *   "web": {"unixVer": "5.31"}
 	 * }
+	 */
+	selectChange: [value : string],
+	/**
+	 * @internal
 	 */
 	selectchange: [value : string]
 }>()
 
 defineSlots<{
 	/**
-	 * @description 自定义输入框插槽，提供 value、input、focus 和 disabled，使用后启用可输入、可选择模式
+	 * @description 自定义输入框插槽，提供 value、input、focus 和 disabled，使用后启用可输入、可选择模式。
 	 * @uniPlatform {
 	 *   "app": {
-	 *     "android": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31",
-	 *       "unixVaporVer": "5.31"
-	 *     },
-	 *     "ios": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "x",
-	 *       "unixVaporVer": "5.31"
-	 *     },
-	 *     "harmony": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "x",
-	 *       "unixVaporVer": "5.31"
-	 *     }
+	 *     "android": {"unixVaporVer": "5.31"},
+	 *     "ios": {"unixVaporVer": "5.31"},
+	 *     "harmony": {"unixVaporVer": "5.31"}
 	 *   },
 	 *   "mp": {
-	 *     "weixin": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31"
-	 *     },
-	 *     "alipay": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31"
-	 *     }
+	 *     "weixin": {"unixVer": "5.31"},
+	 *     "alipay": {"unixVer": "5.31"}
 	 *   },
-	 *   "web": {
-	 *     "uniVer": "x",
-	 *     "unixVer": "5.31"
-	 *   }
+	 *   "web": {"unixVer": "5.31"}
 	 * }
 	 */
 	input(props : {
@@ -651,25 +445,54 @@ defineSlots<{
 }>()
 
 const slots = useSlots()
-const anchorId = `uni_combobox_${Math.ceil(Math.random() * 10e8).toString(36)}`
-const optionIdPrefix = `uni_combobox_option_${Math.ceil(Math.random() * 10e8).toString(36)}_`
-const defaultOptionHeight = 36
-// #ifdef WEB
-const pcOptionHeight = 32
-// #endif
-const defaultMaxOptionsHeight = 200
-const popupBorderHeight = 2
-const viewportGap = 8
-const popupGap = 4
 
-function getOptionHeight() : number {
-	// #ifdef WEB
-	if (uni.getWindowInfo().windowWidth >= 768) {
-		return pcOptionHeight
+type LocaleType = 'zh-Hans' | 'zh-Hant' | 'en' | 'fr' | 'la'
+
+function resolveLocaleType() : LocaleType {
+	const appLanguage = (uni.getAppBaseInfo().appLanguage ?? 'en').toLowerCase()
+	if (
+		appLanguage.indexOf('zh-hant') == 0 ||
+		appLanguage.indexOf('zh-tw') == 0 ||
+		appLanguage.indexOf('zh-hk') == 0 ||
+		appLanguage.indexOf('zh-mo') == 0
+	) {
+		return 'zh-Hant'
 	}
-	// #endif
-	return defaultOptionHeight
+	if (appLanguage.indexOf('zh') == 0) return 'zh-Hans'
+	if (appLanguage.indexOf('fr') == 0) return 'fr'
+	if (appLanguage.indexOf('la') == 0 || appLanguage.indexOf('lat') == 0) return 'la'
+	return 'en'
 }
+
+// 候选项为空时的提示文案，跟随应用语言，不在组件内写死中文
+function getEmptyText() : string {
+	const localeType = resolveLocaleType()
+	if (localeType == 'zh-Hans') return '无匹配项'
+	if (localeType == 'zh-Hant') return '無符合項目'
+	if (localeType == 'fr') return 'Aucun résultat'
+	if (localeType == 'la') return 'Nulla congruentia'
+	return 'No matches'
+}
+
+const emptyText = getEmptyText()
+const instance = getCurrentInstance()!
+const popup : ComboboxPopup = {
+	close: closeOptions,
+	// #ifdef APP
+	onPageInteraction: onAppPageInteraction
+	// #endif
+}
+let popupPage : UniPage | null = null
+// #ifdef MP-ALIPAY
+const anchorId = `uni_combobox_${instance.uid}`
+// #endif
+const anchorRef = ref<UniElement | null>(null)
+// #ifdef APP || WEB
+const popupRef = ref<UniElement | null>(null)
+// #endif
+const optionIdPrefix = `uni_combobox_option_${Math.ceil(Math.random() * 10e8).toString(36)}_`
+const popupBorderHeight = 2
+const popupGap = 4
 
 function getOptionId(index : number) : string {
 	return optionIdPrefix + index.toString()
@@ -683,9 +506,12 @@ const highlightedIndex = ref<number>(-1)
 const popupLeft = ref<number>(0)
 const popupTop = ref<number>(0)
 const popupWidth = ref<number>(0)
-const popupHeight = ref<number>(getOptionHeight() + popupBorderHeight)
+const popupHeight = ref<number>(getComboboxPopupHeight(1, popupBorderHeight))
 const keyboardHeight = ref<number>(0)
 let positionRequestId = 0
+// #ifdef APP
+let positionMeasureId = 0
+// #endif
 let isUnmounted = false
 
 const inputMode = computed(() : boolean => {
@@ -708,9 +534,11 @@ const visibleOptions = computed(() : string[] => {
 	})
 })
 
+// #ifndef WEB
 const optionsStyle = computed(() : string => {
-	return `left: ${popupLeft.value}px; top: ${popupTop.value}px; width: ${popupWidth.value}px; height: ${popupHeight.value}px;`
+	return `position: fixed; left: ${popupLeft.value}px; top: ${popupTop.value}px; width: ${popupWidth.value}px; height: ${popupHeight.value}px;`
 })
+// #endif
 
 const scrollIntoViewId = ref<string>('')
 
@@ -740,12 +568,26 @@ function syncHighlight() {
 function refreshScrollTarget() {
 	const targetId = highlightedIndex.value >= 0 ? getOptionId(highlightedIndex.value) : ''
 	scrollIntoViewId.value = ''
+	// #ifdef APP-ANDROID
+	// Android 会把 scroll-into-view 目标顶到首行。内容能完整显示时仅高亮，清除旧偏移。
+	if (getComboboxContentHeight(visibleOptions.value.length) <= popupHeight.value - popupBorderHeight) {
+		popupRef.value?.scrollTo(0, 0)
+		return
+	}
+	// #endif
 	if (targetId == '') {
+		// #ifdef APP-ANDROID
+		// 筛选后没有高亮项时，清除原生列表保留的滚动偏移。
+		if (filterEnabled.value) popupRef.value?.scrollTo(0, 0)
+		// #endif
 		return
 	}
 	nextTick(() => {
 		if (opened.value) {
 			scrollIntoViewId.value = targetId
+			// #ifdef WEB
+			scrollWebOptionIntoView(targetId)
+			// #endif
 		}
 	})
 }
@@ -755,45 +597,82 @@ function emitValue(value : string) {
 	emit('update:modelValue', value)
 }
 
-function noop() {
-}
-
 function applyPopupRect(rect : DOMRect) {
+	let borderHeight = popupBorderHeight
+	// #ifdef WEB
+	const panel = popupRef.value as HTMLElement | null
+	if (panel != null) {
+		const style = window.getComputedStyle(panel)
+		const measured = parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth)
+		if (Number.isFinite(measured)) borderHeight = measured
+	}
+	// #endif
 	const rectTop = rect.top != null ? rect.top : 0
 	const rectLeft = rect.left != null ? rect.left : 0
 	let rectWidth = rect.width != null ? rect.width : 0
 	const rectHeight = rect.height != null ? rect.height : 0
 	const rectBottom = rect.bottom != null ? rect.bottom : rectTop + rectHeight
+	// #ifdef APP
+	appAnchorRect = rect
+	// #endif
 	if (rectWidth <= 0) {
 		rectWidth = uni.getWindowInfo().windowWidth - 32
 	}
 
 	const windowInfo = uni.getWindowInfo()
+	// #ifndef WEB
 	const windowHeight = Math.max(0, windowInfo.windowHeight - keyboardHeight.value)
-	const optionHeight = getOptionHeight()
-	const optionCount = Math.max(1, visibleOptions.value.length)
-	const expectedHeight = Math.min(defaultMaxOptionsHeight, optionCount * optionHeight) + popupBorderHeight
-	const minOptionsHeight = optionHeight + popupBorderHeight
-	const belowSpace = windowHeight - rectBottom - viewportGap
-	const aboveSpace = rectTop - viewportGap
-
-	let height = expectedHeight
-	let top = rectBottom + popupGap
-	if (belowSpace < expectedHeight && aboveSpace > belowSpace) {
-		height = Math.max(minOptionsHeight, Math.min(expectedHeight, aboveSpace - popupGap))
-		top = rectTop - popupGap - height
-	} else {
-		height = Math.max(minOptionsHeight, Math.min(expectedHeight, belowSpace - popupGap))
+	// #endif
+	// #ifdef WEB
+	// getBoundingClientRect 与 body 下的 fixed 浮层都使用浏览器视口坐标。
+	const windowHeight = window.innerHeight
+	webAnchorTop.value = rectTop
+	// #endif
+	const expectedHeight = getComboboxPopupHeight(visibleOptions.value.length, borderHeight)
+	let viewportTop = 0
+	// #ifdef APP-ANDROID
+	// 键盘上推窗口时，输入框和 fixed 浮层仍共用上推前的坐标系。
+	// 按输入框底部超出可视区的距离平移视口，避免再次扣除上推量。
+	if (inputMode.value && keyboardHeight.value > 0) {
+		viewportTop = Math.max(0, rectBottom - windowHeight)
 	}
+	// #endif
+	const placement = getComboboxPopupPlacement(rectTop - viewportTop, rectBottom - viewportTop, windowHeight, expectedHeight)
 
 	popupLeft.value = rectLeft
-	popupTop.value = top
+	popupTop.value = placement.top + viewportTop
 	popupWidth.value = rectWidth
-	popupHeight.value = height
+	popupHeight.value = placement.height
 }
 
+// #ifdef APP
+function updatePosition(onComplete : (() => void) | null = null) {
+	const element = anchorRef.value
+	if (isUnmounted || !opened.value || !popupReady.value || element == null) {
+		onComplete?.()
+		return
+	}
+	const requestId = positionRequestId
+	const measureId = ++positionMeasureId
+	const rectPromise = element.getBoundingClientRectAsync()
+	if (rectPromise == null) {
+		onComplete?.()
+		return
+	}
+	rectPromise.then((rect : DOMRect) => {
+		if (!isUnmounted && opened.value && requestId == positionRequestId && measureId == positionMeasureId) {
+			applyPopupRect(rect)
+		}
+		onComplete?.()
+	}, (_error : any) => {
+		onComplete?.()
+	})
+}
+
+// #endif
+// #ifndef APP || WEB
 function updatePosition() {
-	const element = uni.getElementById(anchorId)
+	const element = anchorRef.value
 	if (element == null) {
 		return
 	}
@@ -809,10 +688,56 @@ function updatePosition() {
 	})
 }
 
+// #endif
+
+// #ifdef APP
+let keyboardPositionTimer = 0
+let keyboardPositionVersion = 0
+let keyboardPositionUntil = 0
+let keyboardPositionTracking = false
+
+function stopKeyboardPositionTracking() {
+	keyboardPositionVersion += 1
+	keyboardPositionTracking = false
+	if (keyboardPositionTimer != 0) {
+		clearTimeout(keyboardPositionTimer)
+		keyboardPositionTimer = 0
+	}
+}
+
+function trackKeyboardPosition(version : number) {
+	if (isUnmounted || version != keyboardPositionVersion) return
+	keyboardPositionTimer = 0
+	// 串行测量，避免原生测量慢于采样间隔时不断丢弃结果。
+	updatePosition(() => {
+		if (isUnmounted || version != keyboardPositionVersion) return
+		if (Date.now() >= keyboardPositionUntil) {
+			stopKeyboardPositionTracking()
+			return
+		}
+		keyboardPositionTimer = setTimeout(() => {
+			trackKeyboardPosition(version)
+		}, 32)
+	})
+}
+
+function startKeyboardPositionTracking() {
+	stopKeyboardPositionTracking()
+	keyboardPositionTracking = true
+	// 键盘通知、原生上推和回落并不同步；短时间连续跟踪，并在结束时再测一次。
+	// 不常驻轮询，关闭、页面隐藏和卸载都会取消。
+	keyboardPositionUntil = Date.now() + 1000
+	trackKeyboardPosition(keyboardPositionVersion)
+}
+// #endif
+
 function updatePositionThenOpen() {
 	const requestId = positionRequestId + 1
 	positionRequestId = requestId
-	const element = uni.getElementById(anchorId)
+	// #ifdef APP
+	positionMeasureId += 1
+	// #endif
+	const element = anchorRef.value
 	if (element == null) {
 		if (isUnmounted || requestId != positionRequestId) {
 			return
@@ -840,16 +765,279 @@ function updatePositionThenOpen() {
 		popupReady.value = true
 		opened.value = true
 		refreshScrollTarget()
+	}, (_error : any) => {
+		if (!isUnmounted && requestId == positionRequestId) {
+			closeOptions()
+		}
 	})
 }
 
-function openOptionsWithMode(filter : boolean) {
-	if (props.disabled) {
+// Web/App 不铺设遮罩，让原始手势直接交给页面滚动容器。
+// 只观察外部交互，不阻止默认行为或事件传播。
+// #ifdef WEB
+// 原生锚定由浏览器处理滚动位移，避免 fixed 浮层依赖主线程坐标更新而晃动。
+const webUseAnchorPositioning = typeof CSS != 'undefined'
+	&& CSS.supports('anchor-name', '--uni-combobox')
+	&& CSS.supports('position-anchor', '--uni-combobox')
+	&& CSS.supports('top', 'anchor(bottom)')
+	&& CSS.supports('width', 'anchor-size(width)')
+const webAnchorName = `--uni-combobox-${instance.uid}`
+const webAnchorStyle = webUseAnchorPositioning ? `anchor-name: ${webAnchorName};` : ''
+const webAnchorTop = ref<number>(0)
+const optionsStyle = computed(() : string => {
+	if (webUseAnchorPositioning) {
+		const top = popupTop.value < webAnchorTop.value
+			? `calc(anchor(top) - ${popupGap}px - ${popupHeight.value}px)`
+			: `calc(anchor(bottom) + ${popupGap}px)`
+		return `position: fixed; position-anchor: ${webAnchorName}; left: anchor(left); top: ${top}; width: anchor-size(width); height: ${popupHeight.value}px;`
+	}
+	return `position: fixed; left: ${popupLeft.value}px; top: ${popupTop.value}px; width: ${popupWidth.value}px; height: ${popupHeight.value}px;`
+})
+let webInteractionListening = false
+let webPositionFrame : number | null = null
+
+function updatePosition() {
+	const element = anchorRef.value
+	if (isUnmounted || !opened.value || !popupReady.value || element == null) {
 		return
 	}
+	applyPopupRect(element.getBoundingClientRect())
+}
+
+function isWebEventInside(event : Event, element : UniElement | null) : boolean {
+	return element instanceof Node && event.target instanceof Node && element.contains(event.target)
+}
+
+function onWebOutsideInteraction(event : Event) {
+	if (!isWebEventInside(event, anchorRef.value) && !isWebEventInside(event, popupRef.value)) {
+		closeOptions()
+	}
+}
+
+function scheduleWebPositionUpdate() {
+	if (isUnmounted || !opened.value || !popupReady.value || webPositionFrame != null) {
+		return
+	}
+	// 合并尺寸和展开方向检查；原生锚定的滚动位移不依赖本次测量。
+	webPositionFrame = window.requestAnimationFrame(() => {
+		webPositionFrame = null
+		updatePosition()
+	})
+}
+
+function onWebOutsideScroll(event : Event) {
+	if (!isWebEventInside(event, popupRef.value)) {
+		if (webUseAnchorPositioning) {
+			scheduleWebPositionUpdate()
+		} else {
+			// 旧浏览器仍使用坐标定位，不额外延后一帧。
+			updatePosition()
+		}
+	}
+}
+
+onResize(scheduleWebPositionUpdate)
+// #endif
+
+// #ifdef APP
+type AppScrollListener = {
+	element : UniElement,
+	callback : UniCallbackWrapper
+}
+const appScrollListeners : AppScrollListener[] = []
+let appPageRoot : UniElement | null = null
+
+let appAnchorRect : DOMRect | null = null
+let appOpeningClickTime = -1
+let appOpeningClickTimer = 0
+let appScrollCheckRequest = -1
+let appScrollCheckAgain = false
+
+function onAppAncestorScroll(_event : UniEvent) {
+	if (!opened.value || !popupReady.value || appAnchorRect == null) {
+		return
+	}
+	// 键盘自动滚动时由连续测量跟随锚点，不按用户滚动关闭。
+	if (keyboardPositionTracking) return
+	const keyboardVersion = keyboardPositionVersion
+	const requestId = positionRequestId
+	if (appScrollCheckRequest == requestId) {
+		appScrollCheckAgain = true
+		return
+	}
+	const anchor = anchorRef.value
+	if (anchor == null) {
+		return
+	}
+	const rectPromise = anchor.getBoundingClientRectAsync()
+	if (rectPromise == null) {
+		return
+	}
+	appScrollCheckRequest = requestId
+	appScrollCheckAgain = false
+	rectPromise.then((rect : DOMRect) => {
+		// 上一次展开/关闭的异步结果不能关闭新打开的菜单。
+		if (isUnmounted || requestId != positionRequestId || !opened.value) {
+			return
+		}
+		appScrollCheckRequest = -1
+		if (keyboardPositionTracking || keyboardVersion != keyboardPositionVersion) return
+		const anchorRect = appAnchorRect
+		if (anchorRect == null) {
+			return
+		}
+		const dx = Math.abs(rect.left - anchorRect.left)
+		const dy = Math.abs(rect.top - anchorRect.top)
+		// 弹层自身滚动、延迟回调和亚像素回弹不代表页面真正滚动。
+		if (dx >= 1 || dy >= 1) {
+			closeOptions()
+			return
+		}
+		if (appScrollCheckAgain) {
+			appScrollCheckAgain = false
+			onAppAncestorScroll(_event)
+		}
+	}, (_error : any) => {
+		if (appScrollCheckRequest == requestId) {
+			appScrollCheckRequest = -1
+			appScrollCheckAgain = false
+		}
+	})
+}
+
+function isAppEventInside(event : UniEvent, includeAnchor : boolean) : boolean {
+	const popupElement = popupRef.value
+	const anchorElement = includeAnchor ? anchorRef.value : null
+	let target = event.target as UniElement | null
+	while (target != null) {
+		if (target == popupElement || target == anchorElement) return true
+		target = target.parentElement
+	}
+	return false
+}
+
+function isPointInside(x : number, y : number, left : number, top : number, width : number, height : number) : boolean {
+	return x >= left && x <= left + width && y >= top && y <= top + height
+}
+
+function closeOnAppOutsidePress(event : UniEvent, x : number, y : number) {
+	if (isAppEventInside(event, true)) return
+	// 原生事件可能把候选列表内的点击重定向到页面容器。
+	const inOptions = popupReady.value && isPointInside(x, y, popupLeft.value, popupTop.value, popupWidth.value, popupHeight.value)
+	const rect = appAnchorRect
+	const inAnchor = rect != null && isPointInside(x, y, rect.left, rect.top, rect.width, rect.height)
+	if (!inOptions && !inAnchor) {
+		closeOptions()
+	}
+}
+
+function onAppPageInteraction(event : UniEvent) {
+	// touchstart 先于 click，外部控件使用 click.stop 时也能收起浮层。
+	if (event.type == 'touchstart') {
+		const touches = (event as UniTouchEvent).changedTouches
+		if (touches.length > 0) {
+			const touch = touches[0]
+			closeOnAppOutsidePress(event, touch.clientX, touch.clientY)
+		}
+		return
+	}
+	if (event.type == 'touchmove') {
+		// 键盘定位期间仍允许滚动候选列表，手动滚动页面则关闭浮层。
+		if (keyboardPositionTracking && !isAppEventInside(event, false)) {
+			closeOptions()
+		}
+		return
+	}
+	// 保留非触摸点击的支持，并忽略触发本次展开的点击。
+	const click = event as UniPointerEvent
+	if (appOpeningClickTimer == 0 && click.timeStamp != appOpeningClickTime) {
+		closeOnAppOutsidePress(event, click.clientX, click.clientY)
+	}
+}
+
+// #endif
+
+function startPageInteractionListeners(page : UniPage) {
+	// #ifdef WEB
+	if (webInteractionListening) {
+		return
+	}
+	webInteractionListening = true
+	// 点击后再关闭，避免触摸滚动或拖动滚动条时在按下阶段关闭浮层。
+	document.addEventListener('click', onWebOutsideInteraction, true)
+	document.addEventListener('focusin', onWebOutsideInteraction, true)
+	document.addEventListener('scroll', onWebOutsideScroll, { capture: true, passive: true })
+	// #endif
+	// #ifdef APP
+	let root = appPageRoot
+	if (root == null) {
+		root = anchorRef.value
+		if (root == null) return
+		let parent = root.parentElement
+		while (parent != null) {
+			// scroll 不冒泡，逐一监听祖先，兼容嵌套 scroll-view/list-view。
+			const callback = parent.addEventListener('scroll', onAppAncestorScroll)
+			appScrollListeners.push({ element: parent, callback })
+			root = parent
+			// #ifdef APP-ANDROID
+			// 软键盘收起后，页面触摸事件可能不再冒泡到 BODY。
+			if (root.nodeName == 'PAGE') break
+			// #endif
+			parent = parent.parentElement
+		}
+		appPageRoot = root
+	}
+	listenToPopupPage(page, root)
+	// #endif
+}
+
+function stopPageInteractionListeners() {
+	// #ifdef WEB
+	if (webInteractionListening) {
+		document.removeEventListener('click', onWebOutsideInteraction, true)
+		document.removeEventListener('focusin', onWebOutsideInteraction, true)
+		document.removeEventListener('scroll', onWebOutsideScroll, true)
+		webInteractionListening = false
+	}
+	if (webPositionFrame != null) {
+		window.cancelAnimationFrame(webPositionFrame)
+		webPositionFrame = null
+	}
+	// #endif
+	// #ifdef APP
+	if (appOpeningClickTimer != 0) {
+		clearTimeout(appOpeningClickTimer)
+		appOpeningClickTimer = 0
+	}
+	appScrollCheckRequest = -1
+	appScrollCheckAgain = false
+	// #endif
+}
+
+function openOptionsWithMode(filter : boolean) {
+	if (props.disabled || isUnmounted) {
+		return
+	}
+	// 在异步测量之前切换，旧实例即使还在定位也会取消展开。
+	const page = instance.proxy!.$page
+	popupPage = page
+	activatePopup(page, popup)
+	// #ifdef APP
+	// 外部按钮通过 ref 展开时拿不到触发事件，等本次 click 冒泡结束后再处理页面点击。
+	if (!opened.value && appOpeningClickTimer == 0) {
+		appOpeningClickTimer = setTimeout(() => {
+			appOpeningClickTimer = 0
+		}, 0)
+	}
+	// 从 focus 开始跟踪，覆盖先发生自动上推、后收到键盘通知的情况。
+	if (!opened.value && inputMode.value) {
+		startKeyboardPositionTracking()
+	}
+	// #endif
 	filterEnabled.value = filter
 	syncHighlight()
 	popupReady.value = false
+	startPageInteractionListeners(page)
 	updatePositionThenOpen()
 }
 
@@ -858,12 +1046,27 @@ function openOptions() {
 }
 
 function closeOptions() {
+	const page = popupPage
+	if (page != null) {
+		deactivatePopup(page, popup)
+		popupPage = null
+	}
+	// #ifdef APP
+	stopKeyboardPositionTracking()
+	// #endif
+	stopPageInteractionListeners()
 	positionRequestId += 1
+	// #ifdef APP
+	positionMeasureId += 1
+	// #endif
 	opened.value = false
 	popupReady.value = false
 }
 
-function toggleOptionsByArrow() {
+function toggleOptions(event : UniPointerEvent) {
+	// #ifdef APP
+	appOpeningClickTime = event.timeStamp
+	// #endif
 	if (props.disabled) {
 		return
 	}
@@ -874,15 +1077,22 @@ function toggleOptionsByArrow() {
 	openOptions()
 }
 
-function onFieldClick() {
+function onFieldClick(event : UniPointerEvent) {
+	// #ifdef APP
+	appOpeningClickTime = event.timeStamp
+	// #endif
 	if (props.disabled) {
 		return
 	}
 	if (inputMode.value) {
-		openOptionsWithMode(true)
+		// 点击输入框调整光标时保持当前列表和滚动位置。
+		// 仅因聚焦/点击打开时展示完整候选并高亮当前值，输入时才切换为过滤模式。
+		if (!opened.value) {
+			openOptions()
+		}
 		return
 	}
-	openOptions()
+	toggleOptions(event)
 }
 
 function onInput(event : UniInputEvent) {
@@ -895,10 +1105,11 @@ function onInput(event : UniInputEvent) {
 }
 
 function onInputFocus(_event : UniInputFocusEvent) {
-	if (props.disabled) {
+	if (props.disabled || opened.value) {
 		return
 	}
-	openOptionsWithMode(true)
+	// 初始聚焦时展示完整候选并高亮当前选择，避免默认值把列表过滤成一项。
+	openOptions()
 }
 
 function onInputBlur() {
@@ -906,9 +1117,17 @@ function onInputBlur() {
 
 onBeforeUnmount(() => {
 	isUnmounted = true
-	positionRequestId += 1
-	opened.value = false
-	popupReady.value = false
+	closeOptions()
+	// #ifdef APP
+	appScrollListeners.forEach((listener : AppScrollListener) => {
+		listener.element.removeEventListener('scroll', listener.callback)
+	})
+	appScrollListeners.length = 0
+	// #endif
+})
+
+onHide(() => {
+	closeOptions()
 })
 
 // #ifndef WEB
@@ -918,11 +1137,16 @@ function onKeyboardHeightChange(res : OnKeyboardHeightChangeCallbackResult) {
 	}
 	keyboardHeight.value = Math.max(0, res.height)
 	if (opened.value) {
+		// #ifdef APP
+		startKeyboardPositionTracking()
+		// #endif
+		// #ifndef APP
 		nextTick(() => {
 			if (!isUnmounted && opened.value) {
 				updatePosition()
 			}
 		})
+		// #endif
 	}
 }
 
@@ -941,7 +1165,19 @@ onUnmounted(() => {
 // #endif
 
 // #ifdef WEB
+function scrollWebOptionIntoView(targetId : string) {
+	const element = popupRef.value as HTMLElement | null
+	const target = document.getElementById(targetId)
+	if (element == null || target == null || !element.contains(target)) return
+	const popupRect = element.getBoundingClientRect()
+	const targetRect = target.getBoundingClientRect()
+	const visibleTop = popupRect.top + element.clientTop
+	const visibleBottom = visibleTop + element.clientHeight
+	if (targetRect.top < visibleTop) element.scrollTop += targetRect.top - visibleTop
+	else if (targetRect.bottom > visibleBottom) element.scrollTop += targetRect.bottom - visibleBottom
+}
 function onInputKeydown(event : KeyboardEvent) {
+	if (event.ctrlKey || event.altKey || event.shiftKey || event.metaKey) return
 	if (props.disabled) {
 		return
 	}
@@ -994,6 +1230,7 @@ function selectOption(index : number) {
 	const value = visibleOptions.value[index]
 	emitValue(value)
 	emit('selectchange', value)
+	emit('selectChange', value)
 	closeOptions()
 }
 
@@ -1006,8 +1243,54 @@ function setInputValue(value : string) {
 }
 
 defineExpose({
+	/**
+	 * @description 设置当前值，并以过滤模式打开候选浮层
+	 * @param {String} value 要设置的字符串值
+	 * @uniPlatform {
+	 *   "app": {
+	 *     "android": {"unixVaporVer": "5.31"},
+	 *     "ios": {"unixVaporVer": "5.31"},
+	 *     "harmony": {"unixVaporVer": "5.31"}
+	 *   },
+	 *   "mp": {
+	 *     "weixin": {"unixVer": "5.31"},
+	 *     "alipay": {"unixVer": "5.31"}
+	 *   },
+	 *   "web": {"unixVer": "5.31"}
+	 * }
+	 */
 	setInputValue,
+	/**
+	 * @description 打开候选浮层，展示完整候选列表
+	 * @uniPlatform {
+	 *   "app": {
+	 *     "android": {"unixVaporVer": "5.31"},
+	 *     "ios": {"unixVaporVer": "5.31"},
+	 *     "harmony": {"unixVaporVer": "5.31"}
+	 *   },
+	 *   "mp": {
+	 *     "weixin": {"unixVer": "5.31"},
+	 *     "alipay": {"unixVer": "5.31"}
+	 *   },
+	 *   "web": {"unixVer": "5.31"}
+	 * }
+	 */
 	openOptions,
+	/**
+	 * @description 关闭候选浮层
+	 * @uniPlatform {
+	 *   "app": {
+	 *     "android": {"unixVaporVer": "5.31"},
+	 *     "ios": {"unixVaporVer": "5.31"},
+	 *     "harmony": {"unixVaporVer": "5.31"}
+	 *   },
+	 *   "mp": {
+	 *     "weixin": {"unixVer": "5.31"},
+	 *     "alipay": {"unixVer": "5.31"}
+	 *   },
+	 *   "web": {"unixVer": "5.31"}
+	 * }
+	 */
 	closeOptions
 })
 
@@ -1033,7 +1316,7 @@ watch(() : string[] => props.options, () => {
 })
 
 watch(() : boolean => props.disabled, (disabled : boolean) => {
-	if (disabled && opened.value) {
+	if (disabled) {
 		closeOptions()
 	}
 })
@@ -1045,83 +1328,96 @@ onBackPress(() : boolean => {
 	}
 	return false
 })
+
+// Web同位滚动宿主挂载后，按external class实际边框重算可见高度。
+// #ifdef WEB
+watch(() => popupRef.value, () => { if (opened.value) updatePosition() }, { flush: 'post' })
+// #endif
 </script>
 
 <style>
-.uni-combobox {
-	width: 100%;
-}
-
-.uni-combobox__field {
-	position: relative;
-	width: 100%;
+.uni-field-default {
 	box-sizing: border-box;
-	height: 40px;
-	border: 1px solid #d1d5db;
-	border-radius: 5px;
-	background-color: transparent;
+	position: relative;
+	min-width: 0;
+	flex-shrink: 1;
 	flex-direction: row;
 	align-items: center;
-}
-
-.uni-combobox__field--disabled {
-	background-color: #f7f6f6;
-}
-
-.uni-combobox__disabled-mask {
-	position: absolute;
-	left: 0;
-	top: 0;
-	right: 0;
-	bottom: 0;
-	z-index: 1;
+	min-height: var(--uni-field-min-height, 32px);
+	padding-left: var(--uni-field-padding-left, 8px);
+	padding-right: 0;
+	border-radius: var(--uni-field-border-radius, 5px);
+	border: 1px solid var(--uni-border,#e5e5e5);
+	background-color: var(--uni-field-fill, #ffffff);
 }
 
 .uni-combobox__input-slot {
 	flex: 1;
-	height: 22px;
-	box-sizing: border-box;
+	min-width: 0;
 	flex-direction: row;
 	align-items: center;
-	padding: 0 10px;
-	margin: 0;
 }
 
-.uni-combobox__result {
+.uni-value-default {
 	flex: 1;
-	height: 22px;
-	line-height: 22px;
-	box-sizing: border-box;
-	padding: 0 10px;
-	margin: 0;
+	min-width: 0;
 	font-size: 14px;
-	color: #1f2937;
 	text-overflow: ellipsis;
+	white-space: nowrap;
 }
 
-.uni-combobox__result--disabled {
-	color: #d5d5d5;
+.uni-value-disabled {
+	color: var(--uni-disabled-text,rgba(60, 60, 67, 0.3));
 }
-
-.uni-combobox__result--placeholder {
-	color: #757575;
+.uni-placeholder {
+	color: var(--uni-placeholder-text, rgba(60, 60, 67, 0.30));
 }
-
-.uni-combobox__arrow-wrap {
-	width: 28px;
-	height: 40px;
-	align-items: center;
+.uni-downarrow-wrap {
+	width: var(--uni-field-icon-size, 30px);
+	height: var(--uni-field-icon-size, 30px);
+	flex-shrink: 0;
+	margin-left: 2px;
+	/* 保留30px独立操作区，字形右沿与Picker共用8px留白。 */
+	box-sizing: border-box;
+	padding-right: var(--uni-field-padding-left, 8px);
+	align-items: flex-end;
 	justify-content: center;
 }
 
-.uni-combobox__arrow {
-	width: 6px;
-	height: 6px;
-	border-right: 1px solid #71717a;
-	border-bottom: 1px solid #71717a;
+.uni-down-arrow {
+	color: var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
+	/* #ifdef uniVersion >=5.36 */
+	font-family: uni-icon;
+	font-size: 16px;
+	font-weight: normal;
+	transform: rotate(-90deg);
+	/* #endif */
+	/* #ifdef uniVersion <5.36 */
+	width: 8px;
+	height: 8px;
+	border-right: 2px solid var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
+	border-bottom: 2px solid var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
 	transform: rotate(45deg);
+	/* #endif */
 	transition-property: transform;
 	transition-duration: 150ms;
+}
+
+.uni-field-arrow-disabled {
+	color: var(--uni-disabled-text, rgba(60, 60, 67, 0.3));
+}
+
+/* #ifdef uniVersion <5.36 */
+.uni-down-arrow.uni-field-arrow-disabled {
+	border-right-color: var(--uni-disabled-text, rgba(60, 60, 67, 0.3));
+	border-bottom-color: var(--uni-disabled-text, rgba(60, 60, 67, 0.3));
+}
+/* #endif */
+
+/* #ifdef MP */
+/* 触发器在遮罩上方，点击另一个组合框时直接切换。 */
+.uni-field-default:not(.uni-field-disabled) {
+	z-index: 99;
 }
 
 .uni-combobox__mask {
@@ -1130,154 +1426,249 @@ onBackPress(() : boolean => {
 	top: 0;
 	right: 0;
 	bottom: 0;
-	z-index: 999;
+	z-index: 98;
 	background-color: rgba(0, 0, 0, 0);
 }
 
-.uni-combobox__options {
+/* #endif */
+
+.uni-dropdown {
 	position: fixed;
 	box-sizing: border-box;
-	background-color: #ffffff;
-	border: 1px solid #e4e4e7;
-	border-radius: 8px;
-	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-	z-index: 1000;
+	background-color: var(--uni-dropdown-bg, #ffffff);
+	border: 1px solid var(--uni-border,#e5e5e5);
+	border-radius: var(--uni-dropdown-border-radius,6px);
+	box-shadow: 0 4px 12px var(--uni-popover-shadow, rgba(0, 0, 0, 0.12));
+	z-index: 150;
 	overflow: hidden;
+	opacity: 0;
+	transition-property: opacity;
+	transition-duration: 120ms;
+	transition-timing-function: ease-out;
 }
 
-.uni-combobox__options-scroll {
-	width: 100%;
-	height: 100%;
-	box-sizing: border-box;
+.uni-dropdown--visible {
+	opacity: 1;
 }
 
-.uni-combobox__options-content {
+.uni-combobox-pop__content {
 	width: 100%;
 	box-sizing: border-box;
+	padding: 4px 0;
 }
 
-.uni-combobox__option-row {
+.uni-combobox-pop__item {
+	display: flex;
 	width: 100%;
-	box-sizing: border-box;
-	height: 36px;
+	height: var(--uni-field-min-height);
+	padding: 0 12px;
 	flex-direction: row;
 	align-items: center;
+	box-sizing: border-box;
 }
 
-.uni-combobox__option-row--highlight {
-	background-color: #f4f4f5;
-}
-
-.uni-combobox__option {
+.uni-combobox-pop__item-text {
 	flex: 1;
-	height: 36px;
-	line-height: 36px;
-	padding-left: 8px;
-	padding-right: 8px;
+	min-width: 0;
+	line-height: 20px;
 	font-size: 14px;
-	color: #18181b;
+	overflow: hidden;
 	text-overflow: ellipsis;
+	white-space: nowrap;
 }
 
-.uni-combobox__option--empty {
-	color: #71717a;
+.uni-combobox-pop__check {
+	flex-shrink: 0;
+	width: 16px;
+	text-align: center;
+	color: var(--uni-primary-color,#007AFF);
+	margin-left: 8px;
+	font-family: uni-icon;
+	font-size: 16px;
+	line-height: 20px;
+}
+
+.uni-combobox-pop__check--hidden {
+	opacity: 0;
+}
+
+.uni-combobox-pop__check--highlight {
+	color: var(--uni-primary-color,#007AFF)
+}
+
+/* #ifdef WEB */
+@media (hover: hover) and (pointer: fine) {
+	.uni-combobox-pop__item:hover {
+		background-color: var(--uni-hover-bg, rgba(0, 0, 0, 0.04));
+	}
+}
+/* #endif */
+.uni-combobox-pop__item--highlight {
+	background-color: var(--uni-hover-bg, rgba(0, 0, 0, 0.04));
+}
+
+.uni-press-bg{
+	background-color: var(--uni-pressed-bg);
+}
+
+.uni-combobox-pop__empty {
+	width: 100%;
+	box-sizing: border-box;
+	min-height: 32px;
+	padding: 6px 12px;
+	line-height: 20px;
+	font-size: 14px;
+	color: var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
 	text-align: center;
 }
 
 /* #ifdef WEB */
-@media (min-width: 768px) {
-	.uni-combobox__option-row {
-		height: 32px;
-	}
-
-	.uni-combobox__option {
-		height: 32px;
-		line-height: 32px;
-	}
-}
-
-.uni-combobox__field {
+.uni-field-default.uni-combobox__field--input [uni-input]:has(:focus-visible) { box-shadow: none; }
+.uni-field-default {
 	outline: none;
-	transition-property: border-color, box-shadow;
-	transition-duration: 150ms;
+	transition-property: border-color;
+	transition-duration: 200ms;
 }
 
-.uni-combobox__field:focus {
-	border-color: #2979ff;
-	box-shadow: 0 0 0 3px rgba(41, 121, 255, 0.24);
+.uni-field-default:not(.uni-field-disabled) {
+	cursor: pointer;
 }
 
-.uni-combobox__field--disabled:focus {
-	border-color: #d1d5db;
-	box-shadow: none;
+.uni-field-disabled {
+	cursor: default;
+	pointer-events: none;
 }
 
-.uni-combobox__disabled-mask {
-	cursor: not-allowed;
+.uni-field-default:not(.uni-field-disabled):not(.uni-bare):not(.uni-combobox__field--bare):focus-visible,
+.uni-field-default:not(.uni-field-disabled):not(.uni-bare):not(.uni-combobox__field--bare).uni-combobox__field--input:has(:focus-visible) {
+	box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
 }
 
-.uni-combobox__option-row:hover {
-	background-color: #f4f4f5;
+.uni-field-default:not(.uni-field-disabled):not(.uni-bare):not(.uni-combobox__field--bare):not(.uni-combobox__field--input):focus-visible {
+	box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
+}
+
+.uni-dropdown:not(.uni-dropdown--visible) {
+	pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.uni-dropdown {
+		transition-duration: 0ms;
+	}
+}
+
+.uni-combobox-pop__item {
+	cursor: pointer;
 }
 /* #endif */
 
 @media (prefers-color-scheme: dark) {
-	.uni-combobox__field {
-		border-color: rgba(255, 255, 255, 0.18);
+	.uni-field-default {
+		background-color: var(--uni-field-fill, #232323);
+		border-color: var(--uni-border, #383838);
 	}
 
-	.uni-combobox__field--disabled {
-		background-color: #3b3b3b;
-	}
-
-	.uni-combobox__result {
-		color: #ffffff;
-	}
-
-	.uni-combobox__result--disabled {
-		color: #8f8f8f;
-	}
-
-	.uni-combobox__result--placeholder {
-		color: #757575;
-	}
-
-	.uni-combobox__option {
-		color: rgba(255, 255, 255, 0.8);
-	}
-
-	.uni-combobox__option--empty {
-		color: #a1a1aa;
-	}
-
-	.uni-combobox__arrow {
-		border-right-color: #a1a1aa;
-		border-bottom-color: #a1a1aa;
-	}
-
-	.uni-combobox__options {
-		background-color: #232323;
-		border-color: rgba(255, 255, 255, 0.05);
-	}
-
-	.uni-combobox__option-row--highlight {
-		background-color: #373737;
-	}
-
-	/* #ifdef WEB */
-	.uni-combobox__field:focus {
-		border-color: #2979ff;
-		box-shadow: 0 0 0 3px rgba(41, 121, 255, 0.32);
-	}
-
-	.uni-combobox__field--disabled:focus {
-		border-color: rgba(255, 255, 255, 0.18);
-		box-shadow: none;
-	}
-
-	.uni-combobox__option-row:hover {
-		background-color: #373737;
+	/* #ifdef uniVersion <5.41 */
+	.uni-value-default {
+		color: var(--uni-text, #e5e5e5);
 	}
 	/* #endif */
+
+	.uni-value-disabled {
+		color: var(--uni-disabled-text, rgba(255, 255, 255, 0.4));
+	}
+
+	.uni-placeholder {
+		color: var(--uni-placeholder-text, rgba(255, 255, 255, 0.35));
+	}
+
+	.uni-down-arrow {
+		color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6));
+		/* #ifdef uniVersion <5.36 */
+		border-right-color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6));
+		border-bottom-color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6));
+		/* #endif */
+	}
+
+	.uni-field-arrow-disabled {
+		color: var(--uni-disabled-text, rgba(255, 255, 255, 0.4));
+	}
+
+	/* #ifdef uniVersion <5.36 */
+	.uni-down-arrow.uni-field-arrow-disabled {
+		border-right-color: var(--uni-disabled-text, rgba(255, 255, 255, 0.4));
+		border-bottom-color: var(--uni-disabled-text, rgba(255, 255, 255, 0.4));
+	}
+	/* #endif */
+
+	.uni-dropdown {
+		color: var(--uni-text, #e5e5e5);
+		background-color: var(--uni-dropdown-bg, #252525);
+		border-color: var(--uni-border, #383838);
+		box-shadow: 0 4px 12px var(--uni-popover-shadow, rgba(0, 0, 0, 0.28));
+	}
+
+	.uni-combobox-pop__empty {
+		color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6));
+	}
+
+	.uni-combobox-pop__check,
+	.uni-combobox-pop__check--highlight {
+		color: var(--uni-primary-color, #409cff);
+	}
+}
+
+/* #ifdef uniVersion <5.41 */
+@media (prefers-color-scheme: dark) {
+	.uni-combobox-pop__item-text {
+		color: var(--uni-text, #e5e5e5);
+	}
+
+	.uni-combobox-pop__check,
+	.uni-combobox-pop__check--highlight {
+		color: var(--uni-primary-color, #409cff);
+	}
+
+	.uni-combobox-pop__empty {
+		color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6));
+	}
+
+	.uni-dropdown {
+		background-color: var(--uni-dropdown-bg, #252525);
+		border-color: var(--uni-border, #383838);
+		box-shadow: 0 4px 12px var(--uni-popover-shadow, rgba(0, 0, 0, 0.28));
+	}
+}
+/* #endif */
+
+@media (prefers-color-scheme: dark) {
+	/* #ifdef WEB */
+	@media (hover: hover) and (pointer: fine) {
+		.uni-combobox-pop__item:hover {
+			background-color: var(--uni-hover-bg, rgba(255, 255, 255, 0.06));
+		}
+	}
+	/* #endif */
+	.uni-combobox-pop__item--highlight {
+		background-color: var(--uni-hover-bg, rgba(255, 255, 255, 0.06));
+	}
+}
+
+/* #ifdef WEB */
+@media (prefers-color-scheme: dark) {
+	.uni-field-default:not(.uni-field-disabled):not(.uni-bare):not(.uni-combobox__field--bare):focus-visible,
+	.uni-field-default:not(.uni-field-disabled):not(.uni-bare):not(.uni-combobox__field--bare).uni-combobox__field--input:has(:focus-visible) {
+		box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
+	}
+	.uni-field-default:not(.uni-field-disabled):not(.uni-bare):not(.uni-combobox__field--bare):not(.uni-combobox__field--input):focus-visible {
+		box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
+	}
+}
+/* #endif */
+.uni-field-default.uni-bare,
+.uni-combobox__field--bare {
+	border-width: 0;
+	background-color: transparent;
 }
 </style>

@@ -1,166 +1,138 @@
-const platformInfo = process.env.uniTestPlatformInfo.toLocaleLowerCase()
-const isAndroid = platformInfo.startsWith('android')
-const isIOS = platformInfo.startsWith('ios')
-const isMP = platformInfo.startsWith('mp')
-const isMpWeixin = platformInfo === 'mp-weixin'
-const isMpAlipay = platformInfo === 'mp-alipay'
-const isWeb = platformInfo.startsWith('web')
-const isHarmony = platformInfo.startsWith('harmony')
-const isVapor = process.env.UNI_APP_X_DOM2 === "true"
-const isAppWebView = process.env.UNI_AUTOMATOR_APP_WEBVIEW == 'true'
-
+const platform = process.env.uniTestPlatformInfo.toLowerCase()
+const isWeb = platform.startsWith('web')
+const isMP = platform.startsWith('mp')
+const isAndroid = platform.startsWith('android')
+const isIos = platform.startsWith('ios')
+const isHarmony = platform.startsWith('harmony')
+const isApp = isAndroid || isIos || isHarmony
+const isAppWebView = process.env.UNI_AUTOMATOR_APP_WEBVIEW === 'true'
+const isMpAlipay = platform === 'mp-alipay'
 const PAGE_PATH = '/pages/component/picker-view/picker-view'
-let page, pickerViewEl;
+
 describe('PickerView.uvue', () => {
-  beforeAll(async () => {
-    page = await program.reLaunch(PAGE_PATH)
-    await page.waitFor(1000)
-    await page.callMethod('setEventCallbackNumTest', 0)
-    pickerViewEl = await page.$('.picker-view')
-  })
+	let page, pickerViewEl
 
-  async function toScreenshot(imgName) {
-    const image = await program.screenshot({
-      fullPage: true
-    });
-    expect(image).toSaveImageSnapshot({
-      customSnapshotIdentifier() {
-        return imgName
-      }
-    })
-    await page.waitFor(500);
-  }
+	async function openPage() {
+		page = await program.reLaunch(PAGE_PATH)
+		await page.waitFor('.picker-view')
+		pickerViewEl = await page.$('.picker-view')
+	}
 
-  async function getPickerViewValue() {
-    const value = await pickerViewEl.property('value')
-    return value == null ? await page.data('data.value') : value
-  }
+	beforeAll(openPage)
 
-  function stringifyPickerViewValue(value) {
-    return Array.isArray(value) ? value.join(',') : String(value)
-  }
+	async function toScreenshot(imgName, fullPage = true) {
+		await page.waitFor(500)
+		const screenshotParams = { fullPage }
+		// App 当前屏截图包含顶部安全区和默认导航栏，WebView 已自动裁掉。
+		if (!fullPage && isApp && !isAppWebView) {
+			const { safeAreaInsets, navigationBarHeight } = await program.callUniMethod('getWindowInfo')
+			screenshotParams.offsetY = String(safeAreaInsets.top + (navigationBarHeight ?? 44))
+		}
+		const image = await program.screenshot(screenshotParams)
+		expect(image).toSaveImageSnapshot({
+			customSnapshotIdentifier: () => imgName
+		})
+	}
 
-  it('value', async () => {
-    await page.callMethod('setValue')
-    await page.waitFor(1500)
-    const newValue1 = await getPickerViewValue()
-    // TODO
-    expect(stringifyPickerViewValue(newValue1)).toEqual('0,1,30')
-    // 仅在App端，setValue可触发change事件
-    if ((isAndroid && !isVapor) || (isIOS && !isVapor)) {
-      const res = await page.data('data.result')
-      await page.waitFor(500)
-      expect(res).toEqual([ 0, 1, 30 ])
-    }
-    await page.callMethod('setValue1')
-    await page.waitFor(1500)
-    const newValue2 = await getPickerViewValue()
-    // TODO
-    expect(stringifyPickerViewValue(newValue2)).toEqual('10,10,10')
-    if ((isAndroid && !isVapor) || (isIOS && !isVapor)) {
-      const res = await page.data('data.result')
-      await page.waitFor(500)
-      expect(res).toEqual([10, 10, 10])
-    }
-  })
+	it('length', async () => {
+		expect(await page.$$('.picker-view')).toHaveLength(1)
+		expect(await page.$$('.date-column')).toHaveLength(3)
+	})
 
-  it('length', async () => {
-    const els = await page.$$('.picker-view')
-    expect(els.length).toBe(1)
-    const els1 = await page.$$('.picker-view-column')
-    expect(els1.length).toBe(3)
-  })
+	it('value', async () => {
+		if (isApp || isWeb) await page.callMethod('setEventCallbackNumTest', 0)
+		for (const [method, expected] of [['setValue', '0,1,30'], ['setValue1', '10,10,10']]) {
+			await page.callMethod(method)
+			await page.waitFor(async () => {
+				const value = await pickerViewEl.property('value')
+				return String(value == null ? await page.data('data.value') : value) === expected
+			}, 5000)
+			if (isApp || isWeb) {
+				// Web 和 App 程序赋值只同步选中项，等待滚轮停止后确认未触发 change。
+				await page.waitFor(isWeb ? 800 : 500)
+				expect(await page.callMethod('getEventCallbackNum')).toBe(0)
+				expect(await page.data('data.result')).toEqual([])
+			}
+		}
+	})
 
-  // indicatorStyle 属性在编译时被解析成了对象，在获取时和用户设置的值格式不一样 [object Object]
-  // app-ios 同上
-  if (!isHarmony && !isIOS && !isMpAlipay) {
-    it('indicator-style', async () => {
-      const indicatorStyle = "height: 50px;border:#ff5500 solid 1px;background:rgba(182, 179, 255, 0.4);"
-      await page.callMethod('setIndicatorStyle',true)
-      await page.waitFor(500)
-      expect(await pickerViewEl.attribute(isMP ? 'indicator-style' : 'indicatorStyle')).toBe(indicatorStyle)
-      await toScreenshot('picker-view-indicator-style')
-      //清空indicatorStyle
-      await page.callMethod('setIndicatorStyle',false)
-    })
-  }
+	it('reopen-picker-view-page', async () => {
+		await openPage()
+		const { year, month, day, value } = await page.data('data')
+		expect([year, month, day]).toEqual([2018, 1, 12])
+		expect(value).toEqual([18, 0, 11])
+	})
 
-  if (isWeb || isMpWeixin || isVapor) {
-    it('indicator-class', async () => {
-      //设置indicator-class
-      await page.callMethod('setIndicatorClass',true)
-      await toScreenshot('picker-view-web-indicator-class')
-      //清空indicatorClass
-      await page.callMethod('setIndicatorClass',false)
-    })
-  }
+	// App 上样式属性可能被转换成对象，检查绑定值和渲染截图。
+	async function expectStyle(name, expected) {
+		expect(await page.data('data.' + name)).toBe(expected)
+		if (isApp) return
+		const attr = isMP ? name.replace(/[A-Z]/g, letter => '-' + letter.toLowerCase()) : name
+		const value = await pickerViewEl.attribute(attr)
+		// Web 外部样式类可能带有 ^ 前缀。
+		expect(isWeb && name.endsWith('Class') ? value.replace(/^\^/, '') : value).toBe(expected)
+	}
 
-  if (isWeb || isMpWeixin) {
-    // mask-style、mask-class 仅 web 和微信小程序支持
-    it('mask-style', async () => {
-      const maskStyle = "background-image: linear-gradient(to bottom, #d8e5ff, rgba(216, 229, 255, 0));"
-      // 设置mask-style
-      await page.callMethod('setMaskStyle',true)
-      expect(await pickerViewEl.attribute(isMP ? 'mask-style' : 'maskStyle')).toBe(maskStyle)
-      await toScreenshot('picker-view-web-mask-style')
-    })
-    it('mask-class', async () => {
-      // 设置mask-class
-      await page.callMethod('setMaskClass',true)
-      expect(await pickerViewEl.attribute(isMP ? 'mask-class' : 'maskClass')).toBe("mask-test")
-      await toScreenshot('picker-view-web-mask-class')
-    })
-    return
-  }
+	itIf(!isMpAlipay)('indicator-style', async () => {
+		await page.callMethod('setIndicatorStyle', true)
+		await expectStyle('indicatorStyle', 'height: 50px;border:#ff5500 solid 1px;background:rgba(182, 179, 255, 0.4);')
+		await toScreenshot('picker-view-indicator-style')
+		await page.callMethod('setIndicatorStyle', false)
+	})
 
-  if (!isAppWebView && !isMP && !isHarmony && !(isIOS && isVapor) && !(isAndroid && isVapor)) {
-    it('mask-top-bottom-style', async () => {
-      // mask-top-style、mask-bottom-style仅App端支持
-      const linearToTop = "background-image: linear-gradient(to bottom, #f4ff73, rgba(216, 229, 255, 0));"
-      const linearToBottom = "background-image: linear-gradient(to top, #f4ff73, rgba(216, 229, 255, 0));"
+	itIf(!isMpAlipay)('indicator-class', async () => {
+		await page.callMethod('setIndicatorClass', true)
+		await expectStyle('indicatorClass', 'indicator-test')
+		await toScreenshot('picker-view-web-indicator-class')
+		await page.callMethod('setIndicatorClass', false)
+	})
 
-      // 第一次激活：设置黄色渐变
-      await page.callMethod('setMaskTopStyle',true)
-      await page.callMethod('setMaskBottomStyle',true)
-      await page.waitFor(500)
-      expect(await pickerViewEl.attribute('mask-top-style')).toBe(linearToTop)
-      expect(await pickerViewEl.attribute('mask-bottom-style')).toBe(linearToBottom)
-      await page.waitFor(2000)
-      await toScreenshot('picker-view-app-mask-top-bottom-style')
+	itIf(!isMpAlipay)('mask-style', async () => {
+		await page.callMethod('setMaskStyle', true)
+		await expectStyle('maskStyle', 'background-image: linear-gradient(to bottom, #d8e5ff, rgba(216, 229, 255, 0));')
+		await toScreenshot('picker-view-web-mask-style')
+		await page.callMethod('setMaskStyle', false)
+		expect(await page.data('data.maskStyle')).toBe('')
+	})
 
-      // 第二次点击：切换回原始状态
-      await page.callMethod('setMaskTopStyle',false)
-      await page.callMethod('setMaskBottomStyle',false)
-      await page.waitFor(500)
-      expect(await pickerViewEl.attribute('mask-top-style')).toBe('')
-      expect(await pickerViewEl.attribute('mask-bottom-style')).toBe('')
-      await page.waitFor(1000)
-      await toScreenshot('picker-view-app-mask-top-bottom-style-cleared')
-    })
+	itIf(!isMpAlipay)('mask-class', async () => {
+		await page.callMethod('setMaskClass', true)
+		await expectStyle('maskClass', 'mask-test')
+		await toScreenshot(isApp ? 'picker-view-app-mask-class' : 'picker-view-web-mask-class')
+		await page.callMethod('setMaskClass', false)
+		expect(await page.data('data.maskClass')).toBe('')
+		if (isApp) await toScreenshot('picker-view-app-mask-class-cleared')
+	})
 
-    it('reopen-picker-view-page', async () => {
-      page = await program.switchTab('/pages/tabBar/component')
-      await page.waitFor(500)
-      page = await program.navigateTo(PAGE_PATH)
-      await page.waitFor(500)
-      const {
-        year,
-        month,
-        day
-      } = await page.data('data')
-      expect(year).toEqual(2018)
-      expect(month).toEqual(1)
-      expect(day).toEqual(12)
-    })
+	itIf(isApp || isWeb)('mask-top-bottom-style', async () => {
+		await page.callMethod('setMaskTopStyle', true)
+		await page.callMethod('setMaskBottomStyle', true)
+		await expectStyle('maskTopStyle', 'background-image: linear-gradient(to bottom, #f4ff73, rgba(216, 229, 255, 0));')
+		await expectStyle('maskBottomStyle', 'background-image: linear-gradient(to top, #f4ff73, rgba(216, 229, 255, 0));')
+		await toScreenshot('picker-view-app-mask-top-bottom-style')
+		await page.callMethod('setMaskTopStyle', false)
+		await page.callMethod('setMaskBottomStyle', false)
+		expect(await page.data('data.maskTopStyle')).toBe('')
+		expect(await page.data('data.maskBottomStyle')).toBe('')
+		await toScreenshot('picker-view-app-mask-top-bottom-style-cleared')
+	})
 
-    it('trigger UniPickerViewChangeEvent', async () => {
-      await page.callMethod('setEventCallbackNumTest', 0)
-      await page.callMethod('setValue')
-      await page.waitFor(1500)
-      const eventCallbackNum = await page.callMethod('getEventCallbackNum')
-      // 年月日滚动三次，测试 e.tagName +1 和 e.type+2，正常为9
-      expect(eventCallbackNum).toBe(9)
-    })
-  }
+	it('v-model 初始值和快捷按钮切换时间', async () => {
+		expect(await page.$$('.time-column')).toHaveLength(2)
+		expect(await page.data('data.modelValue')).toEqual([9, 2])
 
+		async function selectTime(button, indices) {
+			const preset = await page.$(`#picker-view-model-${button}`)
+			await preset.tap()
+			await page.waitFor(async () => String(await page.data('data.modelValue')) === String(indices), 5000)
+			expect(await page.data('data.modelValue')).toEqual(indices)
+		}
+
+		await program.pageScrollTo(99999)
+		// 等待页面滚动结束后再点击按钮。
+		await page.waitFor(300)
+		await selectTime('afternoon', [14, 3])
+		if (!isMpAlipay) await toScreenshot('picker-view-v-model', false)
+		await selectTime('morning', [9, 2])
+	})
 })

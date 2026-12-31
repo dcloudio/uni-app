@@ -1,5 +1,5 @@
 {
-  "string": [
+	"string": [
 		{
 			"name": "permission_location_tips",
 			"value": "正在申请获取您的位置信息，以便为您提供相应的服务"
@@ -20,17 +20,17 @@
 			"name": "permission_read_pasteboard",
 			"value": "正在申请读取剪切板，以便为您提供相应的服务"
 		},
-    {
-    	"name": "permission_read_privacywindow",
-    	"value": "正在申请隐私窗口权限，以便为您提供相应的服务"
-    },
-    {
-    	"name": "permission_read_accessbiometric",
-    	"value": "正在申请访问设备的生物识别功能权限，以便为您提供相应的服务"
-    },
-    {
-    	"name": "write_calendar_reason",
-    	"value": "正在申请写入日历权限，以便为您提供相应的服务"
-    }
-  ]
+		{
+			"name": "permission_read_privacywindow",
+			"value": "正在申请隐私窗口权限，以便为您提供相应的服务"
+		},
+		{
+			"name": "permission_read_accessbiometric",
+			"value": "正在申请访问设备的生物识别功能权限，以便为您提供相应的服务"
+		},
+		{
+			"name": "write_calendar_reason",
+			"value": "正在申请写入日历权限，以便为您提供相应的服务"
+		}
+	]
 }

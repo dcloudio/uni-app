@@ -1,165 +1,86 @@
 <template>
-	<view class="uni-tab-bar-root"> <!-- 如果 tab 是一个非全屏的组件，需要套一层。如果是全屏场景，这一层可以省略 -->
-		<slot></slot>
+	<view ref="tabRoot" class="uni-tab-bar-root" :style="sideContentStyle"> <!-- 如果 tab 是一个非全屏的组件，需要套一层。如果是全屏场景，这一层可以省略 -->
+		<slot :sideInsetLeft="sideInsetLeft" :sideInsetRight="sideInsetRight"></slot>
 	</view>
 </template>
 
 <script setup lang="ts">
-  /**
-   * 选项卡
-   * @description 选项卡容器组件
-   * @uniPlatform {
-   *   "app": {
-   *     "android": {
-   *       "uniVer": "x",
-   *       "unixVer": "5.07",
-   *       "unixVaporVer": "5.21"
-   *     },
-   *     "ios": {
-   *       "uniVer": "x",
-   *       "unixVer": "5.07",
-   *       "unixVaporVer": "5.11"
-   *     },
-   *     "harmony": {
-   *       "uniVer": "x",
-   *       "unixVer": "5.07",
-   *       "unixVaporVer": "5.07"
-   *     }
-   *   },
-   *   "mp": {
-   *     "weixin": {
-   *       "uniVer": "x",
-   *       "unixVer": "5.07"
-   *     },
-   *     "alipay": {
-   *       "uniVer": "x",
-   *       "unixVer": "5.31"
-   *     }
-   *   },
-   *   "web": {
-   *     "uniVer": "x",
-   *     "unixVer": "5.07"
-   *   }
-   * }
-   */
+	/**
+	 * 选项卡
+	 * @description 选项卡容器组件
+	 * @uniPlatform {
+	 *   "app": {
+	 *     "android": {"unixVaporVer": "5.21"},
+	 *     "ios": {"unixVaporVer": "5.11"},
+	 *     "harmony": {"unixVaporVer": "5.07"}
+	 *   },
+	 *   "mp": {
+	 *     "weixin": {"unixVer": "5.07"},
+	 *     "alipay": {"unixVer": "5.31"}
+	 *   },
+	 *   "web": {"unixVer": "5.07"}
+	 * }
+	 */
 type Props = {
 	/**
 	 * @description 当前激活的选项卡索引
 	 * @uniPlatform {
 	 *   "app": {
-	 *     "android": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.07",
-	 *       "unixVaporVer": "5.21"
-	 *     },
-	 *     "ios": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.07",
-	 *       "unixVaporVer": "5.11"
-	 *     },
-	 *     "harmony": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.07",
-	 *       "unixVaporVer": "5.07"
-	 *     }
+	 *     "android": {"unixVaporVer": "5.21"},
+	 *     "ios": {"unixVaporVer": "5.11"},
+	 *     "harmony": {"unixVaporVer": "5.07"}
 	 *   },
 	 *   "mp": {
-	 *     "weixin": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.07"
-	 *     },
-	 *     "alipay": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31"
-	 *     }
+	 *     "weixin": {"unixVer": "5.07"},
+	 *     "alipay": {"unixVer": "5.31"}
 	 *   },
-	 *   "web": {
-	 *     "uniVer": "x",
-	 *     "unixVer": "5.07"
-	 *   }
+	 *   "web": {"unixVer": "5.07"}
 	 * }
 	 */
 	activeIndex: number,
 	/**
 	 * @description tab-content 的高度是否通到tab-bar下面
+	 * @default false
 	 * @uniPlatform {
 	 *   "app": {
-	 *     "android": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.07",
-	 *       "unixVaporVer": "5.21"
-	 *     },
-	 *     "ios": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.07",
-	 *       "unixVaporVer": "5.11"
-	 *     },
-	 *     "harmony": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.07",
-	 *       "unixVaporVer": "5.07"
-	 *     }
+	 *     "android": {"unixVaporVer": "5.21"},
+	 *     "ios": {"unixVaporVer": "5.11"},
+	 *     "harmony": {"unixVaporVer": "5.07"}
 	 *   },
 	 *   "mp": {
-	 *     "weixin": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.07"
-	 *     },
-	 *     "alipay": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31"
-	 *     }
+	 *     "weixin": {"unixVer": "5.07"},
+	 *     "alipay": {"unixVer": "5.31"}
 	 *   },
-	 *   "web": {
-	 *     "uniVer": "x",
-	 *     "unixVer": "5.07"
-	 *   }
+	 *   "web": {"unixVer": "5.07"}
 	 * }
 	 */
-	tabContentHeightFull?: boolean
+	tabContentHeightFull?: boolean,
+	/** @description 由插槽内的滚动内容使用侧边避让距离，让滚动视口保持全宽 */
+	insetScrollContent?: boolean
 }
 
 // 定义组件属性
 const props = withDefaults(defineProps<Props>(), {
-	tabContentHeightFull: false
+	tabContentHeightFull: false,
+	insetScrollContent: false
 })
 
 // 定义事件
 const emit = defineEmits<{
 	/**
 	 * @description 选项卡变化时触发，参数为当前激活的选项卡索引，类型为 number
+	 * @param index 当前激活的选项卡索引
 	 * @uniPlatform {
 	 *   "app": {
-	 *     "android": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.07",
-	 *       "unixVaporVer": "5.21"
-	 *     },
-	 *     "ios": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.07",
-	 *       "unixVaporVer": "5.11"
-	 *     },
-	 *     "harmony": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.07",
-	 *       "unixVaporVer": "5.07"
-	 *     }
+	 *     "android": {"unixVaporVer": "5.21"},
+	 *     "ios": {"unixVaporVer": "5.11"},
+	 *     "harmony": {"unixVaporVer": "5.07"}
 	 *   },
 	 *   "mp": {
-	 *     "weixin": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.07"
-	 *     },
-	 *     "alipay": {
-	 *       "uniVer": "x",
-	 *       "unixVer": "5.31"
-	 *     }
+	 *     "weixin": {"unixVer": "5.07"},
+	 *     "alipay": {"unixVer": "5.31"}
 	 *   },
-	 *   "web": {
-	 *     "uniVer": "x",
-	 *     "unixVer": "5.07"
-	 *   }
+	 *   "web": {"unixVer": "5.07"}
 	 * }
 	 */
 	change: [index: number]
@@ -202,6 +123,23 @@ function registerContent() : number {
 }
 
 // 通过 provide 向子组件提供数据和方法
+const tabRoot = ref<UniElement | null>(null)
+const sideEdge = ref<'left' | 'right'>('right')
+const sideWidth = ref(0)
+const sideInsetLeft = computed(() => !tabContentHeightFull.value && sideEdge.value == 'left' ? sideWidth.value : 0)
+const sideInsetRight = computed(() => !tabContentHeightFull.value && sideEdge.value == 'right' ? sideWidth.value : 0)
+const sideContentStyle = computed(() => {
+	if (props.insetScrollContent || tabContentHeightFull.value || sideWidth.value <= 0) return ''
+	return 'box-sizing:border-box;padding-' + sideEdge.value + ':' + sideWidth.value + 'px;'
+})
+
+function reserveTabSide(edge: 'left' | 'right', width: number): void {
+	sideEdge.value = edge
+	sideWidth.value = width
+}
+
+provide('uniTabRoot', tabRoot)
+provide('uniTabReserveSide', reserveTabSide)
 provide('uniTabBarCurrentIndex', currentIndex)
 provide('uniTabBarChangeTab', changeTab)
 provide('uniTabBarRegisterContent', registerContent)

@@ -1,7 +1,4 @@
 <template>
-	<!-- #ifdef APP -->
-	<scroll-view style="flex: 1;padding: 6px;">
-	<!-- #endif -->
 		<text class="uni-h2">联系人选择 uni.chooseContact</text>
 		<text>调用系统的联系人选择界面</text>
 
@@ -32,9 +29,6 @@
 			<text class="log-item" v-for="item in logs" :key="item">{{ item }}</text>
 		</view>
 		<text class="log-text" v-else>暂无日志</text>
-	<!-- #ifdef APP -->
-		</scroll-view>
-	<!-- #endif -->
 </template>
 
 <script setup lang="ts">
@@ -109,6 +103,10 @@
 </script>
 
 <style>
+	page {
+		padding: 6px;
+	}
+
 	.margin-v {
 		margin: 5px 0;
 	}

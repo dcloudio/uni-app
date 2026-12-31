@@ -16,6 +16,20 @@ export type SetTabBarErrorCode =
     200;
 
 export interface SetTabBarFail extends IUniError {
+    /**
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "√", "unixVer": "3.91", "unixVaporVer": "5.22" },
+     *     "ios": { "uniVer": "√", "unixVer": "4.11", "unixVaporVer": "5.14" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
+     */
     errCode: SetTabBarErrorCode
 }
 export type SetTabBarBadgeFail = SetTabBarFail
@@ -481,27 +495,27 @@ export type SetTabBarItemOptions = {
      *    },
      *    "baidu": {
      *        "hostVer": "x",
-     *        "uniVer": "x",
+     *        "uniVer": "x"
      *    },
      *    "toutiao": {
      *        "hostVer": "x",
-     *        "uniVer": "x",
+     *        "uniVer": "x"
      *    },
      *    "lark": {
      *        "hostVer": "x",
-     *        "uniVer": "x",
+     *        "uniVer": "x"
      *    },
      *    "qq": {
      *        "hostVer": "x",
-     *        "uniVer": "x",
+     *        "uniVer": "x"
      *    },
      *    "kuaishou": {
      *        "hostVer": "x",
-     *        "uniVer": "x",
+     *        "uniVer": "x"
      *    },
      *    "jd": {
      *        "hostVer": "x",
-     *        "uniVer": "x",
+     *        "uniVer": "x"
      *    }
      *  },
      *  "web": {
@@ -517,11 +531,11 @@ export type SetTabBarItemOptions = {
      *  "app": {
      *    "android": {"uniVer": "√", "unixVer": "3.91","unixVaporVer": "5.22"},
      *    "ios": {"uniVer": "√", "unixVer": "4.11","unixVaporVer": "5.14"},
-     *    "harmony": {"uniVer": "4.23", "unixVer": "4.61","unixVaporVer": "5.0"}
+     *    "harmony": {"uniVer": "x", "unixVer": "x", "unixVaporVer": "x"}
      *  },
      *  "mp": {
-     *    "weixin": {"uniVer": "√", "unixVer": "4.41"},
-     *    "alipay": {"uniVer": "√", "unixVer": "5.31"},
+     *    "weixin": {"uniVer": "x", "unixVer": "x"},
+     *    "alipay": {"uniVer": "x", "unixVer": "x"},
      *    "baidu": {"uniVer": "√"},
      *    "toutiao": {"uniVer": "√"},
      *    "lark": {"uniVer": "√"},
@@ -539,11 +553,11 @@ export type SetTabBarItemOptions = {
      *  "app": {
      *    "android": {"uniVer": "√", "unixVer": "3.91","unixVaporVer": "5.22"},
      *    "ios": {"uniVer": "√", "unixVer": "4.11","unixVaporVer": "5.14"},
-     *    "harmony": {"uniVer": "4.23", "unixVer": "4.61","unixVaporVer": "5.0"}
+     *    "harmony": {"uniVer": "x", "unixVer": "x", "unixVaporVer": "x"}
      *  },
      *  "mp": {
-     *    "weixin": {"uniVer": "√", "unixVer": "4.41"},
-     *    "alipay": {"uniVer": "√", "unixVer": "5.31"},
+     *    "weixin": {"uniVer": "x", "unixVer": "x"},
+     *    "alipay": {"uniVer": "x", "unixVer": "x"},
      *    "baidu": {"uniVer": "√"},
      *    "toutiao": {"uniVer": "√"},
      *    "lark": {"uniVer": "√"},
@@ -976,11 +990,11 @@ export type SetTabBarStyleOptions = {
      *  "app": {
      *    "android": {"uniVer": "√", "unixVer": "3.91","unixVaporVer": "5.22"},
      *    "ios": {"uniVer": "√", "unixVer": "4.11","unixVaporVer": "5.14"},
-     *    "harmony": {"uniVer": "4.23", "unixVer": "x","unixVaporVer": "5.0"}
+     *    "harmony": {"uniVer": "x", "unixVer": "x", "unixVaporVer": "x"}
      *  },
      *  "mp": {
-     *    "weixin": {"uniVer": "√", "unixVer": "4.41"},
-     *    "alipay": {"uniVer": "√", "unixVer": "5.31"},
+     *    "weixin": {"uniVer": "x", "unixVer": "x"},
+     *    "alipay": {"uniVer": "x", "unixVer": "x"},
      *    "baidu": {"uniVer": "√"},
      *    "toutiao": {"uniVer": "√"},
      *    "lark": {"uniVer": "√"},
@@ -988,7 +1002,7 @@ export type SetTabBarStyleOptions = {
      *    "kuaishou": {"uniVer": "√"},
      *    "jd": {"uniVer": "√"}
      *  },
-     *  "web": {"uniVer": "√", "unixVer": "4.0"}
+     *  "web": {"uniVer": "x", "unixVer": "x"}
      * }
      */
     backgroundImage?: string
@@ -998,11 +1012,11 @@ export type SetTabBarStyleOptions = {
      *  "app": {
      *    "android": {"uniVer": "√", "unixVer": "3.91","unixVaporVer": "5.22"},
      *    "ios": {"uniVer": "√", "unixVer": "4.11","unixVaporVer": "5.14"},
-     *    "harmony": {"uniVer": "4.23", "unixVer": "x","unixVaporVer": "5.0"}
+     *    "harmony": {"uniVer": "x", "unixVer": "x", "unixVaporVer": "x"}
      *  },
      *  "mp": {
-     *    "weixin": {"uniVer": "√", "unixVer": "4.41"},
-     *    "alipay": {"uniVer": "√", "unixVer": "5.31"},
+     *    "weixin": {"uniVer": "x", "unixVer": "x"},
+     *    "alipay": {"uniVer": "x", "unixVer": "x"},
      *    "baidu": {"uniVer": "√"},
      *    "toutiao": {"uniVer": "√"},
      *    "lark": {"uniVer": "√"},
@@ -1010,7 +1024,7 @@ export type SetTabBarStyleOptions = {
      *    "kuaishou": {"uniVer": "√"},
      *    "jd": {"uniVer": "√"}
      *  },
-     *  "web": {"uniVer": "√", "unixVer": "4.0"}
+     *  "web": {"uniVer": "x", "unixVer": "x"}
      * }
      */
     backgroundRepeat?:
@@ -1060,22 +1074,22 @@ export type SetTabBarStyleOptions = {
      *        "unixVer": "5.31"
      *    },
      *    "baidu": {
-     *        "uniVer": "√",
+     *        "uniVer": "√"
      *    },
      *    "toutiao": {
-     *        "uniVer": "√",
+     *        "uniVer": "√"
      *    },
      *    "lark": {
-     *        "uniVer": "√",
+     *        "uniVer": "√"
      *    },
      *    "qq": {
-     *        "uniVer": "√",
+     *        "uniVer": "√"
      *    },
      *    "kuaishou": {
-     *        "uniVer": "√",
+     *        "uniVer": "√"
      *    },
      *    "jd": {
-     *        "uniVer": "√",
+     *        "uniVer": "√"
      *    }
      *  },
      *  "web": {
@@ -1614,9 +1628,7 @@ export interface Uni {
     /**
      * 为 tabBar 某一项的右上角添加文本
      *
-     * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/ui/tabbar.html#settabbarbadge
-     * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/set-tabbar.html#settabbarbadge
-     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/set-tabbar.html#settabbarbadge
+     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/set-tab-bar.html#settabbarbadge
      * @uniPlatform {
      *  "app": {
      *    "android": {
@@ -1637,44 +1649,30 @@ export interface Uni {
      *  },
      *  "mp": {
      *    "weixin": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "5.31"
      *    },
      *    "baidu": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "toutiao": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "lark": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "qq": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "kuaishou": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "jd": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    }
      *  },
      *  "web": {
@@ -1689,9 +1687,7 @@ export interface Uni {
     /**
      * 移除 tabBar 某一项右上角的文本
      *
-     * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/ui/tabbar.html#removetabbarbadge
-     * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/set-tabbar.html#removetabbarbadge
-     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/set-tabbar.html#removetabbarbadge
+     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/set-tab-bar.html#removetabbarbadge
      * @uniPlatform {
      *  "app": {
      *    "android": {
@@ -1712,44 +1708,30 @@ export interface Uni {
      *  },
      *  "mp": {
      *    "weixin": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "5.31"
      *    },
      *    "baidu": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "toutiao": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "lark": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "qq": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "kuaishou": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "jd": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    }
      *  },
      *  "web": {
@@ -1764,9 +1746,7 @@ export interface Uni {
     /**
      * 动态设置 tabBar 某一项的内容
      *
-     * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/ui/tabbar.html#settabbaritem
-     * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/set-tabbar.html#settabbaritem
-     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/set-tabbar.html#settabbaritem
+     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/set-tab-bar.html#settabbaritem
      * @uniPlatform {
      *  "app": {
      *    "android": {
@@ -1787,44 +1767,30 @@ export interface Uni {
      *  },
      *  "mp": {
      *    "weixin": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "5.31"
      *    },
      *    "baidu": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "toutiao": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "lark": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "qq": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "kuaishou": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "jd": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    }
      *  },
      *  "web": {
@@ -1839,9 +1805,7 @@ export interface Uni {
     /**
      * 动态设置 tabBar 的整体样式
      *
-     * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/ui/tabbar.html#settabbarstyle
-     * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/set-tabbar.html#settabbarstyle
-     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/set-tabbar.html#settabbarstyle
+     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/set-tab-bar.html#settabbarstyle
      * @uniPlatform {
      *  "app": {
      *    "android": {
@@ -1862,44 +1826,30 @@ export interface Uni {
      *  },
      *  "mp": {
      *    "weixin": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "5.31"
      *    },
      *    "baidu": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "toutiao": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "lark": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "qq": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "kuaishou": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "jd": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    }
      *  },
      *  "web": {
@@ -1914,9 +1864,7 @@ export interface Uni {
     /**
      * 隐藏 tabBar
      *
-     * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/ui/tabbar.html#hidetabbar
-     * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/set-tabbar.html#hidetabbar
-     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/set-tabbar.html#hidetabbar
+     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/set-tab-bar.html#hidetabbar
      * @uniPlatform {
      *  "app": {
      *    "android": {
@@ -1937,44 +1885,30 @@ export interface Uni {
      *  },
      *  "mp": {
      *    "weixin": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "5.31"
      *    },
      *    "baidu": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "toutiao": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "lark": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "qq": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "kuaishou": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "jd": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    }
      *  },
      *  "web": {
@@ -1989,9 +1923,7 @@ export interface Uni {
     /**
      * 显示 tabBar
      *
-     * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/ui/tabbar.html#showtabbar
-     * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/set-tabbar.html#showtabbar
-     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/set-tabbar.html#showtabbar
+     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/set-tab-bar.html#showtabbar
      * @uniPlatform {
      *  "app": {
      *    "android": {
@@ -2012,44 +1944,30 @@ export interface Uni {
      *  },
      *  "mp": {
      *    "weixin": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "5.31"
      *    },
      *    "baidu": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "toutiao": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "lark": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "qq": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "kuaishou": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "jd": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    }
      *  },
      *  "web": {
@@ -2064,9 +1982,7 @@ export interface Uni {
     /**
      * 显示 tabBar 某一项的右上角的红点
      *
-     * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/ui/tabbar.html#showtabbarreddot
-     * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/set-tabbar.html#showtabbarreddot
-     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/set-tabbar.html#showtabbarreddot
+     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/set-tab-bar.html#showtabbarreddot
      * @uniPlatform {
      *  "app": {
      *    "android": {
@@ -2087,44 +2003,30 @@ export interface Uni {
      *  },
      *  "mp": {
      *    "weixin": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "5.31"
      *    },
      *    "baidu": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "toutiao": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "lark": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "qq": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "kuaishou": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "jd": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    }
      *  },
      *  "web": {
@@ -2139,9 +2041,7 @@ export interface Uni {
     /**
      * 隐藏 tabBar 某一项的右上角的红点
      *
-     * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/ui/tabbar.html#hidetabbarreddot
-     * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/set-tabbar.html#hidetabbarreddot
-     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/set-tabbar.html#hidetabbarreddot
+     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/set-tab-bar.html#hidetabbarreddot
      * @uniPlatform {
      *  "app": {
      *    "android": {
@@ -2162,44 +2062,30 @@ export interface Uni {
      *  },
      *  "mp": {
      *    "weixin": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "5.31"
      *    },
      *    "baidu": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "toutiao": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "lark": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "qq": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "kuaishou": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "jd": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    }
      *  },
      *  "web": {
@@ -2213,9 +2099,7 @@ export interface Uni {
     ): Promise<HideTabBarRedDotSuccess> | null
     /**
      * 监听中间按钮的点击事件
-     * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/ui/tabbar.html#ontabbarmidbuttontap
-     * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/on-tab-bar-mid-button-tap.html
-     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/on-tab-bar-mid-button-tap.html
+     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/on-tab-bar-mid-button-tap.html#ontabbarmidbuttontap
      * @uniPlatform {
      *  "app": {
      *    "android": {
@@ -2244,33 +2128,25 @@ export interface Uni {
      *    },
      *    "baidu": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "toutiao": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "lark": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "qq": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "kuaishou": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "jd": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    }
      *  },
      *  "web": {

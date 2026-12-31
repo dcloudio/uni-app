@@ -1,7 +1,7 @@
 <template>
-  <view>
-    <slot></slot>
-  </view>
+	<view>
+		<slot></slot>
+	</view>
 </template>
 
 <script setup lang="ts">

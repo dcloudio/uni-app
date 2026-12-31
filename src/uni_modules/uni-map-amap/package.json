@@ -1,7 +1,7 @@
 {
   "id": "uni-map-amap",
   "displayName": "uni-map-amap",
-  "version": "1.5.1",
+  "version": "1.5.3",
   "description": "uni-map-amap - 高德地图 UTS 插件",
   "keywords": [
     "uni-map-amap",
@@ -109,7 +109,7 @@
           },
           "app": {
             "android": {
-              "extVersion": "1.0.0",
+              "extVersion": "1.2.0",
               "minVersion": "21"
             },
             "ios": {
@@ -117,12 +117,13 @@
               "minVersion": "13"
             },
             "harmony": {
-              "extVersion": "1.5.1",
+              "extVersion": "1.5.0",
               "minVersion": "20"
             }
           },
           "mp": {
-            "weixin": "x"
+            "weixin": "x",
+            "alipay": "-"
           }
         }
       }

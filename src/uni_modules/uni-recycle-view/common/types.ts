@@ -1,5 +1,5 @@
 export type LayoutItem = {
-  id : number,
-  offset : number,
-  item: any
+	id : number,
+	offset : number,
+	item: any
 }

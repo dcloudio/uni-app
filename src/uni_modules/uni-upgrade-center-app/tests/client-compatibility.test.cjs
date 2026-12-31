@@ -5,7 +5,10 @@ const { createHarness, packageInfo, modes } = require('./helpers.cjs');
 for (const mode of Object.keys(modes)) {
   test(mode + ': 实际 call-check-version 保留 options 和模式上报字段', async () => {
     const { load, uniCloud } = createHarness(mode);
-    const check = load('utils/call-check-version.ts', {}).exports.default;
+    const check = load('utils/call-check-version.ts', { './platform-capabilities': {
+      supportsVaporWgt: modes[mode].includes('VUE3-VAPOR') && modes[mode].includes('APP') &&
+        (!modes[mode].includes('APP-HARMONY') || modes[mode].includes('APP-HARMONY-JSVM'))
+    } }).exports.default;
     let request;
     const info = packageInfo();
     uniCloud.callFunction = args => {
@@ -21,7 +24,7 @@ for (const mode of Object.keys(modes)) {
     assert.equal(request.data.wgtVersion, options.appWgtVersion);
     if (modes[mode].includes('UNI-APP-X')) {
       assert.equal(request.data.is_uniapp_x, true);
-      assert.equal(request.data.is_vapor, mode === 'vapor' || mode === 'ios');
+      assert.equal(request.data.is_vapor, mode === 'vapor' || mode === 'ios' || mode === 'x-harmony-jsvm');
     } else assert.equal(request.data.is_uniapp_x, undefined);
   });
 }
@@ -29,7 +32,7 @@ for (const mode of Object.keys(modes)) {
 test('实际 call-check-version 发布配置失败进入 manager 的准确 check 身份', async () => {
   let check;
   const { manager, state, load, uniCloud } = createHarness('vapor', { check: options => check(options) });
-  check = load('utils/call-check-version.ts', {}).exports.default;
+  check = load('utils/call-check-version.ts').exports.default;
   uniCloud.callFunction = () => Promise.resolve({ result: { code: -103, message: 'invalid release' } });
   const event = await manager.checkUpdate();
   assert.equal(state.failed[0].taskId, event.taskContext.taskId);

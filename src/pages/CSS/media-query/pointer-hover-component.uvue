@@ -1,0 +1,177 @@
+<template>
+	<view class="content">
+		<view v-if="!group" class="summary">
+			<text class="summary-title">指针与悬停</text>
+			<text class="description">连接或断开鼠标、触控板，观察条件变化。绿色表示满足，灰色表示不满足。</text>
+			<text class="description">App 有触屏时，接入鼠标仍匹配 pointer: coarse、hover: none；可通过 any-pointer、any-hover 查询鼠标能力。</text>
+			<text class="description">Web 和微信小程序的结果由浏览器或宿主决定，可能与 App 不同。</text>
+		</view>
+		<view v-if="showGroup('primary')" class="group group-primary">
+			<text class="section-title">主要输入设备</text>
+			<view class="condition">
+				<text class="label">pointer: none · 无指针</text>
+				<text class="status matched pointer-none">条件满足</text>
+				<text class="status unmatched pointer-none-unmatched">条件不满足</text>
+			</view>
+			<view class="condition">
+				<text class="label">pointer: coarse · 低精度</text>
+				<text class="status matched pointer-coarse">条件满足</text>
+				<text class="status unmatched pointer-coarse-unmatched">条件不满足</text>
+			</view>
+			<view class="condition">
+				<text class="label">pointer: fine · 高精度</text>
+				<text class="status matched pointer-fine">条件满足</text>
+				<text class="status unmatched pointer-fine-unmatched">条件不满足</text>
+			</view>
+			<view class="condition">
+				<text class="label">hover: none · 不便悬停</text>
+				<text class="status matched hover-none">条件满足</text>
+				<text class="status unmatched hover-none-unmatched">条件不满足</text>
+			</view>
+			<view class="condition">
+				<text class="label">hover: hover · 支持悬停</text>
+				<text class="status matched hover-hover">条件满足</text>
+				<text class="status unmatched hover-hover-unmatched">条件不满足</text>
+			</view>
+		</view>
+		<view v-if="showGroup('any')" class="group group-any">
+			<text class="section-title">任意输入设备</text>
+			<view class="condition">
+				<text class="label">any-pointer: none · 无指针</text>
+				<text class="status matched any-pointer-none">条件满足</text>
+				<text class="status unmatched any-pointer-none-unmatched">条件不满足</text>
+			</view>
+			<view class="condition">
+				<text class="label">any-pointer: coarse · 低精度</text>
+				<text class="status matched any-pointer-coarse">条件满足</text>
+				<text class="status unmatched any-pointer-coarse-unmatched">条件不满足</text>
+			</view>
+			<view class="condition">
+				<text class="label">any-pointer: fine · 高精度</text>
+				<text class="status matched any-pointer-fine">条件满足</text>
+				<text class="status unmatched any-pointer-fine-unmatched">条件不满足</text>
+			</view>
+			<view class="condition">
+				<text class="label">any-hover: none · 无法悬停</text>
+				<text class="status matched any-hover-none">条件满足</text>
+				<text class="status unmatched any-hover-none-unmatched">条件不满足</text>
+			</view>
+			<view class="condition">
+				<text class="label">any-hover: hover · 支持悬停</text>
+				<text class="status matched any-hover-hover">条件满足</text>
+				<text class="status unmatched any-hover-hover-unmatched">条件不满足</text>
+			</view>
+		</view>
+		<view v-if="showGroup('combination')" class="group group-combination">
+			<text class="section-title">无值和组合条件</text>
+			<view class="condition">
+				<text class="label">(pointer) · 主设备有指针</text>
+				<text class="status matched pointer-boolean">条件满足</text>
+				<text class="status unmatched pointer-boolean-unmatched">条件不满足</text>
+			</view>
+			<view class="condition">
+				<text class="label">(hover) · 主设备支持悬停</text>
+				<text class="status matched hover-boolean">条件满足</text>
+				<text class="status unmatched hover-boolean-unmatched">条件不满足</text>
+			</view>
+			<view class="condition">
+				<text class="label">(any-pointer) · 存在指针</text>
+				<text class="status matched any-pointer-boolean">条件满足</text>
+				<text class="status unmatched any-pointer-boolean-unmatched">条件不满足</text>
+			</view>
+			<view class="condition">
+				<text class="label">(any-hover) · 有设备支持悬停</text>
+				<text class="status matched any-hover-boolean">条件满足</text>
+				<text class="status unmatched any-hover-boolean-unmatched">条件不满足</text>
+			</view>
+			<view class="condition">
+				<text class="label">not (pointer: fine)</text>
+				<text class="status matched not-fine">条件满足</text>
+				<text class="status unmatched not-fine-unmatched">条件不满足</text>
+			</view>
+			<view class="condition">
+				<text class="label">同时存在低精度和高精度指针</text>
+				<text class="status matched mixed-pointer">条件满足</text>
+				<text class="status unmatched mixed-pointer-unmatched">条件不满足</text>
+			</view>
+		</view>
+	</view>
+</template>
+
+<style>
+	@import './media-page.css';
+	@import './media-conditions.css';
+
+	@media (pointer: none) {
+		.pointer-none { display: flex; }
+		.pointer-none-unmatched { display: none; }
+	}
+	@media (pointer: coarse) {
+		.pointer-coarse { display: flex; }
+		.pointer-coarse-unmatched { display: none; }
+	}
+	@media (pointer: fine) {
+		.pointer-fine { display: flex; }
+		.pointer-fine-unmatched { display: none; }
+	}
+	@media (hover: none) {
+		.hover-none { display: flex; }
+		.hover-none-unmatched { display: none; }
+	}
+	@media (hover: hover) {
+		.hover-hover { display: flex; }
+		.hover-hover-unmatched { display: none; }
+	}
+	@media (any-pointer: none) {
+		.any-pointer-none { display: flex; }
+		.any-pointer-none-unmatched { display: none; }
+	}
+	@media (any-pointer: coarse) {
+		.any-pointer-coarse { display: flex; }
+		.any-pointer-coarse-unmatched { display: none; }
+	}
+	@media (any-pointer: fine) {
+		.any-pointer-fine { display: flex; }
+		.any-pointer-fine-unmatched { display: none; }
+	}
+	@media (any-hover: none) {
+		.any-hover-none { display: flex; }
+		.any-hover-none-unmatched { display: none; }
+	}
+	@media (any-hover: hover) {
+		.any-hover-hover { display: flex; }
+		.any-hover-hover-unmatched { display: none; }
+	}
+	@media (pointer) {
+		.pointer-boolean { display: flex; }
+		.pointer-boolean-unmatched { display: none; }
+	}
+	@media (hover) {
+		.hover-boolean { display: flex; }
+		.hover-boolean-unmatched { display: none; }
+	}
+	@media (any-pointer) {
+		.any-pointer-boolean { display: flex; }
+		.any-pointer-boolean-unmatched { display: none; }
+	}
+	@media (any-hover) {
+		.any-hover-boolean { display: flex; }
+		.any-hover-boolean-unmatched { display: none; }
+	}
+	@media not (pointer: fine) {
+		.not-fine { display: flex; }
+		.not-fine-unmatched { display: none; }
+	}
+	@media (any-pointer: coarse) and (any-pointer: fine) {
+		.mixed-pointer { display: flex; }
+		.mixed-pointer-unmatched { display: none; }
+	}
+</style>
+
+<script setup lang="ts">
+	const props = defineProps<{ group : string }>()
+
+	function showGroup(name : string) {
+		return !props.group || props.group == name
+	}
+</script>

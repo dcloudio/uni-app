@@ -47,6 +47,7 @@
         @blur="onBlur"
         @change="onChange"
         @confirm="onConfirm"
+        :selection-color="selectionColor satisfies string" change:selection-color="inputCpp.updateSelectionColor"
         :input-configuration="harmonyInputConfiguration satisfies string" change:input-configuration="inputCpp.applyConfiguration"
         :input-runtime-state="harmonyInputRuntimeState satisfies string" change:input-runtime-state="inputCpp.applyRuntimeState"
       ></native-view>
@@ -61,12 +62,15 @@
 <!-- #ifdef APP-HARMONY -->
 <script module="inputCpp" lang="cpp" class-name="NativeInputView" src="../../cppsdk/app-harmony/input_view.h" namespace="uniappx::form"></script>
 <!-- #endif -->
-<script setup lang="uts">
+<script setup lang="ts">
 	// #ifdef APP-IOS || APP-HARMONY || APP-ANDROID
-	import { useEditorColor } from "../editor-color.uts"
+	import { useEditorColor } from "../editor-color.ts"
 	// #endif
 	// #ifdef APP-IOS || APP-HARMONY
-	import { resolveEditorCaretColor } from "../editor-color.uts"
+	import { resolveEditorCaretColor } from "../editor-color.ts"
+	// #endif
+	// #ifdef APP-ANDROID
+	import { useFormThemeIsDark } from "../theme.ts"
 	// #endif
 	import {
 		// #ifdef APP-ANDROID || APP-IOS
@@ -94,10 +98,10 @@
 		// #endif
 	} from "@/uni_modules/uni-form";
 	// #ifdef APP-ANDROID || APP-IOS || APP-HARMONY
-	import { hasRecentEditorTouch, markEditorTouchStart } from "../common.uts"
+	import { hasRecentEditorTouch, markEditorTouchStart } from "../common.ts"
 	// #endif
-	import { LABEL_KEY, dispatchLabelClick, registerLabelTarget } from "../common.uts"
-	import { ActivatableChild, LabelContext } from "../types.uts"
+	import { LABEL_KEY, dispatchLabelClick, registerLabelTarget } from "../common.ts"
+	import { ActivatableChild, LabelContext } from "../types.ts"
 
 	const keyboardHeight = ref(0)
 	const isFocusing = ref(false)
@@ -157,16 +161,6 @@
 		],
 		filterProperties: true
 	})
-	// #ifdef APP-ANDROID || APP-IOS || APP-HARMONY
-	const valueColor = useEditorColor(style)
-	// #endif
-
-	// #ifdef APP-ANDROID
-	watch(valueColor, (value : string) => {
-		inputView?.updateColor(value)
-	})
-	// #endif
-
 	const rpx2px = (value: string | null): string => {
 		if (value == null) {
 			return ''
@@ -195,13 +189,6 @@
 			}
 		}
 
-		let styleLineHeight = style.get('line-height') as string
-		if (styleLineHeight) {
-			styleLineHeight = rpx2px(styleLineHeight)
-			if (styleLineHeight.endsWith('px')) {
-				res = Math.max(res, parseInt(styleLineHeight))
-			}
-		}
 		return res
 	})
 	const placeholderStyle = computed(() => {
@@ -226,7 +213,6 @@
 			styleText += `direction:${styleDirection};`
 		}
 		appendStyle('text-align', getStyleValue('text-align'))
-		appendStyle('line-height', rpx2px(getStyleValue('line-height')))
 		appendStyle('letter-spacing', rpx2px(getStyleValue('letter-spacing')))
 		appendStyle('font-weight', getStyleValue('font-weight'))
 		appendStyle('font-style', getStyleValue('font-style'))
@@ -258,7 +244,9 @@
 			class: UniInputElementImpl
 			// #endif
 		},
-		externalClasses: ['placeholder-class']
+		externalClasses: [
+			'placeholder-class',
+		]
 	})
 
 	interface ModelModifiers {
@@ -496,9 +484,55 @@
 		holdKeyboard: false,
 	});
 
+	// #ifdef APP-ANDROID || APP-IOS || APP-HARMONY
+	const propDisabled = computed(() => props.disabled === true || props.disabled === 'true')
+	const valueColor = useEditorColor(style, () => propDisabled.value)
+	// #endif
+
+	// #ifdef APP-ANDROID
+	watch(valueColor, (value : string) => {
+		inputView?.updateColor(value)
+	})
+	// #endif
+
 	// #ifdef APP-IOS || APP-HARMONY
 	const caretColor = computed(() => {
 		return resolveEditorCaretColor(style.get('caret-color'), props.cursorColor)
+	})
+	// #endif
+
+	// #ifdef APP-ANDROID || APP-IOS || APP-HARMONY
+	// #ifdef APP-ANDROID
+	const isDarkTheme = useFormThemeIsDark()
+	// #endif
+	const selectionStyle = useComputedStyle({
+		pseudoElement: '::selection',
+		properties: ['background-color']
+	})
+	const selectionColor = computed(() => {
+		const value = selectionStyle.get('background-color')
+		return typeof value == 'string' ? value : ''
+	})
+	// #endif
+	// #ifdef APP-ANDROID
+	const resolvedSelectionColor = computed(() : string => {
+		return selectionColor.value || (isDarkTheme.value ? '#14324e' : '#c9d8ea')
+	})
+	watch(resolvedSelectionColor, (value : string) => {
+		inputView?.updateSelectionColor(value)
+	})
+	// #endif
+	// #ifdef APP-IOS
+	watch(selectionColor, (value : string) => {
+		inputView?.updateSelectionColor(value)
+	})
+	// #endif
+	// #ifdef APP-ANDROID
+	const selectionHandleColor = computed(() : string => {
+		return isDarkTheme.value ? '#146ee0' : '#156fdf'
+	})
+	watch(selectionHandleColor, (value : string) => {
+		inputView?.updateSelectionHandleColor(value)
 	})
 	// #endif
 
@@ -517,6 +551,8 @@
 	function syncAndroidInputStyleProps() {
 		inputView?.updateFontSize(rpx2px(style.get('font-size')))
 		inputView?.updateColor(valueColor.value)
+		inputView?.updateSelectionColor(resolvedSelectionColor.value)
+		inputView?.updateSelectionHandleColor(selectionHandleColor.value)
 		inputView?.updateLetterSpacing(rpx2px(style.get('letter-spacing')))
 		inputView?.updateFontWeight(style.get('font-weight'))
 		inputView?.updateFontStyle(style.get('font-style'))
@@ -558,8 +594,35 @@
 		}
 	}
 
+	// #ifdef APP-ANDROID || APP-IOS || APP-HARMONY
+	// An onLoad update can arrive before the native render completes and onMounted runs.
+	watch(() => props.value, (newValue : string | number) => {
+		const currentText = inputValue.value
+		const newText = newValue?.toString()
+		// Compare before truncating and keep a nullish clear distinct from empty text.
+		if (newText === currentText) return
+		// Preserve numerically equivalent text such as "1.20" for v-model.number.
+		if (
+			typeof newValue === 'number' &&
+			props.valueModifiers?.number === true &&
+			currentText.trim() !== '' &&
+			Number(currentText) === newValue
+		) {
+			return
+		}
+		const value = normalizeByMaxLength(newText ?? '')
+		inputValue.value = value
+		// #ifdef APP-ANDROID || APP-IOS
+		inputView?.updateValue(value)
+		// #endif
+		// #ifdef APP-HARMONY
+		inputElement?.updateValue(value)
+		// #endif
+	})
+	// #endif
+
 	// #ifdef APP-HARMONY
-	// Placeholder visibility is derived entirely from existing reactive state.
+	// Derive placeholder visibility from the latest value, including before mount.
 	// Keeping it computed avoids creating an additional watcher for every input.
 	const showPlaceholder = computed(() : boolean => {
 		return inputValue.value == '' && props.placeholder != '' && !isComposing.value
@@ -567,6 +630,12 @@
 	// #endif
 	// #ifndef APP-HARMONY
 	const showPlaceholder = ref<boolean>(initialValue.value == '' && props.placeholder != '')
+	// #endif
+
+	// #ifdef APP-ANDROID || APP-IOS
+	watch(() => [inputValue.value, props.placeholder, isComposing.value], ([value, placeholder, composing] : [string, string, boolean]) => {
+		showPlaceholder.value = value == '' && placeholder != '' && !composing;
+	})
 	// #endif
 
 	// #ifdef APP-HARMONY
@@ -596,7 +665,7 @@
 	const harmonyInputConfiguration = computed(() : string => {
 		const fields : string[] = [
 			'1',
-			props.disabled === true || props.disabled === 'true' ? '0' : '1',
+			propDisabled.value ? '0' : '1',
 			getMaxLength(props.maxlength).toString(),
 			props.type,
 			props.password === true || props.password === 'true' ? '1' : '0',
@@ -633,17 +702,6 @@
 	// #endif
 
 	// #ifdef APP-ANDROID
-	watch(() => props.value, (newValue : string) => {
-		if (newValue == inputValue.value) return
-		const value = newValue != null ? newValue : ''
-		inputValue.value = normalizeByMaxLength(value.toString())
-		inputView?.updateValue(inputValue.value)
-	})
-
-	watch(() => [inputValue.value, props.placeholder, isComposing.value], ([value, placeholder, composing] : [string, string, boolean]) => {
-		showPlaceholder.value = value == '' && placeholder != '' && !composing;
-	})
-
 	watch(() => [
 		style.get('font-size'),
 		style.get('color'),
@@ -681,13 +739,13 @@
 	watch(() => props.cursorSpacing, (newValue : number) => {
 		inputView?.updateCursorSpacing(newValue)
 	})
-	// 光标色：优先 cursor-color 属性；未设置时取 CSS caret-color（支持 css 变量控制），都没有则跟原生默认
+	// 光标色：优先 cursor-color 属性，其次 CSS caret-color，都未设置时使用主题默认色
 	const resolvedCursorColor = computed(() : string => {
 		if (props.cursorColor != '') {
 			return props.cursorColor
 		}
 		const caretColor = style.get('caret-color')
-		return caretColor == null ? '' : caretColor
+		return caretColor || (isDarkTheme.value ? '#0A84FF' : '#007AFF')
 	})
 	watch(resolvedCursorColor, (newValue : string) => {
 		inputView?.updateCursorColor(newValue)
@@ -733,6 +791,10 @@
 	// #ifdef APP-IOS
 	function onNativeViewReady() {
 		const rawProps = instance.rawProps
+		// Object v-bind can supply a value without a direct rawProps key.
+		if (inputValue.value !== '' && (rawProps == null || !('value' in rawProps))) {
+			inputView?.updateValue(inputValue.value)
+		}
 		for(const key in rawProps) {
 			switch (key) {
 				case 'value':
@@ -821,6 +883,7 @@
 		})
 		inputView?.updateColor(valueColor.value)
 		inputView?.updateCursorColor(caretColor.value)
+		inputView?.updateSelectionColor(selectionColor.value)
 	}
 	// #endif
 
@@ -943,8 +1006,7 @@
 	}
 
 	function beginHarmonyFocusAttempt() {
-		const harmonyDisabled = props.disabled === true || props.disabled === 'true'
-		if (harmonyDisabled) return
+		if (propDisabled.value) return
 		ensureHarmonyKeyboardHeightListener()
 		beginHarmonyInputKeyboardAvoid(harmonyPositionOwner)
 		clearHarmonyFocusAttemptTimer()
@@ -1042,10 +1104,11 @@
 	}
 
 	function onInput(e : UniInputEvent) {
+		const newValue = e.detail?.value
+		if (typeof newValue != 'string') return
 		const detail = e.detail as unknown as HarmonyInputEventDetail
 		isComposing.value = detail.composing == true
 		if (isComposing.value) return
-		const newValue = e.detail.value
 		if (newValue !== inputValue.value) {
 			inputValue.value = newValue;
 			inputElement?.updateValue(newValue);
@@ -1343,24 +1406,6 @@
 		// #endif
 
 		// #ifndef APP-ANDROID
-		watch(() => props.value, (newValue : string) => {
-			if (newValue == inputValue.value) return
-			const value = newValue != null ? newValue : ''
-			inputValue.value = normalizeByMaxLength(value.toString())
-			// #ifdef APP-IOS
-			inputView?.updateValue(inputValue.value)
-			// #endif
-			// #ifdef APP-HARMONY
-			inputElement?.updateValue(inputValue.value);
-			// #endif
-		})
-
-		// #ifdef APP-IOS
-		watch(() => [inputValue.value, props.placeholder, isComposing.value], ([value, placeholder, composing] : [string, string, boolean]) => {
-			showPlaceholder.value = value == '' && placeholder != '' && !composing;
-		})
-		// #endif
-
 		// Harmony style and native properties are synchronized by the
 		// change:input-* bindings on native-view. These watchers are only
 		// required by the iOS NativeInputView implementation.
@@ -1620,12 +1665,7 @@
 		transform: translateY(-50%);
 		left: 0;
 		right: 0;
-		color: #808080;
+		color: var(--uni-placeholder-text);
 		white-space: nowrap;
-	}
-	@media (prefers-color-scheme: dark) {
-		.uni-input-placeholder {
-			color: #5f5f5f;
-		}
 	}
 </style>

@@ -1,6 +1,10 @@
 import { GetSystemInfoOptions, GetSystemInfo, GetSystemInfoResult, SafeArea, SafeAreaInsets, GetSystemInfoSync, GetWindowInfo, GetWindowInfoResult } from "../interface.uts";
 import { UTSiOS } from "DCloudUTSFoundation";
-import { UIScreen , UIDevice ,UIApplication } from 'UIKit';
+// #ifdef VUE3-VAPOR
+import { CutoutRect, IOSOcclusion, UniRect } from "../interface.uts";
+import { NSNull } from 'Foundation';
+// #endif
+import { UIDevice, UIInterfaceOrientation } from 'UIKit';
 export const getSystemInfo : GetSystemInfo = function (options : GetSystemInfoOptions) {
 	const result = getSystemInfoSync();
 	const success = options.success;
@@ -16,11 +20,7 @@ export const getSystemInfoSync : GetSystemInfoSync = function () : GetSystemInfo
 	
 	const osVersion = UIDevice.current.systemVersion
 	
-	let deviceOrientation = 'portrait'
-	const orient = UIApplication.shared.statusBarOrientation;
-	if (orient == UIInterfaceOrientation.landscapeLeft || orient == UIInterfaceOrientation.landscapeRight) {
-	    deviceOrientation = "landscape";
-	 }
+	const deviceOrientation = getOrientation()
 	
 	const result : GetSystemInfoResult = {
 		SDKVersion: "",
@@ -37,7 +37,7 @@ export const getSystemInfoSync : GetSystemInfoSync = function () : GetSystemInfo
 		deviceBrand: "apple",
 		deviceModel: UTSiOS.getModel(),
 		deviceType: deviceType,
-		devicePixelRatio: Number.from(UIScreen.main.scale),
+		devicePixelRatio: windowInfo.pixelRatio,
 		deviceOrientation: deviceOrientation,
 		language: UTSiOS.getOsLanguage(),
 		model: UTSiOS.getModel(),
@@ -85,7 +85,141 @@ const systemInfoConvertVersionCode = function(version: string): number {
 	return 0
 }
 
+function getOrientation() : string {
+	const windowScene = UTSiOS.getKeyWindow().windowScene
+	if (windowScene != null) {
+		const orientation = windowScene!.interfaceOrientation
+		if (orientation == UIInterfaceOrientation.landscapeLeft || orientation == UIInterfaceOrientation.landscapeRight) {
+			return "landscape"
+		}
+	}
+	return "portrait"
+}
+
+// #ifdef VUE3-VAPOR
+function getWindowInfoNumber(map: Map<string, any> | null, key: string, fallback: number = 0): number {
+	return (map?.get(key) as number | null) ?? fallback
+}
+
+function getDivision(window: Map<string, any>): Array<UniRect> {
+	const result: Array<UniRect> = []
+	const values = window.get("division") as Array<Map<string, any>> | null
+	values?.forEach((value: Map<string, any>) => {
+		const rect: UniRect = {
+			left: getWindowInfoNumber(value, "left"),
+			top: getWindowInfoNumber(value, "top"),
+			width: getWindowInfoNumber(value, "width"),
+			height: getWindowInfoNumber(value, "height")
+		}
+		result.push(rect)
+	})
+	return result
+}
+
+function getCutoutArea(window: Map<string, any>): Array<CutoutRect> {
+	const result: Array<CutoutRect> = []
+	const values = window.get("cutoutArea") as Array<Map<string, any>> | null
+	values?.forEach((value: Map<string, any>) => {
+		const rect: CutoutRect = {
+			left: getWindowInfoNumber(value, "left"),
+			top: getWindowInfoNumber(value, "top"),
+			right: getWindowInfoNumber(value, "right"),
+			bottom: getWindowInfoNumber(value, "bottom")
+		}
+		result.push(rect)
+	})
+	return result
+}
+
+function getIOSOcclusion(window: Map<string, any>): IOSOcclusion | null {
+	const value = window.get("iosOcclusion")
+	if (value == null || UTSiOS.instanceof(value, NSNull.self)) {
+		return null
+	}
+	const rect = value as Map<string, any>
+	const width = rect.get("alignedWidth")
+	const alignedWidth: number | null = width == null || UTSiOS.instanceof(width, NSNull.self)
+		? null : width as number
+	const height = rect.get("alignedHeight")
+	const alignedHeight: number | null = height == null || UTSiOS.instanceof(height, NSNull.self)
+		? null : height as number
+	const result: IOSOcclusion = {
+		left: getWindowInfoNumber(rect, "left"),
+		top: getWindowInfoNumber(rect, "top"),
+		right: getWindowInfoNumber(rect, "right"),
+		bottom: getWindowInfoNumber(rect, "bottom"),
+		alignedWidth: alignedWidth,
+		alignedHeight: alignedHeight
+	}
+	return result
+}
+
+function getScreenCornerMetrics(window: Map<string, any>): UTSJSONObject | null {
+	const metrics = window.get("screenCornerMetrics")
+	if (metrics == null || UTSiOS.instanceof(metrics, NSNull.self)) {
+		return null
+	}
+	return new UTSJSONObject(metrics as Map<string, any>)
+}
+
+function getFoldState(): string {
+	switch (UTSiOS.getHingeStatus() ?? "unknown") {
+		case "closed":
+			return "folded"
+		case "fully-open":
+			return "unfolded"
+		case "partially-open":
+			return "partiallyFolded"
+		default:
+			return "unknown"
+	}
+}
+
+function getWindowInfoResult(): GetWindowInfoResult {
+	// 尺寸、安全区和折叠区域必须来自同一个 Runtime 窗口快照。
+	const window = UTSiOS.getWindowInfo()
+	const insets = window.get("safeAreaInsets") as Map<string, any> | null
+	const area = window.get("safeArea") as Map<string, any> | null
+	const safeAreaInsets: SafeAreaInsets = {
+		left: getWindowInfoNumber(insets, "left"),
+		top: getWindowInfoNumber(insets, "top"),
+		right: getWindowInfoNumber(insets, "right"),
+		bottom: getWindowInfoNumber(insets, "bottom")
+	}
+	const safeArea: SafeArea = {
+		left: getWindowInfoNumber(area, "left"),
+		top: getWindowInfoNumber(area, "top"),
+		right: getWindowInfoNumber(area, "right"),
+		bottom: getWindowInfoNumber(area, "bottom"),
+		width: getWindowInfoNumber(area, "width"),
+		height: getWindowInfoNumber(area, "height")
+	}
+	const result: GetWindowInfoResult = {
+		pixelRatio: getWindowInfoNumber(window, "pixelRatio", 1),
+		screenWidth: getWindowInfoNumber(window, "screenWidth"),
+		screenHeight: getWindowInfoNumber(window, "screenHeight"),
+		windowWidth: getWindowInfoNumber(window, "windowWidth"),
+		windowHeight: getWindowInfoNumber(window, "windowHeight"),
+		statusBarHeight: getWindowInfoNumber(window, "statusBarHeight"),
+		windowTop: getWindowInfoNumber(window, "windowTop"),
+		windowBottom: getWindowInfoNumber(window, "windowBottom"),
+		safeArea: safeArea,
+		safeAreaInsets: safeAreaInsets,
+		screenTop: getWindowInfoNumber(window, "screenTop"),
+		cutoutArea: getCutoutArea(window),
+		iosOcclusion: getIOSOcclusion(window),
+		division: getDivision(window),
+		screenCornerMetrics: getScreenCornerMetrics(window),
+		navigationBarHeight: getWindowInfoNumber(window, "navigationBarHeight", 44),
+		foldState: "unknown"
+	}
+	return result
+}
+// #endif
+
+// #ifndef VUE3-VAPOR
 function getWindowInfoResult() : GetWindowInfoResult {
+	const keyWindow = UTSiOS.getKeyWindow()
 	let insets : Map<string, any> = UTSiOS.getSafeAreaInsets()
 	let window : Map<string, any> = UTSiOS.getWindowInfo()
 	
@@ -95,8 +229,15 @@ function getWindowInfoResult() : GetWindowInfoResult {
 	const windowBottom = window.get("windowBottom") as number
 	
 	
-	const screenWidth = Number.from(UIScreen.main.bounds.width)
-	const screenHeight = Number.from(UIScreen.main.bounds.height)
+	let screenWidth = Number.from(keyWindow.bounds.width)
+	let screenHeight = Number.from(keyWindow.bounds.height)
+	let pixelRatio = Number.from(keyWindow.traitCollection.displayScale)
+	const windowScene = keyWindow.windowScene
+	if (windowScene != null) {
+		screenWidth = Number.from(windowScene!.screen.bounds.width)
+		screenHeight = Number.from(windowScene!.screen.bounds.height)
+		pixelRatio = Number.from(windowScene!.screen.scale)
+	}
 	
 	const insetLeft = insets.get("left") as number
 	const insetRight = insets.get("right") as number
@@ -129,7 +270,7 @@ function getWindowInfoResult() : GetWindowInfoResult {
 	const screenTop = 0;
 	
 	const result : GetWindowInfoResult = {
-		pixelRatio: Number.from(UIScreen.main.scale),
+		pixelRatio: pixelRatio,
 		screenWidth: screenWidth,
 		screenHeight: screenHeight,
 		windowWidth: windowWidth,
@@ -139,13 +280,25 @@ function getWindowInfoResult() : GetWindowInfoResult {
 		windowBottom: windowBottom,
 		safeArea: safeArea,
 		safeAreaInsets: safeAreaInsets,
-		screenTop: screenTop
+		screenTop: screenTop,
+		// #ifdef UNI-APP-X
+		cutoutArea: null,
+		iosOcclusion: null,
+		division: [],
+		screenCornerMetrics: null,
+		navigationBarHeight: 44,
+		foldState: "unknown"
+		// #endif
 	};
 	
 	return result;
 }
+// #endif
 
 export const getWindowInfo: GetWindowInfo = function(): GetWindowInfoResult {
-	
-	return getWindowInfoResult();
+	const result = getWindowInfoResult()
+	// #ifdef VUE3-VAPOR
+	result.foldState = getFoldState()
+	// #endif
+	return result
 }

@@ -1,8 +1,37 @@
 <template>
-	<view style="align-items: center; justify-content: center;" class="fab" @click="handleClick">
+	<!-- #ifdef uniVersion>=5.36 -->
+	<text class="uni-fab-text fab" hover-class="uni-fab-button-press" hover-stay-time="70" hover-start-time="20"
+	<!-- #ifdef MP -->
+	@click="handleClick"
+	<!-- #endif -->
+	<!-- #ifdef WEB -->
+	:tabindex="'0'"
+	@keydown="onKeydown"
+	<!-- #endif -->
+	>{{`\uE650`}}</text>
+	<!-- #endif -->
+
+	<!-- #ifdef uniVersion<5.36 -->
+	<view
+		style="align-items: center; justify-content: center;"
+		class="fab"
+		:class="plusClass.length > 0 ? 'fab-custom-plus' : ''"
+		@click="handleClick"
+		<!-- #ifdef WEB -->
+		:tabindex="'0'"
+		@keydown="onKeydown"
+		<!-- #endif -->
+	>
+		<!-- #ifdef WEB || MP -->
+		<!-- 保留自定义样式的承载节点，竖线由伪元素绘制 -->
+		<view v-if="plusClass.length > 0" class="plus" :class="plusClass" style="position: absolute;"></view>
+		<!-- #endif -->
+		<!-- #ifdef APP -->
 		<view flatten class="plus" :class="plusClass" style="position: absolute;"></view>
 		<view flatten class="plus" :class="plusClass" style="position: absolute;transform: rotate(90deg);"></view>
+		<!-- #endif -->
 	</view>
+	<!-- #endif -->
 </template>
 <script lang="ts" setup>
   /**
@@ -10,38 +39,18 @@
    * @description 悬浮加号按钮组件
    * @uniPlatform {
    *   "app": {
-   *     "android": {
-   *       "uniVer": "x",
-   *       "unixVer": "5.07",
-   *       "unixVaporVer": "5.21"
-   *     },
-   *     "ios": {
-   *       "uniVer": "x",
-   *       "unixVer": "5.07",
-   *       "unixVaporVer": "5.11"
-   *     },
-   *     "harmony": {
-   *       "uniVer": "x",
-   *       "unixVer": "5.07",
-   *       "unixVaporVer": "5.07"
-   *     }
+   *     "android": {"unixVaporVer": "5.21"},
+   *     "ios": {"unixVaporVer": "5.11"},
+   *     "harmony": {"unixVaporVer": "5.07"}
    *   },
    *   "mp": {
-   *     "weixin": {
-   *       "uniVer": "x",
-   *       "unixVer": "5.07"
-   *     },
-   *     "alipay": {
-   *       "uniVer": "x",
-   *       "unixVer": "5.31"
-   *     }
+   *     "weixin": {"unixVer": "5.07"},
+   *     "alipay": {"unixVer": "5.31"}
    *   },
-   *   "web": {
-   *     "uniVer": "x",
-   *     "unixVer": "5.07"
-   *   }
+   *   "web": {"unixVer": "5.07"}
    * }
    */
+	// #ifdef uniVersion<5.36
 	defineOptions({
 		externalClasses: ['plus-class']
 	})
@@ -51,97 +60,87 @@
 		 * @default ""
 		 * @uniPlatform {
 		 *   "app": {
-		 *     "android": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.07",
-		 *       "unixVaporVer": "5.21"
-		 *     },
-		 *     "ios": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.07",
-		 *       "unixVaporVer": "5.11"
-		 *     },
-		 *     "harmony": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.07",
-		 *       "unixVaporVer": "5.07"
-		 *     }
+		 *     "android": {"unixVaporVer": "5.21"},
+		 *     "ios": {"unixVaporVer": "5.11"},
+		 *     "harmony": {"unixVaporVer": "5.07"}
 		 *   },
 		 *   "mp": {
-		 *     "weixin": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.07"
-		 *     },
-		 *     "alipay": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.31"
-		 *     }
+		 *     "weixin": {"unixVer": "5.07"},
+		 *     "alipay": {"unixVer": "5.31"}
 		 *   },
-		 *   "web": {
-		 *     "uniVer": "x",
-		 *     "unixVer": "5.07"
-		 *   }
+		 *   "web": {"unixVer": "5.07"}
 		 * }
 		 */
 		plusClass: { type: String, default: "" }
 	})
-	const emit = defineEmits<{
-		/**
-		 * @description 点击事件，参数为事件对象，类型为 UniPointerEvent
-		 * @uniPlatform {
-		 *   "app": {
-		 *     "android": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.07",
-		 *       "unixVaporVer": "5.21"
-		 *     },
-		 *     "ios": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.07",
-		 *       "unixVaporVer": "5.11"
-		 *     },
-		 *     "harmony": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.07",
-		 *       "unixVaporVer": "5.07"
-		 *     }
-		 *   },
-		 *   "mp": {
-		 *     "weixin": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.07"
-		 *     },
-		 *     "alipay": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.31"
-		 *     }
-		 *   },
-		 *   "web": {
-		 *     "uniVer": "x",
-		 *     "unixVer": "5.07"
-		 *   }
-		 * }
-		 */
-		click: [event: UniPointerEvent]
-	}>()
+	// #endif
 
-	const handleClick = (event: UniPointerEvent) => {
+	// #ifdef MP
+	const emit = defineEmits<{ click: [event: UniPointerEvent] }>()
+	function handleClick(event : UniPointerEvent) {
 		emit('click', event)
 	}
+	// #endif
+
+	// #ifdef WEB
+	const onKeydown = (event : KeyboardEvent) : void => {
+	if (event.ctrlKey || event.altKey || event.shiftKey || event.metaKey) return
+		const key = event.key as string
+		if (key == 'Enter' || key == ' ') {
+			event.preventDefault()
+			const target = event.currentTarget as HTMLElement
+			target.click()
+		}
+	}
+	// #endif
 </script>
 <style>
+	.uni-fab-text {
+		font-family: uni-icon;
+		font-size: 22px;
+		font-weight: 900;
+		transform: rotate(45deg);
+		/* rotate: 45deg; */
+		color: var(--uni-text-on-primary);
+		/* #ifdef APP */
+		line-height: 44px;
+		/* #endif */
+		align-content: center;
+		text-align: center;
+	}
 	.fab {
-		position: relative;
 		width: 44px;
 		height: 44px;
-		background-color: #007AFF;
+		background-color: var(--uni-primary-color,#007AFF);
 		border-radius: 50%;
 		box-shadow: 0 1px 5px 2px rgba(0, 0, 0, .3);
+		margin: 6px;
 		/* #ifdef WEB */
 		cursor: pointer;
+		outline: none;
 		/* #endif */
 	}
+	.uni-fab-button-press{
+		transform: rotate(45deg) scale(0.98);
+	}
 
+	/* #ifdef WEB */
+	@media (hover: hover) and (pointer: fine) {
+		.fab:hover {
+			background-color: oklch(from var(--uni-primary-color) calc(l + 0.05) c h);
+		}
+	}
+
+	.fab:focus-visible {
+		box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff), 0 1px 5px 2px rgba(0, 0, 0, .3);
+	}
+	@media (prefers-color-scheme: dark) {
+		.fab:focus-visible { box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff), 0 1px 5px 2px rgba(0, 0, 0, .3); }
+	}
+
+	/* #endif */
+
+	/* #ifdef uniVersion<5.36 */
 	.plus {
 		background-color: white;
 		border-radius: 2px; 	/* 给加号边缘一点圆角 */
@@ -149,4 +148,47 @@
 		height: 2px;
 	}
 
+	/* #ifdef WEB || MP */
+	.plus {
+		/* 竖线旋转后超出横线尺寸，需覆盖uni-view默认的裁剪样式 */
+		overflow: visible;
+	}
+
+	.fab::before,
+	.fab::after {
+		content: '';
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		width: 40%;
+		height: 2px;
+		background-color: white;
+		border-radius: 2px;
+		transform: translate(-50%, -50%);
+		pointer-events: none;
+	}
+
+	.fab::after {
+		transform: translate(-50%, -50%) rotate(90deg);
+	}
+
+	.fab-custom-plus::before,
+	.fab-custom-plus::after {
+		content: none;
+	}
+
+	.plus::after {
+		content: '';
+		position: absolute;
+		left: 0;
+		top: 0;
+		width: 100%;
+		height: 100%;
+		background-color: inherit;
+		border-radius: inherit;
+		transform: rotate(90deg);
+		pointer-events: none;
+	}
+	/* #endif */
+	/* #endif */
 </style>

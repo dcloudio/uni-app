@@ -1,8 +1,6 @@
 export interface Uni {
   /**
     * 创建一个 WebSocket 连接。
-    * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/request/websocket.html#connectsocket
-    * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/websocket-global.html#connectsocket
     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/websocket-global.html#connectsocket
     * @uniPlatform
     {
@@ -26,44 +24,30 @@ export interface Uni {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "4.41"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "5.31"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         }
       },
       "web": {
@@ -87,8 +71,6 @@ export interface Uni {
     * @description
     * 监听WebSocket连接打开事件。
     * @deprecated 已废弃，使用 SocketTask 的 onOpen 替换。
-    * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/request/websocket.html#onsocketopen
-    * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/websocket-global.html#onsocketopen
     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/websocket-global.html#onsocketopen
     * @uniPlatform
     {
@@ -112,44 +94,30 @@ export interface Uni {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "4.41"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "5.31"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         }
       },
       "web": {
@@ -169,8 +137,6 @@ export interface Uni {
   /**
     * 监听WebSocket错误。
     * @deprecated 已废弃，使用 SocketTask 的 onError 替换。
-    * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/request/websocket.html#onsocketerror
-    * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/websocket-global.html#onsocketerror
     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/websocket-global.html#onsocketerror
     * @uniPlatform
     {
@@ -194,44 +160,30 @@ export interface Uni {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "4.41"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "5.31"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         }
       },
       "web": {
@@ -251,8 +203,6 @@ export interface Uni {
   /**
     * 通过 WebSocket 连接发送数据，需要先 uni.connectSocket，并在 uni.onSocketOpen 回调之后才能发送。
     * @deprecated 已废弃，使用 SocketTask 的 send 替换。
-    * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/request/websocket.html#sendsocketmessage
-    * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/websocket-global.html#sendsocketmessage
     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/websocket-global.html#sendsocketmessage
     * @uniPlatform
     {
@@ -276,44 +226,30 @@ export interface Uni {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "4.41"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "5.31"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         }
       },
       "web": {
@@ -333,8 +269,6 @@ export interface Uni {
   /**
     * 监听WebSocket接受到服务器的消息事件。
     * @deprecated 已废弃，使用 SocketTask 的 onMessage 替换。
-    * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/request/websocket.html#onsocketmessage
-    * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/websocket-global.html#onsocketmessage
     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/websocket-global.html#onsocketmessage
     * @uniPlatform
     {
@@ -358,44 +292,30 @@ export interface Uni {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "4.41"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "5.31"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         }
       },
       "web": {
@@ -415,8 +335,6 @@ export interface Uni {
   /**
     * 关闭 WebSocket 连接。
     * @deprecated 已废弃，使用 SocketTask 的 close 替换。
-    * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/request/websocket.html#closesocket
-    * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/websocket-global.html#closesocket
     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/websocket-global.html#closesocket
     * @uniPlatform
     {
@@ -440,44 +358,30 @@ export interface Uni {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "4.41"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "5.31"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         }
       },
       "web": {
@@ -495,8 +399,6 @@ export interface Uni {
   /**
     * 监听WebSocket关闭。
     * @deprecated 已废弃，使用 SocketTask 的 onClose 替换。
-    * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/request/websocket.html#onsocketclose
-    * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/websocket-global.html#onsocketclose
     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/websocket-global.html#onsocketclose
     * @uniPlatform
     {
@@ -520,44 +422,30 @@ export interface Uni {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "4.41"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "5.31"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         }
       },
       "web": {
@@ -577,6 +465,20 @@ export interface Uni {
 
 export type ConnectSocket = (options: ConnectSocketOptions) => SocketTask;
 export type ConnectSocketSuccess = {
+    /**
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "√", "uniUtsPlugin": "3.91", "unixVer": "3.91" },
+     *     "ios": { "uniVer": "√", "uniUtsPlugin": "4.11", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
+     */
     errMsg: string
 };
 type ConnectSocketSuccessCallback = (result: ConnectSocketSuccess) => void;
@@ -590,6 +492,20 @@ export type ConnectSocketErrorCode = 600009;
  * 连接调用失败的错误回调参数
  */
 export interface ConnectSocketFail extends IUniError {
+    /**
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "√", "uniUtsPlugin": "3.91", "unixVer": "3.91" },
+     *     "ios": { "uniVer": "√", "uniUtsPlugin": "4.11", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
+     */
     errCode: ConnectSocketErrorCode;
 };
 
@@ -601,6 +517,7 @@ export type ConnectSocketOptions = {
    * 开发者服务器接口地址
    * @uniPlatform
     {
+   *   "web": { "uniVer": "√", "unixVer": "4.0" },
       "app": {
         "android": {
           "uniVer": "√",
@@ -621,44 +538,30 @@ export type ConnectSocketOptions = {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "4.41"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "5.31"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         }
       }
     }
@@ -670,7 +573,9 @@ export type ConnectSocketOptions = {
    * @defaultValue null
    * @uniPlatform
     {
+   *   "web": { "uniVer": "√", "unixVer": "4.0" },
       "app": {
+   *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" },
         "android": {
           "uniVer": "√",
           "uniUtsPlugin": "3.91",
@@ -685,44 +590,30 @@ export type ConnectSocketOptions = {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "4.41"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "5.31"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         }
       }
     }
@@ -734,7 +625,9 @@ export type ConnectSocketOptions = {
    * @defaultValue null
    * @uniPlatform
     {
+   *   "web": { "uniVer": "√", "unixVer": "4.0" },
       "app": {
+   *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" },
         "android": {
           "uniVer": "√",
           "uniUtsPlugin": "3.91",
@@ -749,44 +642,30 @@ export type ConnectSocketOptions = {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "4.41"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "5.31"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         }
       }
     }
@@ -796,18 +675,54 @@ export type ConnectSocketOptions = {
   /**
    * 接口调用成功的回调函数
    * @defaultValue null
+   * @uniPlatform {
+   *   "app": {
+   *     "android": { "uniVer": "√", "uniUtsPlugin": "3.91", "unixVer": "3.91" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "4.11", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+   *   },
+   *   "mp": {
+   *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+   *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+   *   },
+   *   "web": { "uniVer": "√", "unixVer": "4.0" }
+   * }
    */
   success?: ConnectSocketSuccessCallback | null,
 
   /**
    * 接口调用失败的回调函数
    * @defaultValue null
+   * @uniPlatform {
+   *   "app": {
+   *     "android": { "uniVer": "√", "uniUtsPlugin": "3.91", "unixVer": "3.91" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "4.11", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+   *   },
+   *   "mp": {
+   *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+   *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+   *   },
+   *   "web": { "uniVer": "√", "unixVer": "4.0" }
+   * }
    */
   fail?: ConnectSocketFailCallback | null,
 
   /**
    * 接口调用结束的回调函数（调用成功、失败都会执行）
    * @defaultValue null
+   * @uniPlatform {
+   *   "app": {
+   *     "android": { "uniVer": "√", "uniUtsPlugin": "3.91", "unixVer": "3.91" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "4.11", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+   *   },
+   *   "mp": {
+   *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+   *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+   *   },
+   *   "web": { "uniVer": "√", "unixVer": "4.0" }
+   * }
    */
   complete?: ConnectSocketCompleteCallback | null
 };
@@ -815,6 +730,18 @@ export type ConnectSocketOptions = {
 export type GeneralCallbackResult = {
     /**
      * 错误信息
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "√", "uniUtsPlugin": "3.91", "unixVer": "3.91" },
+     *     "ios": { "uniVer": "√", "uniUtsPlugin": "4.11", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
      */
     errMsg: string
 };
@@ -840,6 +767,20 @@ export type SendSocketMessageErrorCode =
  * 发送失败的错误回调参数
  */
 export interface SendSocketMessageFail extends IUniError {
+    /**
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "√", "uniUtsPlugin": "3.91", "unixVer": "3.91" },
+     *     "ios": { "uniVer": "√", "uniUtsPlugin": "4.11", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
+     */
     errCode: SendSocketMessageErrorCode;
 };
 export type SendSocketMessageOptions = {
@@ -849,6 +790,7 @@ export type SendSocketMessageOptions = {
    * @type {SocketDataOptions}
    * @uniPlatform
     {
+   *   "web": { "uniVer": "√", "unixVer": "4.0" },
       "app": {
         "android": {
           "uniVer": "√",
@@ -869,44 +811,30 @@ export type SendSocketMessageOptions = {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "4.41"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "5.31"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         }
       }
     }
@@ -916,18 +844,54 @@ export type SendSocketMessageOptions = {
   /**
    * 接口调用成功的回调函数
    * @defaultValue null
+   * @uniPlatform {
+   *   "app": {
+   *     "android": { "uniVer": "√", "uniUtsPlugin": "3.91", "unixVer": "3.91" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "4.11", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+   *   },
+   *   "mp": {
+   *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+   *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+   *   },
+   *   "web": { "uniVer": "√", "unixVer": "4.0" }
+   * }
    */
   success?: ((result: GeneralCallbackResult) => void) | null,
 
   /**
    * 接口调用失败的回调函数
    * @defaultValue null
+   * @uniPlatform {
+   *   "app": {
+   *     "android": { "uniVer": "√", "uniUtsPlugin": "3.91", "unixVer": "3.91" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "4.11", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+   *   },
+   *   "mp": {
+   *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+   *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+   *   },
+   *   "web": { "uniVer": "√", "unixVer": "4.0" }
+   * }
    */
   fail?: ((result: SendSocketMessageFail) => void) | null,
 
   /**
    * 接口调用结束的回调函数（调用成功、失败都会执行）
    * @defaultValue null
+   * @uniPlatform {
+   *   "app": {
+   *     "android": { "uniVer": "√", "uniUtsPlugin": "3.91", "unixVer": "3.91" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "4.11", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+   *   },
+   *   "mp": {
+   *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+   *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+   *   },
+   *   "web": { "uniVer": "√", "unixVer": "4.0" }
+   * }
    */
   complete?: ((result: any) => void) | null
 };
@@ -938,6 +902,7 @@ export type CloseSocketOptions = {
    * @defaultValue 1000
    * @uniPlatform
     {
+   *   "web": { "uniVer": "√", "unixVer": "4.0" },
       "app": {
         "android": {
           "uniVer": "√",
@@ -958,44 +923,30 @@ export type CloseSocketOptions = {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "4.41"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "5.31"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         }
       }
     }
@@ -1007,6 +958,7 @@ export type CloseSocketOptions = {
    * @defaultValue ""
    * @uniPlatform
     {
+   *   "web": { "uniVer": "√", "unixVer": "4.0" },
       "app": {
         "android": {
           "uniVer": "√",
@@ -1027,44 +979,30 @@ export type CloseSocketOptions = {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "4.41"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "5.31"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         }
       }
     }
@@ -1074,18 +1012,54 @@ export type CloseSocketOptions = {
   /**
    * 接口调用成功的回调函数
    * @defaultValue null
+   * @uniPlatform {
+   *   "app": {
+   *     "android": { "uniVer": "√", "uniUtsPlugin": "3.91", "unixVer": "3.91" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "4.11", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+   *   },
+   *   "mp": {
+   *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+   *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+   *   },
+   *   "web": { "uniVer": "√", "unixVer": "4.0" }
+   * }
    */
   success?: ((result: GeneralCallbackResult) => void) | null,
 
   /**
    * 接口调用失败的回调函数
    * @defaultValue null
+   * @uniPlatform {
+   *   "app": {
+   *     "android": { "uniVer": "√", "uniUtsPlugin": "3.91", "unixVer": "3.91" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "4.11", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+   *   },
+   *   "mp": {
+   *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+   *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+   *   },
+   *   "web": { "uniVer": "√", "unixVer": "4.0" }
+   * }
    */
   fail?: ((result: GeneralCallbackResult) => void) | null,
 
   /**
    * 接口调用结束的回调函数（调用成功、失败都会执行）
    * @defaultValue null
+   * @uniPlatform {
+   *   "app": {
+   *     "android": { "uniVer": "√", "uniUtsPlugin": "3.91", "unixVer": "3.91" },
+   *     "ios": { "uniVer": "√", "uniUtsPlugin": "4.11", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+   *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+   *   },
+   *   "mp": {
+   *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+   *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+   *   },
+   *   "web": { "uniVer": "√", "unixVer": "4.0" }
+   * }
    */
   complete?: ((result: GeneralCallbackResult) => void) | null
 };
@@ -1095,6 +1069,7 @@ export type OnSocketOpenCallbackResult = {
    * 连接成功的 HTTP 响应 Header
    * @uniPlatform
     {
+   *   "web": { "uniVer": "√", "unixVer": "4.0" },
       "app": {
         "android": {
           "uniVer": "√",
@@ -1115,44 +1090,30 @@ export type OnSocketOpenCallbackResult = {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "4.41"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "5.31"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         }
       }
     }
@@ -1166,6 +1127,7 @@ export type OnSocketMessageCallbackResult = {
    * @type {SocketDataOptions}
    * @uniPlatform
     {
+   *   "web": { "uniVer": "√", "unixVer": "4.0" },
       "app": {
         "android": {
           "uniVer": "√",
@@ -1186,44 +1148,30 @@ export type OnSocketMessageCallbackResult = {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "4.41"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "5.31"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         }
       }
     }
@@ -1234,8 +1182,6 @@ export type OnSocketMessageCallbackResult = {
 export interface SocketTask {
   /**
     * 通过 WebSocket 连接发送数据
-    * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/request/socket-task.html#sockettask-send
-    * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/websocket-global.html#send
     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/websocket-global.html#send
     * @uniPlatform
     {
@@ -1259,44 +1205,30 @@ export interface SocketTask {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "4.41"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "5.31"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         }
       },
       "web": {
@@ -1313,8 +1245,6 @@ export interface SocketTask {
 
   /**
     * 关闭 WebSocket 连接
-    * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/request/socket-task.html#sockettask-close
-    * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/websocket-global.html#close
     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/websocket-global.html#close
     * @uniPlatform
     {
@@ -1338,44 +1268,30 @@ export interface SocketTask {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "4.41"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "5.31"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         }
       },
       "web": {
@@ -1392,8 +1308,6 @@ export interface SocketTask {
 
   /**
     * 监听 WebSocket 连接打开事件
-    * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/request/socket-task.html#sockettask-onopen
-    * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/websocket-global.html#onopen
     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/websocket-global.html#onopen
     * @uniPlatform
     {
@@ -1417,44 +1331,30 @@ export interface SocketTask {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "4.41"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "5.31"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         }
       },
       "web": {
@@ -1471,8 +1371,6 @@ export interface SocketTask {
 
   /**
     * 监听 WebSocket 连接关闭事件
-    * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/request/socket-task.html#sockettask-onclose
-    * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/websocket-global.html#onclose
     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/websocket-global.html#onclose
     * @uniPlatform
     {
@@ -1496,44 +1394,30 @@ export interface SocketTask {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "4.41"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "5.31"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         }
       },
       "web": {
@@ -1553,8 +1437,6 @@ export interface SocketTask {
     * onError()
     * @description
     * 监听 WebSocket 错误
-    * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/request/socket-task.html#sockettask-onerror
-    * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/websocket-global.html#onerror
     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/websocket-global.html#onerror
     * @uniPlatform
     {
@@ -1578,44 +1460,30 @@ export interface SocketTask {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "4.41"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "5.31"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         }
       },
       "web": {
@@ -1633,8 +1501,6 @@ export interface SocketTask {
 
   /**
     * 监听 WebSocket 接受到服务器的消息事件
-    *  @tutorial_uni_app https://uniapp.dcloud.net.cn/api/request/socket-task.html#sockettask-onmessage
-    *  @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/websocket-global.html#onmessage
     *  @tutorial https://doc.dcloud.net.cn/uni-app-x/api/websocket-global.html#onmessage
     * @uniPlatform
     {
@@ -1658,44 +1524,30 @@ export interface SocketTask {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "4.41"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "5.31"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         }
       },
       "web": {
@@ -1717,6 +1569,18 @@ export type OnSocketOpen = (options: OnSocketOpenCallback) => void;
 export type OnSocketErrorCallbackResult = {
     /**
      * 错误信息
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "√", "uniUtsPlugin": "3.91", "unixVer": "3.91" },
+     *     "ios": { "uniVer": "√", "uniUtsPlugin": "4.11", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
      */
     errMsg: string
 };
@@ -1735,6 +1599,7 @@ export type OnSocketCloseCallbackResult = {
    * 一个数字值表示关闭连接的状态号，表示连接被关闭的原因。
    * @uniPlatform
     {
+   *   "web": { "uniVer": "√", "unixVer": "4.0" },
       "app": {
         "android": {
           "uniVer": "√",
@@ -1755,44 +1620,30 @@ export type OnSocketCloseCallbackResult = {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "4.41"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "5.31"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         }
       }
     }
@@ -1803,6 +1654,7 @@ export type OnSocketCloseCallbackResult = {
    * 一个可读的字符串，表示连接被关闭的原因。
    * @uniPlatform
     {
+   *   "web": { "uniVer": "√", "unixVer": "4.0" },
       "app": {
         "android": {
           "uniVer": "√",
@@ -1823,44 +1675,30 @@ export type OnSocketCloseCallbackResult = {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "4.41"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "5.31"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         }
       }
     }

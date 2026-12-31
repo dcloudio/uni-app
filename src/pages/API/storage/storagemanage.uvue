@@ -70,12 +70,15 @@
 				</view>
 				<view class="edit-row" v-if="!isEditing">
 					<text class="edit-label">类型</text>
-					<radio-group class="edit-type-group" @change="onValueTypeChange">
-						<view v-for="vt in valueTypeOptions" :key="vt" class="edit-type-radio">
-							<radio :value="vt" :checked="editValueType===vt" />
-							<text>{{ vt }}</text>
-						</view>
-					</radio-group>
+					<enum-data-checkbox
+						class="flex-1"
+						:model-value="editValueType"
+						:items="valueTypeItems"
+						mode="default"
+						item-class="edit-type-radio"
+						:show-toast="false"
+						@change="onValueTypeChange"
+					/>
 				</view>
 				<view class="popup-actions">
 					<button class="btn mr-20 btn-cancel" type="default" @click="closeEdit">取消</button>
@@ -88,6 +91,9 @@
 </template>
 
 <script setup lang="ts">
+	import { createEnumItems } from '@/components/enum-data-checkbox/enum-data-checkbox-types'
+	const valueTypeItems = computed(() => createEnumItems(valueTypeOptions))
+
 	type StorageItem = {
 		key : string
 		value : string
@@ -112,7 +118,7 @@
 	valueTypeDefaultMap.set('Boolean', 'true')
 	valueTypeDefaultMap.set('Object', `{"name": "张三","age": 12}`)
 	valueTypeDefaultMap.set('Array', `[1, "hello", true, { "key": "value" }]`)
-  // 自动化测试使用
+	// 自动化测试使用
 	const isTestMode = ref(false)
 
 	function getStorageList() : StorageList {
@@ -300,7 +306,7 @@
 		}
 	}
 	function confirmDelete(index : number) {
-    // 自动化测试时不显示模态弹窗
+		// 自动化测试时不显示模态弹窗
 		if (!isTestMode.value) {
 			uni.showModal({
 				title: '确认操作',
@@ -352,8 +358,8 @@
 	function getDetailIndex() : number {
 		return storageList.value.findIndex(item => item.key === detailItem.value.key)
 	}
-	function onValueTypeChange(e : UniRadioGroupChangeEvent) {
-		const type = e.detail.value
+	function onValueTypeChange(value : string) {
+		const type = value
 		editValueType.value = type
 		if (valueTypeDefaultMap.has(type)) {
 			editValue.value = valueTypeDefaultMap.get(type) ?? ''
@@ -381,6 +387,9 @@
 </script>
 
 <style>
+	.flex-1 {
+		flex: 1;
+	}
 	.container {
 		--storage-surface-background: #fff;
 		--storage-text-color: #333;

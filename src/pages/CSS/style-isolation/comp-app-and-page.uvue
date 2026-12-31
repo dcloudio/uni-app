@@ -1,14 +1,14 @@
 <template>
 	<view class="component-container">
-    <!-- TODO 目前 app 端相同权重的 class 是根据class值域的书写顺序决定的，标准web是根据定义的顺序决定，先调整书写顺序，后续统一拉齐 -->
-    <!-- 原来书写顺序：global-box page-box com-box -->
-    <!-- 临时调整书写顺序：global-box com-box page-box -->
+		<!-- TODO 目前 app 端相同权重的 class 是根据class值域的书写顺序决定的，标准web是根据定义的顺序决定，先调整书写顺序，后续统一拉齐 -->
+		<!-- 原来书写顺序：global-box page-box com-box -->
+		<!-- 临时调整书写顺序：global-box com-box page-box -->
 		<view class="global-box com-box page-box">
 			<text class="com-text">多样式 - {{text}}</text>
 		</view>
 		<view class="global-box">
-      <!-- 原来书写顺序：com-text global-text -->
-      <!-- 临时调整书写顺序：global-text com-text -->
+			<!-- 原来书写顺序：com-text global-text -->
+			<!-- 临时调整书写顺序：global-text com-text -->
 			<text class="global-text com-text">全局样式(预期字体大小18px，背景蓝色)</text>
 		</view>
 		<view class="page-box">
@@ -24,12 +24,12 @@
 	defineOptions({
 		styleIsolation: 'app-and-page'
 	})
-    defineProps({
-        text: {
-            type: String,
-            default: 'app-and-page'
-        }
-    })
+		defineProps({
+				text: {
+						type: String,
+						default: 'app-and-page'
+				}
+		})
 </script>
 
 <style>

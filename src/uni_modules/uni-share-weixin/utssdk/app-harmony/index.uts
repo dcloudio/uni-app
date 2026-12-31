@@ -3,8 +3,13 @@ import { getRealPath, getAbilityContext } from '@dcloudio/uni-runtime';
 import { Helper } from './helper.uts';
 import { UniShareWeixinProvider } from '../interface.uts';
 import { ShareWeixinErrorCode, ShareWeixinError } from '../unierror.uts';
-import { BusinessError } from '@kit.BasicServicesKit';
-import { fileUri } from '@kit.CoreFileKit';
+import { BusinessError, deviceInfo } from '@kit.BasicServicesKit';
+import { fileIo, fileUri } from '@kit.CoreFileKit';
+import { util } from '@kit.ArkTS';
+
+/**
+ * 微信分享文档：https://developers.weixin.qq.com/doc/oplatform/Mobile_App/Share_and_Favorites/ohos.html
+ */
 
 type OnWXReq = (req: wxopensdk.BaseReq) => void;
 type OnWXResp = (resp: wxopensdk.BaseResp) => void;
@@ -13,7 +18,6 @@ interface ShareTextOptions {
   scene: number
   text: string
   title: string | undefined
-  description: string | undefined
 }
 
 interface ShareImageOptions {
@@ -44,6 +48,7 @@ interface ShareMiniProgramOptions {
   scene: number
   id: string
   path: string | undefined
+  webpageUrl: string | undefined
   miniprogramType: wxopensdk.WXMiniProgramType | undefined
   thumbData: ArrayBuffer | undefined
   title: string | undefined
@@ -62,6 +67,8 @@ const WX_APPID = 'WX_APPID'
 const DEFAULT_SCENE = 'WXSceneSession';
 const TITLE_MAX_BYTES = 512;
 const SUMMARY_MAX_BYTES = 1024;
+const TEXT_MAX_BYTES = 10 * 1024;
+const SEND_TIMEOUT_MS = 30000;
 
 enum ShareType {
   WEBPAGE = 0,
@@ -90,20 +97,24 @@ class UniShareWeixinProviderImpl implements UniShareWeixinProvider {
     }
   }
 
-  shareVideo(options: ShareVideoOptions): void {
+  shareVideo(options: ShareVideoOptions): Promise<void> {
     const videoObject = new wxopensdk.WXVideoObject();
     videoObject.videoUrl = options.videoUrl;
     const mediaMessage = new wxopensdk.WXMediaMessage();
     mediaMessage.title = options.title;
     mediaMessage.description = options.description;
     mediaMessage.mediaObject = videoObject;
-    this.sendShareRequest(options.scene, mediaMessage);
+    if (options.thumbData) {
+      mediaMessage.thumbData = new Uint8Array(options.thumbData);
+    }
+    return this.sendShareRequest(options.scene, mediaMessage);
   }
 
-  shareMiniProgram(options: ShareMiniProgramOptions): void {
+  shareMiniProgram(options: ShareMiniProgramOptions): Promise<void> {
     const miniProgramObject = new wxopensdk.WXMiniProgramObject();
     miniProgramObject.userName = options.id;
     miniProgramObject.path = options.path;
+    miniProgramObject.webpageUrl = options.webpageUrl;
     miniProgramObject.miniprogramType = options.miniprogramType
     const mediaMessage = new wxopensdk.WXMediaMessage();
     mediaMessage.mediaObject = miniProgramObject;
@@ -112,10 +123,10 @@ class UniShareWeixinProviderImpl implements UniShareWeixinProvider {
     if (options.thumbData) {
       mediaMessage.thumbData = new Uint8Array(options.thumbData);
     }
-    this.sendShareRequest(options.scene, mediaMessage);
+    return this.sendShareRequest(options.scene, mediaMessage);
   }
 
-  shareWebpage(options: ShareWebpageOptions): void {
+  shareWebpage(options: ShareWebpageOptions): Promise<void> {
     const webpageObject = new wxopensdk.WXWebpageObject();
     webpageObject.webpageUrl = options.webpageUrl;
     const mediaMessage = new wxopensdk.WXMediaMessage();
@@ -125,10 +136,10 @@ class UniShareWeixinProviderImpl implements UniShareWeixinProvider {
     if (options.thumbData) {
       mediaMessage.thumbData = new Uint8Array(options.thumbData);
     }
-    this.sendShareRequest(options.scene, mediaMessage);
+    return this.sendShareRequest(options.scene, mediaMessage);
   }
 
-  shareImage(options: ShareImageOptions): void {
+  shareImage(options: ShareImageOptions): Promise<void> {
     const imageObject = new wxopensdk.WXImageObject();
     if (typeof options.imageData !== 'undefined') {
       imageObject.imageData = options.imageData;
@@ -139,35 +150,33 @@ class UniShareWeixinProviderImpl implements UniShareWeixinProvider {
     mediaMessage.title = options.title;
     mediaMessage.description = options.description;
     mediaMessage.mediaObject = imageObject;
-    this.sendShareRequest(options.scene, mediaMessage);
+    return this.sendShareRequest(options.scene, mediaMessage);
   }
 
-  shareText(options: ShareTextOptions): void {
+  shareText(options: ShareTextOptions): Promise<void> {
     const textObject = new wxopensdk.WXTextObject();
     textObject.text = options.text;
     const mediaMessage = new wxopensdk.WXMediaMessage();
     mediaMessage.title = options.title;
-    mediaMessage.description = options.description;
     mediaMessage.mediaObject = textObject;
-    this.sendShareRequest(options.scene, mediaMessage);
+    return this.sendShareRequest(options.scene, mediaMessage);
   }
 
-  openCustomerServiceChat(options: ShareOptions): void {
+  openCustomerServiceChat(options: ShareOptions): Promise<void> {
       const req = new wxopensdk.OpenCustomerServiceChatReq()
       req.corpId = options.corpid ?? undefined
       req.url = options.customerUrl ?? undefined
-      this.handleSendReqResult(this.WXApi?.sendReq(getAbilityContext()!, req))
+      return this.sendRequest(req)
   }
 
   async share(options: ShareOptions) {
-    try {
+    const send = async (): Promise<void> => {
       if (!this.APP_ID) {
         throw Helper.getError(ShareWeixinErrorCode.APP_ID_NOT_FOUND)
       }
 
       if (options.openCustomerServiceChat) {
-          this.openCustomerServiceChat(options)
-          return
+        return this.openCustomerServiceChat(options)
       }
 
       if (options.scene && !SCENES.has(options.scene)) {
@@ -179,9 +188,9 @@ class UniShareWeixinProviderImpl implements UniShareWeixinProvider {
         throw Helper.getError(ShareWeixinErrorCode.PARAMETERS_INVALID, `title字段不能超过 ${TITLE_MAX_BYTES} 个字节`)
       }
 
-      if (options.summary && Helper.len(options.summary) > SUMMARY_MAX_BYTES) {
+      if (options.type !== ShareType.TEXT && options.summary && Helper.len(options.summary) > SUMMARY_MAX_BYTES) {
         // 不能超过1kb
-        throw Helper.getError(ShareWeixinErrorCode.PARAMETERS_INVALID, `title字段不能超过 ${SUMMARY_MAX_BYTES} 个字节`)
+        throw Helper.getError(ShareWeixinErrorCode.PARAMETERS_INVALID, `summary字段不能超过 ${SUMMARY_MAX_BYTES} 个字节`)
       }
 
       // 默认分享到聊天
@@ -192,13 +201,13 @@ class UniShareWeixinProviderImpl implements UniShareWeixinProvider {
           await this.handleWebpageShare(options);
           break;
         case ShareType.TEXT:
-          this.handleTextShare(options);
+          await this.handleTextShare(options);
           break;
         case ShareType.IMAGE:
           await this.handleImageShare(options);
           break;
         case ShareType.MUSIC:
-          this.handleMusicShare(options);
+          await this.handleMusicShare(options);
           break;
         case ShareType.VIDEO:
           await this.handleVideoShare(options);
@@ -209,62 +218,49 @@ class UniShareWeixinProviderImpl implements UniShareWeixinProvider {
         default:
           throw Helper.getError(ShareWeixinErrorCode.TYPE_NOT_FOUND)
       }
-      options?.success?.({} as ShareSuccess)
+    }
+
+    try {
+      await send()
     } catch (error) {
       // 错误处理
       const err = error as BusinessError
       const uniErr = new ShareWeixinError(err.code as ShareErrorCode, err.message)
 
       options?.fail?.(uniErr)
+      return
     }
-  }
-
-  private async createThumbData(imageUrl: string | undefined): Promise<ArrayBuffer | undefined> {
-    if (!imageUrl) {
-      return undefined;
-    }
-    const imageData = await Helper.getImageBuffer(imageUrl);
-    return imageData;
+    options?.success?.({} as ShareSuccess)
   }
 
   private async handleWebpageShare(options: ShareOptions): Promise<void> {
     if (!options.href) {
       throw Helper.getError(ShareWeixinErrorCode.PARAMETERS_INVALID, "分享的网页地址不能为空")
     }
-    let thumbData: ArrayBuffer | undefined = undefined
-    if (options.imageUrl) {
-      thumbData = await this.createThumbData(options.imageUrl)
-    }
-    this.shareWebpage({
+    return this.shareWebpage({
       scene: SCENES.get(options.scene!)!,
       webpageUrl: options.href!,
-      thumbData: thumbData,
+      thumbData: options.imageUrl ? await Helper.thumbImage(options.imageUrl) : undefined,
       title: options.title,
       description: options.summary
     } as ShareWebpageOptions)
   }
 
-  private handleTextShare(options: ShareOptions): void {
+  private handleTextShare(options: ShareOptions): Promise<void> {
     if (!options.summary) {
       throw Helper.getError(ShareWeixinErrorCode.PARAMETERS_INVALID, "分享的内容不能为空")
     }
-    this.shareText({
+    // 纯文本的 summary 是消息正文，使用 WXTextObject 的 10 KB 上限。
+    if (Helper.len(options.summary) > TEXT_MAX_BYTES) {
+      throw Helper.getError(ShareWeixinErrorCode.PARAMETERS_INVALID, `summary字段不能超过 ${TEXT_MAX_BYTES} 个字节`)
+    }
+    return this.shareText({
       scene: SCENES.get(options.scene!)!,
       text: options.summary!,
-      title: options.title,
-      description: options.summary
+      title: options.title
     } as ShareTextOptions);
   }
 
-  /**
-   * 之前由于微信SDK官网上标注 imageUri 只支持有限格式的图片，因此中间转了一次 base64，处理的有问题，导致用户特定的图片无法分享
-   *
-   * 根据用户反馈只要是本地图片不限制图片格式，测试后确实如此
-   * 现在改为如
-   *    本地图片：data/storage/el2 的图片直接转 uri 分享，data/storage/el1 的图片（如：/static/logo.png）转 base64 分享
-   *    网络图片下载到本地转 uri 分享
-   * 但是 data/storage/el1 的图片还是需要转成 base64，否则会报错参数非法
-   */
   private async handleImageShare(options: ShareOptions): Promise<void> {
     if (!options.imageUrl) {
       throw Helper.getError(ShareWeixinErrorCode.PARAMETERS_INVALID, "图片地址不能为空")
@@ -272,21 +268,33 @@ class UniShareWeixinProviderImpl implements UniShareWeixinProvider {
 
     let imageData: string | undefined = undefined
     const imageUrl = getRealPath(options.imageUrl!);
-    const imageLocalTempFilePath = await Helper.uniDownloadImage(imageUrl);
-    // data/storage/el1 的 uri 会报错参数非法
-    if (imageLocalTempFilePath.startsWith('/data/storage/el1')) {
-        imageData = Helper.getBase64(await Helper.getImageBuffer(imageLocalTempFilePath));
-        if (typeof imageData === 'string' && imageData.length > 102400) {
-            imageData = undefined;
+    let imagePath = await Helper.uniDownloadImage(imageUrl);
+    // 实测 el2 本地图片和下载后的网络图片可直接通过 URI 分享，应用层无需过滤格式。
+    // el1 包内资源直接传 URI 会报参数非法。超出 Base64 上限时，先把原图复制到应用临时目录。
+    if (imagePath.startsWith('/data/storage/el1/')) {
+      // OpenSDK 1.0.26 在 API 24 起将 Base64 字符串的上限提高到 256 KB。
+      const base64Limit = (deviceInfo.sdkApiVersion >= 24 ? 256 : 100) * 1024
+      try {
+        const stat = await fileIo.stat(imagePath)
+        // Base64 每 3 字节编码为 4 个字符，超限时无需将整个文件读入内存。
+        if (stat.size <= base64Limit / 4 * 3) {
+          imageData = Helper.getBase64(await Helper.getLocalFile(imagePath))
+        } else {
+          const extension = imagePath.match(/\.[a-z0-9]{1,8}$/i)?.[0] ?? ''
+          const tempDir = getAbilityContext()!.getApplicationContext().tempDir
+          const tempPath = `${tempDir}/uni-share-${util.generateRandomUUID()}${extension}`
+          await fileIo.copyFile(imagePath, tempPath)
+          imagePath = tempPath
         }
+      } catch (error) {
+        throw Helper.getError(ShareWeixinErrorCode.LOAD_LOCAL_FILEPATH_ERROR, (error as BusinessError).message)
+      }
     }
-    // 实测，只要是本地图片且不超过 30MB 均可分享
-    const imageUri = fileUri.getUriFromPath(imageLocalTempFilePath);
 
-    this.shareImage({
+    return this.shareImage({
       scene: SCENES.get(options.scene!)!,
       imageData: imageData,
-      imageUrl: imageUri,
+      imageUrl: imageData == null ? fileUri.getUriFromPath(imagePath) : '',
       title: options.title,
       description: options.summary
     } as ShareImageOptions)
@@ -300,53 +308,61 @@ class UniShareWeixinProviderImpl implements UniShareWeixinProvider {
     if (!options.mediaUrl) {
       throw Helper.getError(ShareWeixinErrorCode.PARAMETERS_INVALID, "分享的视频地址不能为空")
     }
-    let thumbData: ArrayBuffer | undefined
-    if (options.imageUrl) {
-      thumbData = await this.createThumbData(options.imageUrl)
-    }
-    this.shareVideo({
+    return this.shareVideo({
       scene: SCENES.get(options.scene!)!,
       videoUrl: options.mediaUrl!,
-      thumbData: thumbData,
+      thumbData: options.imageUrl ? await Helper.thumbImage(options.imageUrl) : undefined,
       title: options.title,
       description: options.summary
     } as ShareVideoOptions);
   }
 
   private async handleMiniProgramShare(options: ShareOptions): Promise<void> {
+    if (options.scene !== DEFAULT_SCENE) {
+      throw Helper.getError(ShareWeixinErrorCode.SCENE_NOT_SUPPORT, '小程序仅支持分享到聊天界面')
+    }
     if (!options.miniProgram || !options.miniProgram.id) {
       throw Helper.getError(ShareWeixinErrorCode.PARAMETERS_INVALID, "需要填写小程序的原始ID")
     }
     const miniProgram = options.miniProgram!
-    let thumbData: ArrayBuffer | undefined
-    if (options.imageUrl) {
-      thumbData = await this.createThumbData(options.imageUrl)
-    }
-    this.shareMiniProgram({
+    return this.shareMiniProgram({
       scene: SCENES.get(options.scene!)!,
       id: miniProgram.id,
       path: miniProgram.path,
+      webpageUrl: miniProgram.webUrl ?? options.href ?? undefined,
       miniprogramType: miniProgram.type ?? wxopensdk.WXMiniProgramType.RELEASE,
-      thumbData: thumbData,
+      thumbData: options.imageUrl ? await Helper.thumbImage(options.imageUrl) : undefined,
       title: options.title,
       description: options.summary
     } as ShareMiniProgramOptions)
   }
 
-  private sendShareRequest(scene: number, mediaMessage: wxopensdk.WXMediaMessage): void {
+  private sendShareRequest(scene: number, mediaMessage: wxopensdk.WXMediaMessage): Promise<void> {
     const req = new wxopensdk.SendMessageToWXReq();
     req.scene = scene;
     req.message = mediaMessage;
-    this.handleSendReqResult(this.WXApi?.sendReq(getAbilityContext()!, req))
+    return this.sendRequest(req)
   }
 
-  private handleSendReqResult(sendReqResult?: wxopensdk.SendReqResultWrap) {
-    Promise.resolve(sendReqResult).then((value)=>{
-        if (!value) {
-            throw Helper.getError(ShareWeixinErrorCode.WEI_XIN_APP_MAYBE_NOT_INSTALL);
-        }
-    }).catch((err: BusinessError) => {
-        throw Helper.getError(ShareWeixinErrorCode.SEND_REQUEST_FAILED, err.message);
-    })
+  private async sendRequest(req: wxopensdk.BaseReq): Promise<void> {
+    let timer: number | undefined
+    try {
+      // 只等待 SDK 确认请求是否发出，不等待用户在微信中的操作。
+      let result = this.WXApi!.sendReq(getAbilityContext()!, req)
+      if (typeof result !== 'boolean') {
+        // SDK 未返回拉起结果时，通过超时结束本次调用，迟到的结果不会再次触发回调。
+        const timeout = new Promise<boolean>((_, reject) => {
+          timer = setTimeout(() => reject(new Error('等待微信 SDK 响应超时')), SEND_TIMEOUT_MS)
+        })
+        result = await Promise.race([result, timeout])
+      }
+      if (result === true) return
+    } catch (error) {
+      throw Helper.getError(ShareWeixinErrorCode.SEND_REQUEST_FAILED, (error as BusinessError)?.message)
+    } finally {
+      if (timer != null) clearTimeout(timer)
+    }
+    // openLink 拉起失败也会返回 false，不能据此判定微信未安装。
+    throw Helper.getError(ShareWeixinErrorCode.SEND_REQUEST_FAILED)
   }
 }

@@ -5,7 +5,7 @@ describe('time-format', () => {
 
   beforeEach(async () => {
     page = await program.reLaunch(PAGE_PATH)
-    await page.waitFor('scroll-view')
+    await page.waitFor('.datetime-input')
   })
 
   async function setPageData(newData) {

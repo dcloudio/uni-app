@@ -1,158 +1,158 @@
 <template>
-    <view style="align-items: center;align-self: center;">
-      <view class="iconContainer">
-        <view class="iconItem" v-for="item in uniIcons">
-          <text class="icon" :style="{'font-weight': data.fontWeight, 'font-style': data.fontStyle}">{{String.fromCharCode(parseInt(item.code,16))}}</text>
-          <text class="code">\u{{item.code}}</text>
-          <text class="name">{{item.name}}</text>
-        </view>
-      </view>
+		<view style="align-items: center;align-self: center;">
+			<view class="iconContainer">
+				<view class="iconItem" v-for="item in uniIcons">
+					<text class="icon" :style="{'font-weight': data.fontWeight, 'font-style': data.fontStyle}">{{String.fromCharCode(parseInt(item.code,16))}}</text>
+					<text class="code">\u{{item.code}}</text>
+					<text class="name">{{item.name}}</text>
+				</view>
+			</view>
 
-    </view>
+		</view>
 </template>
 
 <script setup lang="ts">
 
-  type Icon = {
-    name : string,
-    code : string,
-  }
+	type Icon = {
+		name : string,
+		code : string,
+	}
 
-  const uniIcons = ref([ //图标数据
-    {
-      'name':'back',
-      'code':'E601',
-    },
-    // #ifndef WEB || MP
-    {
-      'name':'forward',
-      'code':'E600',
-    },
-    {
-      'name':'share',
-      'code':'E602',
-    },
-    {
-      'name':'favorites',
-      'code':'E604',
-    },
-    {
-      'name':'home',
-      'code':'E605',
-    },
-    {
-      'name':'more',
-      'code':'E606',
-    },
-    // #endif
-    {
-      'name':'close',
-      'code':'E650',
-    },
-    // #ifndef WEB || MP
-    {
-      'name':'down',
-      'code':'E661',
-    },
-    {
-      'name':'circle',
-      'code':'EA01',
-    },
-    // #endif
-    {
-      'name':'warn',
-      'code':'EA0F',
-    },
-    {
-      'name':'info',
-      'code':'EA03',
-    },
-    // #ifndef WEB || MP
-    {
-      'name':'info circle',
-      'code':'EA04',
-    },
-    {
-      'name':'success',
-      'code':'EA06',
-    },
-    {
-      'name':'success circle',
-      'code':'EA07',
-    },
-    // #endif
-    {
-      'name':'success no circle',
-      'code':'EA08',
-    },
-    // #ifndef WEB || MP
-    {
-      'name':'cancel circle',
-      'code':'EA0B',
-    },
-    {
-      'name':'clear',
-      'code':'EA14',
-    },
-    {
-      'name':'download',
-      'code':'EA19',
-    },
-    {
-      'name':'waitnig',
-      'code':'EA1E',
-    },
-    // #endif
-    {
-      'name':'search',
-      'code':'EA23',
-    }
-  ] as Icon[])
-  // 自动化测试
-  const data = reactive({
-    fontWeight: 'normal',
-    fontStyle: 'normal'
-  })
+	const uniIcons = ref([ //图标数据
+		{
+			'name':'back',
+			'code':'E601',
+		},
+		// #ifndef WEB || MP
+		{
+			'name':'forward',
+			'code':'E600',
+		},
+		{
+			'name':'share',
+			'code':'E602',
+		},
+		{
+			'name':'favorites',
+			'code':'E604',
+		},
+		{
+			'name':'home',
+			'code':'E605',
+		},
+		{
+			'name':'more',
+			'code':'E606',
+		},
+		// #endif
+		{
+			'name':'close',
+			'code':'E650',
+		},
+		// #ifndef WEB || MP
+		{
+			'name':'down',
+			'code':'E661',
+		},
+		{
+			'name':'circle',
+			'code':'EA01',
+		},
+		// #endif
+		{
+			'name':'warn',
+			'code':'EA0F',
+		},
+		{
+			'name':'info',
+			'code':'EA03',
+		},
+		// #ifndef WEB || MP
+		{
+			'name':'info circle',
+			'code':'EA04',
+		},
+		{
+			'name':'success',
+			'code':'EA06',
+		},
+		{
+			'name':'success circle',
+			'code':'EA07',
+		},
+		// #endif
+		{
+			'name':'success no circle',
+			'code':'EA08',
+		},
+		// #ifndef WEB || MP
+		{
+			'name':'cancel circle',
+			'code':'EA0B',
+		},
+		{
+			'name':'clear',
+			'code':'EA14',
+		},
+		{
+			'name':'download',
+			'code':'EA19',
+		},
+		{
+			'name':'waitnig',
+			'code':'EA1E',
+		},
+		// #endif
+		{
+			'name':'search',
+			'code':'EA23',
+		}
+	] as Icon[])
+	// 自动化测试
+	const data = reactive({
+		fontWeight: 'normal',
+		fontStyle: 'normal'
+	})
 
-  const changeStyle = () => {
-    data.fontWeight = 'bold'
-    data.fontStyle = 'italic'
-  }
+	const changeStyle = () => {
+		data.fontWeight = 'bold'
+		data.fontStyle = 'italic'
+	}
 
 	defineExpose({
-	  changeStyle,
-	  data
+		changeStyle,
+		data
 	})
 
 </script>
 
 <style>
 .iconContainer {
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: center;
+	flex-direction: row;
+	flex-wrap: wrap;
+	justify-content: center;
 }
 .iconItem {
-  width: 100px;
-  height: 150px;
-  justify-content: center;
-  align-items: center;
+	width: 100px;
+	height: 150px;
+	justify-content: center;
+	align-items: center;
 }
 .icon {
-  width: 48px;
-  height: 48px;
-  font-family: uni-icon;
-  font-size: 42px;
-  line-height: 48px;
-  color: #333;
-  margin-bottom: 8px;
+	width: 48px;
+	height: 48px;
+	font-family: uni-icon;
+	font-size: 42px;
+	line-height: 48px;
+	color: #333;
+	margin-bottom: 8px;
 }
 .code {
-  font-size: 14px;
-  color: #f00;
+	font-size: 14px;
+	color: #f00;
 }
 .name {
-  font-size: 12px;
-  color: #000;
+	font-size: 12px;
+	color: #000;
 }
 </style>

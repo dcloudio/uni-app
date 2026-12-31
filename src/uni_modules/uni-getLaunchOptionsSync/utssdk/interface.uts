@@ -2,9 +2,7 @@ export type OnLaunchOptions = {
     /**
      * 首次启动时的页面路径。返回值与App.onLaunch的回调参数一致
      *
-     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/get-launch-options-sync.html
-    * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/get-launch-options-sync.html
-     * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/getLaunchOptionsSync.html
+     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/launch.html
      * @uniPlatform {
      *  "app": {
      *    "android": {
@@ -25,44 +23,30 @@ export type OnLaunchOptions = {
      *  },
      *  "mp": {
      *    "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "5.31"
      *    },
      *    "baidu": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
-     *        "unixVer": "x"
      *    },
      *    "toutiao": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
-     *        "unixVer": "x"
      *    },
      *    "lark": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
-     *        "unixVer": "x"
      *    },
      *    "qq": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
-     *        "unixVer": "x"
      *    },
      *    "kuaishou": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
-     *        "unixVer": "x"
      *    },
      *    "jd": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
-     *        "unixVer": "x"
      *    }
      *  },
      *  "web": {
@@ -75,9 +59,7 @@ export type OnLaunchOptions = {
     /**
      * 首次启动时的Scheme。返回值与App.onLaunch的回调参数一致
      *
-     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/get-launch-options-sync.html
-     * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/get-launch-options-sync.html
-     * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/getLaunchOptionsSync.html
+     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/launch.html
      * @uniPlatform {
      *  "app": {
      *    "android": {
@@ -98,44 +80,30 @@ export type OnLaunchOptions = {
      *  },
      *  "mp": {
      *    "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
      *        "unixVer": "x"
      *    },
      *    "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
      *        "unixVer": "x"
      *    },
      *    "baidu": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
-     *        "unixVer": "x"
      *    },
      *    "toutiao": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
-     *        "unixVer": "x"
      *    },
      *    "lark": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
-     *        "unixVer": "x"
      *    },
      *    "qq": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
-     *        "unixVer": "x"
      *    },
      *    "kuaishou": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
-     *        "unixVer": "x"
      *    },
      *    "jd": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
-     *        "unixVer": "x"
      *    }
      *  },
      *  "web": {
@@ -148,9 +116,7 @@ export type OnLaunchOptions = {
     /**
      * 首次启动时的appLink。返回值与App.onLaunch的回调参数一致
      *
-     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/get-launch-options-sync.html
-     * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/get-launch-options-sync.html
-     * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/getLaunchOptionsSync.html
+     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/launch.html
      * @uniPlatform {
      *  "app": {
      *    "android": {
@@ -171,44 +137,30 @@ export type OnLaunchOptions = {
      *  },
      *  "mp": {
      *    "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
      *        "unixVer": "x"
      *    },
      *    "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
      *        "unixVer": "x"
      *    },
      *    "baidu": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
-     *        "unixVer": "x"
      *    },
      *    "toutiao": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
-     *        "unixVer": "x"
      *    },
      *    "lark": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
-     *        "unixVer": "x"
      *    },
      *    "qq": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
-     *        "unixVer": "x"
      *    },
      *    "kuaishou": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
-     *        "unixVer": "x"
      *    },
      *    "jd": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
-     *        "unixVer": "x"
      *    }
      *  },
      *  "web": {
@@ -221,9 +173,7 @@ export type OnLaunchOptions = {
     /**
      * 启动时的 query 参数
      *
-     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/get-launch-options-sync.html
-     * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/get-launch-options-sync.html
-     * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/getLaunchOptionsSync.html
+     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/launch.html
      * @uniPlatform {
      *  "app": {
      *    "android": {
@@ -244,44 +194,30 @@ export type OnLaunchOptions = {
      *  },
      *  "mp": {
      *    "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "5.31"
      *    },
      *    "baidu": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
-     *        "unixVer": "x"
      *    },
      *    "toutiao": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
-     *        "unixVer": "x"
      *    },
      *    "lark": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
-     *        "unixVer": "x"
      *    },
      *    "qq": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
-     *        "unixVer": "x"
      *    },
      *    "kuaishou": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
-     *        "unixVer": "x"
      *    },
      *    "jd": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
-     *        "unixVer": "x"
      *    }
      *  },
      *  "web": {
@@ -299,9 +235,7 @@ export interface Uni {
     /**
      * 获取首次启动时的参数。返回值与App.onLaunch的回调参数一致
      *
-     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/get-launch-options-sync.html
-     * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/get-launch-options-sync.html
-     * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/getLaunchOptionsSync.html
+     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/launch.html#getlaunchoptionssync
      * @uniPlatform {
      *  "app": {
      *    "android": {
@@ -322,44 +256,30 @@ export interface Uni {
      *  },
      *  "mp": {
      *    "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "5.31"
      *    },
      *    "baidu": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
-     *        "unixVer": "x"
      *    },
      *    "toutiao": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
-     *        "unixVer": "x"
      *    },
      *    "lark": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
-     *        "unixVer": "x"
      *    },
      *    "qq": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
-     *        "unixVer": "x"
      *    },
      *    "kuaishou": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
-     *        "unixVer": "x"
      *    },
      *    "jd": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
-     *        "unixVer": "x"
      *    }
      *  },
      *  "web": {

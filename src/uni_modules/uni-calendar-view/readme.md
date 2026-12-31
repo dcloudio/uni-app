@@ -328,3 +328,5 @@ function jump() {
 - `day-extras`、`holidays` 变化后需整体替换数组才会刷新，原地修改数组内元素不会触发刷新。
 - 范围模式下不会触发 `change` 与 `update:modelValue`，请使用 `range-change`、`update:range-start`、`update:range-end`。
 - `range-start-label`、`range-end-label` 的文案由使用者传入，组件不做国际化，便于按业务显示入住、离店等自定义文字。
+
+`day-class` 作用于日期数字，`day-selected-class` 在纯日期布局作用于标记、在附文布局作用于信息格。附文格内部文字颜色不随父容器颜色继承。

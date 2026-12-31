@@ -23,14 +23,50 @@ export type HideKeyboardCompleteCallback = (res : any) => void
 export type HideKeyboardOptions = {
 	/**
 	 * 接口调用成功的回调函数
+	 * @uniPlatform {
+	 *   "app": {
+	 *     "android": { "uniVer": "√", "unixVer": "4.71" },
+	 *     "ios": { "uniVer": "√", "unixVer": "4.71" },
+	 *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+	 *   },
+	 *   "mp": {
+	 *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+	 *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+	 *   },
+	 *   "web": { "uniVer": "√", "unixVer": "4.0" }
+	 * }
 	 */
 	success ?: HideKeyboardSuccessCallback | null,
 	/**
 	 * 接口调用失败的回调函数
+	 * @uniPlatform {
+	 *   "app": {
+	 *     "android": { "uniVer": "√", "unixVer": "4.71" },
+	 *     "ios": { "uniVer": "√", "unixVer": "4.71" },
+	 *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+	 *   },
+	 *   "mp": {
+	 *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+	 *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+	 *   },
+	 *   "web": { "uniVer": "√", "unixVer": "4.0" }
+	 * }
 	 */
 	fail ?: HideKeyboardFailCallback | null,
 	/**
 	 * 接口调用结束的回调函数（调用成功、失败都会执行）
+	 * @uniPlatform {
+	 *   "app": {
+	 *     "android": { "uniVer": "√", "unixVer": "4.71" },
+	 *     "ios": { "uniVer": "√", "unixVer": "4.71" },
+	 *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+	 *   },
+	 *   "mp": {
+	 *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+	 *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+	 *   },
+	 *   "web": { "uniVer": "√", "unixVer": "4.0" }
+	 * }
 	 */
 	complete ?: HideKeyboardCompleteCallback | null
 }
@@ -43,6 +79,18 @@ export type OnKeyboardHeightChangeCallback = (res : OnKeyboardHeightChangeCallba
 export type OnKeyboardHeightChangeCallbackResult = {
 	/**
 	 * 键盘高度
+	 * @uniPlatform {
+	 *   "app": {
+	 *     "android": { "uniVer": "√", "unixVer": "4.71" },
+	 *     "ios": { "uniVer": "√", "unixVer": "4.71" },
+	 *     "harmony": { "uniVer": "5.08", "unixVer": "5.08", "unixVaporVer": "5.08" }
+	 *   },
+	 *   "mp": {
+	 *     "weixin": { "hostVer": "2.7", "uniVer": "√", "unixVer": "4.41" },
+	 *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+	 *   },
+	 *   "web": { "uniVer": "x", "unixVer": "x" }
+	 * }
 	 */
 	height : number
 }
@@ -74,7 +122,6 @@ export type OnKeyboardHeightChangeCallbackResult = {
 // 	 * @uniPlatform {
 // 	 *    "app": {
 // 	 *      "ios": {
-// 	*        "osVer": "12.0",
 // 	*        "uniVer": "√",
 // 	*        "unixVer": "4.61"
 // 	*      }
@@ -87,7 +134,6 @@ export type OnKeyboardHeightChangeCallbackResult = {
 // 	 * @uniPlatform {
 // 	 *    "app": {
 // 	 *      "ios": {
-// 	*        "osVer": "12.0",
 // 	*        "uniVer": "√",
 // 	*        "unixVer": "4.61"
 // 	*      }
@@ -101,23 +147,41 @@ export type OnKeyboardHeightChangeCallbackResult = {
 
 // }
 
+/**
+ * uni.onKeyboardAnimationChange参数定义
+ */
+export type OnKeyboardAnimationChangeCallback = (res : OnKeyboardAnimationChangeCallbackResult) => void
+
+export type OnKeyboardAnimationChangeCallbackResult = {
+	/**
+	 * 当前键盘高度，单位 px
+	 */
+	height : number,
+	/**
+	 * 键盘动画状态
+	 */
+	state : 'start' | 'running' | 'end'
+}
+
+export type OnKeyboardAnimationChange = (callback : OnKeyboardAnimationChangeCallback) => void;
+
+export type OffKeyboardAnimationChange = (callback ?: OnKeyboardAnimationChangeCallback | null) => void;
+
 export interface Uni {
 	/**
 	 * 隐藏键盘
 	 *
-	* @tutorial_uni_app https://uniapp.dcloud.net.cn/api/key.html#hidekeyboard
-	* @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/keyboard.html#hidekeyboard
-	* @tutorial https://doc.dcloud.net.cn/uni-app-x/api/keyboard.html#hidekeyboard
+	 * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/keyboard.html#hidekeyboard
 	 * @uniPlatform {
 	 *    "app": {
 	 *      "android": {
-	*        "uniVer": "√",
-	*        "unixVer": "4.71"
-	*      },
+	 *        "uniVer": "√",
+	 *        "unixVer": "4.71"
+	 *      },
 	 *      "ios": {
-	*        "uniVer": "√",
-	*        "unixVer": "4.71"
-	*      },
+	 *        "uniVer": "√",
+	 *        "unixVer": "4.71"
+	 *      },
 	 *      "harmony": {
 	 *        "uniVer": "4.23",
 	 *        "unixVer": "4.61",
@@ -126,44 +190,30 @@ export interface Uni {
 	 *  },
 	 *  "mp": {
 	 *    "weixin": {
-	 *        "hostVer": "√",
 	 *        "uniVer": "√",
 	 *        "unixVer": "4.41"
 	 *    },
 	 *    "alipay": {
-	 *        "hostVer": "√",
 	 *        "uniVer": "√",
 	 *        "unixVer": "5.31"
 	 *    },
 	 *    "baidu": {
-	 *        "hostVer": "√",
-	 *        "uniVer": "√",
-	 *        "unixVer": "x"
+	 *        "uniVer": "√"
 	 *    },
 	 *    "toutiao": {
-	 *        "hostVer": "√",
-	 *        "uniVer": "√",
-	 *        "unixVer": "x"
+	 *        "uniVer": "√"
 	 *    },
 	 *    "lark": {
-	 *        "hostVer": "√",
-	 *        "uniVer": "√",
-	 *        "unixVer": "x"
+	 *        "uniVer": "√"
 	 *    },
 	 *    "qq": {
-	 *        "hostVer": "√",
-	 *        "uniVer": "√",
-	 *        "unixVer": "x"
+	 *        "uniVer": "√"
 	 *    },
 	 *    "kuaishou": {
-	 *        "hostVer": "√",
-	 *        "uniVer": "√",
-	 *        "unixVer": "x"
+	 *        "uniVer": "√"
 	 *    },
 	 *    "jd": {
-	 *        "hostVer": "√",
-	 *        "uniVer": "√",
-	 *        "unixVer": "x"
+	 *        "uniVer": "√"
 	 *    }
 	 *  },
 	 *  "web": {
@@ -177,19 +227,18 @@ export interface Uni {
 
 	/**
 	 * 监听键盘高度变化事件
-	* @tutorial_uni_app https://uniapp.dcloud.net.cn/api/key.html#onkeyboardheightchange
-	* @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/keyboard.html#onkeyboardheightchange
-	* @tutorial https://uniapp.dcloud.net.cn/api/key.html#onkeyboardheightchange
+	 *
+	 * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/keyboard.html#onkeyboardheightchange
 	 * @uniPlatform {
 	 *    "app": {
 	 *      "android": {
-	*        "uniVer": "√",
-	*        "unixVer": "4.71"
-	*      },
+	 *        "uniVer": "√",
+	 *        "unixVer": "4.71"
+	 *      },
 	 *      "ios": {
-	*        "uniVer": "√",
-	*        "unixVer": "4.71"
-	*      },
+	 *        "uniVer": "√",
+	 *        "unixVer": "4.71"
+	 *      },
 	 *      "harmony": {
 	 *        "uniVer": "5.08",
 	 *        "unixVer": "5.08",
@@ -203,39 +252,26 @@ export interface Uni {
 	 *        "unixVer": "4.41"
 	 *    },
 	 *    "alipay": {
-	 *        "hostVer": "√",
 	 *        "uniVer": "√",
 	 *        "unixVer": "5.31"
 	 *    },
 	 *    "baidu": {
-	 *        "hostVer": "√",
-	 *        "uniVer": "√",
-	 *        "unixVer": "x"
+	 *        "uniVer": "√"
 	 *    },
 	 *    "toutiao": {
-	 *        "hostVer": "√",
-	 *        "uniVer": "√",
-	 *        "unixVer": "x"
+	 *        "uniVer": "√"
 	 *    },
 	 *    "lark": {
-	 *        "hostVer": "√",
-	 *        "uniVer": "√",
-	 *        "unixVer": "x"
+	 *        "uniVer": "√"
 	 *    },
 	 *    "qq": {
-	 *        "hostVer": "√",
-	 *        "uniVer": "√",
-	 *        "unixVer": "x"
+	 *        "uniVer": "√"
 	 *    },
 	 *    "kuaishou": {
-	 *        "hostVer": "√",
-	 *        "uniVer": "√",
-	 *        "unixVer": "x"
+	 *        "uniVer": "√"
 	 *    },
 	 *    "jd": {
-	 *        "hostVer": "√",
-	 *        "uniVer": "√",
-	 *        "unixVer": "x"
+	 *        "uniVer": "√"
 	 *    }
 	 *  },
 	 *  "web": {
@@ -248,19 +284,18 @@ export interface Uni {
 
 	/**
 	 * 移除键盘高度变化事件的监听函数
-	* @tutorial_uni_app https://uniapp.dcloud.net.cn/api/key.html#offkeyboardheightchange
-	* @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/keyboard.html#offkeyboardheightchange
-	* @tutorial https://uniapp.dcloud.net.cn/api/key.html#offkeyboardheightchange
+	 *
+	 * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/keyboard.html#offkeyboardheightchange
 	 * @uniPlatform {
 	 *    "app": {
 	 *      "android": {
-	*        "uniVer": "√",
-	*        "unixVer": "4.71"
-	*      },
+	 *        "uniVer": "√",
+	 *        "unixVer": "4.71"
+	 *      },
 	 *      "ios": {
-	*        "uniVer": "√",
-	*        "unixVer": "4.71"
-	*      },
+	 *        "uniVer": "√",
+	 *        "unixVer": "4.71"
+	 *      },
 	 *      "harmony": {
 	 *        "uniVer": "5.08",
 	 *        "unixVer": "5.08",
@@ -274,39 +309,26 @@ export interface Uni {
 	 *        "unixVer": "4.41"
 	 *    },
 	 *    "alipay": {
-	 *        "hostVer": "√",
 	 *        "uniVer": "√",
 	 *        "unixVer": "5.31"
 	 *    },
 	 *    "baidu": {
-	 *        "hostVer": "√",
-	 *        "uniVer": "√",
-	 *        "unixVer": "x"
+	 *        "uniVer": "√"
 	 *    },
 	 *    "toutiao": {
-	 *        "hostVer": "√",
-	 *        "uniVer": "√",
-	 *        "unixVer": "x"
+	 *        "uniVer": "√"
 	 *    },
 	 *    "lark": {
-	 *        "hostVer": "√",
-	 *        "uniVer": "√",
-	 *        "unixVer": "x"
+	 *        "uniVer": "√"
 	 *    },
 	 *    "qq": {
-	 *        "hostVer": "√",
-	 *        "uniVer": "√",
-	 *        "unixVer": "x"
+	 *        "uniVer": "√"
 	 *    },
 	 *    "kuaishou": {
-	 *        "hostVer": "√",
-	 *        "uniVer": "√",
-	 *        "unixVer": "x"
+	 *        "uniVer": "√"
 	 *    },
 	 *    "jd": {
-	 *        "hostVer": "√",
-	 *        "uniVer": "√",
-	 *        "unixVer": "x"
+	 *        "uniVer": "√"
 	 *    }
 	 *  },
 	 *  "web": {
@@ -316,6 +338,29 @@ export interface Uni {
 	 * }
 	 */
 	offKeyboardHeightChange(id ?: number | null): void
+	/**
+	 * 监听键盘弹出或收起时动画的进度变化事件
+	 * @uniPlatform {
+	 *    "app": {
+	 *      "android": { "unixVer": "5.41" },
+	 *      "ios": { "unixVer": "5.41" },
+	 *      "harmony": { "unixVer": "5.41"}
+	 *    }
+	 * }
+	 */
+	onKeyboardAnimationChange: OnKeyboardAnimationChange
+
+	/**
+	 * 移除键盘动画进度变化事件的监听函数
+	 * @uniPlatform {
+	 *    "app": {
+	 *      "android": { "unixVer": "5.41" },
+	 *      "ios": { "unixVer": "5.41" },
+	 *      "harmony": { "unixVer": "5.41"}
+	 *    }
+	 * }
+	 */
+	offKeyboardAnimationChange: OffKeyboardAnimationChange
 
 	// getSelectedTextRange(options : GetSelectedTextRangeOptions): void
 }
@@ -325,5 +370,6 @@ export type HideKeyboard = (options ?: HideKeyboardOptions | null) => void;
 export type OnKeyboardHeightChange = (callback: OnKeyboardHeightChangeCallback) => number;
 
 export type OffKeyboardHeightChange = (id ?: number | null) => void;
+
 
 // export type GetSelectedTextRange = (options : GetSelectedTextRangeOptions) => void;

@@ -1,7 +1,4 @@
 <template>
-	<!-- #ifdef APP -->
-	<scroll-view style="flex: 1;padding: 6px;">
-	<!-- #endif -->
 		<text class="uni-h2">联系人写入 uni.addPhoneContact</text>
 		<text class="notice">有权限时直接写入联系人，无权限时呼起系统的联系人新建界面</text>
 
@@ -106,9 +103,6 @@
 		<view class="log-list">
 			<text class="log-item" v-for="item in logs" :key="item">{{ item }}</text>
 		</view>
-	<!-- #ifdef APP -->
-	</scroll-view>
-	<!-- #endif -->
 </template>
 
 <script setup lang="ts">
@@ -310,6 +304,10 @@
 </script>
 
 <style>
+	page {
+		padding: 6px;
+	}
+
 	.margin-v {
 		margin: 5px 0;
 	}

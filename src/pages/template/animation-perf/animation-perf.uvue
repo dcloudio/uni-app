@@ -1,0 +1,174 @@
+<template>
+	<scroll-view style="flex: 1;">
+		<view class="uni-padding-wrap uni-common-mt">
+			<text class="uni-title-text">Android 蒸汽模式 · 220 ms</text>
+			<text class="uni-info intro">选择一组动画，观察底部面板滑入和滑出。连续测试先预热 1 轮，再记录 40 轮，约需 41 秒。</text>
+			<view class="card">
+				<text class="name">page-container</text>
+				<text class="caption">底部弹层</text>
+				<view class="row">
+					<button id="sheet-once" size="mini" :disabled="running" @click="start(true, 1)">单轮开关</button>
+					<button id="sheet-run" type="primary" size="mini" :disabled="running" @click="start(true, 40)">连续 40 轮</button>
+				</view>
+				<text id="sheet-result" class="result">{{ sheetResult }}</text>
+			</view>
+			<view class="card">
+				<text class="name">view</text>
+				<text class="caption">transform + opacity</text>
+				<view class="row">
+					<button id="view-once" size="mini" :disabled="running" @click="start(false, 1)">单轮开关</button>
+					<button id="view-run" type="primary" size="mini" :disabled="running" @click="start(false, 40)">连续 40 轮</button>
+				</view>
+				<text id="view-result" class="result">{{ viewResult }}</text>
+			</view>
+			<button v-if="running" id="stop" class="stop" @click="stop">停止测试</button>
+			<text id="status" class="uni-info intro">{{ status }}</text>
+			<text class="uni-info intro">统计 onRenderChange 回调次数和相邻间隔的中位数。实际屏幕呈现帧率请用系统跟踪核对。建议在相同刷新率下用 Release 包对比。</text>
+		</view>
+	</scroll-view>
+
+	<page-container :show="sheetOpen" position="bottom" :duration="220" @clickoverlay="stop">
+		<view class="panel" @click="stop">
+			<view class="handle"></view>
+			<text class="panel-label">page-container</text>
+			<text class="panel-note">点击面板停止</text>
+		</view>
+	</page-container>
+	<view class="panel moving" :class="viewOpen ? 'opened' : ''" @click="stop">
+		<view class="handle"></view>
+		<text class="panel-label">view</text>
+		<text class="panel-note">点击面板停止</text>
+	</view>
+</template>
+
+<script setup lang="ts">
+	const sheetOpen = ref(false)
+	const viewOpen = ref(false)
+	const running = ref(false)
+	const sheetResult = ref('待测试')
+	const viewResult = ref('待测试')
+	const status = ref('每轮展开、收起各一次。')
+	const page = getCurrentInstance().proxy.$page
+
+	// 每次动作间隔 500 ms，留出启动和收尾时间。采样过程不更新统计 UI，也不额外申请 RAF。
+	const stepMs = 500
+	const windowMs = 320
+	let timer : number | null = null
+	let startedAt = -1
+	let timestamps : number[] = []
+	const enterCounts : number[] = []
+	const leaveCounts : number[] = []
+	const enterGaps : number[] = []
+	const leaveGaps : number[] = []
+
+	const renderId = page.onRenderChange((_event) => {
+		if (startedAt < 0) return
+		const elapsed = Date.now() - startedAt
+		if (elapsed >= 0 && elapsed < windowMs) timestamps.push(elapsed)
+	})
+
+	function collect(counts : number[], gaps : number[]) {
+		counts.push(timestamps.length)
+		for (let i = 1; i < timestamps.length; i++) {
+			gaps.push(timestamps[i] - timestamps[i - 1])
+		}
+	}
+
+	function median(values : number[]) : string {
+		if (values.length == 0) return '--'
+		values.sort((a : number, b : number) : number => a - b)
+		const mid = Math.floor(values.length / 2)
+		const value = values.length % 2 == 1 ? values[mid] : (values[mid - 1] + values[mid]) / 2
+		return value.toFixed(1)
+	}
+
+	function summary(label : string, counts : number[], gaps : number[]) : string {
+		return label + '  ' + median(counts) + ' 次  ·  ' + median(gaps) + ' ms'
+	}
+
+	function clearRun() {
+		startedAt = -1
+		if (timer != null) {
+			clearInterval(timer as number)
+			timer = null
+		}
+		running.value = false
+		sheetOpen.value = false
+		viewOpen.value = false
+	}
+
+	function stop() {
+		if (!running.value) return
+		clearRun()
+		status.value = '测试已停止，未计入本次结果。'
+	}
+
+	function start(useSheet : boolean, rounds : number) {
+		if (running.value) return
+		const name = useSheet ? 'page-container' : 'view'
+		running.value = true
+		status.value = name + ' 测试中，' + rounds + ' 轮。请勿滑动页面。'
+		enterCounts.length = 0
+		leaveCounts.length = 0
+		enterGaps.length = 0
+		leaveGaps.length = 0
+		// 负数步骤只预热，首次定时触发前先等按钮、状态文字完成绘制。
+		let step = rounds > 1 ? -2 : 0
+		timer = setInterval(() => {
+			startedAt = -1
+			if (step > 0) {
+				if (step % 2 == 1) collect(enterCounts, enterGaps)
+				else collect(leaveCounts, leaveGaps)
+			}
+			if (step == rounds * 2) {
+				clearRun()
+				const result = summary('展开', enterCounts, enterGaps) + '\n' + summary('收起', leaveCounts, leaveGaps)
+				if (useSheet) sheetResult.value = result
+				else viewResult.value = result
+				status.value = name + ' 已完成 ' + rounds + ' 轮，单次采样窗口 320 ms。'
+				console.log('[AnimationPerf]', name, rounds, result)
+				return
+			}
+			const opening = step % 2 == 0
+			if (step >= 0) {
+				timestamps = []
+				startedAt = Date.now()
+			}
+			if (useSheet) sheetOpen.value = opening
+			else viewOpen.value = opening
+			step++
+		}, stepMs)
+	}
+
+	onHide(() => { stop() })
+	onUnload(() => {
+		stop()
+		page.offRenderChange(renderId)
+	})
+</script>
+
+<style>
+	.intro { margin-top: 10px; line-height: 20px; }
+	.card { margin-top: 14px; padding: 14px; border-radius: 12px; background-color: #edf3fa; }
+	.name { font-size: 17px; font-weight: bold; color: #142b46; }
+	.caption { margin-top: 3px; font-size: 13px; color: #536b85; }
+	.row { flex-direction: row; margin-top: 12px; }
+	.result { margin-top: 10px; font-size: 14px; line-height: 21px; color: #163e65; }
+	.stop { margin-top: 12px; }
+	.panel { height: 168px; background-color: #1262ba; align-items: center; border-top-left-radius: 18px; border-top-right-radius: 18px; }
+	.handle { width: 42px; height: 4px; border-radius: 2px; background-color: #b4dbff; margin-top: 14px; }
+	.panel-label { margin-top: 32px; font-size: 22px; font-weight: bold; color: #ffffff; }
+	.panel-note { margin-top: 10px; color: #d8ebff; font-size: 13px; }
+	.moving {
+		position: fixed;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		transform: translateY(168px);
+		opacity: 0;
+		transition-property: transform, opacity;
+		transition-duration: 220ms;
+		transition-timing-function: linear;
+	}
+	.opened { transform: translateY(0px); opacity: 1; }
+</style>

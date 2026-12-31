@@ -25,7 +25,7 @@
 				"navigationBarTitleText": "view | 基本视图容器"
 			}
 		},
-		// #ifdef APP-IOS && VUE3-VAPOR
+		// #ifdef APP-IOS
 		{
 			"path": "pages/component/glass-effect-view/glass-effect-view",
 			"group": "0,1,1",
@@ -50,10 +50,11 @@
 		{
 			"path": "pages/component/scroll-view/scroll-view-props",
 			"style": {
-				"navigationBarTitleText": "非下拉刷新的scroll-view属性示例"
+				"navigationBarTitleText": "非下拉刷新的scroll-view属性示例",
+				"disableScroll": true
 			}
 		},
-		// #ifdef VUE3-VAPOR
+		// #ifdef APP
 		{
 			"path": "pages/component/scroll-view/scroll-view-props-direction-all",
 			"style": {
@@ -75,25 +76,30 @@
 			}
 		},
 		// #endif
-		// #ifdef APP || MP-WEIXIN
+		// #ifdef APP || MP-WEIXIN || (WEB && VUE3-VAPOR)
 		{
 			"path": "pages/component/scroll-view/scroll-view-context/scroll-view-context",
 			"style": {
 				"navigationBarTitleText": "ScrollViewContext | 滚动容器上下文"
 			}
 		},
+		// #endif
+		// #ifdef APP || MP-WEIXIN || (WEB && VUE3-VAPOR)
 		{
 			"path": "pages/component/scroll-view/scroll-view-context/scroll-view",
 			"style": {
 				"navigationBarTitleText": "ScrollViewContext | scroll-view"
 			}
 		},
+		// #endif
+		// #ifdef APP || MP-WEIXIN || (WEB && VUE3-VAPOR)
 		{
 			"path": "pages/component/scroll-view/scroll-view-context/list-view",
 			"style": {
 				"navigationBarTitleText": "ScrollViewContext | list-view"
 			}
 		},
+		// #endif
 		// #ifdef APP
 		{
 			"path": "pages/component/scroll-view/scroll-view-context/waterflow",
@@ -101,7 +107,6 @@
 				"navigationBarTitleText": "ScrollViewContext | waterflow"
 			}
 		},
-		// #endif
 		// #endif
 		{
 			"path": "pages/component/swiper/swiper",
@@ -116,23 +121,19 @@
 				"navigationBarTitleText": "swiper | 滑块视图容器 - 动画测试"
 			}
 		},
-		// #ifdef VUE3-VAPOR || MP
 		{
 			"path": "pages/component/swiper/swiper-more",
 			"style": {
 				"navigationBarTitleText": "swiper | 更多示例"
 			}
 		},
-		// #endif
-		// #ifdef VUE3-VAPOR || MP
 		{
 			"path": "pages/component/swiper/swiper-in-swiper",
 			"style": {
 				"navigationBarTitleText": "swiper | 嵌套测试"
 			}
 		},
-		// #endif
-		// #ifdef (VUE3-VAPOR && !MP-ALIPAY) || MP-WEIXIN
+		// #ifdef APP || MP-WEIXIN
 		{
 			"path": "pages/component/swiper/swiper-item-100",
 			"style": {
@@ -151,7 +152,10 @@
 			"path": "pages/component/page-container/page-container",
 			"group": "0,1,5",
 			"style": {
-				"navigationBarTitleText": "page-container | 页面容器组件"
+				"navigationBarTitleText": "page-container | 页面容器组件",
+				"mp-alipay": {
+					"allowsBounceVertical": "NO"
+				}
 			}
 		},
 		// #ifndef MP-ALIPAY
@@ -239,7 +243,7 @@
 			}
 		},
 		// #endif
-		// #ifdef APP && VUE3-VAPOR
+		// #ifndef MP
 		{
 			"path": "pages/component/list-view/initial-scroll-bottom",
 			"style": {
@@ -248,7 +252,7 @@
 			}
 		},
 		// #endif
-		// #ifdef APP && VUE3-VAPOR
+		// #ifndef MP
 		{
 			"path": "pages/component/list-view/scroll-anchoring",
 			"style": {
@@ -257,7 +261,7 @@
 			}
 		},
 		// #endif
-		// #ifdef APP && VUE3-VAPOR
+		// #ifndef MP
 		{
 			"path": "pages/component/list-view/scroll-into-item",
 			"style": {
@@ -266,7 +270,7 @@
 			}
 		},
 		// #endif
-		// #ifdef APP && VUE3-VAPOR
+		// #ifndef MP
 		{
 			"path": "pages/component/list-view/scroll-into-section",
 			"style": {
@@ -275,7 +279,6 @@
 			}
 		},
 		// #endif
-		// #ifdef APP-ANDROID || APP-HARMONY || APP-IOS || WEB
 		{
 			"path": "pages/component/sticky-section/sticky-section",
 			"group": "0,1,10,1",
@@ -284,8 +287,7 @@
 				"disableScroll": true
 			}
 		},
-		// #endif
-		// #ifdef APP-ANDROID || (APP-HARMONY && VUE3-VAPOR) || APP-IOS
+		// #ifdef APP-ANDROID || APP-HARMONY || APP-IOS
 		{
 			"path": "pages/component/sticky-section/sticky-section-push-pinned-header",
 			"style": {
@@ -294,7 +296,6 @@
 			}
 		},
 		// #endif
-		// #ifdef APP-ANDROID || APP-HARMONY || APP-IOS || WEB
 		{
 			"path": "pages/component/sticky-header/sticky-header",
 			"group": "0,1,10,0",
@@ -302,6 +303,14 @@
 				"navigationBarTitleText": "sticky-header | 吸顶布局容器",
 				"enablePullDownRefresh": false,
 				"disableScroll": true
+			}
+		},
+		// #ifdef WEB || MP
+		{
+			"path": "pages/component/icon/icon",
+			"group": "0,2,0",
+			"style": {
+				"navigationBarTitleText": "icon | 图标"
 			}
 		},
 		// #endif
@@ -324,14 +333,6 @@
 				"navigationBarTitleText": "text-writer"
 			}
 		},
-		// #ifdef APP-ANDROID && !VUE3-VAPOR
-		{
-			"path": "pages/component/text/text-layout",
-			"style": {
-				"navigationBarTitleText": "text-layout"
-			}
-		},
-		// #endif
 		{
 			"path": "pages/component/rich-text/rich-text",
 			"group": "0,2,2",
@@ -361,7 +362,8 @@
 		{
 			"path": "pages/component/rich-text/rich-text-list",
 			"style": {
-				"navigationBarTitleText": "rich-text-list"
+				"navigationBarTitleText": "rich-text-list",
+				"disableScroll": true
 			}
 		},
 		// #endif
@@ -569,6 +571,14 @@
 				"disableScroll": true
 			}
 		},
+		// #ifdef WEB
+		{
+			"path": "pages/component/web-view/web-view-props",
+			"style": {
+				"navigationBarTitleText": "web-view Web 属性"
+			}
+		},
+		// #endif
 		{
 			"path": "pages/component/web-view/web-view-scroll",
 			"style": {
@@ -580,6 +590,14 @@
 			"path": "pages/component/web-view/web-view-associative-container",
 			"style": {
 				"navigationBarTitleText": "web-view-associative-container"
+			}
+		},
+		// #endif
+		// #ifdef APP-IOS
+		{
+			"path": "pages/component/web-view/web-view-input-accessory-view",
+			"style": {
+				"navigationBarTitleText": "web-view-input-accessory-view"
 			}
 		},
 		// #endif
@@ -645,7 +663,6 @@
 			}
 		},
 		// #endif
-		// #ifdef APP
 		{
 			"path": "pages/component/unicloud-db/unicloud-db/datacom/datacom",
 			"group": "0,11",
@@ -653,7 +670,6 @@
 				"navigationBarTitleText": "datacom"
 			}
 		},
-		// #endif
 		{
 			"path": "pages/component/global-properties/global-properties",
 			"group": "0,0",
@@ -675,7 +691,8 @@
 			"path": "pages/component/nested-scroll-body/nested-scroll-body",
 			"group": "0,1,11,1",
 			"style": {
-				"navigationBarTitleText": "nested-scroll-body"
+				"navigationBarTitleText": "nested-scroll-body",
+				"disableScroll": true
 			}
 		},
 		// #endif
@@ -688,7 +705,6 @@
 			}
 		},
 		// #endif
-		// #ifdef WEB || MP
 		{
 			"path": "pages/component/movable-view/movable-view",
 			"group": "0,1,6,1",
@@ -699,8 +715,6 @@
 				// #endif
 			}
 		},
-		// #endif
-		// #ifdef APP-HARMONY || WEB || MP
 		{
 			"path": "pages/component/label/label",
 			"group": "0,3,5",
@@ -708,7 +722,6 @@
 				"navigationBarTitleText": "label"
 			}
 		},
-		// #endif
 		{
 			"path": "pages/component/picker/picker",
 			"group": "0,3,6",
@@ -787,7 +800,7 @@
 			}
 		},
 		// #endif
-		// #ifdef APP-ANDROID || APP-HARMONY || APP-IOS
+		// #ifdef APP-ANDROID || APP-HARMONY || APP-IOS || (WEB && VUE3-VAPOR)
 		{
 			"path": "pages/component/waterflow/waterflow",
 			"group": "0,1,9",
@@ -819,31 +832,6 @@
 				"navigationBarTitleText": "ad | 信息流广告",
 				"enablePullDownRefresh": false,
 				"disableScroll": true
-			}
-		},
-		// #endif
-		// #ifdef (APP-ANDROID || APP-IOS) && !VUE3-VAPOR
-		{
-			"path": "pages/component/share-element/share-element",
-			"group": "0,1,12",
-			"style": {
-				"navigationBarTitleText": "share-element | 共享元素视图容器"
-			}
-		},
-		// #endif
-		// #ifdef (APP-ANDROID || APP-IOS) && !VUE3-VAPOR
-		{
-			"path": "pages/component/share-element/share-element-with-swiper",
-			"style": {
-				"navigationBarTitleText": "share-element-with-swiper"
-			}
-		},
-		// #endif
-		// #ifdef (APP-ANDROID || APP-IOS) && !VUE3-VAPOR
-		{
-			"path": "pages/component/share-element/share-element-to",
-			"style": {
-				"navigationBarTitleText": ""
 			}
 		},
 		// #endif
@@ -929,16 +917,6 @@
 				"backgroundColor": "#F8F8F8"
 			}
 		},
-		// #ifdef APP-ANDROID || APP-IOS || WEB || APP-HARMONY
-		{
-			"path": "uni_modules/uni-openLocation/pages/openLocation/openLocation",
-			"style": {
-				"navigationBarTitleText": " ",
-				"navigationStyle": "custom",
-				"disableSwipeBack": false
-			}
-		},
-		// #endif
 		// #ifdef APP-ANDROID || APP-IOS || APP-HARMONY
 		{
 			"path": "pages/component/video/video-dialog-page",
@@ -951,7 +929,8 @@
 		{
 			"path": "pages/component/button/privacy",
 			"style": {
-				"navigationBarTitleText": ""
+				"navigationBarTitleText": "",
+				"disableScroll": true
 			}
 		},
 		// #endif
@@ -1129,7 +1108,7 @@
 						"navigationBarTitleText": "getApp | 获取当前应用实例"
 					}
 				},
-				// #ifdef (APP-ANDROID || APP-IOS) && VUE3-VAPOR
+				// #ifdef APP-ANDROID || APP-IOS
 				{
 					"path": "get-app/get-app-restart",
 					"style": {
@@ -1156,16 +1135,16 @@
 					}
 				},
 				// #endif
-        // #ifdef VUE3-VAPOR && (APP-ANDROID || APP-IOS)
-        {
-        	"path": "install-wgt/install-wgt",
-        	"group": "1,1,10",
-        	"style": {
-        		"navigationBarTitleText": "uni.installWgt | 安装 WGT",
-        		"enablePullDownRefresh": false
-        	}
-        },
-        // #endif
+				// #ifdef APP-ANDROID || APP-IOS || APP-HARMONY-JSVM
+				{
+					"path": "install-wgt/install-wgt",
+					"group": "1,1,5",
+					"style": {
+						"navigationBarTitleText": "uni.installWgt | 安装 WGT",
+						"enablePullDownRefresh": false
+					}
+				},
+				// #endif
 				{
 					"path": "get-current-pages/get-current-pages",
 					"group": "1,0,1",
@@ -1206,6 +1185,31 @@
 					}
 				},
 				// #endif
+				// #ifdef APP-ANDROID || APP-HARMONY || APP-IOS || WEB
+				{
+					"path": "TextDecoder/TextDecoder",
+					"group": "1,0,5",
+					"style": {
+						"navigationBarTitleText": "TextDecoder"
+					}
+				},
+				// #endif
+				{
+					"path": "decodeURI/decodeURI",
+					"group": "1,0,4,0",
+					"style": {
+						"navigationBarTitleText": "decodeURI"
+					}
+				},
+				// #ifdef APP-ANDROID || APP-IOS || WEB || MP-ALIPAY
+				{
+					"path": "atob/atob",
+					"group": "1,0,3,0",
+					"style": {
+						"navigationBarTitleText": "atob"
+					}
+				},
+				// #endif
 				{
 					"path": "navigator/navigator",
 					"group": "1,2,0",
@@ -1217,7 +1221,7 @@
 					"path": "app-route/app-route",
 					"group": "1,2,1",
 					"style": {
-						"navigationBarTitleText": "appRoute | 应用路由事件"
+						"navigationBarTitleText": "app-route | 路由事件"
 					}
 				},
 				{
@@ -1285,7 +1289,7 @@
 					"path": "storage/storage",
 					"group": "1,9",
 					"style": {
-						"navigationBarTitleText": "storage | key-value本地数据存储"
+						"navigationBarTitleText": "数据存储"
 					}
 				},
 				{
@@ -1480,7 +1484,7 @@
 					"path": "get-system-info/get-system-info",
 					"group": "1,6,0",
 					"style": {
-						"navigationBarTitleText": "uni.getSystemInfo | 获取系统信息"
+						"navigationBarTitleText": "getSystemInfo | 获取系统信息"
 					}
 				},
 				{
@@ -1520,7 +1524,7 @@
 						"navigationBarTitleText": "getAttribute | 获取元素的属性值"
 					}
 				},
-				// #ifdef VUE3-VAPOR && (APP-HARMONY || APP-IOS)
+				// #ifdef APP-HARMONY || APP-IOS
 				{
 					"path": "element-event-listener/element-event-listener",
 					"group": "1,30",
@@ -1552,7 +1556,7 @@
 					"path": "preview-image/preview-image",
 					"group": "1,7,1",
 					"style": {
-						"navigationBarTitleText": "uni.previewImage | 图片预览"
+						"navigationBarTitleText": "previewImage | 图片预览"
 					}
 				},
 				{
@@ -1673,7 +1677,7 @@
 					"path": "get-battery-info/get-battery-info",
 					"group": "1,6,8",
 					"style": {
-						"navigationBarTitleText": "uni.getBatteryInfo | 获取电池电量信息"
+						"navigationBarTitleText": "getBatteryInfo | 获取电池电量信息"
 					}
 				},
 				// #endif
@@ -1691,16 +1695,6 @@
 						"navigationStyle": "custom"
 					}
 				},
-				// #ifdef (APP-ANDROID || APP-HARMONY || APP-IOS) && !VUE3-VAPOR
-				{
-					"path": "element-draw/element-draw",
-					"group": "1,30",
-					"style": {
-						"navigationBarTitleText": "getDrawableContext | 获取绘制对象",
-						"enablePullDownRefresh": false
-					}
-				},
-				// #endif
 				// #ifdef APP-ANDROID || APP-HARMONY || APP-IOS
 				{
 					"path": "element-request-fullscreen/element-request-fullscreen",
@@ -1780,7 +1774,7 @@
 					"path": "request-system-permission/request-system-permission",
 					"group": "1,6,20",
 					"style": {
-						"navigationBarTitleText": "uni.requestSystemPermission | 申请系统权限",
+						"navigationBarTitleText": "uni.requestSystemPermission | 请求系统权限",
 						"enablePullDownRefresh": false
 					}
 				},
@@ -1805,10 +1799,20 @@
 					}
 				},
 				// #endif
+				// #ifdef APP-ANDROID || APP-IOS
+				{
+					"path": "splash-ad/splash-ad",
+					"group": "1,13,0",
+					"style": {
+						"navigationBarTitleText": "splashAd | 开屏广告",
+						"enablePullDownRefresh": false
+					}
+				},
+				// #endif
 				// #ifdef APP-ANDROID || APP-IOS || MP-WEIXIN
 				{
 					"path": "create-rewarded-video-ad/create-rewarded-video-ad",
-					"group": "1,13,0",
+					"group": "1,13,1",
 					"style": {
 						"navigationBarTitleText": "uni.createRewardedVideoAd | 激励视频广告",
 						"enablePullDownRefresh": false
@@ -1887,12 +1891,24 @@
 						"enablePullDownRefresh": false
 					}
 				},
-				// #ifdef WEB || MP
+				// #ifdef ((APP-ANDROID || APP-HARMONY || APP-IOS) && VUE3-VAPOR) || WEB || MP
 				{
 					"path": "create-intersection-observer/create-intersection-observer",
 					"group": "1,4,0",
 					"style": {
 						"navigationBarTitleText": "uni.createIntersectionObserver | 节点布局相交状态"
+					}
+				},
+				{
+					"path": "create-intersection-observer/intersection-observer-batch",
+					"style": {
+						"navigationBarTitleText": "createIntersectionObserver | 批量监听多个元素"
+					}
+				},
+				{
+					"path": "create-intersection-observer/intersection-observer-multi-root",
+					"style": {
+						"navigationBarTitleText": "createIntersectionObserver | 嵌套多根节点"
 					}
 				},
 				// #endif
@@ -1948,7 +1964,7 @@
 				// #ifdef APP-ANDROID || APP-HARMONY || APP-IOS || WEB
 				{
 					"path": "uni-resize-observer/uni-resize-observer",
-					"group": "1,30",
+					"group": "1,0,9",
 					"style": {
 						"navigationBarTitleText": "UniResizeObserver"
 					}
@@ -1983,15 +1999,15 @@
 					"path": "uni-push/uni-push",
 					"group": "1,16,0",
 					"style": {
-						"navigationBarTitleText": "推送"
+						"navigationBarTitleText": "push"
 					}
 				},
-				// #ifdef VUE3-VAPOR || WEB || MP-WEIXIN
+				// #ifdef APP || WEB || MP-WEIXIN
 				{
 					"path": "report/report",
 					"group": "1,17,0",
 					"style": {
-						"navigationBarTitleText": "uni.report | 统计采集上报"
+						"navigationBarTitleText": "uni.report | 自定义统计上报"
 					}
 				},
 				// #endif
@@ -2123,7 +2139,7 @@
 				// #ifdef APP-ANDROID || APP-IOS || MP-WEIXIN
 				{
 					"path": "create-interstitial-ad/create-interstitial-ad",
-					"group": "1,13,1",
+					"group": "1,13,2",
 					"style": {
 						"navigationBarTitleText": "uni.createInterstitialAd | 插屏广告",
 						"enablePullDownRefresh": false
@@ -2175,7 +2191,7 @@
 					"path": "share/share",
 					"group": "1,15,0",
 					"style": {
-						"navigationBarTitleText": "uni.share | 分享"
+						"navigationBarTitleText": "分享"
 					}
 				},
 				// #endif
@@ -2282,7 +2298,7 @@
 					}
 				},
 				// #endif
-				// #ifdef (APP-ANDROID && !VUE3-VAPOR) || APP-HARMONY || WEB || MP-WEIXIN || MP-ALIPAY
+				// #ifdef APP-HARMONY || WEB || MP-WEIXIN || MP-ALIPAY
 				{
 					"path": "create-worker/create-worker",
 					"group": "1,19,0",
@@ -2309,7 +2325,7 @@
 					"path": "load-uasm/load-uasm",
 					"group": "1,20,0",
 					"style": {
-						"navigationBarTitleText": "uni.loadUasm | 异步加载 Uasm 模块"
+						"navigationBarTitleText": "uni.loadUasm | 异步加载 UASM 模块"
 					}
 				},
 				// #endif
@@ -2431,7 +2447,7 @@
 					}
 				},
 				// #endif
-				// #ifdef APP-IOS || APP-ANDROID
+				// #ifdef APP-IOS || APP-ANDROID || APP-HARMONY
 				{
 					"path": "bluetooth-general/bluetooth-general",
 					"group": "1,6,27,0",
@@ -2586,8 +2602,7 @@
 						"disableScroll": true
 						// #endif
 						// #ifdef MP-ALIPAY
-						,
-						"transparentTitle": "always",
+						,"transparentTitle": "always",
 						"allowsBounceVertical": "NO"
 						// #endif
 					}
@@ -2853,7 +2868,7 @@
 					}
 				},
 				// #endif
-				// #ifdef APP && VUE3-VAPOR || WEB
+				// #ifdef APP || WEB
 				{
 					"path": "list-delete-swipe-batch/list-delete-swipe-batch",
 					"style": {
@@ -2868,7 +2883,7 @@
 					}
 				},
 				// #endif
-				// #ifdef MP || VUE3-VAPOR
+				// #ifdef APP || MP
 				{
 					"path": "calendar-vapor/calendar-vapor",
 					"style": {
@@ -2876,7 +2891,7 @@
 					}
 				},
 				// #endif
-				// #ifndef VUE3-VAPOR
+				// #ifndef APP
 				{
 					"path": "recycle-long-list/recycle-long-list",
 					"style": {
@@ -2895,7 +2910,8 @@
 				{
 					"path": "pull-refresh-custom-indicator/pull-refresh-custom-indicator",
 					"style": {
-						"navigationBarTitleText": "自定义下拉刷新指示器"
+						"navigationBarTitleText": "自定义下拉刷新指示器",
+						"disableScroll": true
 					}
 				},
 				// #endif
@@ -2907,30 +2923,12 @@
 					}
 				},
 				// #endif
-				// #ifdef !VUE3-VAPOR && (APP-ANDROID || APP-IOS)
-				{
-					"path": "native-button-bridge/native-button-bridge",
-					"style": {
-						"navigationBarTitleText": "UTS 原生按钮桥接示例"
-					}
-				},
-				// #endif
-				// #ifdef APP && !VUE3-VAPOR
-				{
-					"path": "calendar/calendar",
-					"style": {
-						"navigationBarTitleText": "日历"
-					}
-				},
-				// #endif
-				// #ifdef WEB || MP || (APP && VUE3-VAPOR)
 				{
 					"path": "echarts-miniprogram/echarts-miniprogram",
 					"style": {
 						"navigationBarTitleText": "eCharts图表"
 					}
 				},
-				// #endif
 				// #ifndef MP-ALIPAY
 				{
 					"path": "slider-100/slider-100",
@@ -2939,7 +2937,25 @@
 					}
 				},
 				// #endif
-				// #ifdef APP && VUE3-VAPOR
+				// #ifndef MP
+				{
+					"path": "long-list-perf/long-list-perf",
+					"style": {
+						"navigationBarTitleText": "死亡列表性能测试",
+						"disableScroll": true
+					}
+				},
+				// #endif
+				// #ifdef APP || (WEB && VUE3-VAPOR)
+				{
+					"path": "waterflow-perf/waterflow-perf",
+					"style": {
+						"navigationBarTitleText": "waterflow滚动加载长列表",
+						"disableScroll": true
+					}
+				},
+				// #endif
+				// #ifdef APP
 				{
 					"path": "sticky-section-reverse/sticky-section-reverse",
 					"style": {
@@ -2959,6 +2975,15 @@
 						"navigationBarTitleText": "4050 no flatten"
 					}
 				},
+				// #ifdef APP-ANDROID && VUE3-VAPOR
+				{
+					"path": "animation-perf/animation-perf",
+					"style": {
+						"navigationBarTitleText": "动画性能测试",
+						"disableScroll": true
+					}
+				},
+				// #endif
 				{
 					"path": "2000-image/2000-image",
 					"style": {
@@ -2969,20 +2994,6 @@
 					"path": "2000-image/2000-image-svg",
 					"style": {
 						"navigationBarTitleText": "2000-image-svg"
-					}
-				},
-				{
-					"path": "long-list-perf/long-list-perf",
-					"style": {
-						"navigationBarTitleText": "死亡列表性能测试",
-						"disableScroll": true
-					}
-				},
-				{
-					"path": "waterflow-perf/waterflow-perf",
-					"style": {
-						"navigationBarTitleText": "waterflow滚动加载长列表",
-						"disableScroll": true
 					}
 				},
 				{
@@ -3061,15 +3072,6 @@
 				},
 				// #ifndef (APP-IOS || APP-HARMONY) && !VUE3-VAPOR
 				{
-					"path": "combox/combox",
-					"style": {
-						"navigationBarTitleText": "uni-combox（已废弃）"
-						// #ifdef MP-ALIPAY
-						,"allowsBounceVertical": "NO"
-						// #endif
-					}
-				},
-				{
 					"path": "combobox/combobox",
 					"style": {
 						"navigationBarTitleText": "uni-combobox"
@@ -3118,16 +3120,39 @@
 				{
 					"path": "backarrow-circle/backarrow-circle",
 					"style": {
+						// #ifdef APP-IOS
+						"iosVerticalBarBehavior": "automatic",
+						// #endif
 						// #ifndef MP-ALIPAY
-						"navigationBarTitleText": "uni-backarrow-circle",
-						"navigationStyle": "custom"
+						"navigationStyle": "custom",
 						// #endif
 						// #ifdef MP-ALIPAY
-						,
+						"navigationBarTitleText": "",
 						"transparentTitle": "always",
-						"allowsBounceVertical": "NO"
+						"titlePenetrate": "YES",
+						"allowsBounceVertical": "NO",
 						// #endif
-						,"navigationBarTextStyle":"black"
+						"navigationBarTextStyle":"black"
+					}
+				},
+				{
+					"path": "nav-bar/nav-bar-adaptive",
+					"style": {
+						"navigationBarTitleText": "窗口自适应导航栏",
+						"navigationStyle": "custom",
+						"pageOrientation": "auto",
+						"iosVerticalBarBehavior": "automatic",
+						"disableScroll": true
+					}
+				},
+				{
+					"path": "nav-bar/nav-bar-adaptive-detail",
+					"style": {
+						"navigationBarTitleText": "二级自适应导航栏",
+						"navigationStyle": "custom",
+						"pageOrientation": "auto",
+						"iosVerticalBarBehavior": "automatic",
+						"disableScroll": true
 					}
 				},
 				{
@@ -3145,6 +3170,16 @@
 						// #ifdef MP-ALIPAY
 						,"allowsBounceVertical": "NO"
 						// #endif
+					}
+				},
+				{
+					"path": "tab-bar/tab-bar-adaptive",
+					"style": {
+						"navigationBarTitleText": "TabBar 窗口自适应",
+						"navigationStyle": "custom",
+						"pageOrientation": "auto",
+						"iosVerticalBarBehavior": "automatic",
+						"disableScroll": true
 					}
 				},
 				{
@@ -3229,14 +3264,14 @@
 					"style": {
 						"navigationBarTitleText": "Icons 图标"
 					}
-				},
-				{
+				}
+				,{
 					"path": "easyinput/easyinput",
 					"style": {
 						"navigationBarTitleText": "Easyinput 增强输入框"
 					}
-				},
-				{
+				}
+				,{
 					"path": "forms/forms",
 					"style": {
 						"navigationBarTitleText": "uni-forms 表单"
@@ -3271,8 +3306,16 @@
 					"style": {
 						"navigationBarTitleText": "表单项布局"
 					}
-				},
-				{
+				}
+				// #ifdef VUE3-VAPOR || MP
+				,{
+					"path": "expandable-text/expandable-text",
+					"style": {
+						"navigationBarTitleText": "可折叠文本"
+					}
+				}
+				// #endif
+				,{
 					"path": "sidebar/sidebar",
 					"style": {
 						"navigationBarTitleText": "uni-sidebar"
@@ -3282,40 +3325,6 @@
 					"path": "data-checkbox/data-checkbox",
 					"style": {
 						"navigationBarTitleText": "uni-data-checkbox"
-					}
-				},
-				{
-					"path": "data-checkbox/alipay-label-event",
-					"style": {
-						"navigationBarTitleText": "label 点击验证"
-					}
-				},
-				{
-					"path": "data-vertical-marquee/data-vertical-marquee",
-					"style": {
-						"navigationBarTitleText": "uni-data-vertical-marquee"
-					}
-				},
-				// #ifdef VUE3-VAPOR || MP
-				{
-					"path": "expandable-text/expandable-text",
-					"style": {
-						"navigationBarTitleText": "可折叠文本"
-					}
-				}
-				// #endif
-				// #ifdef VUE3-VAPOR
-				,
-				{
-					"path": "calendar-view/calendar-view",
-					"style": {
-						"navigationBarTitleText": "calendar-view"
-					}
-				},
-				{
-					"path": "calendar-picker/calendar-picker",
-					"style": {
-						"navigationBarTitleText": "calendar-picker"
 					}
 				},
 				{
@@ -3331,21 +3340,38 @@
 					}
 				},
 				{
+					"path": "data-vertical-marquee/data-vertical-marquee",
+					"style": {
+						"navigationBarTitleText": "uni-data-vertical-marquee"
+					}
+				},
+				{
+					"path": "calendar-view/calendar-view",
+					"style": {
+						"navigationBarTitleText": "calendar-view"
+					}
+				},
+				{
+					"path": "calendar-picker/calendar-picker",
+					"style": {
+						"navigationBarTitleText": "calendar-picker"
+					}
+				},
+				{
 					"path": "file-picker/file-picker",
 					"style": {
 						"navigationBarTitleText": "uni-file-picker"
 					}
 				}
-				// #endif
 			]
 		},
 		{
 			"root": "pages/CSS",
 			"pages": [
-				// #ifdef WEB || (APP && VUE3-VAPOR)
+				// #ifdef APP || WEB
 				{
 					"path": "backdrop-filter/backdrop-filter",
-					"group": "2,19",
+					"group": "2,21",
 					"style": {
 						"navigationBarTitleText": "backdrop-filter",
 						"disableScroll": true
@@ -3354,7 +3380,7 @@
 				// #endif
 				{
 					"path": "background/background-color",
-					"group": "2,8,1",
+					"group": "2,10,1",
 					"style": {
 						"navigationBarTitleText": "background-color"
 					}
@@ -3367,98 +3393,98 @@
 				},
 				{
 					"path": "background/background-image",
-					"group": "2,8,2",
+					"group": "2,10,2",
 					"style": {
 						"navigationBarTitleText": "background-image"
 					}
 				},
 				{
 					"path": "border/border-bottom",
-					"group": "2,13,22",
+					"group": "2,15,22",
 					"style": {
 						"navigationBarTitleText": "border-bottom"
 					}
 				},
 				{
 					"path": "border/border-color",
-					"group": "2,13,11",
+					"group": "2,15,11",
 					"style": {
 						"navigationBarTitleText": "border-color"
 					}
 				},
 				{
 					"path": "border/border-left",
-					"group": "2,13,23",
+					"group": "2,15,23",
 					"style": {
 						"navigationBarTitleText": "border-left"
 					}
 				},
 				{
 					"path": "border/border-radius",
-					"group": "2,13,16",
+					"group": "2,15,16",
 					"style": {
 						"navigationBarTitleText": "border-radius"
 					}
 				},
 				{
 					"path": "border/border-right",
-					"group": "2,13,24",
+					"group": "2,15,24",
 					"style": {
 						"navigationBarTitleText": "border-right"
 					}
 				},
 				{
 					"path": "border/border-style",
-					"group": "2,13,1",
+					"group": "2,15,1",
 					"style": {
 						"navigationBarTitleText": "border-style"
 					}
 				},
 				{
 					"path": "border/border-top",
-					"group": "2,13,21",
+					"group": "2,15,21",
 					"style": {
 						"navigationBarTitleText": "border-top"
 					}
 				},
 				{
 					"path": "border/border-width",
-					"group": "2,13,6",
+					"group": "2,15,6",
 					"style": {
 						"navigationBarTitleText": "border-width"
 					}
 				},
 				{
 					"path": "border/border",
-					"group": "2,13,0",
+					"group": "2,15,0",
 					"style": {
 						"navigationBarTitleText": "border"
 					}
 				},
 				{
 					"path": "border/complex-border/complex-border",
-					"group": "2,13",
+					"group": "2,15",
 					"style": {
 						"navigationBarTitleText": "border属性组合示例"
 					}
 				},
 				{
 					"path": "border/dynamic-border",
-					"group": "2,13",
+					"group": "2,15",
 					"style": {
 						"navigationBarTitleText": "border动态修改"
 					}
 				},
 				{
 					"path": "border/border-update",
-					"group": "2,13",
+					"group": "2,15",
 					"style": {
 						"navigationBarTitleText": "border更新样式"
 					}
 				},
 				{
 					"path": "box-shadow/box-shadow",
-					"group": "2,15",
+					"group": "2,17",
 					"style": {
 						"navigationBarTitleText": "box-shadow"
 					}
@@ -3484,79 +3510,137 @@
 						"navigationBarTitleText": "none"
 					}
 				},
+				// #ifdef  VUE3-VAPOR
+				{
+					"path": "grid/grid",
+					"group": "2,9,0",
+					"style": {
+						"navigationBarTitleText": "display",
+						"disableScroll": true
+					}
+				},
+				{
+					"path": "grid/tracks",
+					"group": "2,9,1",
+					"style": {
+						"navigationBarTitleText": "显式与隐式轨道",
+						"disableScroll": true
+					}
+				},
+				{
+					"path": "grid/flow",
+					"group": "2,9,2",
+					"style": {
+						"navigationBarTitleText": "自动放置与排序",
+						"disableScroll": true
+					}
+				},
+				{
+					"path": "grid/placement",
+					"group": "2,9,3",
+					"style": {
+						"navigationBarTitleText": "定位与跨轨道",
+						"disableScroll": true
+					}
+				},
+				{
+					"path": "grid/gap",
+					"group": "2,7,0",
+					"style": {
+						"navigationBarTitleText": "行列间距(gap)",
+						"disableScroll": true
+					}
+				},
+				{
+					"path": "grid/alignment",
+					"group": "2,9,4",
+					"style": {
+						"navigationBarTitleText": "对齐",
+						"disableScroll": true
+					}
+				},
+				{
+					"path": "grid/nesting",
+					"group": "2,9,5",
+					"style": {
+						"navigationBarTitleText": "嵌套布局",
+						"disableScroll": true
+					}
+				},
+				// #endif
 				{
 					"path": "flex/align-content",
-					"group": "2,7,6",
+					"group": "2,8,6",
 					"style": {
 						"navigationBarTitleText": "align-content"
 					}
 				},
 				{
 					"path": "flex/align-items",
-					"group": "2,7,4",
+					"group": "2,8,4",
 					"style": {
 						"navigationBarTitleText": "align-items"
 					}
 				},
 				{
 					"path": "flex/flex-wrap",
-					"group": "2,7,3",
+					"group": "2,8,3",
 					"style": {
 						"navigationBarTitleText": "flex-wrap"
 					}
 				},
 				{
 					"path": "flex/align-self",
-					"group": "2,7,5",
+					"group": "2,8,5",
 					"style": {
 						"navigationBarTitleText": "align-self"
 					}
 				},
 				{
 					"path": "flex/flex-basis",
-					"group": "2,7,9",
+					"group": "2,8,9",
 					"style": {
 						"navigationBarTitleText": "flex-basis"
 					}
 				},
 				{
 					"path": "flex/flex-direction",
-					"group": "2,7,1",
+					"group": "2,8,1",
 					"style": {
 						"navigationBarTitleText": "flex-direction"
 					}
 				},
 				{
 					"path": "flex/flex-flow",
-					"group": "2,7,10",
+					"group": "2,8,10",
 					"style": {
 						"navigationBarTitleText": "flex-flow"
 					}
 				},
 				{
 					"path": "flex/flex-grow",
-					"group": "2,7,7",
+					"group": "2,8,7",
 					"style": {
 						"navigationBarTitleText": "flex-grow"
 					}
 				},
 				{
 					"path": "flex/flex-shrink",
-					"group": "2,7,8",
+					"group": "2,8,8",
 					"style": {
 						"navigationBarTitleText": "flex-shrink"
 					}
 				},
 				{
 					"path": "flex/flex",
-					"group": "2,7,0",
+					"group": "2,8,0",
 					"style": {
 						"navigationBarTitleText": "flex"
 					}
 				},
 				{
 					"path": "flex/justify-content",
-					"group": "2,7,2",
+					"group": "2,8,2",
 					"style": {
 						"navigationBarTitleText": "justify-content"
 					}
@@ -3598,35 +3682,35 @@
 				},
 				{
 					"path": "layout/position",
-					"group": "2,9,0",
+					"group": "2,11,0",
 					"style": {
 						"navigationBarTitleText": "position"
 					}
 				},
 				{
 					"path": "layout/top",
-					"group": "2,9,1",
+					"group": "2,11,1",
 					"style": {
 						"navigationBarTitleText": "top"
 					}
 				},
 				{
 					"path": "layout/bottom",
-					"group": "2,9,2",
+					"group": "2,11,2",
 					"style": {
 						"navigationBarTitleText": "bottom"
 					}
 				},
 				{
 					"path": "layout/left",
-					"group": "2,9,3",
+					"group": "2,11,3",
 					"style": {
 						"navigationBarTitleText": "left"
 					}
 				},
 				{
 					"path": "layout/right",
-					"group": "2,9,4",
+					"group": "2,11,4",
 					"style": {
 						"navigationBarTitleText": "right"
 					}
@@ -3640,7 +3724,7 @@
 				},
 				{
 					"path": "layout/z-index",
-					"group": "2,10",
+					"group": "2,12",
 					"style": {
 						"navigationBarTitleText": "z-index"
 					}
@@ -3654,7 +3738,7 @@
 				},
 				{
 					"path": "layout/opacity",
-					"group": "2,12",
+					"group": "2,14",
 					"style": {
 						"navigationBarTitleText": "opacity"
 					}
@@ -3703,7 +3787,7 @@
 				},
 				{
 					"path": "overflow/overflow",
-					"group": "2,11",
+					"group": "2,13",
 					"style": {
 						"navigationBarTitleText": "overflow"
 					}
@@ -3745,58 +3829,74 @@
 				},
 				{
 					"path": "text/color",
-					"group": "2,14,0",
+					"group": "2,16,0",
 					"style": {
 						"navigationBarTitleText": "color"
 					}
 				},
 				{
 					"path": "text/font-family",
-					"group": "2,14,3",
+					"group": "2,16,3",
 					"style": {
 						"navigationBarTitleText": "font-family"
 					}
 				},
 				{
 					"path": "text/font-size",
-					"group": "2,14,2",
+					"group": "2,16,2",
 					"style": {
 						"navigationBarTitleText": "font-size"
 					}
 				},
 				{
 					"path": "text/font-style",
-					"group": "2,14,4",
+					"group": "2,16,4",
 					"style": {
 						"navigationBarTitleText": "font-style"
 					}
 				},
 				{
 					"path": "text/font-weight",
-					"group": "2,14,5",
+					"group": "2,16,5",
 					"style": {
 						"navigationBarTitleText": "font-weight"
 					}
 				},
 				{
 					"path": "text/letter-spacing",
-					"group": "2,14,16",
+					"group": "2,16,16",
 					"style": {
 						"navigationBarTitleText": "letter-spacing"
 					}
 				},
 				{
 					"path": "text/white-space",
-					"group": "2,14,17",
+					"group": "2,16,17",
 					"style": {
 						"navigationBarTitleText": "white-space"
 					}
 				},
 				{
 					"path": "text/word-break",
-					"group": "2,14,18",
+					"group": "2,16,18",
 					"style": {
 						"navigationBarTitleText": "word-break"
+					}
+				}
+				// #ifdef APP || WEB
+				,{
+					"path": "text/caret-color",
+					"group": "2,16,19",
+					"style": {
+						"navigationBarTitleText": "caret-color"
+					}
+				}
+				// #endif
+				,{
+					"path": "text/align-content",
+					"group": "2,8,6",
+					"style": {
+						"navigationBarTitleText": "align-content"
 					}
 				},
 				{
@@ -3807,43 +3907,43 @@
 				},
 				{
 					"path": "text/line-height",
-					"group": "2,14,14",
+					"group": "2,16,14",
 					"style": {
 						"navigationBarTitleText": "line-height"
 					}
 				},
 				{
 					"path": "text/text-align",
-					"group": "2,14,11",
+					"group": "2,16,11",
 					"style": {
 						"navigationBarTitleText": "text-align"
 					}
 				},
 				{
 					"path": "text/text-overflow",
-					"group": "2,14,12",
+					"group": "2,16,12",
 					"style": {
 						"navigationBarTitleText": "text-overflow"
 					}
 				},
 				{
 					"path": "text/text-decoration-line",
-					"group": "2,14,7",
+					"group": "2,16,7",
 					"style": {
 						"navigationBarTitleText": "text-decoration-line"
 					}
 				},
 				{
 					"path": "text/text-shadow",
-					"group": "2,14,13",
+					"group": "2,16,13",
 					"style": {
 						"navigationBarTitleText": "text-shadow"
 					}
 				},
-				// #ifdef VUE3-VAPOR || WEB || MP-WEIXIN
+				// #ifdef APP || WEB || MP-WEIXIN
 				{
 					"path": "text/direction",
-					"group": "2,14,1",
+					"group": "2,16,1",
 					"style": {
 						"navigationBarTitleText": "direction"
 					}
@@ -3851,15 +3951,15 @@
 				// #endif
 				{
 					"path": "transition/transition",
-					"group": "2,16,0",
+					"group": "2,18,0",
 					"style": {
 						"navigationBarTitleText": "transition"
 					}
 				},
-				// #ifdef WEB || (APP && VUE3-VAPOR)
+				// #ifdef APP || WEB
 				{
 					"path": "animation/animation",
-					"group": "2,20",
+					"group": "2,22",
 					"style": {
 						"navigationBarTitleText": "animation"
 					}
@@ -3867,21 +3967,21 @@
 				// #endif
 				{
 					"path": "transition/transition-duration",
-					"group": "2,16,2",
+					"group": "2,18,2",
 					"style": {
 						"navigationBarTitleText": "transition-duration"
 					}
 				},
 				{
 					"path": "transition/transition-timing-function",
-					"group": "2,16,3",
+					"group": "2,18,3",
 					"style": {
 						"navigationBarTitleText": "transition-timing-function"
 					}
 				},
 				{
 					"path": "transition/transition-delay",
-					"group": "2,16,4",
+					"group": "2,18,4",
 					"style": {
 						"navigationBarTitleText": "transition-delay"
 					}
@@ -3894,35 +3994,35 @@
 				},
 				{
 					"path": "pointer-events/pointer-events",
-					"group": "2,18",
+					"group": "2,20",
 					"style": {
 						"navigationBarTitleText": "pointer-events"
 					}
 				},
 				{
 					"path": "transform/translate",
-					"group": "2,17",
+					"group": "2,19",
 					"style": {
 						"navigationBarTitleText": "translate"
 					}
 				},
 				{
 					"path": "transform/scale",
-					"group": "2,17",
+					"group": "2,19",
 					"style": {
 						"navigationBarTitleText": "scale"
 					}
 				},
 				{
 					"path": "transform/rotate",
-					"group": "2,17",
+					"group": "2,19",
 					"style": {
 						"navigationBarTitleText": "rotate"
 					}
 				},
 				{
 					"path": "variable/variable",
-					"group": "2,21",
+					"group": "2,23",
 					"style": {
 						"navigationBarTitleText": "预置css变量",
 						"pageOrientation": "auto"
@@ -3930,7 +4030,7 @@
 				},
 				{
 					"path": "overflow/overflow-visible-event",
-					"group": "2,11",
+					"group": "2,13",
 					"style": {
 						"navigationBarTitleText": "overflow-visible-event"
 					}
@@ -3943,7 +4043,7 @@
 				},
 				{
 					"path": "variable/custom_variable",
-					"group": "2,21",
+					"group": "2,23",
 					"style": {
 						"navigationBarTitleText": "自定义css变量",
 						"pageOrientation": "auto"
@@ -3951,7 +4051,7 @@
 				},
 				{
 					"path": "function/function",
-					"group": "2,21",
+					"group": "2,23",
 					"style": {
 						"navigationBarTitleText": "env 函数",
 						"pageOrientation": "auto"
@@ -3959,29 +4059,29 @@
 				},
 				{
 					"path": "function/rgb",
-					"group": "2,21",
+					"group": "2,23",
 					"style": {
 						"navigationBarTitleText": "rgb 函数"
 					}
 				},
 				{
 					"path": "function/rgba",
-					"group": "2,21",
+					"group": "2,23",
 					"style": {
 						"navigationBarTitleText": "rgba 函数"
 					}
 				},
 				{
 					"path": "function/url",
-					"group": "2,21",
+					"group": "2,23",
 					"style": {
 						"navigationBarTitleText": "url 函数"
 					}
 				},
-				// #ifdef VUE3-VAPOR || WEB
+				// #ifdef APP || WEB
 				{
 					"path": "function/calc",
-					"group": "2,21",
+					"group": "2,23",
 					"style": {
 						"navigationBarTitleText": "calc 函数"
 					}
@@ -3989,39 +4089,83 @@
 				// #endif
 				{
 					"path": "style-isolation/style-isolation",
-					"group": "2,22",
+					"group": "2,24",
 					"style": {
 						"navigationBarTitleText": "style-isolation"
 					}
 				},
 				{
+					"path": "style-isolation/style-isolation-media",
+					"group": "2,24",
+					"style": {
+						"navigationBarTitleText": "style-isolation 媒体查询"
+					}
+				},
+				{
 					"path": "specificity/specificity",
-					"group": "2,22",
+					"group": "2,24",
 					"style": {
 						"navigationBarTitleText": "specificity | 优先级"
 					}
 				},
 				{
 					"path": "selector/selector",
-					"group": "2,23",
+					"group": "2,25",
 					"style": {
 						"navigationBarTitleText": "selector | 选择器",
 						"backgroundColorContent": "#ffffff"
 					}
 				}
-				// #ifdef VUE3-VAPOR
+				// #ifdef APP || WEB
+				,{
+					"path": "selector/selection",
+					"group": "2,25",
+					"style": {
+						"navigationBarTitleText": "::selection | 选区样式"
+					}
+				}
+				// #endif
+				// #ifdef APP || WEB || MP
 				,{
 					"path": "prefers-color-scheme/prefers-color-scheme",
-					"group": "2,23",
+					"group": "2,26",
 					"style": {
-						"navigationBarTitleText": "prefers-color-scheme | 媒体查询"
+						"navigationBarTitleText": "深浅色主题"
+					}
+				}
+				// #endif
+				// #ifdef APP || WEB || MP
+				,{
+					"path": "media-query/media-query",
+					"group": "2,26",
+					"style": {
+						"navigationBarTitleText": "视口尺寸与方向",
+						"pageOrientation": "auto"
+					}
+				}
+				// #endif
+				// #ifdef APP || WEB || MP-WEIXIN
+				,{
+					"path": "media-query/pointer-hover",
+					"group": "2,26",
+					"style": {
+						"navigationBarTitleText": "指针与悬停"
+					}
+				}
+				// #endif
+				// #ifdef APP || WEB || MP
+				,{
+					"path": "media-query/component-only",
+					"group": "2,26",
+					"style": {
+						"navigationBarTitleText": "仅组件包含媒体查询",
+						"pageOrientation": "auto"
 					}
 				}
 				// #endif
 				// #ifdef WEB
 				,{
 					"path": "page-body-scope/page-body-scope",
-					"group": "2,23",
 					"style": {
 						"navigationBarTitleText": "page-body-scope | 页面 body scopeId"
 					}
@@ -4030,6 +4174,23 @@
 					"path": "page-body-scope/page-body-scope-detail",
 					"style": {
 						"navigationBarTitleText": "page-body-scope-detail | 第二页面"
+					}
+				}
+				// #endif
+				,{
+					"path": "layout/gap",
+					"group": "2,7,0",
+					"style": {
+						"navigationBarTitleText": "gap (flex)"
+					}
+				}
+				// #ifdef VUE3-VAPOR
+				,{
+					"path": "layout/grid-gap",
+					"group": "2,7,3",
+					"style": {
+						"navigationBarTitleText": "gap (grid)",
+						"disableScroll": true
 					}
 				}
 				// #endif
@@ -4043,15 +4204,12 @@
 		// #endif
 		"navigationBarTextStyle": "@navigationBarTextStyle",
 		"navigationBarBackgroundColor": "@navigationBarBackgroundColor",
-		"backgroundColor": "@backgroundColor",
 		"backgroundTextStyle": "@backgroundTextStyle"
-		// #ifdef VUE3-VAPOR
-		,
-		"animationDuration": 150
+		// #ifdef APP
+		,"animationDuration": 150
 		// #endif
 		// #ifdef WEB
-		,
-		"rpxCalcMaxDeviceWidth": 9999
+		,"rpxCalcMaxDeviceWidth": 9999
 		// #endif
 	},
 	"uniIdRouter": {
@@ -4206,10 +4364,6 @@
 									"name": "nested-scroll-body"
 								}
 							]
-						},
-						{
-							"id": "component.view-container.share-element",
-							"name": "share-element"
 						}
 					]
 				},
@@ -4217,7 +4371,10 @@
 					"id": "component.basic-content",
 					"name": "基础内容",
 					"children": [
-						null,
+						{
+							"id": "component.basic-content.icon",
+							"name": "icon"
+						},
 						{
 							"id": "component.basic-content.text",
 							"name": "text"
@@ -4382,6 +4539,37 @@
 						{
 							"id": "api.global.animationFrame",
 							"name": "animationFrame"
+						},
+						{
+							"id": "api.global.base64",
+							"name": "base64-codec",
+							"children": [
+								{
+									"id": "api.global.base64.atob",
+									"name": "atob"
+								}
+							]
+						},
+						{
+							"id": "api.global.uri",
+							"name": "uri-codec",
+							"children": [
+								{
+									"id": "api.global.uri.decodeURI",
+									"name": "decodeURI"
+								}
+							]
+						},
+						{
+							"id": "api.global.TextDecoder",
+							"name": "TextDecoder"
+						},
+						null,
+						null,
+						null,
+						{
+							"id": "api.global.UniResizeObserver",
+							"name": "UniResizeObserver"
 						}
 					]
 				},
@@ -4419,7 +4607,10 @@
 								}
 							]
 						},
-						null,
+						{
+							"id": "api.base.installWgt",
+							"name": "uni.installWgt"
+						},
 						{
 							"id": "api.base.exit",
 							"name": "uni.exit"
@@ -4432,11 +4623,7 @@
 						{
 							"id": "api.base.privacy",
 							"name": "privacy"
-						},
-            {
-            	"id": "api.base.installWgt",
-            	"name": "uni.installWgt"
-            }
+						}
 					]
 				},
 				{
@@ -4686,124 +4873,12 @@
 							"name": "bluetooth",
 							"children": [
 								{
-									"id": "api.device.bluetooth.general",
-									"name": "general",
-									"children": [
-										{
-											"id": "api.device.bluetooth.general.openBluetoothAdapter",
-											"name": "uni.openBluetoothAdapter"
-										},
-										{
-											"id": "api.device.bluetooth.general.closeBluetoothAdapter",
-											"name": "uni.closeBluetoothAdapter"
-										},
-										{
-											"id": "api.device.bluetooth.general.getBluetoothAdapterState",
-											"name": "uni.getBluetoothAdapterState"
-										},
-										{
-											"id": "api.device.bluetooth.general.onBluetoothAdapterStateChange",
-											"name": "uni.onBluetoothAdapterStateChange"
-										},
-										{
-											"id": "api.device.bluetooth.general.offBluetoothAdapterStateChange",
-											"name": "uni.offBluetoothAdapterStateChange"
-										},
-										{
-											"id": "api.device.bluetooth.general.startBluetoothDevicesDiscovery",
-											"name": "uni.startBluetoothDevicesDiscovery"
-										},
-										{
-											"id": "api.device.bluetooth.general.stopBluetoothDevicesDiscovery",
-											"name": "uni.stopBluetoothDevicesDiscovery"
-										},
-										{
-											"id": "api.device.bluetooth.general.onBluetoothDeviceFound",
-											"name": "uni.onBluetoothDeviceFound"
-										},
-										{
-											"id": "api.device.bluetooth.general.offBluetoothDeviceFound",
-											"name": "uni.offBluetoothDeviceFound"
-										},
-										{
-											"id": "api.device.bluetooth.general.getBluetoothDevices",
-											"name": "uni.getBluetoothDevices"
-										},
-										{
-											"id": "api.device.bluetooth.general.getConnectedBluetoothDevices",
-											"name": "uni.getConnectedBluetoothDevices"
-										}
-									]
+									"id": "api.device.bluetooth.bluetooth-general",
+									"name": "general"
 								},
 								{
-									"id": "api.device.bluetooth.ble",
-									"name": "ble",
-									"children": [
-										{
-											"id": "api.device.bluetooth.ble.createBLEConnection",
-											"name": "uni.createBLEConnection"
-										},
-										{
-											"id": "api.device.bluetooth.ble.closeBLEConnection",
-											"name": "uni.closeBLEConnection"
-										},
-										{
-											"id": "api.device.bluetooth.ble.onBLEConnectionStateChange",
-											"name": "uni.onBLEConnectionStateChange"
-										},
-										{
-											"id": "api.device.bluetooth.ble.offBLEConnectionStateChange",
-											"name": "uni.offBLEConnectionStateChange"
-										},
-										{
-											"id": "api.device.bluetooth.ble.getBLEDeviceRSSI",
-											"name": "uni.getBLEDeviceRSSI"
-										},
-										{
-											"id": "api.device.bluetooth.ble.getBLEMTU",
-											"name": "uni.getBLEMTU"
-										},
-										{
-											"id": "api.device.bluetooth.ble.setBLEMTU",
-											"name": "uni.setBLEMTU"
-										},
-										{
-											"id": "api.device.bluetooth.ble.onBLEMTUChange",
-											"name": "uni.onBLEMTUChange"
-										},
-										{
-											"id": "api.device.bluetooth.ble.offBLEMTUChange",
-											"name": "uni.offBLEMTUChange"
-										},
-										{
-											"id": "api.device.bluetooth.ble.getBLEDeviceServices",
-											"name": "uni.getBLEDeviceServices"
-										},
-										{
-											"id": "api.device.bluetooth.ble.getBLEDeviceCharacteristics",
-											"name": "uni.getBLEDeviceCharacteristics"
-										},
-										{
-											"id": "api.device.bluetooth.ble.readBLECharacteristicValue",
-											"name": "uni.readBLECharacteristicValue"
-										},
-										{
-											"id": "api.device.bluetooth.ble.writeBLECharacteristicValue",
-											"name": "uni.writeBLECharacteristicValue"
-										},
-										{
-											"id": "api.device.bluetooth.ble.notifyBLECharacteristicValueChange",
-											"name": "uni.notifyBLECharacteristicValueChange"
-										},
-										{
-											"id": "api.device.bluetooth.ble.onBLECharacteristicValueChange",
-											"name": "uni.onBLECharacteristicValueChange"
-										},
-										{
-											"id": "api.device.bluetooth.ble.offBLECharacteristicValueChange",
-											"name": "uni.offBLECharacteristicValueChange"
-										}
-									]
+									"id": "api.device.bluetooth.bluetooth-ble",
+									"name": "ble"
 								}
 							]
 						}
@@ -4947,6 +5022,10 @@
 					"name": "广告",
 					"children": [
 						{
+							"id": "api.ad.splashAd",
+							"name": "splashAd"
+						},
+						{
 							"id": "api.ad.createRewardedVideoAd",
 							"name": "uni.createRewardedVideoAd"
 						},
@@ -5075,7 +5154,7 @@
 		},
 		{
 			"id": "CSS",
-			"name": "组件",
+			"name": "CSS",
 			"children": [
 				{
 					"id": "css.properties.width",
@@ -5182,6 +5261,22 @@
 					"name": "visibility"
 				},
 				{
+					"id": "css.properties.gap",
+					"name": "gap",
+					"children": [
+						{
+							"id": "css.properties.gap.gap",
+							"name": "gap"
+						},
+						null,
+						null,
+						{
+							"id": "css.properties.gap.grid-gap",
+							"name": "grid-gap"
+						}
+					]
+				},
+				{
 					"id": "css.properties.flex",
 					"name": "flex",
 					"children": [
@@ -5228,6 +5323,36 @@
 						{
 							"id": "css.properties.flex.flex-flow",
 							"name": "flex-flow"
+						}
+					]
+				},
+				{
+					"id": "css.properties.grid",
+					"name": "grid",
+					"children": [
+						{
+							"id": "css.properties.grid.grid",
+							"name": "grid"
+						},
+						{
+							"id": "css.properties.grid.tracks",
+							"name": "tracks"
+						},
+						{
+							"id": "css.properties.grid.flow",
+							"name": "flow"
+						},
+						{
+							"id": "css.properties.grid.placement",
+							"name": "placement"
+						},
+						{
+							"id": "css.properties.grid.alignment",
+							"name": "alignment"
+						},
+						{
+							"id": "css.properties.grid.nesting",
+							"name": "nesting"
 						}
 					]
 				},
@@ -5406,6 +5531,10 @@
 						{
 							"id": "css.properties.text.word-break",
 							"name": "word-break"
+						},
+						{
+							"id": "css.properties.text.caret-color",
+							"name": "caret-color"
 						}
 					]
 				},
@@ -5473,6 +5602,10 @@
 				{
 					"id": "css.selector",
 					"name": "选择器 selector"
+				},
+				{
+					"id": "css.media-query",
+					"name": "@media | 媒体查询"
 				}
 			]
 		}

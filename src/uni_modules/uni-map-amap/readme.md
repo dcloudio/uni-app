@@ -1,7 +1,5 @@
 # uni-map-amap
 
-当前版本：`1.5.1`
-
 `uni-map-amap` 是基于高德地图原生 SDK 实现的 uni-app x 地图组件。
 自 `1.1.0` 起支持 iOS，iOS 功能与 Android 之前保持一致；
 自 `1.2.0` 起 Android 支持 Vapor 模式；
@@ -79,8 +77,9 @@ Android、iOS 和 Harmony 使用不同类型的 Key，需要分别在高德开�
 
 ## 与内置 map 组件的功能差异
 
-内置 map 组件由腾讯地图提供，在 App 平台 Android / iOS / Harmony 能力对齐。本插件基于高德地图实现，支持 Android、iOS 和 Harmony（仅 Vapor），差异如下。
+内置 map 组件基于腾讯地图实现，使用 map 标签名称，在 App 平台 Android / iOS / Harmony 能力对齐。本插件基于高德地图实现，使用 amap 标签名称，支持 Android、iOS 和 Harmony（仅 Vapor）。 差异如下。
 
+ 
 ### 属性差异
 
 | 属性               | 腾讯地图 | 本插件高德 Android | 本插件高德 iOS | 本插件高德 Harmony |
@@ -98,7 +97,7 @@ Android、iOS 和 Harmony 使用不同类型的 Key，需要分别在高德开�
 | enable-satellite   |    ✓     |       1.0.0+       |     1.1.0+     |       1.5.0+       |
 | enable-traffic     |    ✓     |       1.0.0+       |     1.1.0+     |       1.5.0+       |
 | **覆盖物**         |          |                    |                |                    |
-| polylines          |    ✓     |       1.4.0+       |     1.3.0+     |       1.5.0+       |
+| polyline           |    ✓     |       1.5.2+       |     1.5.2+     |       1.5.2+       |
 | polygons           |    ✓     |       1.4.0+       |     1.3.0+     |       1.5.0+       |
 | circles            |    ✓     |       1.4.0+       |     1.3.0+     |       1.5.0+       |
 | controls           |    ✓     |       1.4.0+       |     1.3.0+     |       1.5.0+       |
@@ -117,6 +116,8 @@ Android、iOS 和 Harmony 使用不同类型的 Key，需要分别在高德开�
 | enable-poi         |    ✓     |       1.4.0+       |     1.3.0+     |       1.5.0+       |
 | enable-building    |    ✓     |       1.4.0+       |     1.3.0+     |       1.5.0+       |
 | enable-indoorMap   |    ✓     |       1.4.0+       |     1.3.0+     |       1.5.0+       |
+
+`polyline` 是当前推荐的折线属性名称。为兼容 1.5.1 及更早版本，`polylines` 仍可使用。两者同时传入时，以 `polyline` 为准。
 
 ### 事件差异
 
@@ -165,7 +166,7 @@ Android、iOS 和 Harmony 使用不同类型的 Key，需要分别在高德开�
 无实际动画时可能立即返回；取消或失败的回调行为沿用各端现有实现。`moveToLocation`、`includePoints` 的成功回调也不保证相机动画已经完成；需要稳定视野时，等待本次 `regionchange` 的 `end` 并留出绘制时间。目标与当前相机状态相同时，SDK 可能不产生新的视野变化事件。
 
 ## 注意事项
-
+- 内置map组件基于腾讯地图实现，使用 map 标签名称爬；该插件基于高德地图实现，使用 amap 标签名称。
 - API Key 配置错误或与应用包名、Bundle Identifier 不匹配时，地图可能无法通过鉴权。
 - 上架应用前，请根据实际业务完善隐私政策和权限用途说明。
 - Android、iOS 与 Harmony 的 API Key 不能混用。

@@ -170,7 +170,6 @@ struct Toast {
                         .fontColor(Color.White)
                         .fontSize('16vp')
                         .maxLines(2)
-                        .textOverflow({ overflow: TextOverflow.Ellipsis })
                         .textAlign(TextAlign.Center)
                 }
             }
@@ -179,7 +178,7 @@ struct Toast {
             .padding({ top: '12vp', bottom: '12vp', left: '20vp', right: '20vp' })
             .backgroundColor('#f24c4c4c')
             .borderRadius('10vp')
-            .constraintSize({ maxWidth: '200vp' })
+            .constraintSize({ maxWidth: '80%' })
         }
     }
 }

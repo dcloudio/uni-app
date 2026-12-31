@@ -12,7 +12,7 @@ uni-calendar-picker 用于从页面触发区打开日历弹层选择日期，支
 - 需要在一个控件内完成入住/离店、开始/结束等日期范围选择，无需连续弹出两次选择器。
 - 需要快捷选择（近 7 天、本周、本月等）、节假日高亮、日期附加文字。
 
-弹层在手机端（App、小程序，含宽屏与 Pad）统一从底部升起；仅 Web 宽屏（宽度不小于 700px）弹层锚定在触发区下方展示，空间不足时自动改到触发区上方。
+弹层在手机端（App、小程序，含宽屏与 Pad）统一从底部升起；仅 Web 宽屏（宽度大于 700px）弹层锚定在触发区下方展示，空间不足时自动改到触发区上方。
 
 范围选择时有两个日历视图，宽屏时横排、窄屏时竖排。
 
@@ -89,6 +89,44 @@ function onRangeChange(value : any) {
 - 可以在一个日历中依次点选开始和结束，也可以在第一个日历选开始、第二个日历选结束。
 - 两个日历的年月互不联动，可以各自翻月；切换月份不会改变已选区间。
 - `change` 只在开始与结束日期同时存在时触发，参数为 `{ start, end }`；选完结束日期后自动关闭。开启 `confirm` 后改为点击确定才提交并关闭。
+
+## 返回值类型
+
+`returnType` 控制 `v-model`、`update` 事件与 `change` 事件中的日期值格式：
+
+- `string`（默认）：返回 `YYYY-MM-DD` 字符串。
+- `timestamp`：返回当天零点的毫秒时间戳。
+
+```html
+<uni-calendar-picker
+  v-model="selectedTimestamp"
+  returnType="timestamp"
+  placeholder="请选择日期"
+  @change="onChange" />
+```
+
+```ts
+const selectedTimestamp = ref(0)
+
+function onChange(value : any) {
+  console.log('选中时间戳：', value as number)
+}
+```
+
+组件传入值同时支持 `YYYY-MM-DD` 字符串和毫秒时间戳；清空时始终返回空字符串。
+
+## 范围分隔文字
+
+范围模式下触发区默认按语言自动适配首尾日期分隔文字（简体/繁体中文为 `至`、英文为 `to`、法文为 `à`、拉丁文为 `ad`，其余语言回退英文），可通过 `rangeSeparator` 自定义分隔文字，并通过 `range-separator-class` 定制分隔文字的样式。
+
+```html
+<uni-calendar-picker
+  range
+  v-model:range-start="rangeStart"
+  v-model:range-end="rangeEnd"
+  range-separator="至"
+  range-separator-class="my-range-separator" />
+```
 
 ## 确认模式
 
@@ -180,7 +218,11 @@ function onRangeChange(value : any) {
 
 | 区域 | 外部样式类 |
 | --- | --- |
-| 触发区（含触发文字与箭头容器） | `input-class` |
+| 触发区（含触发文字与箭头容器） | `field-class` |
+| 触发区结果文字 | `result-text-class` |
+| 触发区占位文字 | `placeholder-class` |
+| 触发区右侧箭头 | `arrow-class` |
+| 范围首尾日期分隔文字 | `range-separator-class` |
 | 弹层面板 | `pop-class` |
 | 遮罩 | `mask-class` |
 | 关闭按钮（确认模式下为取消文字） | `cancel-class` |
@@ -205,7 +247,9 @@ function onRangeChange(value : any) {
 - 组件不包含固定业务文案。`placeholder`、`title`、首尾标签以及快捷选项文字均需使用者传入，以便自行国际化；仅确认模式的确定、取消按钮文字内置五种语言，无需传入。
 - `range` 模式下忽略 `v-model`，请改用 `v-model:range-start`、`v-model:range-end`。
 - 范围选择不校验区间内部是否存在禁用日期；若业务要求区间连通，请使用 `min-date`、`max-date` 约束可选范围。
-- 手机端范围模式在窄屏且空间足够时，会自动缩小日期单元格高度并同时完整展示两个日历（弹层高度提升至 98%）；空间不足或使用范围首尾标签、`day-extras` 时保持滚动布局。
+- 底部弹层最高占可用高度的 85%，Android 范围模式固定使用该高度。窄屏范围模式会优先尝试紧凑布局，空间不足时可滚动查看两个日历。
 - 使用范围标签插槽时，建议同时提供 `range-start`、`range-end` 两个插槽；只提供其中一个时，另一端不会回退到文案属性，而是显示空标签。若只需要一端自定义、另一端使用文案，请直接使用 `uni-calendar-view`。
 - 范围模式下的两个日历初始月份分别为：第一个日历依次取开始日期、结束日期所在月，都为空时取今天所在月；第二个日历优先取结束日期所在月（与开始月相同或结束日期为空时取开始月的下一个月）。之后两者独立翻月。
 - 弹层关闭时会卸载内部日历，再次打开时按当前已选日期重新计算初始月份。
+
+默认触发区可通过 `value-class` 定制已选日期、`placeholder-class` 定制占位文字；`result-text-class` 保留原有作用。范围双月按可用空间横排或上下排，内容过高时在弹层内滚动。

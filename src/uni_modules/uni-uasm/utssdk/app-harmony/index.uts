@@ -1,15 +1,13 @@
-interface UniNativeAppImpl {
-  loadUasm(module: string): Object
-}
-
-function getNativeApp(): UniNativeAppImpl {
-  return globalThis.getUniApp() as UniNativeAppImpl
+// ArkTS 和 JSVM 版 SDK 都会为主线程和 Worker 各自注册 UASM 加载器。
+// Worker 中 getUniApp() 返回 null，因此直接使用当前环境的加载器。
+function loadUasmModule<T>(module: string): T {
+  return globalThis.__uniLoadUASM(module) as T
 }
 
 export function loadUasm<T>(module: string): Promise<T> {
   return new Promise<T>((resolve, reject) => {
     try {
-      resolve(getNativeApp().loadUasm(module) as T)
+      resolve(loadUasmModule<T>(module))
     } catch (error) {
       reject(error)
     }
@@ -17,5 +15,5 @@ export function loadUasm<T>(module: string): Promise<T> {
 }
 
 export function loadUasmSync<T>(module: string): T | null {
-  return getNativeApp().loadUasm(module) as T
+  return loadUasmModule<T>(module)
 }

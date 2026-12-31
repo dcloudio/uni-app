@@ -18,7 +18,7 @@ export type SelectedItemType = {
 }
 
 export type GetCommandOptions = {
-  collection ?: UTSJSONObject,
+  collection ?: Record<string, any>,
   field ?: string,
   orderby ?: string,
   where ?: any,
@@ -27,7 +27,7 @@ export type GetCommandOptions = {
   pageSize ?: number,
   getCount ?: boolean,
   getTree ?: any,
-  getTreePath ?: UTSJSONObject,
+  getTreePath ?: Record<string, any>,
   startwith ?: string,
   limitlevel ?: number,
   groupby ?: string,
@@ -41,117 +41,232 @@ export type GetCommandOptions = {
 
 // dataPicker 属性定义，供页面/组件 defineProps 展开使用
 export const dataPickerProps = {
+  /**
+   * @description 本地候选数据；数据项默认使用 text、value、children、disable 字段
+   * @default []
+   */
   localdata: {
-    type: Array as PropType<Array<UTSJSONObject>>,
-    default: [] as Array<UTSJSONObject>
+    type: Array as PropType<Array<Record<string, any>>>,
+    default: [] as Array<Record<string, any>>
   },
+  /**
+   * @description uniCloud 数据库集合名称，或表名数组
+   * @default ""
+   */
   collection: {
     type: [String, Object],
     default: ''
   },
+  /**
+   * @description JQL 查询字段，多个字段用 `,` 分割；需将值字段映射为 `value`、文字字段映射为 `text`
+   * @default ""
+   */
   field: {
     type: String,
     default: ''
   },
+  /**
+   * @description 排序字段及正序倒序设置
+   * @default ""
+   */
   orderby: {
     type: String,
     default: ''
   },
+  /**
+   * @description 查询条件
+   * @default ""
+   */
   where: {
     type: [String, Object],
     default: ''
   },
+  /**
+   * @description 多次加载结果的处理方式
+   * @default "add"
+   */
   pageData: {
     type: String,
     default: 'add'
   },
+  /**
+   * @description 当前页码
+   * @default 1
+   */
   pageCurrent: {
     type: Number,
     default: 1
   },
+  /**
+   * @description 每页数据条数
+   * @default 20
+   */
   pageSize: {
     type: Number,
     default: 20
   },
+  /**
+   * @description 是否返回总数
+   * @default false
+   */
   getcount: {
     type: Boolean,
     default: false
   },
+  /**
+   * @description 树形查询配置
+   * @default ""
+   */
   gettree: {
     type: [String, Object],
     default: ''
   },
+  /**
+   * @description 按节点路径回显的查询配置
+   * @default ""
+   */
   gettreepath: {
     type: [String, Object],
     default: ''
   },
+  /**
+   * @description 树形查询的起始条件
+   * @default ""
+   */
   startwith: {
     type: String,
     default: ''
   },
+  /**
+   * @description 最大级联层级
+   * @default 10
+   */
   limitlevel: {
     type: Number,
     default: 10
   },
+  /**
+   * @description 分组字段
+   * @default ""
+   */
   groupby: {
     type: String,
     default: ''
   },
+  /**
+   * @description 分组后返回的字段
+   * @default ""
+   */
   groupField: {
     type: String,
     default: ''
   },
+  /**
+   * @description 是否对查询字段去重
+   * @default false
+   */
   distinct: {
     type: Boolean,
     default: false
   },
+  /**
+   * @description 分页查询是否去重
+   * @default false
+   */
   pageIndistinct: {
     type: Boolean,
     default: false
   },
+  /**
+   * @description JQL 外键字段
+   * @default ""
+   */
   foreignKey: {
     type: String,
     default: ''
   },
+  /**
+   * @description 数据加载时机，默认自动加载
+   * @default "auto"
+   */
   loadtime: {
     type: String,
     default: 'auto'
   },
+  /**
+   * @description 是否手动加载数据
+   * @default false
+   */
   manual: {
     type: Boolean,
     default: false
   },
+  /**
+   * @description 是否预加载数据
+   * @default false
+   */
   preload: {
     type: Boolean,
     default: false
   },
+  /**
+   * @description 是否启用分布查询
+   * @default true
+   */
   stepSearh: {
     type: Boolean,
     default: true
   },
+  /**
+   * @description 分布查询的当前字段名称
+   * @default ""
+   */
   selfField: {
     type: String,
     default: ''
   },
+  /**
+   * @description 分布查询的父字段名称
+   * @default ""
+   */
   parentField: {
     type: String,
     default: ''
   },
+  /**
+   * @description 是否多选
+   * @default false
+   */
   multiple: {
     type: Boolean,
     default: false
   },
+  /**
+   * @description 当前值的兼容属性
+   * @default ""
+   */
   value: {
     type: [String, Object],
     default: ''
   },
+  /**
+   * @description v-model 绑定值
+   * @default ""
+   */
   modelValue: {
     type: [String, Object],
     default: ''
   },
+  /**
+   * @description 自定义节点文字字段和值字段，例如 { text: 'name', value: 'id' }
+   */
   defaultProps: {
-    type: Object as PropType<UTSJSONObject>,
+    type: Object as PropType<Record<string, any>>,
   },
+  /**
+   * @description 层级 tab 未选择时的占位文字
+   * @default ""
+   */
   tabPlaceholder: {
     type: String,
     default: ''
@@ -162,16 +277,16 @@ export const dataPickerProps = {
 export type DataPickerInstance = {
   loading : boolean
   error : UniCloudError | null
-  treeData : Array<UTSJSONObject>
+  treeData : Array<Record<string, any>>
   selectedIndex : number
-  selectedNodes : Array<UTSJSONObject>
-  selectedPages : Array<Array<UTSJSONObject>>
+  selectedNodes : Array<Record<string, any>>
+  selectedPages : Array<Array<Record<string, any>>>
   selectedValue : string
-  selectedPaths : Array<UTSJSONObject>
+  selectedPaths : Array<Record<string, any>>
   pagination : PaginationType
   mappingTextName : string
   mappingValueName : string
-  currentDataList : Array<UTSJSONObject>
+  currentDataList : Array<Record<string, any>>
   isLocalData : boolean
   isCloudData : boolean
   isCloudDataList : boolean
@@ -182,61 +297,61 @@ export type DataPickerInstance = {
   hasCloudDataValue : boolean
   onPropsChange : () => void
   onTabSelect : (index : number) => void
-  onNodeClick : (nodeData : UTSJSONObject) => void
-  getChangeNodes : () => Array<UTSJSONObject>
+  onNodeClick : (nodeData : Record<string, any>) => void
+  getChangeNodes : () => Array<Record<string, any>>
   onFinish : () => void
-  emitNodeClick : (nodeData : UTSJSONObject) => void
+  emitNodeClick : (nodeData : Record<string, any>) => void
   loadData : () => void
   loadLocalData : () => void
   loadCloudDataList : () => void
   loadCloudDataTree : () => void
-  loadCloudDataNode : (nodeData : UTSJSONObject) => void
-  loadCloudDataPath : () => void
+  loadCloudDataNode : (nodeData : Record<string, any>) => void
+  loadCloudDataPath : (callback ?: () => void) => void
 }
 
 // dataPicker props 参数类型
 export type DataPickerPropsType = {
-  localdata : Array<UTSJSONObject>
-  collection : any
-  field : string
-  orderby : string
-  where : any
-  pageData : string
-  pageCurrent : number
-  pageSize : number
-  getcount : boolean
-  gettree : any
-  gettreepath : any
-  startwith : string
-  limitlevel : number
-  groupby : string
-  groupField : string
-  distinct : boolean
-  pageIndistinct : boolean
-  foreignKey : string
-  loadtime : string
-  manual : boolean
-  preload : boolean
-  stepSearh : boolean
-  selfField : string
-  parentField : string
-  multiple : boolean
-  value : any
-  modelValue : any
-  defaultProps : UTSJSONObject | null
-  tabPlaceholder : string
+  localdata ?: Array<Record<string, any>>
+  collection ?: any
+  field ?: string
+  orderby ?: string
+  where ?: any
+  pageData ?: string
+  pageCurrent ?: number
+  pageSize ?: number
+  getcount ?: boolean
+  gettree ?: any
+  gettreepath ?: any
+  startwith ?: string
+  limitlevel ?: number
+  groupby ?: string
+  groupField ?: string
+  distinct ?: boolean
+  pageIndistinct ?: boolean
+  foreignKey ?: string
+  loadtime ?: string
+  manual ?: boolean
+  preload ?: boolean
+  stepSearh ?: boolean
+  selfField ?: string
+  parentField ?: string
+  multiple ?: boolean
+  value ?: any
+  modelValue ?: any
+  defaultProps ?: Record<string, any> | null
+  tabPlaceholder ?: string
 }
 
 // dataPicker 组合式逻辑，替换原 dataPicker mixin
 export function useDataPicker(props : DataPickerPropsType) : DataPickerInstance {
   const loading = ref(false)
   const error = ref<UniCloudError | null>(null)
-  const treeData = ref<Array<UTSJSONObject>>([])
+  const treeData = ref<Array<Record<string, any>>>([])
   const selectedIndex = ref(0)
-  const selectedNodes = ref<Array<UTSJSONObject>>([])
-  const selectedPages = ref<Array<Array<UTSJSONObject>>>([])
+  const selectedNodes = ref<Array<Record<string, any>>>([])
+  const selectedPages = ref<Array<Array<Record<string, any>>>>([])
   const selectedValue = ref('')
-  const selectedPaths = ref<Array<UTSJSONObject>>([])
+  const selectedPaths = ref<Array<Record<string, any>>>([])
   const pagination = ref({
     current: 1,
     size: 20,
@@ -247,18 +362,10 @@ export function useDataPicker(props : DataPickerPropsType) : DataPickerInstance 
     if (typeof value == 'string') {
       const valueString = value as string
       return (valueString.length > 0)
-    } else if (value instanceof UTSJSONObject) {
+    } else if (value != null && typeof value == 'object') {
       return true
     }
     return false
-  }
-
-  // 层级 tab 未选中时的占位节点，文字由外部 tabPlaceholder 属性传入
-  function createDefaultSelectedNode() : UTSJSONObject {
-    return {
-      text: props.tabPlaceholder,
-      value: ''
-    } as UTSJSONObject
   }
 
   const mappingTextName = computed<string>(() : string => {
@@ -267,9 +374,19 @@ export function useDataPicker(props : DataPickerPropsType) : DataPickerInstance 
   const mappingValueName = computed<string>(() : string => {
     return (props.defaultProps != null) ? ((props.defaultProps!['value'] as string) || 'value') : 'value'
   })
-  const currentDataList = computed<Array<UTSJSONObject>>(() : Array<UTSJSONObject> => {
+
+  // 层级 tab 未选中时的占位节点，文字由外部 tabPlaceholder 属性传入。
+  // 字段名需要与 default-props 的映射保持一致，否则层级 tab 会读取不到文字。
+  function createDefaultSelectedNode() : Record<string, any> {
+    const node : Record<string, any> = {}
+    node[mappingTextName.value] = props.tabPlaceholder
+    node[mappingValueName.value] = ''
+    return node
+  }
+
+  const currentDataList = computed<Array<Record<string, any>>>(() : Array<Record<string, any>> => {
     if (selectedIndex.value > selectedPages.value.length - 1) {
-      return [] as Array<UTSJSONObject>
+      return [] as Array<Record<string, any>>
     }
     return selectedPages.value[selectedIndex.value]
   })
@@ -326,7 +443,7 @@ export function useDataPicker(props : DataPickerPropsType) : DataPickerInstance 
     selectedIndex.value = index
   }
 
-  function onNodeClick(nodeData : UTSJSONObject) {
+  function onNodeClick(nodeData : Record<string, any>) {
     if (nodeData['disable'] as Boolean) {
       return
     }
@@ -353,10 +470,10 @@ export function useDataPicker(props : DataPickerPropsType) : DataPickerInstance 
     }
   }
 
-  function getChangeNodes() : Array<UTSJSONObject> {
-    const nodes : Array<UTSJSONObject> = []
-    selectedNodes.value.forEach((node : UTSJSONObject) => {
-      const newNode : UTSJSONObject = {}
+  function getChangeNodes() : Array<Record<string, any>> {
+    const nodes : Array<Record<string, any>> = []
+    selectedNodes.value.forEach((node : Record<string, any>) => {
+      const newNode : Record<string, any> = {}
       newNode[mappingTextName.value] = node[mappingTextName.value]
       newNode[mappingValueName.value] = node[mappingValueName.value]
       nodes.push(newNode)
@@ -366,7 +483,7 @@ export function useDataPicker(props : DataPickerPropsType) : DataPickerInstance 
 
   function onFinish() { }
 
-  function emitNodeClick(_nodeData : UTSJSONObject) { }
+  function emitNodeClick(_nodeData : Record<string, any>) { }
 
   // 加载数据(自动判定环境)
   function loadData() {
@@ -380,6 +497,22 @@ export function useDataPicker(props : DataPickerPropsType) : DataPickerInstance 
     }
   }
 
+  // 字符串值仅决定叶子节点，显示完整路径时需要在本地树中查找祖先节点
+  function findLocalPath(nodes : Array<Record<string, any>>, value : any) : Array<Record<string, any>> {
+    for (let i = 0; i < nodes.length; i++) {
+      const node = nodes[i]
+      if (node[mappingValueName.value] == value) {
+        return [node]
+      }
+      const children = (node['children'] as Array<Record<string, any>>) || []
+      const path = findLocalPath(children, value)
+      if (path.length > 0) {
+        return [node].concat(path)
+      }
+    }
+    return []
+  }
+
   // 加载本地数据
   function loadLocalData() {
     treeData.value = props.localdata
@@ -387,11 +520,17 @@ export function useDataPicker(props : DataPickerPropsType) : DataPickerInstance 
     if (selectedPaths.value.length > 0) {
       pushSelectedTreeNodes(selectedPaths.value, treeData.value)
     } else {
-      // 回显 props 的 value 属性
+      // 回显 props 的 value / v-model 属性
+      let paths : Array<Record<string, any>> = []
       if (Array.isArray(dataValue.value)) {
-        const value = dataValue.value as Array<UTSJSONObject> || []
-        selectedPaths.value = value.slice(0)
-        pushSelectedTreeNodes(value, props.localdata)
+        paths = (dataValue.value as Array<Record<string, any>>) || []
+        selectedPaths.value = paths.slice(0)
+      } else if (checkIsNotNull(dataValue.value)) {
+        paths = findLocalPath(treeData.value, dataValue.value)
+        selectedPaths.value = paths
+      }
+      if (paths.length > 0) {
+        pushSelectedTreeNodes(paths, treeData.value)
       } else {
         pushSelectedNodes(props.localdata)
       }
@@ -400,9 +539,14 @@ export function useDataPicker(props : DataPickerPropsType) : DataPickerInstance 
 
   // 加载 Cloud 数据 (单列)
   function loadCloudDataList() {
-    loadCloudData(null, (data : Array<UTSJSONObject>) => {
+    loadCloudData(null, (data : Array<Record<string, any>>) => {
       treeData.value = data
-      pushSelectedNodes(data)
+      if (selectedPaths.value.length > 0) {
+        pushSelectedTreeNodes(selectedPaths.value, data)
+      }
+      if (selectedPages.value.length == 0) {
+        pushSelectedNodes(data)
+      }
     })
   }
 
@@ -416,7 +560,7 @@ export function useDataPicker(props : DataPickerPropsType) : DataPickerInstance 
     if (checkIsNotNull(props.gettree)) {
       commandOptions.startwith = `${props.selfField}=='${dataValue.value as string}'`
     }
-    loadCloudData(commandOptions, (data : Array<UTSJSONObject>) => {
+    loadCloudData(commandOptions, (data : Array<Record<string, any>>) => {
       treeData.value = data
       if (selectedPaths.value.length > 0) {
         pushSelectedTreeNodes(selectedPaths.value, data)
@@ -427,12 +571,12 @@ export function useDataPicker(props : DataPickerPropsType) : DataPickerInstance 
   }
 
   // 加载 Cloud 数据 (节点)
-  function loadCloudDataNode(nodeData : UTSJSONObject) {
+  function loadCloudDataNode(nodeData : Record<string, any>) {
     const commandOptions = {
       field: cloudDataPostField(),
       where: cloudDataNodeWhere()
     } as GetCommandOptions
-    loadCloudData(commandOptions, (data : Array<UTSJSONObject>) => {
+    loadCloudData(commandOptions, (data : Array<Record<string, any>>) => {
       nodeData['children'] = data
       if (data.length == 0) {
         nodeData['isleaf'] = true
@@ -443,9 +587,10 @@ export function useDataPicker(props : DataPickerPropsType) : DataPickerInstance 
     })
   }
 
-  // 回显 Cloud Tree Path
-  function loadCloudDataPath() {
+  // 回显 Cloud Tree Path，callback 在回显路径解析完成后触发
+  function loadCloudDataPath(callback ?: () => void) {
     if (!hasCloudDataValue.value) {
+      callback?.()
       return
     }
 
@@ -477,12 +622,13 @@ export function useDataPicker(props : DataPickerPropsType) : DataPickerInstance 
       }
     }
 
-    loadCloudData(command, (data : Array<UTSJSONObject>) => {
+    loadCloudData(command, (data : Array<Record<string, any>>) => {
       extractTreePath(data, selectedPaths.value)
+      callback?.()
     })
   }
 
-  function loadCloudData(options ?: GetCommandOptions, callback ?: ((data : Array<UTSJSONObject>) => void)) {
+  function loadCloudData(options ?: GetCommandOptions, callback ?: ((data : Array<Record<string, any>>) => void)) {
     error.value = null
 
     try {
@@ -501,10 +647,10 @@ export function useDataPicker(props : DataPickerPropsType) : DataPickerInstance 
     loading.value = true
 
     getCommand(options).then((response : UniCloudDBGetResult) => {
+      loading.value = false
       callback?.(response.data)
     }).catch((err : any | null) => {
       error.value = err as UniCloudError
-    }).finally(() => {
       loading.value = false
     })
   }
@@ -685,7 +831,7 @@ export function useDataPicker(props : DataPickerPropsType) : DataPickerInstance 
     return query.get(getOptions)
   }
 
-  function checkIsLeafNode(nodeData : UTSJSONObject) : boolean {
+  function checkIsLeafNode(nodeData : Record<string, any>) : boolean {
     if (selectedIndex.value >= props.limitlevel) {
       return true
     }
@@ -697,18 +843,18 @@ export function useDataPicker(props : DataPickerPropsType) : DataPickerInstance 
     return false
   }
 
-  function checkHasChildren(nodeData : UTSJSONObject) : boolean {
+  function checkHasChildren(nodeData : Record<string, any>) : boolean {
     const children = (nodeData['children'] as Array<any>) || ([] as Array<any>)
     return children.length > 0
   }
 
-  function pushSelectedNodes(nodes : Array<UTSJSONObject>) {
+  function pushSelectedNodes(nodes : Array<Record<string, any>>) {
     selectedNodes.value.push(createDefaultSelectedNode())
     selectedPages.value.push(nodes)
     selectedIndex.value = selectedPages.value.length - 1
   }
 
-  function trimSelectedNodes(nodeData : UTSJSONObject) {
+  function trimSelectedNodes(nodeData : Record<string, any>) {
     selectedNodes.value.splice(selectedIndex.value)
     selectedNodes.value.push(nodeData)
 
@@ -716,7 +862,7 @@ export function useDataPicker(props : DataPickerPropsType) : DataPickerInstance 
       selectedPages.value.splice(selectedIndex.value + 1)
     }
 
-    const children = (nodeData['children'] as Array<UTSJSONObject>) || ([] as Array<UTSJSONObject>)
+    const children = (nodeData['children'] as Array<Record<string, any>>) || ([] as Array<Record<string, any>>)
     if (children.length > 0) {
       selectedNodes.value.push(createDefaultSelectedNode())
       selectedPages.value.push(children)
@@ -725,22 +871,22 @@ export function useDataPicker(props : DataPickerPropsType) : DataPickerInstance 
     selectedIndex.value = selectedPages.value.length - 1
   }
 
-  function pushSelectedTreeNodes(paths : Array<UTSJSONObject>, nodes : Array<UTSJSONObject>) {
-    let children : Array<UTSJSONObject> = nodes
-    paths.forEach((node : UTSJSONObject) => {
-      const findNode = children.find((item : UTSJSONObject) : boolean => {
+  function pushSelectedTreeNodes(paths : Array<Record<string, any>>, nodes : Array<Record<string, any>>) {
+    let children : Array<Record<string, any>> = nodes
+    paths.forEach((node : Record<string, any>) => {
+      const findNode = children.find((item : Record<string, any>) : boolean => {
         return (item[mappingValueName.value] == node[mappingValueName.value])
       })
       if (findNode != null) {
         selectedPages.value.push(children)
         selectedNodes.value.push(node)
-        children = (findNode['children'] as Array<UTSJSONObject>) || ([] as Array<UTSJSONObject>)
+        children = (findNode['children'] as Array<Record<string, any>>) || ([] as Array<Record<string, any>>)
       }
     })
     selectedIndex.value = selectedPages.value.length - 1
   }
 
-  function extractTreePath(nodes : Array<UTSJSONObject>, result : Array<UTSJSONObject>) {
+  function extractTreePath(nodes : Array<Record<string, any>>, result : Array<Record<string, any>>) {
     if (nodes.length == 0) {
       return
     }
@@ -748,7 +894,7 @@ export function useDataPicker(props : DataPickerPropsType) : DataPickerInstance 
     const node = nodes[0]
     result.push(node)
 
-    const children = node['children'] as Array<UTSJSONObject>
+    const children = node['children'] as Array<Record<string, any>>
     if (Array.isArray(children) && children!.length > 0) {
       extractTreePath(children!, result)
     }
@@ -798,6 +944,7 @@ export function useDataPicker(props : DataPickerPropsType) : DataPickerInstance 
       props.pageSize,
       props.localdata,
       props.value,
+      props.modelValue,
       props.collection,
       props.field,
       props.getcount,

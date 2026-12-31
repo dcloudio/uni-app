@@ -4,18 +4,18 @@
 	"version": "1.0.1",
 	"description": "uni-nav-bar",
 	"isExt": true,
-  "extUrl": "https://ext.dcloud.net.cn/plugin?id=27897",
+	"extUrl": "https://ext.dcloud.net.cn/plugin?id=27897",
 	"keywords": [
-        "uni-nav-bar",
-        "uni-app-x",
-        "导航栏",
-        "组件"
-    ],
+		"uni-nav-bar",
+		"uni-app-x",
+		"导航栏",
+		"组件"
+],
 	"repository": "https://gitcode.com/dcloud/uni-ui-x",
 	"engines": {
 		"HBuilderX": "^5.0",
-        "uni-app-x": "^5.07",
-        "uni-app": ""
+		"uni-app-x": "^5.07",
+		"uni-app": ""
 	},
 	"directories": {
 		"example": "../../temps/example_temps"
@@ -30,8 +30,8 @@
 				"price": "0.00"
 			}
 		},
-        "contact": {
-            "qq": ""
+		"contact": {
+			"qq": ""
 		},
 		"declaration": {
 			"ads": "无",
@@ -40,11 +40,12 @@
 		},
 		"darkmode": "x",
 		"i18n": "x",
-        "widescreen": "x",
-        "npmurl": ""
+		"widescreen": "x",
+		"npmurl": "",
+		"vapor": "√"
 	},
 	"uni_modules": {
-		"dependencies": [],
+		"dependencies": ["uni-backarrow-circle"],
 		"encrypt": [],
 		"platforms": {
 			"cloud": {
@@ -64,7 +65,8 @@
 						"harmony": "√"
 					},
 					"mp": {
-						"weixin": "√"
+						"weixin": "√",
+						"alipay": "√"
 					}
 				}
 			}

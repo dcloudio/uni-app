@@ -3,14 +3,21 @@ import { createUpdateManager, UpdateCheckEvent } from './update-manager'
 
 /**
  * 兼容旧入口：检查、下载、安装和弹窗统一交给 UpdateManager 管理。
- * HarmonyOS Next 保留组件参数，仅用于打开平台适配的升级弹窗。
+ * 普通 HarmonyOS Next 保留组件参数，仅用于打开平台适配的升级弹窗；Harmony JSVM 走 uni-app x dialog page。
  */
 // #ifdef APP-HARMONY
+// #ifndef APP-HARMONY-JSVM
 export function performCheckUpdate(component ?: any, checkUpdateOptions ?: CheckUpdateOptions) : Promise<UniUpgradeCenterResult> {
   return runCheckUpdate(component, checkUpdateOptions)
 }
 // #endif
+// #endif
 // #ifndef APP-HARMONY
+export function performCheckUpdate(checkUpdateOptions ?: CheckUpdateOptions) : Promise<UniUpgradeCenterResult> {
+  return runCheckUpdate(null, checkUpdateOptions)
+}
+// #endif
+// #ifdef APP-HARMONY-JSVM
 export function performCheckUpdate(checkUpdateOptions ?: CheckUpdateOptions) : Promise<UniUpgradeCenterResult> {
   return runCheckUpdate(null, checkUpdateOptions)
 }

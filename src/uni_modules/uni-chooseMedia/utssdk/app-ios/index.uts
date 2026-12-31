@@ -1,14 +1,15 @@
-import { ChooseMedia, ChooseMediaOptions, ChooseMediaTempFile, ChooseMediaSuccess } from "../interface.uts";
+import { ChooseMedia, ChooseMediaOptions, ChooseMediaTempFile, ChooseMediaSuccess, ChooseMediaErrorCode } from "../interface.uts";
 import { ChooseMediaErrorImpl, UniError_ChooseMedia } from "../unierror.uts";
-import { AVCaptureDevice, AVMediaType, AVURLAsset, AVAssetExportPresetPassthrough } from "AVFoundation";
+import { AVCaptureDevice, AVMediaType, AVURLAsset } from "AVFoundation";
 import { UIImagePickerControllerDelegate, UINavigationControllerDelegate, UIImagePickerController, UIViewController, UIImage, UIModalPresentationStyle } from "UIKit";
 import { PHPickerViewControllerDelegate, PHPickerViewController, PHPickerConfiguration, PHPickerFilter, PHPickerResult } from "PhotosUI";
 import { UTSiOS } from "DCloudUTSFoundation";
-import { URL, FileManager, FileAttributeKey, NumberFormatter, NSNumber, NSItemProvider } from 'Foundation';
+import { URL, FileManager, FileAttributeKey, NumberFormatter, NSNumber, NSItemProvider, UUID } from 'Foundation';
 import { CGSize } from 'CoreFoundation';
 import { CMTime } from 'CoreMedia';
 import { UTType } from "UniformTypeIdentifiers";
 
+let albumPickerManager : ChooseMediaPHPickerManager | null = null;
 let imagePickerManager : ChooseMediaImagePickerManager | null = null;
 
 export const chooseMedia : ChooseMedia = function (options : ChooseMediaOptions) {
@@ -37,8 +38,8 @@ export const chooseMedia : ChooseMedia = function (options : ChooseMediaOptions)
 				}
 			})
 		} else if (index == 1) {
-			imagePickerManager = new ChooseMediaImagePickerManager(options);
-			imagePickerManager!.chooseMediaWithAlbum();
+			albumPickerManager = new ChooseMediaPHPickerManager(options);
+			albumPickerManager!.chooseMediaWithAlbum();
 		}
 	})
 }
@@ -204,21 +205,26 @@ class ChooseMediaUtil {
 		return null;
 	}
 
-	static getTempFileWithVideo(mediaUrl : URL) : ChooseMediaTempFile | null {
-		const currentTime = `${Date.now()}${Math.floor(Math.random() * 10000)}`;
-		const fileName = currentTime.toString() + ".mp4";
-		const tempFilePath = ChooseMediaUtil.createFilePath(fileName);
-		const fileUrl : URL = new URL(fileURLWithPath = tempFilePath);
-		let byteSize : number = 0;
-		try {
-			UTSiOS.try(FileManager.default.copyItem(at = mediaUrl, to = fileUrl));
-			const fileAttributes = UTSiOS.try(FileManager.default.attributesOfItem(atPath = tempFilePath));
-			byteSize = fileAttributes[FileAttributeKey.size] as number;
-		} catch (e) {
-
+	static copyMediaFile(mediaUrl : URL, isVideo : boolean, fallbackExtension : string) : ChooseMediaTempFile | null {
+		const name = new UUID().uuidString;
+		const ext = mediaUrl.pathExtension.length > 0 ? mediaUrl.pathExtension : fallbackExtension;
+		const tempFilePath = ChooseMediaUtil.createFilePath(ext.length > 0 ? name + "." + ext : name);
+		if (tempFilePath.length == 0) {
+			return null;
 		}
-		const exist = FileManager.default.fileExists(atPath = tempFilePath);
-		if (exist) {
+		const fileUrl = new URL(fileURLWithPath = tempFilePath);
+		try {
+			const attributes = UTSiOS.try(FileManager.default.attributesOfItem(atPath = mediaUrl.path));
+			const byteSize = attributes[FileAttributeKey.size] as number;
+			UTSiOS.try(FileManager.default.copyItem(at = mediaUrl, to = fileUrl));
+			if (!isVideo) {
+				const imageFile : ChooseMediaTempFile = {
+					tempFilePath: fileUrl.absoluteString,
+					fileType: "image",
+					size: byteSize
+				}
+				return imageFile;
+			}
 			const formatter = new NumberFormatter()
 			formatter.numberStyle = NumberFormatter.Style.decimal // 设置数值格式为十进制
 			formatter.maximumFractionDigits = 3
@@ -230,7 +236,7 @@ class ChooseMediaUtil {
 			const coverImage = ChooseMediaUtil.getFristFrameWithVideo(fileUrl);
 			let thumbTempFilePath = "";
 			if (coverImage != null) {
-				const fileName = currentTime.toString() + ".jpg";
+				const fileName = name + ".jpg";
 				const coverImageFilePath = ChooseMediaUtil.createFilePath(fileName);
 				const isSaveSuc : boolean = ChooseMediaUtil.saveImage(coverImage!, coverImageFilePath);
 				if (isSaveSuc) {
@@ -250,8 +256,9 @@ class ChooseMediaUtil {
 				thumbTempFilePath: thumbTempFilePath
 			}
 			return mediaTempFile;
+		} catch (e) {
+			return null;
 		}
-		return null;
 	}
 }
 
@@ -259,8 +266,6 @@ class ChooseMediaUtil {
 class ChooseMediaImagePickerManager implements UIImagePickerControllerDelegate, UINavigationControllerDelegate {
 	private options : ChooseMediaOptions;
 
-	@UTSiOS.available("iOS 14.0, *")
-	private static phPickerManager : ChooseMediaPHPickerManager | null = null;
 	constructor(options : ChooseMediaOptions) {
 		this.options = options;
 	}
@@ -296,23 +301,6 @@ class ChooseMediaImagePickerManager implements UIImagePickerControllerDelegate, 
 		this.options.fail?.(error)
 		this.options.complete?.(error)
 	}
-	chooseMediaWithAlbum() {
-		if (UTSiOS.available("iOS 14.0, *")) {
-			ChooseMediaImagePickerManager.phPickerManager = new ChooseMediaPHPickerManager(this.options);
-			ChooseMediaImagePickerManager.phPickerManager!.chooseMediaWithAlbum();
-		} else {
-			DispatchQueue.main.async(execute = () : void => {
-				const pickerController = new UIImagePickerController();
-				pickerController.delegate = this;
-				pickerController.sourceType = UIImagePickerController.SourceType.photoLibrary;
-				pickerController.mediaTypes = this.getMediaTypes(this.options.mediaType);
-				pickerController.videoExportPreset = AVAssetExportPresetPassthrough;
-				UTSiOS.getCurrentViewController().present(pickerController, animated = true, completion = null);
-			});
-		}
-	}
-
-
 	getMediaTypes(types : string[] | null) : string[] {
 		const mediaType : Array<string> = (types != null && types!.length > 0) ? types! : ["image", "video"];
 		let results : string[] = []
@@ -359,7 +347,7 @@ class ChooseMediaImagePickerManager implements UIImagePickerControllerDelegate, 
 
 		} else if (mediaType == "public.movie") {
 			const mediaUrl : URL = info[UIImagePickerController.InfoKey.mediaURL] as URL;
-			const mediaTempFile : ChooseMediaTempFile | null = ChooseMediaUtil.getTempFileWithVideo(mediaUrl);
+			const mediaTempFile : ChooseMediaTempFile | null = ChooseMediaUtil.copyMediaFile(mediaUrl, true, "");
 			if (mediaTempFile != null) {
 				const tempFiles : ChooseMediaTempFile[] = [mediaTempFile];
 				DispatchQueue.main.async(execute = () : void => {
@@ -391,7 +379,6 @@ class ChooseMediaImagePickerManager implements UIImagePickerControllerDelegate, 
 		});
 	}
 }
-@UTSiOS.available("iOS 14.0, *")
 class ChooseMediaPHPickerManager implements PHPickerViewControllerDelegate,UIAdaptivePresentationControllerDelegate {
 	private options : ChooseMediaOptions;
 	private isProcessing : boolean = false;
@@ -409,12 +396,12 @@ class ChooseMediaPHPickerManager implements PHPickerViewControllerDelegate,UIAda
 		this.options.complete?.(success)
 	}
 
-	finishFail() {
+	finishFail(code : ChooseMediaErrorCode = 1101001) {
 		if (this.isSettled) {
 			return;
 		}
 		this.isSettled = true;
-		const error = new ChooseMediaErrorImpl(1101001, UniError_ChooseMedia);
+		const error = new ChooseMediaErrorImpl(code, UniError_ChooseMedia);
 		this.options.fail?.(error)
 		this.options.complete?.(error)
 	}
@@ -422,6 +409,7 @@ class ChooseMediaPHPickerManager implements PHPickerViewControllerDelegate,UIAda
 	chooseMediaWithAlbum() {
 		DispatchQueue.main.async(execute = () : void => {
 			const pickerConfiguration = new PHPickerConfiguration()
+			pickerConfiguration.preferredAssetRepresentationMode = PHPickerConfiguration.AssetRepresentationMode.current
 			if (this.options.count != null) {
 				pickerConfiguration.selectionLimit = this.options.count!.intValue;
 			} else {
@@ -470,48 +458,36 @@ class ChooseMediaPHPickerManager implements PHPickerViewControllerDelegate,UIAda
 				return;
 			}
 			this.isProcessing = true;
-			let tempFiles : ChooseMediaTempFile[] = [];
-			let group = new DispatchGroup();
-			let types : string[] = [];
-			for (var i = 0; i < results.length; i++) {
-				group.enter()
-				const result : PHPickerResult = results[i] as PHPickerResult;
-				const itemProvider : NSItemProvider = result.itemProvider;
-				if (itemProvider.hasItemConformingToTypeIdentifier(UTType.image.identifier)) {
-					//图片
-					if (itemProvider.canLoadObject(ofClass = UIImage.self)) {
-						itemProvider.loadObject(ofClass = UIImage.self, completionHandler = (object, error) => {
-							if ((object instanceof UIImage) && error == null) {
-								const mediaTempFile : ChooseMediaTempFile | null = ChooseMediaUtil.getTempFileWithImage(object as UIImage);
-								if (mediaTempFile != null) {
-									if (types.includes("image") == false) {
-										types.push("image");
-									}
-									tempFiles.push(mediaTempFile!);
-								}
-							}
-							group.leave();
-						});
-					} else {
-						group.leave();
+			const filesByIndex = new Map<number, ChooseMediaTempFile>();
+			const group = new DispatchGroup();
+			for (let i = 0; i < results.length; i++) {
+				const index = i;
+				const provider : NSItemProvider = results[i].itemProvider;
+				const isVideo = !provider.hasItemConformingToTypeIdentifier(UTType.image.identifier);
+				const category = isVideo ? UTType.movie : UTType.image;
+				if (!provider.hasItemConformingToTypeIdentifier(category.identifier)) {
+					continue;
+				}
+				let representation = category;
+				for (const identifier of provider.registeredTypeIdentifiers) {
+					const type : UTType | null = new UTType(identifier);
+					if (type != null && type!.conforms(to = category)) {
+						representation = type!;
+						break;
 					}
-				} else if (itemProvider.hasItemConformingToTypeIdentifier(UTType.movie.identifier)) {
-					//视频
-					itemProvider.loadFileRepresentation(forTypeIdentifier = UTType.movie.identifier, completionHandler = (url, error)=>{
-						if(url != null){
-							const mediaTempFile : ChooseMediaTempFile | null = ChooseMediaUtil.getTempFileWithVideo(url!);
-							if (mediaTempFile != null) {
-								if (types.includes("video") == false) {
-									types.push("video");
-								}
-								tempFiles.push(mediaTempFile!);
-							}
+				}
+				const ext = representation.preferredFilenameExtension ?? "";
+				group.enter();
+				provider.loadFileRepresentation(forTypeIdentifier = representation.identifier, completionHandler = (url, error) => {
+					// The provider owns this URL only for the duration of the callback.
+					const file = url != null && error == null ? ChooseMediaUtil.copyMediaFile(url!, isVideo, ext) : null;
+					DispatchQueue.main.async(execute = () : void => {
+						if (file != null) {
+							filesByIndex.set(index, file!);
 						}
 						group.leave();
 					});
-				} else {
-					group.leave();
-				}
+				});
 			}
 
 			group.notify(queue = DispatchQueue.main, execute = () => {
@@ -519,6 +495,19 @@ class ChooseMediaPHPickerManager implements PHPickerViewControllerDelegate,UIAda
 					return;
 				}
 				this.dismiss(picker);
+				const tempFiles : ChooseMediaTempFile[] = [];
+				const types : string[] = [];
+				for (let i = 0; i < results.length; i++) {
+					const file = filesByIndex.get(i);
+					if (file != null) {
+						tempFiles.push(file!);
+						types.push(file!.fileType);
+					}
+				}
+				if (tempFiles.length == 0) {
+					this.finishFail(1101006);
+					return;
+				}
 				const success : ChooseMediaSuccess = {
 					tempFiles: tempFiles,
 					type: this.getFileType(types)

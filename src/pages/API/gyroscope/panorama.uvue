@@ -1,7 +1,4 @@
 <template>
-	<!-- #ifdef APP -->
-	<scroll-view style="flex: 1;padding: 6px;">
-	<!-- #endif -->
 		<text class="uni-h2">全景浏览</text>
 		<text>左右转动手机，超宽画卷会跟随陀螺仪横向移动，展示屏幕之外的内容。</text>
 
@@ -19,7 +16,7 @@
 		</view>
 
 		<text class="uni-h3">移动视窗</text>
-		<text class="margin-v">将手机朝左或朝右缓慢转动，观察画面边缘不断切换的色块与文字。</text>
+		<text class="margin-v">手机竖屏时，朝左或朝右缓慢转动，观察画面边缘不断切换的颜色与文字。</text>
 		<view id="panoramaViewport" class="viewport">
 			<view class="panorama-strip" :style="panoramaStyle">
 				<view class="gradient-content">
@@ -33,9 +30,6 @@
 			</view>
 		</view>
 
-	<!-- #ifdef APP -->
-	</scroll-view>
-	<!-- #endif -->
 </template>
 
 <script setup lang="ts">
@@ -161,6 +155,10 @@
 </script>
 
 <style>
+	page {
+		padding: 6px;
+	}
+
 	.margin-v {
 		margin: 5px 0;
 	}
@@ -229,21 +227,21 @@
 
 	/* 右侧提示文字容器 */
 	.end-tip {
-	    position: absolute;
-	    right: 40px;      /* 距离最右侧留点边距 */
-	    bottom: 20px;
-	    display: flex;
-	    flex-direction: column;
-	    align-items: flex-end;
+			position: absolute;
+			right: 40px;      /* 距离最右侧留点边距 */
+			bottom: 20px;
+			display: flex;
+			flex-direction: column;
+			align-items: flex-end;
 	}
 	.end-tip-text {
-	    font-size: 24px;
-	    font-weight: bold;
-	    color: #333;      /* 尾部通常是黄色区域，用深色字更清晰 */
+			font-size: 24px;
+			font-weight: bold;
+			color: #333;      /* 尾部通常是黄色区域，用深色字更清晰 */
 	}
 	.end-tip-sub {
-	    font-size: 12px;
-	    color: #666;
-	    margin-top: 4px;
+			font-size: 12px;
+			color: #666;
+			margin-top: 4px;
 	}
 </style>

@@ -1,5 +1,7 @@
 import callCheckVersion, { CheckUpdateOptions, UniUpgradeCenterResult, isWgtPackage } from './call-check-version'
 import { restart } from './'
+import { supportsVaporWgt } from './platform-capabilities'
+import { logWgtInstall } from './wgt-log'
 // #ifdef UNI-APP-X
 import { verifyPackageSha256 } from './verify-package'
 // #endif
@@ -10,7 +12,7 @@ import { probeFileSize } from './download'
 import { createUpgradeDownloadTask } from './download'
 // #endif
 // #endif
-// #ifdef VUE3-VAPOR && APP && !APP-HARMONY
+// #ifdef VUE3-VAPOR && APP && (!APP-HARMONY || APP-HARMONY-JSVM)
 import { installVaporWgt, getWgtCacheFilePath, clearWgtCache, saveWgtCacheRecord } from './install-wgt'
 // #endif
 // #ifdef APP-IOS
@@ -231,12 +233,12 @@ function createManager() : UpdateManager {
     }
     const installed = () => {
       wgtUpdating = false
-      console.log('[uni-upgrade-center-app] WGT 安装完成', packageInfo.version)
+      logWgtInstall('安装完成', packageInfo)
       manager!.notifyUpdateReady(packageInfo, taskId, false, taskContext)
     }
     const alreadyLatest = () => {
       wgtUpdating = false
-      console.log('[uni-upgrade-center-app] WGT 已是最新版本，不触发安装完成提醒', packageInfo.version)
+      logWgtInstall('已是最新版本，不触发安装完成提醒', packageInfo)
     }
     // 仅取基础字段，避免在共享代码中引用 uni-app x 专有类型 DownloadFileSuccess（uni1 无该类型）
     const handleWgtDownloaded = (statusCode : number, rawTempFilePath : string) => {
@@ -249,9 +251,9 @@ function createManager() : UpdateManager {
         fail('download', '下载文件路径为空，请重新检查更新')
         return
       }
-      console.log('[uni-upgrade-center-app] WGT 下载完成，开始校验安装', packageInfo.version)
+      logWgtInstall('下载完成，开始校验安装', packageInfo)
       try {
-        // #ifdef VUE3-VAPOR && APP && !APP-HARMONY
+        // #ifdef VUE3-VAPOR && APP && (!APP-HARMONY || APP-HARMONY-JSVM)
         saveWgtCacheRecord(packageInfo)
         installVaporWgt({ packageInfo, filePath: localPath, onSuccess: installed, onAlreadyLatest: alreadyLatest,
           onFail: (message : string) => { fail('install', message) } })
@@ -266,11 +268,11 @@ function createManager() : UpdateManager {
       }
     }
     try {
-      // #ifdef VUE3-VAPOR && APP && !APP-HARMONY
+      // #ifdef VUE3-VAPOR && APP && (!APP-HARMONY || APP-HARMONY-JSVM)
       filePath = getWgtCacheFilePath(packageInfo.url)
       clearWgtCache(filePath)
       // #endif
-      console.log('[uni-upgrade-center-app] WGT 开始下载', packageInfo.version)
+      logWgtInstall('开始下载', packageInfo)
       // #ifdef UNI-APP-X
       uni.downloadFile({ url: packageInfo.url, filePath, success: (res : DownloadFileSuccess) => { handleWgtDownloaded(res.statusCode, res.tempFilePath) }, fail: (error) => { fail('download', error.errMsg) } })
       // #endif
@@ -355,12 +357,13 @@ function createManager() : UpdateManager {
           reject(error)
         }
         resolvePackageUrl(currentPackageInfo).then((resolvedPackageInfo : UniUpgradeCenterResult) => {
-          console.log('[uni-upgrade-center-app] 更新分流', resolvedPackageInfo.type, resolvedPackageInfo.version,
-            'is_update_prompt=', resolvedPackageInfo.is_update_prompt ?? false, 'is_silently=', resolvedPackageInfo.is_silently ?? false)
-          let supportsWgtUpdate = false
-          // #ifdef VUE3-VAPOR && APP && !APP-HARMONY
-          supportsWgtUpdate = true
-          // #endif
+          const routingMessage = `更新分流 is_update_prompt=${resolvedPackageInfo.is_update_prompt ?? false} is_silently=${resolvedPackageInfo.is_silently ?? false}`
+          if (isWgtPackage(resolvedPackageInfo)) {
+            logWgtInstall(routingMessage, resolvedPackageInfo)
+          } else {
+            console.log('[uni-upgrade-center-app]', routingMessage, resolvedPackageInfo.type, resolvedPackageInfo.version)
+          }
+          let supportsWgtUpdate = supportsVaporWgt
           // #ifndef UNI-APP-X
           // #ifdef APP-PLUS
           supportsWgtUpdate = true
@@ -395,6 +398,8 @@ function createManager() : UpdateManager {
           return
           // #endif
           // #ifdef APP-HARMONY
+          // 普通 Harmony 由外部组件承载升级弹窗；JSVM 必须继续走下面的 uni-app x dialog page。
+          // #ifndef APP-HARMONY-JSVM
           if (component == null) {
             failShowing('HarmonyOS Next 请传入升级弹窗组件', 'prompt', resolvedPackageInfo)
             return
@@ -407,6 +412,7 @@ function createManager() : UpdateManager {
             failShowing(error, 'prompt', resolvedPackageInfo)
           }
           return
+          // #endif
           // #endif
           // #endif
           // #ifdef UNI-APP-X
@@ -508,8 +514,7 @@ function createManager() : UpdateManager {
       applying = false
       restartOnAppHide = false
       emit(readyListeners, event)
-      console.log('[uni-upgrade-center-app] WGT 就绪提醒', packageInfo.version,
-        'is_update_prompt=', packageInfo.is_update_prompt ?? false, 'is_silently=', packageInfo.is_silently ?? false)
+      logWgtInstall(`就绪提醒 is_update_prompt=${packageInfo.is_update_prompt ?? false} is_silently=${packageInfo.is_silently ?? false}`, packageInfo)
       const currentReadyEvent = readyEvent
       if (currentReadyEvent !== event || applying) return
       // 历史记录可能同时开启两项；静默更新只安装，不提示或主动重启。

@@ -16,18 +16,20 @@
 			>
 			{{ text }}
 		</text>
-		<text v-if="showTrigger && (!isExpanded || props.showCollapse)" class="uni-expandable-text-default-trigger-class" :class="triggerClass" @click="toggle">
+		<text v-if="showTrigger && (!isExpanded || props.showCollapse)" class="uni-expandable-text-default-trigger-class" :class="triggerClass"
+		hover-class="uni-press-bg" hover-stay-time="70" hover-start-time="20"
+		@click="toggle">
 			{{ isExpanded ? collapseText : expandText}}
 		</text>
 		<!--
 			隐藏的测量节点 (仅 APP & MP) 说明：
 			1. 宽度 100% 且共享与正文文本和Class相同，确保宽度绝对一致。
-			2. APP 端通过条件编译拍平，减少性能损失。5.34以前版本不能拍平，ios拍平后getBoundRect取不到值；鸿蒙拍平后无法设visibility
+			2. APP 端通过条件编译拍平，减少性能损失。5.36以前版本不能拍平，ios拍平后getBoundRect取不到值；鸿蒙拍平后无法设visibility
 		-->
 		<!-- #ifdef APP || MP -->
 		<text ref="measureRef" style="position: absolute; visibility: hidden; top: 0; left: 0; width: 100%;"
 			class="uni-expandable-measure" :class="textClass"
-			<!-- #ifdef APP-ANDROID || ((APP-IOS || APP-HARMONY ) && uniVersion>=5.34) -->
+			<!-- #ifdef APP-ANDROID || ((APP-IOS || APP-HARMONY ) && uniVersion>=5.36) -->
 			flatten
 			<!-- #endif -->
 			>
@@ -46,27 +48,15 @@
 	 * @description 按指定行数截断文本，并在文本溢出时显示展开/收起触发器。
 	 * @uniPlatform {
 	 *   "app": {
-	 *     "android": {
-	 *       "unixVaporVer": "5.31"
-	 *     },
-	 *     "ios": {
-	 *       "unixVaporVer": "5.31"
-	 *     },
-	 *     "harmony": {
-	 *       "unixVaporVer": "5.31"
-	 *     }
+	 *     "android": {"unixVaporVer": "5.31"},
+	 *     "ios": {"unixVaporVer": "5.31"},
+	 *     "harmony": {"unixVaporVer": "5.31"}
 	 *   },
 	 *   "mp": {
-	 *     "weixin": {
-	 *       "unixVer": "5.33"
-	 *     },
-	 *     "alipay": {
-	 *       "unixVer": "5.33"
-	 *     }
+	 *     "weixin": {"unixVer": "5.33"},
+	 *     "alipay": {"unixVer": "5.33"}
 	 *   },
-	 *   "web": {
-	 *     "unixVaporVer": "5.41"
-	 *   }
+	 *   "web": {"unixVaporVer": "5.41"}
 	 * }
 	 */
 	defineOptions({
@@ -86,27 +76,15 @@
 		 * @default ""
 		 * @uniPlatform {
 		 *   "app": {
-		 *     "android": {
-		 *       "unixVaporVer": "5.31"
-		 *     },
-		 *     "ios": {
-		 *       "unixVaporVer": "5.31"
-		 *     },
-		 *     "harmony": {
-		 *       "unixVaporVer": "5.31"
-		 *     }
+		 *     "android": {"unixVaporVer": "5.31"},
+		 *     "ios": {"unixVaporVer": "5.31"},
+		 *     "harmony": {"unixVaporVer": "5.31"}
 		 *   },
 		 *   "mp": {
-		 *     "weixin": {
-		 *       "unixVer": "5.33"
-		 *     },
-		 *     "alipay": {
-		 *       "unixVer": "5.33"
-		 *     }
+		 *     "weixin": {"unixVer": "5.33"},
+		 *     "alipay": {"unixVer": "5.33"}
 		 *   },
-		 *   "web": {
-		 *     "unixVaporVer": "x"
-		 *   }
+		 *   "web": {"unixVaporVer": "x"}
 		 * }
 		 */
 		text?: string
@@ -115,27 +93,15 @@
 		 * @default 1
 		 * @uniPlatform {
 		 *   "app": {
-		 *     "android": {
-		 *       "unixVaporVer": "5.31"
-		 *     },
-		 *     "ios": {
-		 *       "unixVaporVer": "5.31"
-		 *     },
-		 *     "harmony": {
-		 *       "unixVaporVer": "5.31"
-		 *     }
+		 *     "android": {"unixVaporVer": "5.31"},
+		 *     "ios": {"unixVaporVer": "5.31"},
+		 *     "harmony": {"unixVaporVer": "5.31"}
 		 *   },
 		 *   "mp": {
-		 *     "weixin": {
-		 *       "unixVer": "5.33"
-		 *     },
-		 *     "alipay": {
-		 *       "unixVer": "5.33"
-		 *     }
+		 *     "weixin": {"unixVer": "5.33"},
+		 *     "alipay": {"unixVer": "5.33"}
 		 *   },
-		 *   "web": {
-		 *     "unixVaporVer": "x"
-		 *   }
+		 *   "web": {"unixVaporVer": "x"}
 		 * }
 		 */
 		lines?: number
@@ -144,27 +110,15 @@
 		 * @default false
 		 * @uniPlatform {
 		 *   "app": {
-		 *     "android": {
-		 *       "unixVaporVer": "5.31"
-		 *     },
-		 *     "ios": {
-		 *       "unixVaporVer": "5.31"
-		 *     },
-		 *     "harmony": {
-		 *       "unixVaporVer": "5.31"
-		 *     }
+		 *     "android": {"unixVaporVer": "5.31"},
+		 *     "ios": {"unixVaporVer": "5.31"},
+		 *     "harmony": {"unixVaporVer": "5.31"}
 		 *   },
 		 *   "mp": {
-		 *     "weixin": {
-		 *       "unixVer": "5.33"
-		 *     },
-		 *     "alipay": {
-		 *       "unixVer": "5.33"
-		 *     }
+		 *     "weixin": {"unixVer": "5.33"},
+		 *     "alipay": {"unixVer": "5.33"}
 		 *   },
-		 *   "web": {
-		 *     "unixVaporVer": "x"
-		 *   }
+		 *   "web": {"unixVaporVer": "x"}
 		 * }
 		 */
 		inline?: boolean
@@ -173,27 +127,15 @@
 		 * @default 根据应用语言，中文下为"全文"
 		 * @uniPlatform {
 		 *   "app": {
-		 *     "android": {
-		 *       "unixVaporVer": "x"
-		 *     },
-		 *     "ios": {
-		 *       "unixVaporVer": "x"
-		 *     },
-		 *     "harmony": {
-		 *       "unixVaporVer": "x"
-		 *     }
+		 *     "android": {"unixVaporVer": "x"},
+		 *     "ios": {"unixVaporVer": "x"},
+		 *     "harmony": {"unixVaporVer": "x"}
 		 *   },
 		 *   "mp": {
-		 *     "weixin": {
-		 *       "unixVer": "5.33"
-		 *     },
-		 *     "alipay": {
-		 *       "unixVer": "5.33"
-		 *     }
+		 *     "weixin": {"unixVer": "5.33"},
+		 *     "alipay": {"unixVer": "5.33"}
 		 *   },
-		 *   "web": {
-		 *     "unixVaporVer": "x"
-		 *   }
+		 *   "web": {"unixVaporVer": "x"}
 		 * }
 		 */
 		expandText?: string
@@ -202,27 +144,15 @@
 		 * @default 根据应用语言，中文下为"收起"
 		 * @uniPlatform {
 		 *   "app": {
-		 *     "android": {
-		 *       "unixVaporVer": "5.31"
-		 *     },
-		 *     "ios": {
-		 *       "unixVaporVer": "5.31"
-		 *     },
-		 *     "harmony": {
-		 *       "unixVaporVer": "5.31"
-		 *     }
+		 *     "android": {"unixVaporVer": "5.31"},
+		 *     "ios": {"unixVaporVer": "5.31"},
+		 *     "harmony": {"unixVaporVer": "5.31"}
 		 *   },
 		 *   "mp": {
-		 *     "weixin": {
-		 *       "unixVer": "5.33"
-		 *     },
-		 *     "alipay": {
-		 *       "unixVer": "5.33"
-		 *     }
+		 *     "weixin": {"unixVer": "5.33"},
+		 *     "alipay": {"unixVer": "5.33"}
 		 *   },
-		 *   "web": {
-		 *     "unixVaporVer": "x"
-		 *   }
+		 *   "web": {"unixVaporVer": "x"}
 		 * }
 		 */
 		collapseText?: string
@@ -231,27 +161,15 @@
 		 * @default ""
 		 * @uniPlatform {
 		 *   "app": {
-		 *     "android": {
-		 *       "unixVaporVer": "5.31"
-		 *     },
-		 *     "ios": {
-		 *       "unixVaporVer": "5.31"
-		 *     },
-		 *     "harmony": {
-		 *       "unixVaporVer": "5.31"
-		 *     }
+		 *     "android": {"unixVaporVer": "5.31"},
+		 *     "ios": {"unixVaporVer": "5.31"},
+		 *     "harmony": {"unixVaporVer": "5.31"}
 		 *   },
 		 *   "mp": {
-		 *     "weixin": {
-		 *       "unixVer": "5.33"
-		 *     },
-		 *     "alipay": {
-		 *       "unixVer": "5.33"
-		 *     }
+		 *     "weixin": {"unixVer": "5.33"},
+		 *     "alipay": {"unixVer": "5.33"}
 		 *   },
-		 *   "web": {
-		 *     "unixVaporVer": "x"
-		 *   }
+		 *   "web": {"unixVaporVer": "x"}
 		 * }
 		 */
 		textClass?: string
@@ -260,27 +178,15 @@
 		 * @default ""
 		 * @uniPlatform {
 		 *   "app": {
-		 *     "android": {
-		 *       "unixVaporVer": "5.31"
-		 *     },
-		 *     "ios": {
-		 *       "unixVaporVer": "5.31"
-		 *     },
-		 *     "harmony": {
-		 *       "unixVaporVer": "5.31"
-		 *     }
+		 *     "android": {"unixVaporVer": "5.31"},
+		 *     "ios": {"unixVaporVer": "5.31"},
+		 *     "harmony": {"unixVaporVer": "5.31"}
 		 *   },
 		 *   "mp": {
-		 *     "weixin": {
-		 *       "unixVer": "5.33"
-		 *     },
-		 *     "alipay": {
-		 *       "unixVer": "5.33"
-		 *     }
+		 *     "weixin": {"unixVer": "5.33"},
+		 *     "alipay": {"unixVer": "5.33"}
 		 *   },
-		 *   "web": {
-		 *     "unixVaporVer": "x"
-		 *   }
+		 *   "web": {"unixVaporVer": "x"}
 		 * }
 		 */
 		triggerClass?: string
@@ -289,27 +195,15 @@
 		 * @default true
 		 * @uniPlatform {
 		 *   "app": {
-		 *     "android": {
-		 *       "unixVaporVer": "5.31"
-		 *     },
-		 *     "ios": {
-		 *       "unixVaporVer": "5.31"
-		 *     },
-		 *     "harmony": {
-		 *       "unixVaporVer": "5.31"
-		 *     }
+		 *     "android": {"unixVaporVer": "5.31"},
+		 *     "ios": {"unixVaporVer": "5.31"},
+		 *     "harmony": {"unixVaporVer": "5.31"}
 		 *   },
 		 *   "mp": {
-		 *     "weixin": {
-		 *       "unixVer": "5.33"
-		 *     },
-		 *     "alipay": {
-		 *       "unixVer": "5.33"
-		 *     }
+		 *     "weixin": {"unixVer": "5.33"},
+		 *     "alipay": {"unixVer": "5.33"}
 		 *   },
-		 *   "web": {
-		 *     "unixVaporVer": "x"
-		 *   }
+		 *   "web": {"unixVaporVer": "x"}
 		 * }
 		 */
 		showCollapse?: boolean
@@ -332,27 +226,15 @@
 		 * @description 展开或收起状态发生变化时触发
 		 * @uniPlatform {
 		 *   "app": {
-		 *     "android": {
-		 *       "unixVaporVer": "5.31"
-		 *     },
-		 *     "ios": {
-		 *       "unixVaporVer": "5.31"
-		 *     },
-		 *     "harmony": {
-		 *       "unixVaporVer": "5.31"
-		 *     }
+		 *     "android": {"unixVaporVer": "5.31"},
+		 *     "ios": {"unixVaporVer": "5.31"},
+		 *     "harmony": {"unixVaporVer": "5.31"}
 		 *   },
 		 *   "mp": {
-		 *     "weixin": {
-		 *       "unixVer": "5.33"
-		 *     },
-		 *     "alipay": {
-		 *       "unixVer": "5.33"
-		 *     }
+		 *     "weixin": {"unixVer": "5.33"},
+		 *     "alipay": {"unixVer": "5.33"}
 		 *   },
-		 *   "web": {
-		 *     "unixVaporVer": "x"
-		 *   }
+		 *   "web": {"unixVaporVer": "x"}
 		 * }
 		 */
 		change: [expanded: boolean]
@@ -361,27 +243,15 @@
 		 * @param {Boolean} expanded true 表示已展开，false 表示已收起
 		 * @uniPlatform {
 		 *   "app": {
-		 *     "android": {
-		 *       "unixVaporVer": "5.31"
-		 *     },
-		 *     "ios": {
-		 *       "unixVaporVer": "5.31"
-		 *     },
-		 *     "harmony": {
-		 *       "unixVaporVer": "5.31"
-		 *     }
+		 *     "android": {"unixVaporVer": "5.31"},
+		 *     "ios": {"unixVaporVer": "5.31"},
+		 *     "harmony": {"unixVaporVer": "5.31"}
 		 *   },
 		 *   "mp": {
-		 *     "weixin": {
-		 *       "unixVer": "5.33"
-		 *     },
-		 *     "alipay": {
-		 *       "unixVer": "5.33"
-		 *     }
+		 *     "weixin": {"unixVer": "5.33"},
+		 *     "alipay": {"unixVer": "5.33"}
 		 *   },
-		 *   "web": {
-		 *     "unixVaporVer": "x"
-		 *   }
+		 *   "web": {"unixVaporVer": "x"}
 		 * }
 		 */
 		'update:expanded': [expanded: boolean]
@@ -559,27 +429,15 @@
 		 * 切换当前文本的展开状态。
 		 * @uniPlatform {
 		 *   "app": {
-		 *     "android": {
-		 *       "unixVaporVer": "5.31"
-		 *     },
-		 *     "ios": {
-		 *       "unixVaporVer": "5.31"
-		 *     },
-		 *     "harmony": {
-		 *       "unixVaporVer": "5.31"
-		 *     }
+		 *     "android": {"unixVaporVer": "5.31"},
+		 *     "ios": {"unixVaporVer": "5.31"},
+		 *     "harmony": {"unixVaporVer": "5.31"}
 		 *   },
 		 *   "mp": {
-		 *     "weixin": {
-		 *       "unixVer": "5.33"
-		 *     },
-		 *     "alipay": {
-		 *       "unixVer": "5.33"
-		 *     }
+		 *     "weixin": {"unixVer": "5.33"},
+		 *     "alipay": {"unixVer": "5.33"}
 		 *   },
-		 *   "web": {
-		 *     "unixVaporVer": "x"
-		 *   }
+		 *   "web": {"unixVaporVer": "x"}
 		 * }
 		 */
 		toggle,
@@ -587,27 +445,15 @@
 		 * 展开文本。
 		 * @uniPlatform {
 		 *   "app": {
-		 *     "android": {
-		 *       "unixVaporVer": "5.31"
-		 *     },
-		 *     "ios": {
-		 *       "unixVaporVer": "5.31"
-		 *     },
-		 *     "harmony": {
-		 *       "unixVaporVer": "5.31"
-		 *     }
+		 *     "android": {"unixVaporVer": "5.31"},
+		 *     "ios": {"unixVaporVer": "5.31"},
+		 *     "harmony": {"unixVaporVer": "5.31"}
 		 *   },
 		 *   "mp": {
-		 *     "weixin": {
-		 *       "unixVer": "5.33"
-		 *     },
-		 *     "alipay": {
-		 *       "unixVer": "5.33"
-		 *     }
+		 *     "weixin": {"unixVer": "5.33"},
+		 *     "alipay": {"unixVer": "5.33"}
 		 *   },
-		 *   "web": {
-		 *     "unixVaporVer": "x"
-		 *   }
+		 *   "web": {"unixVaporVer": "x"}
 		 * }
 		 */
 		expand: () => {
@@ -617,27 +463,15 @@
 		 * 收起文本。
 		 * @uniPlatform {
 		 *   "app": {
-		 *     "android": {
-		 *       "unixVaporVer": "5.31"
-		 *     },
-		 *     "ios": {
-		 *       "unixVaporVer": "5.31"
-		 *     },
-		 *     "harmony": {
-		 *       "unixVaporVer": "5.31"
-		 *     }
+		 *     "android": {"unixVaporVer": "5.31"},
+		 *     "ios": {"unixVaporVer": "5.31"},
+		 *     "harmony": {"unixVaporVer": "5.31"}
 		 *   },
 		 *   "mp": {
-		 *     "weixin": {
-		 *       "unixVer": "5.33"
-		 *     },
-		 *     "alipay": {
-		 *       "unixVer": "5.33"
-		 *     }
+		 *     "weixin": {"unixVer": "5.33"},
+		 *     "alipay": {"unixVer": "5.33"}
 		 *   },
-		 *   "web": {
-		 *     "unixVaporVer": "x"
-		 *   }
+		 *   "web": {"unixVaporVer": "x"}
 		 * }
 		 */
 		collapse: () => {
@@ -649,12 +483,8 @@
 		 * 小程序没有 ResizeObserver，外部调用时需要手动调用此方法来更新展开/收起按钮的显示状态。
 		 * @uniPlatform {
 		 *   "mp": {
-		 *     "weixin": {
-		 *       "unixVer": "5.33"
-		 *     },
-		 *     "alipay": {
-		 *       "unixVer": "5.33"
-		 *     }
+		 *     "weixin": {"unixVer": "5.33"},
+		 *     "alipay": {"unixVer": "5.33"}
 		 *   }
 		 * }
 		 */
@@ -664,19 +494,23 @@
 </script>
 
 <style>
+	.uni-press-bg{
+		background-color: var(--uni-pressed-bg);
+	}
+	/* 收起文字的颜色,没有使用css的变量,而是取自微信朋友圈的颜色固定值 */
 	@media (prefers-color-scheme: dark) {
 		.uni-expandable-text-default-trigger-class {
-			color: #a2b2e2;
+			color: #7d90aa;
 		}
 	}
 	@media (prefers-color-scheme: light) {
 		.uni-expandable-text-default-trigger-class {
-			color: #586b95; 		/* 取自微信朋友圈全文颜色*/
+			color: #556699;
 		}
 	}
 	.uni-expandable-text-default-trigger-class {
-		padding: 4px 4px 4px 1px;
-		/* 适当扩大点击区域。左边扩的少，因为扩了左边，会导致左边换行对不齐*/
+		padding: 4px 0px; /* 上下适当扩大点击区域*/
+		align-self: flex-start; /* 默认这样，不然width会变100%。但需要居中时得覆盖重设*/
 	}
 
 	/* inline = true 时的行尾内联样式 */
@@ -692,6 +526,12 @@
 		-webkit-box-orient: inherit;
 		-webkit-line-clamp: inherit;
 		overflow: inherit;
+	}
+	/* #endif */
+	/* #ifdef WEB */
+	.uni-expandable-text-default-trigger-class { cursor: pointer; }
+	@media (hover: hover) and (pointer: fine) {
+		.uni-expandable-text-default-trigger-class:hover { text-decoration: underline; }
 	}
 	/* #endif */
 </style>

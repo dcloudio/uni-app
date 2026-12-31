@@ -11,29 +11,14 @@
 
 using namespace uniappx;
 
-/**
- * - 关于unobserve和removeEventListener的说明
- *   目前Element回收时会自动解绑所有事件监听和ResizeObserver，因此在RecycleList等实例销毁时无需重复做这些工作
- *   removeEventListener在destroyed时执行一次防止RecycleList析构后还触发滚动等事件，比如issue-31946 用户在iOS平台bounce未结束时触发list-view销毁，在RecycleList析构后仍触发了滚动事件
- */
-
 namespace recycle_waterflow {
 
-    template <typename A, typename B>
-    bool hasSameOwner(const std::weak_ptr<A> &a, const std::weak_ptr<B> &b) {
-        // Ownership identity remains valid after destruction and address reuse.
-        // 对象销毁及地址复用后，仍可通过控制块识别原实例。
-        return !a.owner_before(b) && !b.owner_before(a);
-    }
+    using recycle::ElementResizeObserver;
+    using recycle::hasSameOwner;
+    using recycle::queueInstanceCleanup;
+    using recycle::queuePlaceholderHeight;
 
-    void queueInstanceCleanup(std::function<void()> cleanup) {
-        // Finish DOM teardown and defer erasure past any main-thread iteration.
-        // 先完成 DOM 清理，再异步注销，避免使主线程遍历的迭代器失效。
-        Instance::GetTaskExecutor().runOnDomQueueAsync([cleanup = std::move(cleanup)]() mutable {
-            Instance::GetTaskExecutor().runOnMainQueueAsync(std::move(cleanup));
-        });
-    }
-    // common start
+// common start
     auto waterflowInstanceCache = std::unordered_map<double, std::weak_ptr<RecycleWaterflow>>();
 
     // TODO 此方案待调整为更健壮的方案
@@ -146,7 +131,11 @@ namespace recycle_waterflow {
     // common end
     // RecycleWaterflow start
     RecycleWaterflow::RecycleWaterflow() {};
-    RecycleWaterflow::~RecycleWaterflow() {};
+    RecycleWaterflow::~RecycleWaterflow() {
+        if (this->resizeObserver) {
+            queueInstanceCleanup([observer = this->resizeObserver]() { delete observer; });
+        }
+    }
 
     void RecycleWaterflow::setDestroyed(bool destroyed) {
         if (this->destroyed == destroyed) {
@@ -154,8 +143,9 @@ namespace recycle_waterflow {
         }
         this->destroyed = destroyed;
         if (destroyed) {
-            this->removeScrollListener();
-            this->stopRootObserve();
+            this->clearScrollElement();
+            delete std::exchange(this->resizeObserver, nullptr);
+            this->placeholder.reset();
             this->itemInstanceMap.clear();
             waterflowInstanceCache.erase(this->waterflowId);
         }
@@ -184,6 +174,8 @@ namespace recycle_waterflow {
             self->callMethod("setNativeChannelFn", {jsFn});
         });
 #else
+        vue::shared::NapiRuntimeScope runtimeScope(this->_sharedData->_env, this->_sharedData->_callJsMethodRef);
+        if (!runtimeScope) return;
         napi_value jsFn;
         napi_create_function(
                 this->_sharedData->_env,
@@ -229,7 +221,8 @@ namespace recycle_waterflow {
      * 199项的尺寸发生变化时可能会影响200所属的列，从而导致200的offsetY发生变化。
      */
     void RecycleWaterflow::setScrollIntoViewKey(const std::string key) {
-        if (key.empty()) {
+        auto *element = this->getScrollElement();
+        if (key.empty() || !element) {
             return;
         }
         auto [_,offset] = this->getItemOffset(key);
@@ -240,7 +233,7 @@ namespace recycle_waterflow {
         this->scrollingToItem = true;
         this->scrollingToItemKey = key;
         this->scrollingToItemOffset = offset;
-        auto scrollWithAnimationAttr = this->scrollElement->getAnyAttribute("scroll-with-animation");
+        auto scrollWithAnimationAttr = element->getAnyAttribute("scroll-with-animation");
         if (const auto* b = std::any_cast<bool>(&scrollWithAnimationAttr)) {
             this->scrollingToItemWithAnimation = *b;
         }
@@ -248,11 +241,12 @@ namespace recycle_waterflow {
         if (this->scrolling) {
             this->scrollingToItemIgnoreNextEnd = true;
         }
-        this->scrollElement->scrollTo(0, offset);
+        element->scrollTo(0, offset);
     }
 
     void RecycleWaterflow::checkAndUpdateScrollingToItemOffset() {
-        if (!this->scrollingToItem || this->destroyed) {
+        auto *element = this->getScrollElement();
+        if (!this->scrollingToItem || !element) {
             return;
         }
         auto [_,offset] = this->getItemOffset(this->scrollingToItemKey);
@@ -272,26 +266,36 @@ namespace recycle_waterflow {
             }
             // TODO 底层实现scrollTo duration后修改此处逻辑
             if (animationTimeRemain > 0) {
-                this->scrollElement->scrollTo(0, offset);
+                element->scrollTo(0, offset);
             } else {
-                this->scrollElement->scrollTo(0, offset);
+                element->scrollTo(0, offset);
             }
         }
     }
 
+    UniScrollViewElement *RecycleWaterflow::getScrollElement() const {
+        return this->destroyed ? nullptr : this->scrollBinding.get();
+    }
+
+    void RecycleWaterflow::clearScrollElement() {
+        this->scrollBinding.clear(*this);
+        this->updateMinMaxRenderOffset();
+    }
+
     void RecycleWaterflow::setElement(Element *element) {
-        // setElement触发在render之后，需要在此时机获取一次高度
-        const auto scrollElement = dynamic_cast<ScrollViewElement *>(element);
-        this->scrollElement = scrollElement;
-        // 调用getBoundingClientRect获取高度略微浪费性能。OffsetHeight返回的又是整形，不符合预期。或许需要暴露NativeView给list-view用
-        // auto size = this->scrollElement->getBoundingClientRect().height;
-        if (!this->scrollElement->IsNeedLayout()) {
-            auto height = layoutPx2LogicPx(this->scrollElement->GetLayoutHeight());
-            auto width = layoutPx2LogicPx(this->scrollElement->GetLayoutWidth());
-            auto paddingTop = layoutPx2LogicPx(this->scrollElement->GetLayoutPaddingTop());
-            auto paddingBottom = layoutPx2LogicPx(this->scrollElement->GetLayoutPaddingBottom());
-            auto paddingLeft = layoutPx2LogicPx(this->scrollElement->GetLayoutPaddingLeft());
-            auto paddingRight = layoutPx2LogicPx(this->scrollElement->GetLayoutPaddingRight());
+        auto *scrollElement = dynamic_cast<ScrollViewElement *>(element);
+        if (!this->scrollBinding.attach(*this, scrollElement, [](RecycleWaterflow &owner, const UniResizeObserverEntry &entry) {
+            owner.updateContainerSize(entry.contentBoxSize[0].blockSize);
+            owner.updateContainerCrossAxisSize(entry.contentBoxSize[0].inlineSize);
+        })) return;
+        // setElement 触发在渲染之后，可直接读取已计算的布局尺寸。
+        if (!scrollElement->IsNeedLayout()) {
+            auto height = layoutPx2LogicPx(scrollElement->GetLayoutHeight());
+            auto width = layoutPx2LogicPx(scrollElement->GetLayoutWidth());
+            auto paddingTop = layoutPx2LogicPx(scrollElement->GetLayoutPaddingTop());
+            auto paddingBottom = layoutPx2LogicPx(scrollElement->GetLayoutPaddingBottom());
+            auto paddingLeft = layoutPx2LogicPx(scrollElement->GetLayoutPaddingLeft());
+            auto paddingRight = layoutPx2LogicPx(scrollElement->GetLayoutPaddingRight());
             if (!std::isnan(height)) {
                 if (std::isnan(paddingTop)) {
                     paddingTop = 0;
@@ -312,84 +316,24 @@ namespace recycle_waterflow {
                         width - paddingLeft - paddingRight);
             }
         }
-        this->addScrollListener();
-        this->startRootObserve();
+        this->scrollBinding.listen(this->weak_from_this());
     };
 
     void RecycleWaterflow::setPlaceholderElement(Element *element) {
-        if (this->placeholderElement == element) {
-            return;
-        }
-        this->placeholderElement = dynamic_cast<UniViewElement *>(element);
-        if (this->placeholderElement) {
-            auto placeholderSize = this->placeholderSize;
-            Instance::GetTaskExecutor().runOnDomQueue(
-                    [placeholderElement = this->placeholderElement, placeholderSize]() {
-                        placeholderElement->UpdateStyle(UniCSSPropertyID::Height, placeholderSize);
-                    });
-        }
+        if (this->destroyed || !this->placeholder.bind(element)) return;
+        queuePlaceholderHeight(this->placeholder, this->placeholderSize);
     }
-
-    void RecycleWaterflow::startRootObserve() {
-        this->resizeObserver = new UniResizeObserver(
-                [this](const std::vector<UniResizeObserverEntry> &entries) {
-                    if (entries.empty()) {
-                        return;
-                    }
-                    auto entry = entries[entries.size() - 1];
-                    // 获取内容区域尺寸
-                    auto size = entry.contentBoxSize[0].blockSize;
-                    auto crossAxisSize = entry.contentBoxSize[0].inlineSize;
-                    this->updateContainerSize(size);
-                    this->updateContainerCrossAxisSize(crossAxisSize);
-                });
-        this->resizeObserver->observe(this->scrollElement);
-    }
-
-    void RecycleWaterflow::stopRootObserve() {
-        if (this->resizeObserver) {
-            this->resizeObserver->unobserve(this->scrollElement);
-            delete this->resizeObserver;
-            this->resizeObserver = nullptr;
-        }
-    }
-
-    void RecycleWaterflow::addScrollListener() {
-        if (!this->scrollListener) {
-            this->scrollListener = this->scrollElement
-                    ->addEventListener("scroll",
-                                       [this](const std::shared_ptr<Event> &event) {
-                                           const auto scrollEvent =
-                                                   static_cast<const UniScrollEvent &>(*event);
-                                           this->onScroll(scrollEvent);
-                                       });
-        }
-        if (!this->scrollEndListener) {
-            this->scrollEndListener =
-                    this->scrollElement->addEventListener("scrollend",
-                                                          [this](const std::shared_ptr<Event> &event) { this->onScrollEnd(); });
-        }
-    };
-
-    void RecycleWaterflow::removeScrollListener() {
-         if (this->scrollElement && this->scrollListener) {
-             this->scrollElement->removeEventListener(
-                     this->scrollListener->getId());
-             this->scrollListener = nullptr;
-         }
-         if (this->scrollElement && this->scrollEndListener) {
-             this->scrollElement->removeEventListener(
-                     this->scrollEndListener->getId());
-             this->scrollEndListener = nullptr;
-         }
-    };
 
     void RecycleWaterflow::onScroll(const UniScrollEvent &event) {
+        auto *element = this->getScrollElement();
+        if (!element) {
+            return;
+        }
         if (!this->scrolling) {
             this->onScrollStart();
             this->scrolling = true;
         }
-        float scrollTop = std::max(0.0f, this->scrollElement->getScrollTop());
+        float scrollTop = std::max(0.0f, element->getScrollTop());
         this->realScrollOffset = scrollTop;
         scrollTop = this->prepareFastScroll(scrollTop);
         this->updateScrollOffset(scrollTop);
@@ -397,7 +341,9 @@ namespace recycle_waterflow {
 
     void RecycleWaterflow::onScrollStart() {
         // TODO 不考虑同一页面多个回收列表同时滚动的场景
-        this->scrollElement->GetPage()->setRecycling(true);
+        if (auto page = this->scrollBinding.page.lock()) {
+            page->setRecycling(true);
+        }
         if (this->resetCachedSizeOnNextScroll && !this->scrollingToItem) {
             this->resetCachedSizeOnNextScroll = false;
             this->cachedSizeStart = this->originalCachedSize;
@@ -409,12 +355,14 @@ namespace recycle_waterflow {
         /**
          * 用户手指碰到scroll-view时如果scroll-view正在滚动会立刻触发scrollEnd
          */
-        if (!this->scrolling) {
+        if (!this->scrolling || !this->getScrollElement()) {
             return;
         }
 
         this->scrolling = false;
-        this->scrollElement->GetPage()->setRecycling(false);
+        if (auto page = this->scrollBinding.page.lock()) {
+            page->setRecycling(false);
+        }
         auto exitFastScrollMode = this->fastScrolling;
         if (this->fastScrolling) {
             this->leaveFastScrollMode();
@@ -538,9 +486,14 @@ namespace recycle_waterflow {
                 ItemInfo current;
                 current.index = static_cast<int>(i);
                 current.key = key;
-                auto instanceIt = this->itemInstanceMap.find(key);
-                auto instance = instanceIt != this->itemInstanceMap.end() ? instanceIt->second.lock() : nullptr;
-                current.size = instance ? instance->size : -1.0f;
+                current.size = -1.0f;
+                auto [first, last] = this->itemInstanceMap.equal_range(key);
+                for (auto entry = first; entry != last; ++entry) {
+                    if (auto instance = entry->second.lock(); instance && instance->size >= 0.0f) {
+                        current.size = instance->size;
+                        break;
+                    }
+                }
                 current.offsetX = 0.0f;
                 current.offsetY = 0.0f;
                 current.type = 0;
@@ -578,6 +531,11 @@ namespace recycle_waterflow {
 
         if (itemPtr->size == size)
             return;
+
+        if (size > this->maxItemSize) {
+            this->maxItemSize = size;
+            this->updateCachedSize();
+        }
 
         itemPtr->size = size;
         this->rebuildItemOffsetsFrom(itemPtr->index);
@@ -667,12 +625,7 @@ namespace recycle_waterflow {
         auto _placeholderSize = this->placeholderSize;
         if (_placeholderSize >= 0.0f &&
             _placeholderSize != this->lastPlaceholderSize) {
-            if (this->placeholderElement) {
-                Instance::GetTaskExecutor().runOnDomQueue(
-                        [placeholderElement = this->placeholderElement, _placeholderSize]() {
-                            placeholderElement->UpdateStyle(UniCSSPropertyID::Height, _placeholderSize);
-                        });
-            }
+            queuePlaceholderHeight(this->placeholder, _placeholderSize);
             this->lastPlaceholderSize = _placeholderSize;
         }
 
@@ -706,6 +659,8 @@ namespace recycle_waterflow {
                                 {renderRangeStart, renderRangeLength});
             });
 #else
+            vue::shared::NapiRuntimeScope runtimeScope(sharedData->_env, sharedData->_callJsMethodRef);
+            if (!runtimeScope) return;
             this->lastRenderRangeStart = this->renderRangeStart;
             this->lastRenderRangeLength = this->renderRangeLength;
             // 通知vue渲染新列表
@@ -722,6 +677,13 @@ namespace recycle_waterflow {
     }
 
     void RecycleWaterflow::updateRenderList() {
+        // 视口高度为零时清空渲染区，忽略上下缓存。
+        if (this->size <= 0.0f) {
+            this->renderRangeStart = 0;
+            this->renderRangeLength = 0;
+            this->preTriggerRenderListUpdate();
+            return;
+        }
         // 各列高度不同，按index排列的item底边可能是[1000, 100, 200, 300]。
         // 直接对底边二分查找250可能返回index 3，漏掉仍覆盖渲染区域的高项index 0。
         // 对应的maxEndOffset为[1000, 1000, 1000, 1000]，满足二分查找的单调性。
@@ -854,10 +816,9 @@ namespace recycle_waterflow {
 
     void RecycleWaterflow::updateItemCrossAxisSize() {
         for (auto &item: this->list) {
-            auto it = this->itemInstanceMap.find(item.key);
-            if (it != this->itemInstanceMap.end()) {
-                auto itemInstance = it->second.lock();
-                if (itemInstance) {
+            auto [first, last] = this->itemInstanceMap.equal_range(item.key);
+            for (auto entry = first; entry != last; ++entry) {
+                if (auto itemInstance = entry->second.lock()) {
                     itemInstance->updateItemCrossAxisSize(this->itemCrossAxisSize);
                 }
             }
@@ -910,6 +871,17 @@ namespace recycle_waterflow {
 
     RecycleFlowItem::RecycleFlowItem() {};
 
+    static void eraseItemInstance(IRecycleWaterflow &waterflow, const std::string &key,
+                                  const std::weak_ptr<RecycleFlowItem> &owner) {
+        auto [first, last] = waterflow.itemInstanceMap.equal_range(key);
+        for (auto entry = first; entry != last; ++entry) {
+            if (hasSameOwner(entry->second, owner)) {
+                waterflow.itemInstanceMap.erase(entry);
+                return;
+            }
+        }
+    }
+
     RecycleFlowItem::~RecycleFlowItem() {
         auto observer = std::exchange(this->resizeObserver, nullptr);
         if (!observer && this->waterflowId < 1.0) {
@@ -921,10 +893,7 @@ namespace recycle_waterflow {
             if (cacheIt != waterflowInstanceCache.end()) {
                 auto waterflow = cacheIt->second.lock();
                 if (waterflow) {
-                    auto it = waterflow->itemInstanceMap.find(key);
-                    if (it != waterflow->itemInstanceMap.end() && hasSameOwner(it->second, owner)) {
-                        waterflow->itemInstanceMap.erase(it);
-                    }
+                    eraseItemInstance(*waterflow, key, owner);
                 }
             }
             delete observer;
@@ -938,51 +907,42 @@ namespace recycle_waterflow {
     void RecycleFlowItem::setWaterflowId(
             double waterflowId) { this->waterflowId = waterflowId; }
 
+    void RecycleFlowItem::clearViewElement() {
+        this->viewBinding.clear(*this);
+        this->crossAxisSize = 0.0f;
+        this->offsetX = this->offsetY = -1.0f;
+    }
+
+    UniViewElement *RecycleFlowItem::getBoundElement() const {
+        return this->viewBinding.get();
+    }
+
     /**
      * updateKey和setElement先后顺序无法确定
-     * setElement每个flow-item组件只会调用一次
      */
     void RecycleFlowItem::setElement(Element *element) {
-        if (this->viewElement) {
-            return;
-        }
-        const auto viewElement = dynamic_cast<ViewElement *>(element);
-        this->viewElement = viewElement;
+        if (!this->viewBinding.attach(*this, element, [](RecycleFlowItem &item, const UniResizeObserverEntry &entry) {
+            const auto &box = entry.borderBoxSize[0];
+            if (box.inlineSize > 0.0f) item.setSize(box.blockSize);
+        })) return;
         this->initSize();
-        this->startObserve();
         this->getAndUpdateItemOffset();
         this->getAndUpdateItemCrossAxisSize();
     };
 
     void RecycleFlowItem::initSize() {
-        if (!this->viewElement || this->viewElement->IsNeedLayout() || !this->viewElement->isConnected() || !this->viewElement->HasLayout()) {
+        auto *viewElement = this->getBoundElement();
+        if (!viewElement || viewElement->IsNeedLayout() || !viewElement->isConnected() || !viewElement->HasLayout()) {
             return;
         }
-        auto size = layoutPx2LogicPx(this->viewElement->GetLayoutHeight());
-        auto crossAxisSize = layoutPx2LogicPx(this->viewElement->GetLayoutWidth());
+        auto size = layoutPx2LogicPx(viewElement->GetLayoutHeight());
+        auto crossAxisSize = layoutPx2LogicPx(viewElement->GetLayoutWidth());
         if (std::isnan(size) || std::isnan(crossAxisSize) || crossAxisSize <= 0.0f) {
             // 等待resizeObserver通知
             return;
         }
         this->setSize(size);
     }
-
-    void RecycleFlowItem::startObserve() {
-        this->resizeObserver = new UniResizeObserver(
-                [weakThis = this->weak_from_this()](const std::vector<UniResizeObserverEntry> &entries) {
-                    auto self = weakThis.lock();
-                    if (!self || entries.empty()) {
-                        return;
-                    }
-                    auto entry = entries[entries.size() - 1];
-                    auto size = entry.borderBoxSize[0].blockSize;
-                    auto crossAxisSize = entry.borderBoxSize[0].inlineSize;
-                    if(crossAxisSize > 0.0f) {
-                        self->setSize(size);
-                    }
-                });
-        this->resizeObserver->observe(this->viewElement);
-    };
 
     float RecycleFlowItem::getSize() { return this->size; };
 
@@ -1009,16 +969,8 @@ namespace recycle_waterflow {
      * 注意item的updateKey不能改成同步，因为updateKey在js侧是由renderEffect->renderList触发的
      * 而在c层会触发updateKey -> updateItemSize -> updateRenderInfo->renderEffect导致任务批次混乱
      */
-    void RecycleFlowItem::updateKey(std::string key) {
-        auto prevKey = this->key;
-        bool isKeyUpdated = prevKey != key;
-        if (isKeyUpdated) {
-            if (!prevKey.empty()) {
-                this->removeInstance(prevKey);
-            }
-        }
-        this->key = key;
-        this->setInstance(key);
+    void RecycleFlowItem::updateKey(const std::string &key) {
+        if (!this->viewBinding.updateKey(*this, key)) return;
         // key变更后需要重置offset
         this->offsetY = -1.0f;
         this->offsetX = -1.0f;
@@ -1038,32 +990,32 @@ namespace recycle_waterflow {
         return nullptr;
     }
 
-    void RecycleFlowItem::setInstance(std::string key) {
+    void RecycleFlowItem::setInstance(const std::string &key) {
+        if (key.empty()) {
+            return;
+        }
         auto recycleWaterflow = this->getRecycleWaterflow();
         if (recycleWaterflow) {
-            recycleWaterflow->itemInstanceMap[key] = this->weak_from_this();
+            auto owner = this->weak_from_this();
+            auto [first, last] = recycleWaterflow->itemInstanceMap.equal_range(key);
+            for (auto entry = first; entry != last; ++entry) {
+                if (hasSameOwner(entry->second, owner)) {
+                    return;
+                }
+            }
+            recycleWaterflow->itemInstanceMap.emplace(key, owner);
         }
     }
 
-    void RecycleFlowItem::removeInstance(std::string key) {
+    void RecycleFlowItem::removeInstance(const std::string &key) {
         auto recycleWaterflow = this->getRecycleWaterflow();
         if (recycleWaterflow) {
-            auto it = recycleWaterflow->itemInstanceMap.find(key);
-            if (it != recycleWaterflow->itemInstanceMap.end() &&
-                it->second.lock().get() == this) {
-                recycleWaterflow->itemInstanceMap.erase(it);
-            }
+            eraseItemInstance(*recycleWaterflow, key, this->weak_from_this());
         }
     }
 
     bool RecycleFlowItem::isCurrentElementAttached() {
-        if (!this->viewElement) {
-            return false;
-        }
-        if (this->key == "") {
-            return false;
-        }
-        return true;
+        return !this->key.empty() && this->getBoundElement() != nullptr;
     }
 
     /**
@@ -1085,14 +1037,17 @@ namespace recycle_waterflow {
      * 供RecycleWaterflow调用
      */
     void RecycleFlowItem::updateItemCrossAxisSize(float crossAxisSize) {
-        if (!this->isCurrentElementAttached()) {
+        auto *viewElement = this->getBoundElement();
+        if (!viewElement || this->key.empty()) {
             return;
         }
         if (this->crossAxisSize != crossAxisSize) {
             this->crossAxisSize = crossAxisSize;
             Instance::GetTaskExecutor().runOnDomQueue(
-                    [viewElement = this->viewElement, crossAxisSize]() {
-                        viewElement->UpdateStyle(UniCSSPropertyID::Width, crossAxisSize);
+                    [binding = this->viewBinding, crossAxisSize]() {
+                        if (auto *element = binding.get()) {
+                            element->UpdateStyle(UniCSSPropertyID::Width, crossAxisSize);
+                        }
                     });
         }
     }
@@ -1129,13 +1084,14 @@ namespace recycle_waterflow {
     }
 
     void RecycleFlowItem::translate(float offsetX, float offsetY) {
-        if (!this->viewElement || !isValidVueComponent(this)) {
+        auto *viewElement = this->getBoundElement();
+        if (!viewElement || !isValidVueComponent(this)) {
             return;
         }
         bool translated = false;
 #ifdef OS_ANDROID
 #else
-        auto nativeView = this->viewElement->GetNativeView();
+        auto nativeView = viewElement->GetNativeView();
         // TODO setElement是在waitNativeRender之后执行的，但是仍然会出现无nativeView的情况，待排查
         if (nativeView)
         {
@@ -1144,9 +1100,9 @@ namespace recycle_waterflow {
         }
         else
         {
-            auto id = this->viewElement->GetId();
-            auto page = this->viewElement->GetPage();
-            auto nativeView = page->GetNativeViewById(id);
+            auto id = viewElement->GetId();
+            auto page = viewElement->GetPage();
+            auto nativeView = page ? page->GetNativeViewById(id) : nullptr;
             if (nativeView)
             {
                 nativeView->transformInternal(genTransform(offsetX, offsetY));

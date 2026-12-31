@@ -5,7 +5,7 @@ describe('link', () => {
 
   beforeEach(async () => {
     page = await program.reLaunch(PAGE_PATH)
-    await page.waitFor('view')
+    await page.waitFor('.uni-log')
   })
 
   async function setPageData(newData) {

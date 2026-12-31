@@ -5,17 +5,17 @@
 		<text class="single-root-text">{{ text }}</text>
 		<!-- 内联style测试：这个view有内联style，外部class无法覆盖 -->
 		<view class="inline-style-box" style="border-width: 3px; background-color: #ffeb37;">
-        <text class="inline-style-text" style="font-size: 10px;">内联style，外部class无法覆盖</text>
-    </view>
+				<text class="inline-style-text" style="font-size: 10px;">内联style，外部class无法覆盖</text>
+		</view>
 	</view>
 </template>
 
 <script setup lang="ts">
 	defineProps({
-	  text: {
-	    type: String,
-	    default: '单根节点组件'
-	  }
+		text: {
+			type: String,
+			default: '单根节点组件'
+		}
 	})
 </script>
 
@@ -43,8 +43,8 @@
 		background-color: #FFF3E0;
 		border: 1px solid #FF9800;
 		margin-top: 10px;
-        justify-content: center;
-        align-items: center;
+				justify-content: center;
+				align-items: center;
 	}
 
 	.inline-style-text {

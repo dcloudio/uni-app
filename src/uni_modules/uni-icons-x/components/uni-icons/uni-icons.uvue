@@ -55,10 +55,10 @@
 	@font-face {
 		font-family: UniIconsFontFamily;
 		/* #ifdef WEB || MP */
-		src: url('./uniicons.woff2') format('woff2');
+		src: url('../../static/uniicons.woff2') format('woff2');
 		/* #endif */
 		/* #ifdef APP */
-		src: url('./uniicons.ttf');
+		src: url('../../static/uniicons.ttf');
 		/* #endif */
 	}
 </style>

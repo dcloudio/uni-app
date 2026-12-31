@@ -1,36 +1,90 @@
 /**
  * 错误码
+ * @uniPlatform {
+ *   "app": {
+ *     "android": { "uniVer": "x", "unixVer": "4.51" },
+ *     "ios": { "uniVer": "x", "unixVer": "4.51" },
+ *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
+ *   }
+ * }
  */
 export type ChooseMediaErrorCode =
 	/**
 	 * 用户取消
+	 * @uniPlatform {
+	 *   "app": {
+	 *     "android": { "uniVer": "x", "unixVer": "4.51" },
+	 *     "ios": { "uniVer": "x", "unixVer": "4.51" },
+	 *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
+	 *   }
+	 * }
 	 */
 	1101001 |
 	/**
 	 * 未获取权限
+	 * @uniPlatform {
+	 *   "app": {
+	 *     "android": { "uniVer": "x", "unixVer": "4.51" },
+	 *     "ios": { "uniVer": "x", "unixVer": "4.51" },
+	 *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
+	 *   }
+	 * }
 	 */
 	1101005 |
 	/**
 	 * 图片或视频保存失败
+	 * @uniPlatform {
+	 *   "app": {
+	 *     "android": { "uniVer": "x", "unixVer": "4.51" },
+	 *     "ios": { "uniVer": "x", "unixVer": "4.51" },
+	 *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
+	 *   }
+	 * }
 	 */
 	1101006 |
 	/**
 	 * 拍照或录像失败
+	 * @uniPlatform {
+	 *   "app": {
+	 *     "android": { "uniVer": "x", "unixVer": "4.51" },
+	 *     "ios": { "uniVer": "x", "unixVer": "4.51" },
+	 *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
+	 *   }
+	 * }
 	 */
 	1101008 |
 	/**
 	 * 其他错误
+	 * @uniPlatform {
+	 *   "app": {
+	 *     "android": { "uniVer": "x", "unixVer": "4.51" },
+	 *     "ios": { "uniVer": "x", "unixVer": "4.51" },
+	 *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
+	 *   }
+	 * }
 	 */
 	1101010;
 
 
 /**
  * 图片或视频操作失败的错误回调
+ * @uniPlatform {
+ *   "app": {
+ *     "android": { "uniVer": "x", "unixVer": "4.51" },
+ *     "ios": { "uniVer": "x", "unixVer": "4.51" },
+ *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
+ *   }
+ * }
  */
 export interface IChooseMediaError extends IUniError {
 	/**
 	 * 错误码
 	 * @uniPlatform {
+	 *   "mp": {
+	 *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+	 *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+	 *   },
+	 *   "web": { "uniVer": "x", "unixVer": "x" },
 	 *   "app": {
 	 *     "android": {
 	 *       "uniVer": "x",
@@ -39,12 +93,22 @@ export interface IChooseMediaError extends IUniError {
 	 *     "ios": {
 	 *       "uniVer": "x",
 	 *       "unixVer": "4.51"
-	 *     }
+	 *     },
+	 *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
 	 *   }
 	 * }
 	 */
 	errCode : ChooseMediaErrorCode
 };
+/**
+ * @uniPlatform {
+ *   "app": {
+ *     "android": { "uniVer": "x", "unixVer": "4.51" },
+ *     "ios": { "uniVer": "x", "unixVer": "4.51" },
+ *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
+ *   }
+ * }
+ */
 export type ChooseMediaFileType =
 	/**
 	 * 图片文件
@@ -57,7 +121,8 @@ export type ChooseMediaFileType =
 	 *     "ios": {
 	 *       "uniVer": "x",
 	 *       "unixVer": "4.51"
-	 *     }
+	 *     },
+	 *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
 	 *   }
 	 * }
 	 */
@@ -73,11 +138,21 @@ export type ChooseMediaFileType =
 	 *     "ios": {
 	 *       "uniVer": "x",
 	 *       "unixVer": "4.51"
-	 *     }
+	 *     },
+	 *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
 	 *   }
 	 * }
 	 */
 	'video'
+/**
+ * @uniPlatform {
+ *   "app": {
+ *     "android": { "uniVer": "x", "unixVer": "4.51" },
+ *     "ios": { "uniVer": "x", "unixVer": "4.51" },
+ *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
+ *   }
+ * }
+ */
 export type ChooseMediaTempFile = {
 	/**
 	 * 选定视频的临时文件路径
@@ -90,7 +165,8 @@ export type ChooseMediaTempFile = {
 	 *     "ios": {
 	 *       "uniVer": "x",
 	 *       "unixVer": "4.51"
-	 *     }
+	 *     },
+	 *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
 	 *   }
 	 * }
 	 */
@@ -106,7 +182,8 @@ export type ChooseMediaTempFile = {
 	 *     "ios": {
 	 *       "uniVer": "x",
 	 *       "unixVer": "4.51"
-	 *     }
+	 *     },
+	 *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
 	 *   }
 	 * }
 	 */
@@ -122,7 +199,8 @@ export type ChooseMediaTempFile = {
 	 *     "ios": {
 	 *       "uniVer": "x",
 	 *       "unixVer": "4.51"
-	 *     }
+	 *     },
+	 *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
 	 *   }
 	 * }
 	 */
@@ -139,11 +217,7 @@ export type ChooseMediaTempFile = {
 	  *			"uniVer": "x",
 	  *			"unixVer": "4.61"
 	  *		},
-	*    "harmony": {
-	*      "uniVer": "4.61",
-	*      "unixVer": "4.61",
-	*      "unixVaporVer": "5.0"
-	*    }
+	*    "harmony": { "uniVer": "4.61", "unixVer": "4.61", "unixVaporVer": "5.0" }
 	  *	},
 	  *	"web": {
 	  *		"uniVer": "x",
@@ -163,7 +237,8 @@ export type ChooseMediaTempFile = {
 	 *     "ios": {
 	 *       "uniVer": "x",
 	 *       "unixVer": "4.51"
-	 *     }
+	 *     },
+	 *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
 	 *   }
 	 * }
 	 */
@@ -179,7 +254,8 @@ export type ChooseMediaTempFile = {
 	 *     "ios": {
 	 *       "uniVer": "x",
 	 *       "unixVer": "4.51"
-	 *     }
+	 *     },
+	 *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
 	 *   }
 	 * }
 	 */
@@ -195,7 +271,8 @@ export type ChooseMediaTempFile = {
 	 *     "ios": {
 	 *       "uniVer": "x",
 	 *       "unixVer": "4.51"
-	 *     }
+	 *     },
+	 *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
 	 *   }
 	 * }
 	 */
@@ -211,16 +288,31 @@ export type ChooseMediaTempFile = {
 	 *     "ios": {
 	 *       "uniVer": "x",
 	 *       "unixVer": "4.51"
-	 *     }
+	 *     },
+	 *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
 	 *   }
 	 * }
 	 */
 	thumbTempFilePath ?: string | null
 }
+/**
+ * @uniPlatform {
+ *   "app": {
+ *     "android": { "uniVer": "x", "unixVer": "4.51" },
+ *     "ios": { "uniVer": "x", "unixVer": "4.51" },
+ *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
+ *   }
+ * }
+ */
 export type ChooseMediaSuccess = {
 	/**
 	 * 选中的图片或视频文件列表
 	 * @uniPlatform {
+	 *   "mp": {
+	 *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+	 *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+	 *   },
+	 *   "web": { "uniVer": "x", "unixVer": "x" },
 	 *   "app": {
 	 *     "android": {
 	 *       "uniVer": "x",
@@ -229,7 +321,8 @@ export type ChooseMediaSuccess = {
 	 *     "ios": {
 	 *       "uniVer": "x",
 	 *       "unixVer": "4.51"
-	 *     }
+	 *     },
+	 *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
 	 *   }
 	 * }
 	 */
@@ -237,6 +330,11 @@ export type ChooseMediaSuccess = {
 	/**
 	 * 选择的文件类型
 	 * @uniPlatform {
+	 *   "mp": {
+	 *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+	 *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+	 *   },
+	 *   "web": { "uniVer": "x", "unixVer": "x" },
 	 *   "app": {
 	 *     "android": {
 	 *       "uniVer": "x",
@@ -245,7 +343,8 @@ export type ChooseMediaSuccess = {
 	 *     "ios": {
 	 *       "uniVer": "x",
 	 *       "unixVer": "4.51"
-	 *     }
+	 *     },
+	 *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
 	 *   }
 	 * }
 	 */
@@ -261,7 +360,8 @@ export type ChooseMediaSuccess = {
 	 *     "ios": {
 	 *       "uniVer": "x",
 	 *       "unixVer": "4.51"
-	 *     }
+	 *     },
+	 *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
 	 *   }
 	 * }
 	 */
@@ -277,7 +377,8 @@ export type ChooseMediaSuccess = {
 	 *     "ios": {
 	 *       "uniVer": "x",
 	 *       "unixVer": "4.51"
-	 *     }
+	 *     },
+	 *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
 	 *   }
 	 * }
 	 */
@@ -293,17 +394,63 @@ export type ChooseMediaSuccess = {
 	 *     "ios": {
 	 *       "uniVer": "x",
 	 *       "unixVer": "4.51"
-	 *     }
+	 *     },
+	 *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
 	 *   }
 	 * }
 	 */
 	'mix'
 };
 
+/**
+ * @uniPlatform {
+ *   "app": {
+ *     "android": { "uniVer": "x", "unixVer": "4.51" },
+ *     "ios": { "uniVer": "x", "unixVer": "4.51" },
+ *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
+ *   }
+ * }
+ */
 export type ChooseMediaFail = IChooseMediaError;
+/**
+ * @uniPlatform {
+ *   "app": {
+ *     "android": { "uniVer": "x", "unixVer": "4.51" },
+ *     "ios": { "uniVer": "x", "unixVer": "4.51" },
+ *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
+ *   }
+ * }
+ */
 export type ChooseMediaSuccessCallback = (callback : ChooseMediaSuccess) => void
+/**
+ * @uniPlatform {
+ *   "app": {
+ *     "android": { "uniVer": "x", "unixVer": "4.51" },
+ *     "ios": { "uniVer": "x", "unixVer": "4.51" },
+ *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
+ *   }
+ * }
+ */
 export type ChooseMediaFailCallback = (callback : ChooseMediaFail) => void
+/**
+ * @uniPlatform {
+ *   "app": {
+ *     "android": { "uniVer": "x", "unixVer": "4.51" },
+ *     "ios": { "uniVer": "x", "unixVer": "4.51" },
+ *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
+ *   }
+ * }
+ */
 export type ChooseMediaCompleteCallback = (callback : any) => void
+/**
+ * @uniPlatform {
+ *   "app": {
+ *     "android": { "uniVer": "x", "unixVer": "4.51" },
+ *     "ios": { "uniVer": "x", "unixVer": "x" },
+ *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
+ *   }
+ * }
+ */
 export type ChooseMediaPageOrientation = /**
      * 自动
 	 * @uniPlatform {
@@ -315,10 +462,11 @@ export type ChooseMediaPageOrientation = /**
 	 *     "ios": {
 	 *       "uniVer": "x",
 	 *       "unixVer": "x"
-	 *     }
+	 *     },
+	 *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
 	 *   }
 	 * }
-     */
+	 */
 	"auto" |
 	/**
 	 * 竖屏显示
@@ -331,7 +479,8 @@ export type ChooseMediaPageOrientation = /**
 	 *     "ios": {
 	 *       "uniVer": "x",
 	 *       "unixVer": "x"
-	 *     }
+	 *     },
+	 *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
 	 *   }
 	 * }
 	 */
@@ -347,12 +496,22 @@ export type ChooseMediaPageOrientation = /**
 	 *     "ios": {
 	 *       "uniVer": "x",
 	 *       "unixVer": "x"
-	 *     }
+	 *     },
+	 *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
 	 *   }
 	 * }
 	 */
 	"landscape"
 
+/**
+ * @uniPlatform {
+ *   "app": {
+ *     "android": { "uniVer": "x", "unixVer": "4.51" },
+ *     "ios": { "uniVer": "x", "unixVer": "4.51" },
+ *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
+ *   }
+ * }
+ */
 export type ChooseMediaOptions = {
 	/**
 	  * 屏幕方向。默认为pages.json中的pageOrientation。
@@ -366,52 +525,34 @@ export type ChooseMediaOptions = {
 	  *			"uniVer": "x",
 	  *			"unixVer": "x"
 	  *		},
-	*    "harmony": {
-	*      "uniVer": "4.31",
-	*      "unixVer": "4.61",
-	*      "unixVaporVer": "5.0"
-	*    }
+	*    "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
 	  *	},
 	 *  "mp": {
 	 *    "weixin": {
-	 *        "hostVer": "√",
 	 *        "uniVer": "√",
 	 *        "unixVer": "4.41"
 	 *    },
 	 *    "alipay": {
-	 *        "hostVer": "√",
 	 *        "uniVer": "√",
 	 *        "unixVer": "5.31"
 	 *    },
 	 *    "baidu": {
-	 *        "hostVer": "√",
-	 *        "uniVer": "√",
-	 *        "unixVer": "x"
+	 *        "uniVer": "√"
 	 *    },
 	 *    "toutiao": {
-	 *        "hostVer": "√",
-	 *        "uniVer": "√",
-	 *        "unixVer": "x"
+	 *        "uniVer": "√"
 	 *    },
 	 *    "lark": {
-	 *        "hostVer": "√",
-	 *        "uniVer": "√",
-	 *        "unixVer": "x"
+	 *        "uniVer": "√"
 	 *    },
 	 *    "qq": {
-	 *        "hostVer": "√",
-	 *        "uniVer": "√",
-	 *        "unixVer": "x"
+	 *        "uniVer": "√"
 	 *    },
 	 *    "kuaishou": {
-	 *        "hostVer": "√",
-	 *        "uniVer": "√",
-	 *        "unixVer": "x"
+	 *        "uniVer": "√"
 	 *    },
 	 *    "jd": {
-	 *        "hostVer": "√",
-	 *        "uniVer": "√",
-	 *        "unixVer": "x"
+	 *        "uniVer": "√"
 	 *    }
 	 *  },
 	  *	"web": {
@@ -426,6 +567,11 @@ export type ChooseMediaOptions = {
 	 * 最多可以选择的文件个数
 	 * @defaultValue 9
 	 * @uniPlatform {
+	 *   "mp": {
+	 *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+	 *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+	 *   },
+	 *   "web": { "uniVer": "x", "unixVer": "x" },
 	 * "app": {
 		 *		"android": {
 		 *			"uniVer": "x",
@@ -435,11 +581,7 @@ export type ChooseMediaOptions = {
 		 *			"uniVer": "x",
 		 *			"unixVer": "4.51"
 		 *		},
-		 *    "harmony": {
-		 *      "uniVer": "4.31",
-		 *      "unixVer": "4.61",
-		 *      "unixVaporVer": "5.0"
-		 *    }
+		 *    "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
 	 *	}
 	 *}
 	 */
@@ -448,6 +590,11 @@ export type ChooseMediaOptions = {
 	 * image 只能拍摄图片或从相册选择图片，video 只能拍摄视频或从相册选择视频，mix 可同时选择图片和视频，合法值：'image'、'video'、'mix'
 	 * @defaultValue 	['image', 'video']
 	 * @uniPlatform {
+	 *   "mp": {
+	 *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+	 *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+	 *   },
+	 *   "web": { "uniVer": "x", "unixVer": "x" },
 	 * "app": {
 		 *		"android": {
 		 *			"uniVer": "x",
@@ -457,11 +604,7 @@ export type ChooseMediaOptions = {
 		 *			"uniVer": "x",
 		 *			"unixVer": "4.51"
 		 *		},
-		 *    "harmony": {
-		 *      "uniVer": "4.31",
-		 *      "unixVer": "4.61",
-		 *      "unixVaporVer": "5.0"
-		 *    }
+		 *    "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
 	 *	}
 	 *}
 	 */
@@ -470,6 +613,11 @@ export type ChooseMediaOptions = {
 	 * album 从相册选择，camera 使用相机拍摄
 	 * @defaultValue ['album', 'camera']
 	 * @uniPlatform {
+	 *   "mp": {
+	 *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+	 *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+	 *   },
+	 *   "web": { "uniVer": "x", "unixVer": "x" },
 	 * "app": {
 		 *		"android": {
 		 *			"uniVer": "x",
@@ -479,11 +627,7 @@ export type ChooseMediaOptions = {
 		 *			"uniVer": "x",
 		 *			"unixVer": "4.51"
 		 *		},
-		 *    "harmony": {
-		 *      "uniVer": "4.31",
-		 *      "unixVer": "4.61",
-		 *      "unixVaporVer": "5.0"
-		 *    }
+		 *    "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
 	 *	}
 	 *}
 	 */
@@ -501,52 +645,34 @@ export type ChooseMediaOptions = {
 		 *			"uniVer": "x",
 		 *			"unixVer": "4.51"
 		 *		},
-   *    "harmony": {
-   *      "uniVer": "4.31",
-   *      "unixVer": "4.61",
-   *      "unixVaporVer": "5.0"
-   *    }
+   *    "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
 	 *	},
 	*  "mp": {
 	*    "weixin": {
-	*        "hostVer": "√",
 	*        "uniVer": "√",
 	*        "unixVer": "4.41"
 	*    },
 	*    "alipay": {
-	*        "hostVer": "√",
 	*        "uniVer": "√",
 	*        "unixVer": "5.31"
 	*    },
 	*    "baidu": {
-	*        "hostVer": "√",
-	*        "uniVer": "√",
-	*        "unixVer": "x"
+	*        "uniVer": "√"
 	*    },
 	*    "toutiao": {
-	*        "hostVer": "√",
-	*        "uniVer": "√",
-	*        "unixVer": "x"
+	*        "uniVer": "√"
 	*    },
 	*    "lark": {
-	*        "hostVer": "√",
-	*        "uniVer": "√",
-	*        "unixVer": "x"
+	*        "uniVer": "√"
 	*    },
 	*    "qq": {
-	*        "hostVer": "√",
-	*        "uniVer": "√",
-	*        "unixVer": "x"
+	*        "uniVer": "√"
 	*    },
 	*    "kuaishou": {
-	*        "hostVer": "√",
-	*        "uniVer": "√",
-	*        "unixVer": "x"
+	*        "uniVer": "√"
 	*    },
 	*    "jd": {
-	*        "hostVer": "√",
-	*        "uniVer": "√",
-	*        "unixVer": "x"
+	*        "uniVer": "√"
 	*    }
 	*  },
    *  "web": {
@@ -569,52 +695,34 @@ export type ChooseMediaOptions = {
 		 *			"uniVer": "x",
 		 *			"unixVer": "4.51"
 		 *		},
-   *    "harmony": {
-   *      "uniVer": "4.25",
-   *      "unixVer": "4.61",
-   *      "unixVaporVer": "5.0"
-   *    }
+   *    "harmony": { "uniVer": "4.25", "unixVer": "4.61", "unixVaporVer": "5.0" }
 	 *	},
 	*  "mp": {
 	*    "weixin": {
-	*        "hostVer": "√",
 	*        "uniVer": "√",
 	*        "unixVer": "4.41"
 	*    },
 	*    "alipay": {
-	*        "hostVer": "√",
 	*        "uniVer": "√",
 	*        "unixVer": "5.31"
 	*    },
 	*    "baidu": {
-	*        "hostVer": "√",
-	*        "uniVer": "√",
-	*        "unixVer": "x"
+	*        "uniVer": "√"
 	*    },
 	*    "toutiao": {
-	*        "hostVer": "√",
-	*        "uniVer": "√",
-	*        "unixVer": "x"
+	*        "uniVer": "√"
 	*    },
 	*    "lark": {
-	*        "hostVer": "√",
-	*        "uniVer": "√",
-	*        "unixVer": "x"
+	*        "uniVer": "√"
 	*    },
 	*    "qq": {
-	*        "hostVer": "√",
-	*        "uniVer": "√",
-	*        "unixVer": "x"
+	*        "uniVer": "√"
 	*    },
 	*    "kuaishou": {
-	*        "hostVer": "√",
-	*        "uniVer": "√",
-	*        "unixVer": "x"
+	*        "uniVer": "√"
 	*    },
 	*    "jd": {
-	*        "hostVer": "√",
-	*        "uniVer": "√",
-	*        "unixVer": "x"
+	*        "uniVer": "√"
 	*    }
 	*  },
 	 *  "web": {
@@ -635,7 +743,8 @@ export type ChooseMediaOptions = {
 	 *     "ios": {
 	 *       "uniVer": "x",
 	 *       "unixVer": "4.51"
-	 *     }
+	 *     },
+	 *     "harmony": { "uniVer": "4.25", "unixVer": "4.61", "unixVaporVer": "5.0" }
 	 *   }
 	 * }
 	 */
@@ -651,7 +760,8 @@ export type ChooseMediaOptions = {
 	 *     "ios": {
 	 *       "uniVer": "x",
 	 *       "unixVer": "4.51"
-	 *     }
+	 *     },
+	 *     "harmony": { "uniVer": "4.25", "unixVer": "4.61", "unixVaporVer": "5.0" }
 	 *   }
 	 * }
 	 */
@@ -659,6 +769,11 @@ export type ChooseMediaOptions = {
 	/**
 	 * 接口调用成功，返回视频文件的临时文件路径，详见返回参数说明
 	 * @uniPlatform {
+	 *   "mp": {
+	 *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+	 *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+	 *   },
+	 *   "web": { "uniVer": "x", "unixVer": "x" },
 	 *   "app": {
 	 *     "android": {
 	 *       "uniVer": "x",
@@ -667,7 +782,8 @@ export type ChooseMediaOptions = {
 	 *     "ios": {
 	 *       "uniVer": "x",
 	 *       "unixVer": "4.51"
-	 *     }
+	 *     },
+	 *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
 	 *   }
 	 * }
 	 */
@@ -675,6 +791,11 @@ export type ChooseMediaOptions = {
 	/**
 	 * 接口调用失败的回调函数
 	 * @uniPlatform {
+	 *   "mp": {
+	 *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+	 *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+	 *   },
+	 *   "web": { "uniVer": "x", "unixVer": "x" },
 	 *   "app": {
 	 *     "android": {
 	 *       "uniVer": "x",
@@ -683,7 +804,8 @@ export type ChooseMediaOptions = {
 	 *     "ios": {
 	 *       "uniVer": "x",
 	 *       "unixVer": "4.51"
-	 *     }
+	 *     },
+	 *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
 	 *   }
 	 * }
 	 */
@@ -691,6 +813,11 @@ export type ChooseMediaOptions = {
 	/**
 	 * 接口调用结束的回调函数（调用成功、失败都会执行）
 	 * @uniPlatform {
+	 *   "mp": {
+	 *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+	 *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+	 *   },
+	 *   "web": { "uniVer": "x", "unixVer": "x" },
 	 *   "app": {
 	 *     "android": {
 	 *       "uniVer": "x",
@@ -699,13 +826,23 @@ export type ChooseMediaOptions = {
 	 *     "ios": {
 	 *       "uniVer": "x",
 	 *       "unixVer": "4.51"
-	 *     }
+	 *     },
+	 *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
 	 *   }
 	 * }
 	 */
 	complete ?: (ChooseMediaCompleteCallback) | null
 };
 
+/**
+ * @uniPlatform {
+ *   "app": {
+ *     "android": { "uniVer": "x", "unixVer": "4.51" },
+ *     "ios": { "uniVer": "x", "unixVer": "4.51" },
+ *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
+ *   }
+ * }
+ */
 export type ChooseMedia = (options : ChooseMediaOptions) => void;
 
 export interface Uni {
@@ -713,8 +850,6 @@ export interface Uni {
 	  * 拍摄或从手机相册中选择图片或视频。
 	  *
 	  * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/choose-media.html#choosemedia
-	  * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/choose-media.html#choosemedia
-	  * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/media/video.html#choosemedia
 	  * @uniPlatform {
 	  *	 "app": {
 	  *		"android": {
@@ -725,52 +860,34 @@ export interface Uni {
 	  *			"uniVer": "x",
 	  *			"unixVer": "4.51"
 	  *		},
-	  *    "harmony": {
-	  *      "uniVer": "4.31",
-	  *      "unixVer": "4.61",
-	  *      "unixVaporVer": "5.0"
-	  *    }
+	  *    "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
 	  *	},
 	 *  "mp": {
 	 *    "weixin": {
-	 *        "hostVer": "√",
 	 *        "uniVer": "√",
 	 *        "unixVer": "4.41"
 	 *    },
 	 *    "alipay": {
-	 *        "hostVer": "√",
 	 *        "uniVer": "√",
 	 *        "unixVer": "5.31"
 	 *    },
 	 *    "baidu": {
-	 *        "hostVer": "√",
-	 *        "uniVer": "√",
-	 *        "unixVer": "x"
+	 *        "uniVer": "√"
 	 *    },
 	 *    "toutiao": {
-	 *        "hostVer": "√",
-	 *        "uniVer": "√",
-	 *        "unixVer": "x"
+	 *        "uniVer": "√"
 	 *    },
 	 *    "lark": {
-	 *        "hostVer": "√",
-	 *        "uniVer": "√",
-	 *        "unixVer": "x"
+	 *        "uniVer": "√"
 	 *    },
 	 *    "qq": {
-	 *        "hostVer": "√",
-	 *        "uniVer": "√",
-	 *        "unixVer": "x"
+	 *        "uniVer": "√"
 	 *    },
 	 *    "kuaishou": {
-	 *        "hostVer": "√",
-	 *        "uniVer": "√",
-	 *        "unixVer": "x"
+	 *        "uniVer": "√"
 	 *    },
 	 *    "jd": {
-	 *        "hostVer": "√",
-	 *        "uniVer": "√",
-	 *        "unixVer": "x"
+	 *        "uniVer": "√"
 	 *    }
 	 *  },
 	*  "web": {

@@ -1,29 +1,32 @@
 <template>
-	<uni-nav-bar></uni-nav-bar>
+	<uni-nav-bar :navigationBarTextStyle="navigationBarTextColor"></uni-nav-bar>
 	<scroll-view class="page" style="padding-bottom: var(--uni-safe-area-inset-bottom);">
+		<navigator class="demo-entry" url="/pages/uni-ui/nav-bar/nav-bar-adaptive"><button class="entry-button">窗口自适应与玻璃导航栏</button></navigator>
+		<button class="entry-button nav-color-button" @click="setNavigationBarColor2">设置导航栏前景色：#000</button>
+		<button class="entry-button nav-color-button" @click="setNavigationBarColor1">设置导航栏前景色：#FFF</button>
 		<!-- 正常使用场景应把uni-nav-bar放在template的根节点，本示例为了演示多种导航栏效果把导航栏组件放到了scroll-view里了 -->
-		<uni-nav-bar navigationBarTextStyle="black" title="黑色标题"></uni-nav-bar>
-		<uni-nav-bar navigationBarTextStyle="white" title="青色背景白色标题" style="background-color: cyan;"></uni-nav-bar>
-		<uni-nav-bar title="下边带灰线" style="border-bottom: 0.5px #ccc solid;"></uni-nav-bar>
-		<uni-nav-bar hideDefaultBack title="隐藏左侧返回箭头"></uni-nav-bar>
-		<uni-nav-bar title="标题居左" mid-class="left-title"></uni-nav-bar>
-		<uni-nav-bar title="右边有按钮">
+		<uni-nav-bar placement="top" navigationBarTextStyle="black" title="黑色标题" style="background-color: #ffffff;"></uni-nav-bar>
+		<uni-nav-bar placement="top" navigationBarTextStyle="white" title="深蓝背景白色标题" style="background-color: #005fcc;"></uni-nav-bar>
+		<uni-nav-bar placement="top" title="下边带灰线" style="border-bottom: 0.5px var(--uni-separator, #e7e7e8) solid;"></uni-nav-bar>
+		<uni-nav-bar placement="top" hideDefaultBack title="隐藏左侧返回箭头"></uni-nav-bar>
+		<uni-nav-bar placement="top" title="标题居左" mid-class="left-title"></uni-nav-bar>
+		<uni-nav-bar placement="top" title="右边有按钮">
 			<template #right>
 				<text class="txt-button" @click="clickButton">⋯</text>
 			</template>
 		</uni-nav-bar>
-		<uni-nav-bar title="右边有2个按钮" right-class="two-buttons">
+		<uni-nav-bar placement="top" title="右边有2个按钮" right-class="two-buttons">
 			<template #right>
 				<text class="txt-button" @click="clickButton">+</text>
 				<text class="txt-button" @click="clickButton">⋯</text>
 			</template>
 		</uni-nav-bar>
-		<uni-nav-bar title="左边有按钮">
+		<uni-nav-bar placement="top" title="左边有按钮">
 			<template #left>
 				<text class="txt-button" @click="clickButton">+</text>
 			</template>
 		</uni-nav-bar>
-		<uni-nav-bar title="左右各1个按钮">
+		<uni-nav-bar placement="top" title="左右各1个按钮">
 			<template #left>
 				<text class="txt-button" @click="clickButton">+</text>
 			</template>
@@ -31,13 +34,13 @@
 				<text class="txt-button" @click="clickButton">⋯</text>
 			</template>
 		</uni-nav-bar>
-		<uni-nav-bar>
+		<uni-nav-bar placement="top">
 			<template #mid>
 				<text class="uni-theme-text">插槽右箭头可以点</text>
-				<text style="padding: 3px;font-size: 10px;" class="uni-theme-text" @click="clickButton">▼</text>
+				<text style="padding: 3px;font-size: 10px;" class="uni-theme-text clickable" @click="clickButton">▼</text>
 			</template>
 		</uni-nav-bar>
-		<uni-nav-bar>
+		<uni-nav-bar placement="top">
 			<template #left>
 				<text class="txt-button" @click="clickButton">+</text>
 			</template>
@@ -52,43 +55,154 @@
 </template>
 
 <script setup lang="ts">
+	const navigationBarTextColor = ref<"white" | "black" | "">('')
+
+	const navigationBarCallbackState = {
+		success: false,
+		fail: false,
+		complete: false
+	}
+
 	function clickButton() {
 		uni.showToast({
 			title: '点击了按钮'
 		});
 	}
+
+	function resetNavigationBarCallbackState() {
+		navigationBarCallbackState.success = false
+		navigationBarCallbackState.fail = false
+		navigationBarCallbackState.complete = false
+	}
+
+	function setNavigationBarColor1() {
+		resetNavigationBarCallbackState()
+		uni.setNavigationBarColor({
+			frontColor: '#ffffff',
+			backgroundColor: '#0000',
+			success: () => {
+				navigationBarTextColor.value = 'white'
+				navigationBarCallbackState.success = true
+				console.log('setNavigationBarColor success')
+			},
+			fail: () => {
+				navigationBarCallbackState.fail = true
+				console.log('setNavigationBarColor fail')
+			},
+			complete: () => {
+				navigationBarCallbackState.complete = true
+				console.log('setNavigationBarColor complete')
+			}
+		})
+	}
+
+	function setNavigationBarColor2() {
+		resetNavigationBarCallbackState()
+		uni.setNavigationBarColor({
+			frontColor: '#000000',
+			backgroundColor: '#0000',
+			success: () => {
+				navigationBarTextColor.value = 'black'
+				navigationBarCallbackState.success = true
+				console.log('setNavigationBarColor success')
+			},
+			fail: () => {
+				navigationBarCallbackState.fail = true
+				console.log('setNavigationBarColor fail')
+			},
+			complete: () => {
+				navigationBarCallbackState.complete = true
+				console.log('setNavigationBarColor complete')
+			}
+		})
+	}
+
+	function getNavigationBarCallbackState() {
+		return navigationBarCallbackState
+	}
+
+	function getNavigationBarTextColor() {
+		return navigationBarTextColor.value
+	}
+
+	defineExpose({
+		getNavigationBarCallbackState,
+		getNavigationBarTextColor,
+		setNavigationBarColor1,
+		setNavigationBarColor2
+	})
 </script>
 
 <style>
+  @import '../../../common/uni-ui-common.css';
+page {
+	padding: 0;
+}
 .page {
 	flex: 1;
+	padding-top: 12px;
 }
-.left-title{
+.demo-entry {
+	margin: 0 16px;
+}
+.entry-button {
+	max-width: 100%;
+	white-space: normal;
+}
+.nav-color-button {
+	margin: 8px 16px 0;
+}
+.left-title {
 	justify-content: flex-start;
 }
-.two-buttons{
+.two-buttons {
 	width: 88px;
 }
-.txt-button{
+.txt-button {
 	font-weight: bold;
 	width: 44px;
 	height: 44px;
 	line-height: 44px;
 	text-align: center;
-	color: var(--text-color);
 }
 .slot-input {
-	color: #333333;
-	background-color: #ffffff;
+	flex: 1;
+	/* min-height: var(--uni-field-min-height, 32px); */
+	padding: 4px 4px;
+	font-size: 14px;
+	color: var(--uni-text, #000000);
+	background-color: var(--uni-field-fill, #ffffff);
 	border-width: 0.5px;
 	border-style: solid;
-	border-color: #cccccc;
+	border-color: var(--uni-border, #e5e5e5);
+	border-radius: var(--uni-field-border-radius, 5px);
 }
 @media (prefers-color-scheme: dark) {
 	.slot-input {
-		color: #ffffff;
-		background-color: #2d2d2d;
-		border-color: rgba(255, 255, 255, 0.2);
+		color: var(--uni-text, #e5e5e5);
+		background-color: var(--uni-field-fill, #232323);
+		border-color: var(--uni-border, #383838);
 	}
 }
+/* #ifdef WEB */
+.txt-button,
+.clickable,
+.entry-button {
+	cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+	.txt-button:hover,
+	.clickable:hover {
+		background-color: var(--uni-hover-bg, rgba(0, 0, 0, 0.04));
+	}
+}
+@media (prefers-color-scheme: dark) {
+	@media (hover: hover) and (pointer: fine) {
+		.txt-button:hover,
+		.clickable:hover {
+			background-color: var(--uni-hover-bg, rgba(255, 255, 255, 0.06));
+		}
+	}
+}
+/* #endif */
 </style>

@@ -1,8 +1,8 @@
 <template>
   <!-- 避免id冲突、解决web-view不支持border/padding，需要外层嵌套view -->
-  <view
+  <view class="uni-rich-text-container"
     <!-- #ifdef VUE3-VAPOR -->
-	flatten
+    flatten
     <!-- #endif -->
     <!-- #ifdef APP-ANDROID || (APP-HARMONY && VUE3-VAPOR) || (APP-IOS && VUE3-VAPOR) -->
     v-if="props.mode != 'native'"
@@ -19,8 +19,9 @@
   <!-- #ifdef APP -->
    ref="richTextNativeRef"
    :selectable="isSelectable"
-   :selection-handle-color="props.selectionHandleColor"
-   :selection-background-color="props.selectionBackgroundColor"
+   :selection-handle-color="selectionHandleColor"
+   :selection-background-color="selectionBackgroundColor"
+   :selection-text-color="selectionColor"
    :disable-split-screen-render="isInRecycleContainer"
    @selectionchange="onSelectionChange"
   <!-- #endif -->
@@ -31,11 +32,11 @@
   <rich-text-native v-else="props.mode == 'native'" :nodes="props.nodes" :selectable="isSelectable" @itemclick="itemclick"></rich-text-native>
   <!-- #endif -->
 </template>
-<script setup lang="uts">
+<script setup lang="ts">
   import {
     UniRichTextItemClickEventDetail,
     UniRichTextItemClickEvent
-  } from './global.uts'
+  } from './global.ts'
 
   // 属性定义
   interface RichTextProps1 {
@@ -129,54 +130,12 @@
       }
      */
     userSelect : boolean
-    /**
-     * 选择区域高亮手柄颜色
-     * @uniPlatform {
-        "app": {
-          "android": {
-            "unixVer": "x",
-            "unixVaporVer": "5.21"
-          },
-          "ios": {
-            "unixVer": "x",
-            "unixVaporVer": "5.22"
-          },
-          "harmony": {
-            "unixVer": "x",
-            "unixVaporVer": "x"
-          }
-        }
-      }
-     */
-    selectionHandleColor : string
-    /**
-     * 选择区域高亮背景颜色
-     * @uniPlatform {
-        "app": {
-          "android": {
-            "unixVer": "x",
-            "unixVaporVer": "5.21"
-          },
-          "ios": {
-            "unixVer": "x",
-            "unixVaporVer": "5.22"
-          },
-          "harmony": {
-            "unixVer": "x",
-            "unixVaporVer": "x"
-          }
-        }
-      }
-     */
-    selectionBackgroundColor : string
   }
   const props = withDefaults(defineProps<RichTextProps1>(), {
     nodes: '',
     mode: 'web',
     selectable: false,
-    userSelect: false,
-    selectionHandleColor: '#4285F4FF',
-    selectionBackgroundColor: '#33B5E566',
+    userSelect: false
   })
 
   // 事件定义
@@ -226,7 +185,7 @@
 
   // html内容
   const htmlContent = ref<string>('')
-  
+
   // 是否开启分屏渲染
   const recycleStateMap = inject('__uni_recycle_state_map', null) as Map<string, any> | null
   const isInRecycleContainer = recycleStateMap != null
@@ -236,6 +195,16 @@
     properties: ['font-family', 'line-height', 'font-size', 'color'],
     filterProperties: false
   } as UseComputedStyleOptions)
+  // #ifdef VUE3-VAPOR
+  const selectionStyle = useComputedStyle({
+    pseudoElement: '::selection',
+    properties: ['color', 'background-color', 'caret-color'],
+    filterProperties: false
+  } as UseComputedStyleOptions)
+  const selectionColor = computed<string | null>(() => selectionStyle.get('color')?.toString() ?? null)
+  const selectionBackgroundColor = computed<string | null>(() => selectionStyle.get('background-color')?.toString() ?? '#33B5E566')
+  const selectionHandleColor = computed<string | null>(() => selectionStyle.get('caret-color')?.toString() ?? '#4285F4FF')
+  // #endif
   const nativeStyle = computed(() : Map<string, any> => {
     const result = new Map<string, any>()
     style.forEach((value, key) => {
@@ -254,8 +223,10 @@
   const fontSize = computed<string>(() => {
     return style.get('font-size')?.toString() ?? '16px'
   })
-  const color = computed<string | null>(() => {
-    return style.get('color')?.toString() ?? null
+  const DEFAULT_TEXT_COLOR = '#000000'
+  const color = computed<string>(() => {
+    const value = style.get('color')?.toString() ?? ''
+    return value.length == 0 || value == 'auto' ? DEFAULT_TEXT_COLOR : value
   })
 
   const isSelectable = computed<boolean>(() => {
@@ -308,9 +279,8 @@
           // 处理属性
           if (node['attrs'] != null) {
             const attrs = node['attrs'] as UTSJSONObject
-            const keys = UTSJSONObject.keys(attrs)
-            for (let j = 0; j < keys.length; j++) {
-              const key = keys[j]
+            // 仅使用对象属性枚举，不依赖 UTSJSONObject 的静态方法，兼容 UTS 和 TS 编译。
+            for (const key in attrs) {
               const value = attrs[key]
               html += ` ${key}="${value}"`
             }
@@ -339,18 +309,17 @@
    * 获取 web-view 组件使用的 HTML 内容
    */
   function createHTMLString() : string {
-    const bodyColorStyle = color.value != null ? `\n\t\tcolor: ${color.value};` : ''
     return `<!DOCTYPE html>
 <html>
 <head>
 	<meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-	<style>
+	<style id="uni-rich-text-default-style">
 	body {
 		background-color: transparent;
 		font-family: ${fontFamily.value};
 		line-height: ${lineHeight.value};
 		font-size: ${fontSize.value};
-		${bodyColorStyle}
+		color: ${color.value};
 		overflow-x: hidden;
 		overflow-wrap: break-word;
 		word-wrap: break-word;
@@ -364,6 +333,9 @@
 		margin: 0;
 	}
 	</style>
+	<!-- #ifdef VUE3-VAPOR -->
+	<style id="rich-text-selection-style">::selection {}</style>
+	<!-- #endif -->
 	<script>
 		function postMessage(m) {
 			window.__uniapp_x_.postMessage(JSON.stringify(m));
@@ -383,6 +355,23 @@
 				document.documentElement.style.webkitTouchCallout = 'none';
 			}
 		}
+		// #ifdef VUE3-VAPOR
+		function updateSelectionStyle(color, backgroundColor) {
+			var rule = document.getElementById('rich-text-selection-style').sheet.cssRules[0].style;
+			if (color) {
+				rule.setProperty('color', color);
+			} else {
+				rule.removeProperty('color');
+			}
+			if (backgroundColor) {
+				rule.setProperty('background-color', backgroundColor);
+			} else {
+				rule.removeProperty('background-color');
+			}
+		}
+		// 初始选区样式立即应用，不等待图片加载，也不在 onload 中覆盖后续动态更新。
+		updateSelectionStyle(${JSON.stringify(selectionColor.value)}, ${JSON.stringify(selectionBackgroundColor.value)})
+		// #endif
 		window.onload = function () {
 			var aTags = document.getElementsByTagName('a');
 			for (var i = 0; i < aTags.length; i++) {
@@ -416,14 +405,11 @@
   function loadHtmlContent(asyncLoad: boolean) {
     if(isNative||!isWebviewLoaded) return
 
-    // 确保获取webviewRef.value后再执行
-    if(null == webviewRef.value){
-      if(null == webviewRef.value){
-        if (asyncLoad) {
-          nextTick(() => {loadHtmlContent(false)})
-        }
-        return
+    if (webviewRef.value == null) {
+      if (asyncLoad) {
+        nextTick(() => {loadHtmlContent(false)})
       }
+      return
     }
 
     const fullHtml = createHTMLString()
@@ -447,6 +433,22 @@
       webviewRef.value?.evalJS(`updateSelection(${isSelectable.value})`)
     }
   }
+
+  function updateTextColor() {
+    if (!isNative && isWebviewLoaded) {
+      // 初始空白页没有默认样式；只修改组件自己的 CSS 规则，保留内容的颜色优先级。
+      webviewRef.value?.evalJS(`var style = document.getElementById('uni-rich-text-default-style'); if (style && style.sheet) { style.sheet.cssRules[0].style.setProperty('color', ${JSON.stringify(color.value)}) }`)
+    }
+  }
+
+  // #ifdef VUE3-VAPOR
+  function updateSelectionStyle() {
+    if (!isNative && isWebviewLoaded) {
+      // 初始空白页尚无此方法；内容加载完成后会再次同步最新的计算样式。
+      webviewRef.value?.evalJS(`if (typeof updateSelectionStyle === 'function') { updateSelectionStyle(${JSON.stringify(selectionColor.value)}, ${JSON.stringify(selectionBackgroundColor.value)}) }`)
+    }
+  }
+  // #endif
 
   // #ifdef APP && VUE3-VAPOR
   /**
@@ -543,11 +545,17 @@
   // ================ 监听器 ================
 
   /**
-   * 监听 font-family, line-height, font-size, color 样式变化
+   * 监听 font-family, line-height, font-size 样式变化
    */
-  watch([fontFamily,lineHeight,fontSize,color], () => {
+  watch([fontFamily,lineHeight,fontSize], () => {
     loadHtmlContent(true)
   })
+  watch(color, updateTextColor)
+
+  // #ifdef VUE3-VAPOR
+  // 选区样式单独更新，不重载 HTML，以保留内容及当前选区。
+  watch([selectionColor, selectionBackgroundColor], updateSelectionStyle)
+  // #endif
 
   /**
    * 监听 selectable 属性变化
@@ -608,12 +616,18 @@
    * web-view 组件 load 事件
    */
   const onWebViewLoad = (event : UniWebViewLoadEvent) => {
+    if (isNative) return
     //仅在首次获取到webviewRef.value时加载内容
     if(null == webviewRef.value || !isWebviewLoaded){
       webviewRef.value = event.target as UniWebViewElement | null
       isWebviewLoaded = true
       loadHtmlContent(false)
+      return
     }
+    updateTextColor()
+    // #ifdef VUE3-VAPOR
+    updateSelectionStyle()
+    // #endif
   }
 
   /**
@@ -693,11 +707,11 @@
   // ================ 生命周期 ================
 
   onBeforeUnmount(() => {
+    resetWebview()
     // #ifdef APP && VUE3-VAPOR
     removePageTouchListeners()
     richTextNativeRef.value = null
     // #endif
-    webviewRef.value = null
   })
 </script>
 
@@ -710,5 +724,15 @@
     /* #ifdef APP-HARMONY */
     height:1px;
     /* #endif */
+  }
+
+  .uni-rich-text-container {
+    color: #000000;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .uni-rich-text-container {
+      color: #e5e5e5;
+    }
   }
 </style>

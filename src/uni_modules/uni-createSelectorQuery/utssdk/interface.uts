@@ -75,44 +75,30 @@ export type NodeInfo = {
      *  },
      *  "mp": {
      *    "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "5.31"
      *    },
      *    "baidu": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "toutiao": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "lark": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "qq": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "kuaishou": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "jd": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    }
      *  },
      *  "web": {
@@ -128,34 +114,111 @@ export type NodeField = {
     /**
      * 是否返回节点 id
      * @type boolean
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "√", "unixVer": "4.25" },
+     *     "ios": { "uniVer": "√", "unixVer": "4.25" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
      */
     id?: boolean | null
     /**
      * 是否返回节点 dataset
      * @type boolean
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "√", "unixVer": "4.25" },
+     *     "ios": { "uniVer": "√", "unixVer": "4.25" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
      */
     dataset?: boolean | null
     /**
      * 是否返回节点布局位置（left right top bottom）
      * @type boolean
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "√", "unixVer": "4.25" },
+     *     "ios": { "uniVer": "√", "unixVer": "4.25" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
      */
     rect?: boolean | null
     /**
      * 是否返回节点尺寸（width height）
      * @type boolean
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "√", "unixVer": "4.25" },
+     *     "ios": { "uniVer": "√", "unixVer": "4.25" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
      */
     size?: boolean | null
     /**
      * 是否返回节点的 scrollLeft scrollTop，节点必须是 scroll-view 或者 viewport
      * @type boolean
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "√", "unixVer": "4.25" },
+     *     "ios": { "uniVer": "√", "unixVer": "4.25" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
      */
     scrollOffset?: boolean | null
     /**
      * 指定属性名列表，返回节点对应属性名的当前属性值（只能获得组件文档中标注的常规属性值，id class style 和事件绑定的属性值不可获取）
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "√", "unixVer": "4.25" },
+     *     "ios": { "uniVer": "√", "unixVer": "4.25" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
      */
     properties?: string[] | null
     /**
      * 指定样式名列表，返回节点对应样式名的当前值
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "√", "unixVer": "4.25" },
+     *     "ios": { "uniVer": "√", "unixVer": "4.25" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
      */
     computedStyle?: string[] | null
     /**
@@ -174,44 +237,30 @@ export type NodeField = {
      *  },
      *  "mp": {
      *    "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "5.31"
      *    },
      *    "baidu": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "toutiao": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "lark": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "qq": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "kuaishou": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "jd": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    }
      *  },
      *  "web": {
@@ -223,6 +272,17 @@ export type NodeField = {
     context?: boolean | null
     /**
      * 是否返回节点对应的 Node 实例
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "√", "unixVer": "4.25" },
+     *     "ios": { "uniVer": "√", "unixVer": "4.25" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
      */
     node?: boolean | null;
 }
@@ -257,44 +317,30 @@ export interface NodesRef {
      *  },
      *  "mp": {
      *    "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "5.31"
      *    },
      *    "baidu": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "toutiao": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "lark": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "qq": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "kuaishou": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "jd": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    }
      *  },
      *  "web": {
@@ -328,44 +374,30 @@ export interface NodesRef {
      *  },
      *  "mp": {
      *    "weixin": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "5.31"
      *    },
      *    "baidu": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "toutiao": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "lark": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "qq": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "kuaishou": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "jd": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    }
      *  },
      *  "web": {
@@ -392,44 +424,30 @@ export interface NodesRef {
      *  },
      *  "mp": {
      *    "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "5.31"
      *    },
      *    "baidu": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "toutiao": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "lark": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "qq": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "kuaishou": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "jd": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    }
      *  },
      *  "web": {
@@ -474,9 +492,7 @@ export interface Uni {
     /**
      * 返回一个SelectorQuery对象实例
      *
-     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/nodes-info.html
-     * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/nodes-info.html
-     * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/ui/nodes-info.html#createselectorquery
+     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/create-selector-query.html#createselectorquery
      * @uniPlatform {
      *  "app": {
      *    "android": {
@@ -496,44 +512,30 @@ export interface Uni {
      *  },
      *  "mp": {
      *    "weixin": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "5.31"
      *    },
      *    "baidu": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "√"
+     *      "uniVer": "√"
      *    },
      *    "toutiao": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "√"
+     *      "uniVer": "√"
      *    },
      *    "lark": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "√"
+     *      "uniVer": "√"
      *    },
      *    "qq": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "√"
+     *      "uniVer": "√"
      *    },
      *    "kuaishou": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "√"
+     *      "uniVer": "√"
      *    },
      *    "jd": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "√"
+     *      "uniVer": "√"
      *    }
      *  },
      *  "web": {

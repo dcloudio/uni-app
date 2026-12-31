@@ -1,324 +1,324 @@
 <template>
-  <view class="page" id="page-canvas-main">
-    <page-intro content="本页演示 canvas 画布组件：toDataURL、createImage、createPath2D、requestAnimationFrame 等；可跳转 CanvasContext API 子页，展示绘图与异步上下文。"></page-intro>
-    <canvas id="canvasMain" class="canvas-element" @ready="onCanvasReady"></canvas>
-    <scroll-view class="scroll-view">
-      <!-- #ifdef WEB -->
-      <button class="canvas-drawing-button" @click="canvasToBlob">canvasToBlob</button>
-      <view>
-        <text>testToBlobResult: {{data.testToBlobResult}}</text>
-      </view>
-      <!-- #endif -->
-      <button class="canvas-drawing-button" id="toDataURL" @click="canvasToDataURL">canvasToDataURL</button>
-      <view class="text-group" v-if="data.dataBase64.length>0">
-        <text>canvasToDataURL:</text>
-        <text>{{data.dataBase64.slice(0,22)}}...</text>
-      </view>
-      <button @click="onCreateImage">createImage</button>
-      <button @click="onCreatePath2D">createPath2D</button>
-      <button @click="startAnimationFrame">requestAnimationFrame</button>
-      <button @click="stopAnimationFrame">cancelAnimationFrame</button>
-      <view style="padding: 8px 10px;">CanvasContext API 演示</view>
-      <navigator url="./canvas-context">
-        <button>CanvasContext API</button>
-      </navigator>
+	<view class="page" id="page-canvas-main">
+		<page-intro content="本页演示 canvas 画布组件：toDataURL、createImage、createPath2D、requestAnimationFrame 等；可跳转 CanvasContext API 子页，展示绘图与异步上下文。"></page-intro>
+		<canvas id="canvasMain" class="canvas-element" @ready="onCanvasReady"></canvas>
+		<scroll-view class="scroll-view">
+			<!-- #ifdef WEB -->
+			<button class="canvas-drawing-button" @click="canvasToBlob">canvasToBlob</button>
+			<view>
+				<text>testToBlobResult: {{data.testToBlobResult}}</text>
+			</view>
+			<!-- #endif -->
+			<button class="canvas-drawing-button" id="toDataURL" @click="canvasToDataURL">canvasToDataURL</button>
+			<view class="text-group" v-if="data.dataBase64.length>0">
+				<text>canvasToDataURL:</text>
+				<text>{{data.dataBase64.slice(0,22)}}...</text>
+			</view>
+			<button @click="onCreateImage">createImage</button>
+			<button @click="onCreatePath2D">createPath2D</button>
+			<button @click="startAnimationFrame">requestAnimationFrame</button>
+			<button @click="stopAnimationFrame">cancelAnimationFrame</button>
+			<view style="padding: 8px 10px;">CanvasContext API 演示</view>
+			<navigator url="./canvas-context">
+				<button>CanvasContext API</button>
+			</navigator>
 
-      <view class="text-group">
-        <text>获取 CanvasContext 结果：</text>
-        <text id="testCanvasContext">{{data.testCanvasContext}}</text>
-      </view>
-      <view class="text-group">
-        <text>测试 ToDataURL 结果：</text>
-        <text id="testToDataURLResult">{{data.testToDataURLResult}}</text>
-      </view>
+			<view class="text-group">
+				<text>获取 CanvasContext 结果：</text>
+				<text id="testCanvasContext">{{data.testCanvasContext}}</text>
+			</view>
+			<view class="text-group">
+				<text>测试 ToDataURL 结果：</text>
+				<text id="testToDataURLResult">{{data.testToDataURLResult}}</text>
+			</view>
 
-      <view class="text-group">
-        <text>测试 createImage 结果：</text>
-        <text id="testCreateImage">{{data.testCreateImage}}</text>
-      </view>
+			<view class="text-group">
+				<text>测试 createImage 结果：</text>
+				<text id="testCreateImage">{{data.testCreateImage}}</text>
+			</view>
 
-      <view class="text-group">
-        <text>测试 createPath2D 结果：</text>
-        <text id="testCreatePath2D">{{data.testCreatePath2D}}</text>
-      </view>
+			<view class="text-group">
+				<text>测试 createPath2D 结果：</text>
+				<text id="testCreatePath2D">{{data.testCreatePath2D}}</text>
+			</view>
 
-      <view class="text-group">
-        <text>测试 createCanvasContextAsync 结果：</text>
-        <text @click="testCreateContextAsync" id="createCanvasContextAsync">{{testCanvasCtx}}</text>
-      </view>
-      <canvas-child ref="canvasChildRef"></canvas-child>
-    </scroll-view>
-  </view>
+			<view class="text-group">
+				<text>测试 createCanvasContextAsync 结果：</text>
+				<text @click="testCreateContextAsync" id="createCanvasContextAsync">{{testCanvasCtx}}</text>
+			</view>
+			<canvas-child ref="canvasChildRef"></canvas-child>
+		</scroll-view>
+	</view>
 </template>
 
 <script setup lang="ts">
-  import CanvasChild from './canvas-child.uvue'
+	import CanvasChild from './canvas-child.uvue'
 
-  const instance = getCurrentInstance()!.proxy
-  const CANVAS_ID = 'canvasMain'
+	const instance = getCurrentInstance()!.proxy
+	const CANVAS_ID = 'canvasMain'
 
-  type DataType = {
-    title: string;
-    canvasWidth: number;
-    canvasHeight: number;
-    dataBase64: string;
-    taskId: number;
-    lastTime: number;
-    frameCount: number;
-    testCanvasContext: boolean;
-    testToBlobResult: boolean;
-    testToDataURLResult: boolean;
-    testCreateImage: boolean;
-    testCreatePath2D: boolean;
-    testFrameCount: number;
-    testCanvasCtx1: boolean;
-    testCanvasCtx2: boolean;
-    testCounter: number;
-  }
+	type DataType = {
+		title: string;
+		canvasWidth: number;
+		canvasHeight: number;
+		dataBase64: string;
+		taskId: number;
+		lastTime: number;
+		frameCount: number;
+		testCanvasContext: boolean;
+		testToBlobResult: boolean;
+		testToDataURLResult: boolean;
+		testCreateImage: boolean;
+		testCreatePath2D: boolean;
+		testFrameCount: number;
+		testCanvasCtx1: boolean;
+		testCanvasCtx2: boolean;
+		testCounter: number;
+	}
 
-  const data = reactive({
-    title: 'Context2D',
-    canvasWidth: 0,
-    canvasHeight: 0,
-    dataBase64: '',
-    taskId: 0,
-    lastTime: 0,
-    frameCount: 0,
-    testCanvasContext: false,
-    testToBlobResult: false,
-    testToDataURLResult: false,
-    testCreateImage: false,
-    testCreatePath2D: false,
-    testFrameCount: 0,
-    testCanvasCtx1: false,
-    testCanvasCtx2: false,
-    testCounter: 0
-  } as DataType)
+	const data = reactive({
+		title: 'Context2D',
+		canvasWidth: 0,
+		canvasHeight: 0,
+		dataBase64: '',
+		taskId: 0,
+		lastTime: 0,
+		frameCount: 0,
+		testCanvasContext: false,
+		testToBlobResult: false,
+		testToDataURLResult: false,
+		testCreateImage: false,
+		testCreatePath2D: false,
+		testFrameCount: 0,
+		testCanvasCtx1: false,
+		testCanvasCtx2: false,
+		testCounter: 0
+	} as DataType)
 
-  let canvas : UniCanvasElement | null = null
-  let canvasContext : CanvasContext | null = null
-  let renderingContext : CanvasRenderingContext2D | null = null
+	let canvas : UniCanvasElement | null = null
+	let canvasContext : CanvasContext | null = null
+	let renderingContext : CanvasRenderingContext2D | null = null
 
-  const canvasChildRef = ref<ComponentPublicInstance | null>(null)
+	const canvasChildRef = ref<ComponentPublicInstance | null>(null)
 
-  const testCanvasCtx = computed(() => {
-    return data.testCanvasCtx1 && data.testCanvasCtx2
-  })
+	const testCanvasCtx = computed(() => {
+		return data.testCanvasCtx1 && data.testCanvasCtx2
+	})
 
-  // #ifdef MP-ALIPAY
-  const testImageSrc = "https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/uni@2x.png"
-  // #endif
-  // #ifndef MP-ALIPAY
-  const testImageSrc = "/static/test-image/logo.png"
-  // #endif
+	// #ifdef MP-ALIPAY
+	const testImageSrc = "https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/uni@2x.png"
+	// #endif
+	// #ifndef MP-ALIPAY
+	const testImageSrc = "/static/test-image/logo.png"
+	// #endif
 
-  function hidpi(canvas : UniCanvasElement, context : CanvasRenderingContext2D) {
-    const dpr = uni.getWindowInfo().pixelRatio;
-    canvas.width = canvas.offsetWidth * dpr;
-    canvas.height = canvas.offsetHeight * dpr;
-    context.scale(dpr, dpr);
-  }
+	function hidpi(canvas : UniCanvasElement, context : CanvasRenderingContext2D) {
+		const dpr = uni.getWindowInfo().pixelRatio;
+		canvas.width = canvas.offsetWidth * dpr;
+		canvas.height = canvas.offsetHeight * dpr;
+		context.scale(dpr, dpr);
+	}
 
-  // #ifdef MP-ALIPAY
-  function hidpiAlipay(canvas : UniCanvasElement, context : CanvasRenderingContext2D) {
-    uni.createSelectorQuery().select('#' + CANVAS_ID).boundingClientRect().exec((ret) => {
-      const rect = ret.length > 0 ? ret[0] as NodeInfo : null
-      const canvasLayoutWidth = rect != null ? rect.width : 0
-      const canvasLayoutHeight = rect != null ? rect.height : 0
-      const dpr = uni.getWindowInfo().pixelRatio
-      canvas.width = canvasLayoutWidth * dpr
-      canvas.height = canvasLayoutHeight * dpr
-      context.scale(dpr, dpr)
-      data.canvasWidth = canvas.width
-      data.canvasHeight = canvas.height
-    })
-  }
-  // #endif
+	// #ifdef MP-ALIPAY
+	function hidpiAlipay(canvas : UniCanvasElement, context : CanvasRenderingContext2D) {
+		uni.createSelectorQuery().select('#' + CANVAS_ID).boundingClientRect().exec((ret) => {
+			const rect = ret.length > 0 ? ret[0] as NodeInfo : null
+			const canvasLayoutWidth = rect != null ? rect.width : 0
+			const canvasLayoutHeight = rect != null ? rect.height : 0
+			const dpr = uni.getWindowInfo().pixelRatio
+			canvas.width = canvasLayoutWidth * dpr
+			canvas.height = canvasLayoutHeight * dpr
+			context.scale(dpr, dpr)
+			data.canvasWidth = canvas.width
+			data.canvasHeight = canvas.height
+		})
+	}
+	// #endif
 
-  // #ifdef WEB
-  const canvasToBlob = () => {
-    canvasContext!.toBlob((blob : Blob) => {
-      data.testToBlobResult = (blob.size > 0 && blob.type == 'image/jpeg')
-    }, 'image/jpeg', 0.95)
-  }
-  // #endif
+	// #ifdef WEB
+	const canvasToBlob = () => {
+		canvasContext!.toBlob((blob : Blob) => {
+			data.testToBlobResult = (blob.size > 0 && blob.type == 'image/jpeg')
+		}, 'image/jpeg', 0.95)
+	}
+	// #endif
 
-  const canvasToDataURL = () => {
-    data.dataBase64 = canvasContext!.toDataURL()
-  }
+	const canvasToDataURL = () => {
+		data.dataBase64 = canvasContext!.toDataURL()
+	}
 
-  const onCreateImage = () => {
-    renderingContext!.clearRect(0, 0, data.canvasWidth, data.canvasHeight)
-    let image = canvasContext!.createImage();
-    image.src = testImageSrc
-    image.onload = () => {
-      data.testCreateImage = true
-      renderingContext!.drawImage(image, 0, 0, 100, 100);
-    }
-  }
+	const onCreateImage = () => {
+		renderingContext!.clearRect(0, 0, data.canvasWidth, data.canvasHeight)
+		let image = canvasContext!.createImage();
+		image.src = testImageSrc
+		image.onload = () => {
+			data.testCreateImage = true
+			renderingContext!.drawImage(image, 0, 0, 100, 100);
+		}
+	}
 
-  const onCreatePath2D = () => {
-    renderingContext!.clearRect(0, 0, data.canvasWidth, data.canvasHeight)
-    let path2D = canvasContext!.createPath2D()
-    data.testCreatePath2D = true
-    const amplitude = 64;
-    const wavelength = 64;
-    for (let i = 0; i < 5; i++) {
-      const x1 = 0 + (i * wavelength);
-      const y1 = 128;
-      const x2 = x1 + wavelength / 4;
-      const y2 = y1 - amplitude;
-      const x3 = x1 + 3 * wavelength / 4;
-      const y3 = y1 + amplitude;
-      const x4 = x1 + wavelength;
-      const y4 = y1;
-      renderingContext!.moveTo(x1, y1);
-      path2D.bezierCurveTo(x2, y2, x3, y3, x4, y4);
-    }
-    renderingContext!.stroke(path2D);
-  }
+	const onCreatePath2D = () => {
+		renderingContext!.clearRect(0, 0, data.canvasWidth, data.canvasHeight)
+		let path2D = canvasContext!.createPath2D()
+		data.testCreatePath2D = true
+		const amplitude = 64;
+		const wavelength = 64;
+		for (let i = 0; i < 5; i++) {
+			const x1 = 0 + (i * wavelength);
+			const y1 = 128;
+			const x2 = x1 + wavelength / 4;
+			const y2 = y1 - amplitude;
+			const x3 = x1 + 3 * wavelength / 4;
+			const y3 = y1 + amplitude;
+			const x4 = x1 + wavelength;
+			const y4 = y1;
+			renderingContext!.moveTo(x1, y1);
+			path2D.bezierCurveTo(x2, y2, x3, y3, x4, y4);
+		}
+		renderingContext!.stroke(path2D);
+	}
 
-  const updateFPS = (timestamp : number) => {
-    data.frameCount++
-    if (timestamp - data.lastTime >= 1000) {
-      const timeOfFrame = (1000 / data.frameCount)
-      renderingContext!.clearRect(0, 0, data.canvasWidth, data.canvasHeight)
-      renderingContext!.fillText(`${data.frameCount} / ${timeOfFrame.toFixed(3)}ms`, 10, 18)
-      data.frameCount = 0
-      data.lastTime = timestamp
-    }
-  }
+	const updateFPS = (timestamp : number) => {
+		data.frameCount++
+		if (timestamp - data.lastTime >= 1000) {
+			const timeOfFrame = (1000 / data.frameCount)
+			renderingContext!.clearRect(0, 0, data.canvasWidth, data.canvasHeight)
+			renderingContext!.fillText(`${data.frameCount} / ${timeOfFrame.toFixed(3)}ms`, 10, 18)
+			data.frameCount = 0
+			data.lastTime = timestamp
+		}
+	}
 
-  type StartAnimationFrameType = () => void
-  let startAnimationFrame: StartAnimationFrameType = () => {}
-  startAnimationFrame = () => {
-    data.taskId = canvasContext!.requestAnimationFrame((timestamp : number) => {
-        data.testFrameCount++
-        updateFPS(timestamp)
-        startAnimationFrame()
-    })
-  }
+	type StartAnimationFrameType = () => void
+	let startAnimationFrame: StartAnimationFrameType = () => {}
+	startAnimationFrame = () => {
+		data.taskId = canvasContext!.requestAnimationFrame((timestamp : number) => {
+				data.testFrameCount++
+				updateFPS(timestamp)
+				startAnimationFrame()
+		})
+	}
 
-  const stopAnimationFrame = () => {
-    canvasContext!.cancelAnimationFrame(data.taskId)
-    data.taskId = 0
-  }
+	const stopAnimationFrame = () => {
+		canvasContext!.cancelAnimationFrame(data.taskId)
+		data.taskId = 0
+	}
 
-  const testCreateContextAsync = () => {
-    uni.createCanvasContextAsync({
-      id: CANVAS_ID,
-      // #ifndef MP-ALIPAY
-      component: instance!,
-      // #endif
-      success: () => {
-        data.testCanvasCtx1 = true
-      }
-    })
+	const testCreateContextAsync = () => {
+		uni.createCanvasContextAsync({
+			id: CANVAS_ID,
+			// #ifndef MP-ALIPAY
+			component: instance!,
+			// #endif
+			success: () => {
+				data.testCanvasCtx1 = true
+			}
+		})
 
-    uni.createCanvasContextAsync({
-      id: CANVAS_ID,
-      success: () => {
-        data.testCanvasCtx2 = true
-      }
-    })
-  }
+		uni.createCanvasContextAsync({
+			id: CANVAS_ID,
+			success: () => {
+				data.testCanvasCtx2 = true
+			}
+		})
+	}
 
-  const onChildReady = (count: number) => {
-    // 通过事件传递数据
-    data.testCounter = count
-  }
+	const onChildReady = (count: number) => {
+		// 通过事件传递数据
+		data.testCounter = count
+	}
 
-  const canvasContextOptions : CreateCanvasContextAsyncOptions = {
-    id: CANVAS_ID,
-    // #ifndef MP-ALIPAY
-    component: instance!,
-    // #endif
-    success: (context : CanvasContext) => {
-      canvasContext = context;
-      renderingContext = context.getContext('2d')!;
-      canvas = renderingContext!.canvas;
+	const canvasContextOptions : CreateCanvasContextAsyncOptions = {
+		id: CANVAS_ID,
+		// #ifndef MP-ALIPAY
+		component: instance!,
+		// #endif
+		success: (context : CanvasContext) => {
+			canvasContext = context;
+			renderingContext = context.getContext('2d')!;
+			canvas = renderingContext!.canvas;
 
-      // #ifdef MP-ALIPAY
-      hidpiAlipay(canvas!, renderingContext!);
-      // #endif
-      // #ifndef MP-ALIPAY
-      hidpi(canvas!, renderingContext!);
-      data.canvasWidth = canvas!.width;
-      data.canvasHeight = canvas!.height;
-      // #endif
+			// #ifdef MP-ALIPAY
+			hidpiAlipay(canvas!, renderingContext!);
+			// #endif
+			// #ifndef MP-ALIPAY
+			hidpi(canvas!, renderingContext!);
+			data.canvasWidth = canvas!.width;
+			data.canvasHeight = canvas!.height;
+			// #endif
 
-      // #ifdef WEB
-      context.toBlob((blob : Blob) => {
-        data.testToBlobResult = (blob.size > 0 && blob.type == 'image/jpeg')
-      }, 'image/jpeg', 0.95);
-      // #endif
-      // #ifdef APP || WEB || MP
-      setTimeout(() => {
-        data.testToDataURLResult = canvasContext!.toDataURL().startsWith('data:image/png;base64')
-      }, 50)
-      // #endif
-      data.testCanvasContext = true
-    }
-  }
+			// #ifdef WEB
+			context.toBlob((blob : Blob) => {
+				data.testToBlobResult = (blob.size > 0 && blob.type == 'image/jpeg')
+			}, 'image/jpeg', 0.95);
+			// #endif
+			// #ifdef APP || WEB || MP
+			setTimeout(() => {
+				data.testToDataURLResult = canvasContext!.toDataURL().startsWith('data:image/png;base64')
+			}, 50)
+			// #endif
+			data.testCanvasContext = true
+		}
+	}
 
-  function onCanvasReady() {
-    // #ifdef MP-ALIPAY
-    uni.createCanvasContextAsync(canvasContextOptions)
-    // #endif
-  }
+	function onCanvasReady() {
+		// #ifdef MP-ALIPAY
+		uni.createCanvasContextAsync(canvasContextOptions)
+		// #endif
+	}
 
-  onReady(() => {
-    // #ifndef MP-ALIPAY
-    uni.createCanvasContextAsync(canvasContextOptions)
-    // #endif
-  })
+	onReady(() => {
+		// #ifndef MP-ALIPAY
+		uni.createCanvasContextAsync(canvasContextOptions)
+		// #endif
+	})
 
-  onLoad(() => {
-    //监听canvasChildReady从onReady调整到onLoad，避免监听时机过晚导致无法收到此事件
-    uni.$on('canvasChildReady', onChildReady)
-  })
+	onLoad(() => {
+		//监听canvasChildReady从onReady调整到onLoad，避免监听时机过晚导致无法收到此事件
+		uni.$on('canvasChildReady', onChildReady)
+	})
 
-  onUnload(() => {
-    uni.$off('canvasChildReady', onChildReady)
-    if (data.taskId > 0) {
-      stopAnimationFrame()
-    }
-  })
+	onUnload(() => {
+		uni.$off('canvasChildReady', onChildReady)
+		if (data.taskId > 0) {
+			stopAnimationFrame()
+		}
+	})
 
-  defineExpose({
-    data,
-    canvasToDataURL,
-    onCreateImage,
-    onCreatePath2D
-  })
+	defineExpose({
+		data,
+		canvasToDataURL,
+		onCreateImage,
+		onCreatePath2D
+	})
 </script>
 
 <style>
-  .page {
-    flex: 1;
-    height: 100%;
-    overflow: hidden;
-  }
+	.page {
+		flex: 1;
+		height: 100%;
+		overflow: hidden;
+	}
 
-  .scroll-view {
-    flex: 1;
-  }
+	.scroll-view {
+		flex: 1;
+	}
 
-  .canvas-element {
-    width: 100%;
-    height: 250px;
-    background-color: #ffffff;
-  }
+	.canvas-element {
+		width: 100%;
+		height: 250px;
+		background-color: #ffffff;
+	}
 
-  .btn-to-image {
-    margin: 10px;
-  }
+	.btn-to-image {
+		margin: 10px;
+	}
 
-  .text-group {
-    display: flex;
-    flex-flow: row nowrap;
-    justify-content: space-between;
-    align-items: center;
-    padding: 8px 10px;
-  }
+	.text-group {
+		display: flex;
+		flex-flow: row nowrap;
+		justify-content: space-between;
+		align-items: center;
+		padding: 8px 10px;
+	}
 </style>

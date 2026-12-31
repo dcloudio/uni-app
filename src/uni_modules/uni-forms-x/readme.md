@@ -95,9 +95,11 @@ uni-forms 是 uni-app x 的增强表单组件。相比内置的 form 组件，�
 
 `description` 显示在标签下方，是 `uni-forms-item` 的可选附加描述。
 
+左侧布局的标签和箭头按控件首行对齐，长标签自然换行。未设置 `label-width` 时各项使用自然宽度，需要固定列宽时显式设置；`content-class` 仅作用于控件区域，不包含下方错误文字。
+
 `show-arrow` 为 `true` 时，`uni-forms-item` 在单行横排布局的行尾显示向右箭头。
 
-`label-position`、`label-width`、`label-align` 和 `border` 可以写在 `uni-forms` 上；`uni-forms-item` 可以用同名属性覆盖标签相关设置。`description` 和 `show-arrow` 只属于 `uni-forms-item`。
+`label-position`、`label-width`、`label-align` 和 `border` 可以写在 `uni-forms` 上；`uni-forms-item` 可以覆盖前三项标签设置，`border` 由表单统一控制。`description` 和 `show-arrow` 只属于 `uni-forms-item`。
 
 ```vue
 <uni-forms v-model="formData" label-width="80" border>
@@ -126,11 +128,14 @@ uni-forms 是 uni-app x 的增强表单组件。相比内置的 form 组件，�
 
 ## 表单校验
 
+uni-forms 提供了2种表单校验规范。
+
+- 一种是老 uni ui 的 uni-forms 也支持的 rules。它是沿袭自 uniCloud DB Schema 的校验规范。
+- 一种是社区流行的校验库 Valibot，其校验规则可以直接在 uni-forms 组件中生效。[见下](#Schema)
+
 `rules` 的键与 `uni-forms-item` 的 `name` 一致。每个字段一组规则，数组中的每一项只配置一种校验。
 
 规则写在 `uni-forms` 上时作用于整张表。写在 `uni-forms-item` 上时，覆盖表单中同名字段的规则列表，表单规则组里的 `label` 仍然保留。`setRules` 在运行时按字段合并，同名字段以新规则为准；传入 `null` 恢复为属性上的 `rules`。表单项的 `setRules` 只替换当前项，传入 `null` 恢复为该项属性上的 `rules`。
-
-也可通过 `schema` 接入校验库，见「Schema」。
 
 ### 校验规则
 
@@ -264,7 +269,7 @@ formRef.value.validate(['id'])
 
 ## Schema
 
-`schema` 为实验性属性，后续可能改名，用法也会继续完善。除 `rules` 外，可通过它接入 Valibot、Zod 等校验库。字段名与 `uni-forms-item` 的 `name` 一致。
+除 `rules` 外，可通过它接入 Valibot、Zod 等校验库。字段名与 `uni-forms-item` 的 `name` 一致。
 
 ```vue
 <script setup lang="ts">
@@ -305,7 +310,16 @@ function onBlur(value : string) {
 
 ## 自定义样式
 
-`uni-forms`、`uni-forms-item` 的 `class` 和 `style` 作用在组件根节点上。`uni-forms-item` 还提供 external class，用于调整标签、说明、必填标记、控件区域和错误状态的样式。
+`uni-forms`、`uni-forms-item` 的 `class` 和 `style` 作用在组件根节点上。`uni-forms-item` 通过 `label-class`、`description-class`、`required-class`、`content-class` 和 `arrow-class` 自定义标签、说明、必填标记、左侧布局的控件区域和箭头。默认文字、分割线和错误颜色使用 uni-spec 的 `--uni-text`、`--uni-secondary-text`、`--uni-separator`、`--uni-system-red` 等变量。
+
+开启 `show-arrow` 后显示箭头，默认由两侧边框旋转绘制，边框颜色使用 `--uni-text`，可通过 `arrow-class` 定制。
+
+错误样式也通过 `uni-forms-item` 的 external class 自定义：
+
+- `error-message-class`：作用于错误文字，包括 `undertext` 模式的校验信息和通过 `error-message` 显式指定的文字。
+- `error-class`：仅在 `toast` 模式校验失败时作用于表单项根节点，可调整错误边框、背景、圆角等。
+
+这些样式类应写在 `uni-forms-item` 上。嵌套的 `uni-easyinput` 使用自身的 `class`、`field-class`、`value-class` 等定制输入框样式。
 
 ```vue
 <uni-forms class="form-card" v-model="formData">
@@ -318,7 +332,7 @@ function onBlur(value : string) {
 ```css
 .form-card {
  padding: 12px;
- background-color: #ffffff;
+ background-color: var(--uni-card-bg, #ffffff);
 }
 
 .name-label {
@@ -338,13 +352,3 @@ function onBlur(value : string) {
 - 带函数的规则（`validateFunction`、`validateExpr`）在微信小程序中需在页面就绪后通过 `setRules` 设置。
 - `schema` 为实验性属性，后续可能改名，用法也会继续完善。
 - 组件内部用于提示和兜底的文案已内置简体中文、繁体中文、英文、法文和拉丁文，按 `uni.getAppBaseInfo().appLanguage` 切换。
-
-## 示例页面
-
-- `/pages/uni-ui/forms/forms`：功能索引与基础用法
-- `/pages/uni-ui/forms/validation`：完整校验
-- `/pages/uni-ui/forms/valibot`：Standard Schema（Valibot）
-- `/pages/uni-ui/forms/controls`：控件接入
-- `/pages/uni-ui/forms/styles`：样式与属性
-- `/pages/uni-ui/forms/form-item`：表单项布局
-

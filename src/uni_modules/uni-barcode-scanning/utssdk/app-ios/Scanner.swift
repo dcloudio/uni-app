@@ -188,7 +188,13 @@ class Scanner {
                         }
                     }
                     
-                    let rawValue = barcode.rawValue ?? ""
+                    var rawValue = barcode.rawValue ?? ""
+                    if rawValue.isEmpty, let data = rawData {
+                        rawValue = String(data: data, encoding: .utf8) ?? ""
+                        while rawValue.last == "\0" {
+                            rawValue.removeLast()
+                        }
+                    }
                     let format = getBarcodeFormatStr(barcode.format) ?? ""
                     let scanArea = [Int(barcode.frame.origin.x), Int(barcode.frame.origin.y), Int(barcode.frame.width), Int(barcode.frame.height)]
                     if let rawData = barcode.rawData, let rawDataBase64 = barcode.rawData?.base64EncodedString() {
@@ -564,32 +570,6 @@ class Scanner {
         }
     }
     
-    
-    private static func currentUIOrientation() -> UIDeviceOrientation {
-        let deviceOrientation = { () -> UIDeviceOrientation in
-            switch UIApplication.shared.statusBarOrientation {
-                case .landscapeLeft:
-                    return .landscapeRight
-                case .landscapeRight:
-                    return .landscapeLeft
-                case .portraitUpsideDown:
-                    return .portraitUpsideDown
-                case .portrait, .unknown:
-                    return .portrait
-                @unknown default:
-                    return .portrait
-            }
-        }
-        
-        guard Thread.isMainThread else {
-            var currentOrientation: UIDeviceOrientation = .portrait
-            DispatchQueue.main.sync {
-                currentOrientation = deviceOrientation()
-            }
-            return currentOrientation
-        }
-        return deviceOrientation()
-    }
     
     // 根据设备方向和相机位置确定图像方向
     public static func imageOrientation(

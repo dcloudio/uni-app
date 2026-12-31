@@ -251,6 +251,7 @@ class AndroidFileSystemManager implements FileSystemManager {
 
 		let currentDispatcher = UTSAndroid.getDispatcher("main")
 		UTSAndroid.getDispatcher('io').async(function (_) {
+			try {
 
 			let filePath = UTSAndroid.convert2AbsFullPath(options.filePath)
 			var fis : InputStream | null = null
@@ -367,6 +368,13 @@ class AndroidFileSystemManager implements FileSystemManager {
 				options.success?.(success)
 				options.complete?.(success)
 			}, null)
+			} catch (e : Exception) {
+				currentDispatcher.async(function (_) {
+					let err = new FileSystemManagerFailImpl(e instanceof SecurityException ? 1300013 : 1300201)
+					options.fail?.(err)
+					options.complete?.(err)
+				}, null)
+			}
 		}, null)
 
 	}
@@ -494,6 +502,7 @@ class AndroidFileSystemManager implements FileSystemManager {
 
 		let currentDispatcher = UTSAndroid.getDispatcher("main")
 		UTSAndroid.getDispatcher('io').async(function (_) {
+			try {
 
 			// 检查来源文件
 			let filePath = UTSAndroid.convert2AbsFullPath(options.srcPath)
@@ -712,6 +721,13 @@ class AndroidFileSystemManager implements FileSystemManager {
 				})
 			}
 
+			} catch (e : Exception) {
+				currentDispatcher.async(function (_) {
+					let err = new FileSystemManagerFailImpl(e instanceof SecurityException ? 1300013 : 1300201)
+					options.fail?.(err)
+					options.complete?.(err)
+				}, null)
+			}
 		}, null)
 
 	}
@@ -925,9 +941,9 @@ class AndroidFileSystemManager implements FileSystemManager {
 
 		let currentDispatcher = UTSAndroid.getDispatcher("main")
 		UTSAndroid.getDispatcher('io').async(function (_) {
+			try {
 			let filePath = UTSAndroid.convert2AbsFullPath(options.dirPath)
 			if (filePath.startsWith("/android_asset/")) {
-				try {
 					let result = this.readAssetsPath(filePath.replace("/android_asset/", ""))
 					currentDispatcher.async(function (_) {
 						if (result == null) {
@@ -943,14 +959,6 @@ class AndroidFileSystemManager implements FileSystemManager {
 							options.complete?.(success)
 						}
 					})
-				} catch (e) {
-					currentDispatcher.async(function (_) {
-						let err = new FileSystemManagerFailImpl(1300201);
-						options.fail?.(err)
-						options.complete?.(err)
-					})
-					return
-				}
 			} else {
 				let isSandyBox = isSandyBoxPath(filePath, true)
 				if (!isSandyBox) {
@@ -975,14 +983,30 @@ class AndroidFileSystemManager implements FileSystemManager {
 					return
 				}
 
+				let files = targetFile.list()
+				if (files == null) {
+					currentDispatcher.async(function (_) {
+						let err = new FileSystemManagerFailImpl(1300201)
+						options.fail?.(err)
+						options.complete?.(err)
+					}, null)
+					return
+				}
 				let success : ReadDirSuccessResult = {
-					files: UTSArray.fromNative(targetFile.list()!),
+					files: UTSArray.fromNative(files),
 					errMsg: "readdir:ok"
 				}
 				currentDispatcher.async(function (_) {
 					options.success?.(success)
 					options.complete?.(success)
 				})
+			}
+			} catch (e : Exception) {
+				currentDispatcher.async(function (_) {
+					let err = new FileSystemManagerFailImpl(e instanceof SecurityException ? 1300013 : 1300201)
+					options.fail?.(err)
+					options.complete?.(err)
+				}, null)
 			}
 		}, null)
 	}
@@ -1429,6 +1453,7 @@ class AndroidFileSystemManager implements FileSystemManager {
 	public saveFile(options : SaveFileOptions) {
 		let currentDispatcher = UTSAndroid.getDispatcher("main")
 		UTSAndroid.getDispatcher('io').async(function (_) {
+			try {
 			// 检查来源文件
 			let tempFilePath = UTSAndroid.convert2AbsFullPath(options.tempFilePath)
 			let isSandyBox = isSandyBoxPath(tempFilePath, true)
@@ -1501,6 +1526,13 @@ class AndroidFileSystemManager implements FileSystemManager {
 				options.complete?.(ret)
 			}, null)
 
+			} catch (e : Exception) {
+				currentDispatcher.async(function (_) {
+					let err = new FileSystemManagerFailImpl(e instanceof SecurityException ? 1300013 : 1300201)
+					options.fail?.(err)
+					options.complete?.(err)
+				}, null)
+			}
 		}, null)
 	}
 	public saveFileSync(tempFilePath : string, filePath : string | null) : string {
@@ -2044,6 +2076,7 @@ class AndroidFileSystemManager implements FileSystemManager {
 		let currentDispatcher = UTSAndroid.getDispatcher("main")
 		let that = this
 		UTSAndroid.getDispatcher('io').async(function (_) {
+			try {
 			if (!this.fileDesUtil.openMap.has(options.fd)) {
 				currentDispatcher.async(function (_) {
 					let err = new FileSystemManagerFailImpl(1300009);
@@ -2066,6 +2099,13 @@ class AndroidFileSystemManager implements FileSystemManager {
 				options.success?.(success)
 				options.complete?.(success)
 			}, null)
+			} catch (e : Exception) {
+				currentDispatcher.async(function (_) {
+					let err = new FileSystemManagerFailImpl(e instanceof SecurityException ? 1300013 : 1300201)
+					options.fail?.(err)
+					options.complete?.(err)
+				}, null)
+			}
 		}, null)
 	}
 	public ftruncateSync(options : FTruncateFileSyncOptions) {

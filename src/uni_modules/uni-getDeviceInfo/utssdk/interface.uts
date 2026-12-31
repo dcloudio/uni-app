@@ -3,7 +3,13 @@ export type GetDeviceInfoOptions = {
      * @description 过滤字段的字符串数组，假如要获取指定字段，传入此数组。
      * @uniPlatform
      * {
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" },
      * 	"app": {
+     *     "ios": { "uniVer": "√", "unixVer": "4.11" },
      * 		"android": {
      * 			"uniVer": "√",
      * 			"unixVer": "3.9+"
@@ -41,44 +47,30 @@ export type GetDeviceInfoResult = {
      * 	},
      *  "mp": {
      *    "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "5.31"
      *    },
      *    "baidu": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "toutiao": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "lark": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "qq": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "kuaishou": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "jd": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    }
      *  },
      *   "web": {
@@ -110,44 +102,30 @@ export type GetDeviceInfoResult = {
      * 	},
      *  "mp": {
      *    "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "5.31"
      *    },
      *    "baidu": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "toutiao": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "lark": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "qq": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "kuaishou": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "jd": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    }
      *  },
      *   "web": {
@@ -179,44 +157,30 @@ export type GetDeviceInfoResult = {
      * 	},
      *  "mp": {
      *    "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "5.31"
      *    },
      *    "baidu": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "toutiao": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "lark": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "qq": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "kuaishou": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "jd": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    }
      *  },
      *   "web": {
@@ -248,44 +212,30 @@ export type GetDeviceInfoResult = {
      * 	},
      *  "mp": {
      *    "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "5.31"
      *    },
      *    "baidu": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "toutiao": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "lark": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "qq": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "kuaishou": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "jd": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    }
      *  },
      *   "web": {
@@ -317,44 +267,30 @@ export type GetDeviceInfoResult = {
      * 	},
      *  "mp": {
      *    "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "5.31"
      *    },
      *    "baidu": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "toutiao": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "lark": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "qq": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "kuaishou": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "jd": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    }
      *  },
      *   "web": {
@@ -386,44 +322,30 @@ export type GetDeviceInfoResult = {
      * 	},
      *  "mp": {
      *    "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "5.31"
      *    },
      *    "baidu": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "toutiao": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "lark": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "qq": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "kuaishou": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "jd": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    }
      *  },
      *   "web": {
@@ -455,44 +377,30 @@ export type GetDeviceInfoResult = {
      * 	},
      *  "mp": {
      *    "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
      *        "unixVer": "x"
      *    },
      *    "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
      *        "unixVer": "x"
      *    },
      *    "baidu": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "toutiao": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "lark": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "qq": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "kuaishou": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "jd": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    }
      *  },
      *   "web": {
@@ -524,44 +432,30 @@ export type GetDeviceInfoResult = {
      * 	},
      *  "mp": {
      *    "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
      *        "unixVer": "x"
      *    },
      *    "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
      *        "unixVer": "x"
      *    },
      *    "baidu": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "toutiao": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "lark": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "qq": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "kuaishou": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "jd": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    }
      *  },
      *   "web": {
@@ -593,44 +487,30 @@ export type GetDeviceInfoResult = {
      * 	},
      *  "mp": {
      *    "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "5.31"
      *    },
      *    "baidu": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "toutiao": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "lark": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "qq": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "kuaishou": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "jd": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    }
      *  },
      *   "web": {
@@ -662,44 +542,30 @@ export type GetDeviceInfoResult = {
      * 	},
      *  "mp": {
      *    "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "5.31"
      *    },
      *    "baidu": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "toutiao": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "lark": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "qq": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "kuaishou": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "jd": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    }
      *  },
      *   "web": {
@@ -730,44 +596,30 @@ export type GetDeviceInfoResult = {
      * 	},
      *  "mp": {
      *    "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
      *        "unixVer": "x"
      *    },
      *    "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
      *        "unixVer": "x"
      *    },
      *    "baidu": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "toutiao": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "lark": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "qq": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "kuaishou": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "jd": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    }
      *  },
      *   "web": {
@@ -799,44 +651,30 @@ export type GetDeviceInfoResult = {
      * 	},
      *  "mp": {
      *    "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
      *        "unixVer": "x"
      *    },
      *    "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
      *        "unixVer": "x"
      *    },
      *    "baidu": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "toutiao": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "lark": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "qq": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "kuaishou": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "jd": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    }
      *  },
      *   "web": {
@@ -867,44 +705,30 @@ export type GetDeviceInfoResult = {
      * 	},
      *  "mp": {
      *    "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
      *        "unixVer": "x"
      *    },
      *    "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
      *        "unixVer": "x"
      *    },
      *    "baidu": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "toutiao": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "lark": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "qq": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "kuaishou": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "jd": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    }
      *  },
      *   "web": {
@@ -936,44 +760,30 @@ export type GetDeviceInfoResult = {
      * 	},
      *  "mp": {
      *    "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "5.31"
      *    },
      *    "baidu": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "toutiao": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "lark": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "qq": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "kuaishou": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "jd": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    }
      *  },
      *   "web": {
@@ -1005,44 +815,30 @@ export type GetDeviceInfoResult = {
      * 	},
      *  "mp": {
      *    "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "5.31"
      *    },
      *    "baidu": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "toutiao": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "lark": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "qq": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "kuaishou": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "jd": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    }
      *  },
      *   "web": {
@@ -1074,44 +870,30 @@ export type GetDeviceInfoResult = {
      * 	},
      *  "mp": {
      *    "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
      *        "unixVer": "x"
      *    },
      *    "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
      *        "unixVer": "x"
      *    },
      *    "baidu": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "toutiao": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "lark": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "qq": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "kuaishou": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "jd": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    }
      *  },
      *   "web": {
@@ -1143,44 +925,30 @@ export type GetDeviceInfoResult = {
      * 	},
      *  "mp": {
      *    "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
      *        "unixVer": "x"
      *    },
      *    "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
      *        "unixVer": "x"
      *    },
      *    "baidu": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "toutiao": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "lark": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "qq": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "kuaishou": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "jd": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    }
      *  },
      *   "web": {
@@ -1211,44 +979,30 @@ export type GetDeviceInfoResult = {
        * },
      *  "mp": {
      *    "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
      *        "unixVer": "x"
      *    },
      *    "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
      *        "unixVer": "x"
      *    },
      *    "baidu": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "toutiao": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "lark": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "qq": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "kuaishou": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "jd": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    }
      *  },
      *   "web": {
@@ -1273,7 +1027,6 @@ export type GetDeviceInfoResult = {
      *      "unixVer": "x"
      *    },
      *    "harmony": {
-     *      "osVer": "√",
      *      "uniVer": "4.61",
      *      "unixVer": "4.61",
      *      "unixVaporVer": "5.0"
@@ -1281,44 +1034,30 @@ export type GetDeviceInfoResult = {
      *  },
      *  "mp": {
      *    "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
      *        "unixVer": "x"
      *    },
      *    "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
      *        "unixVer": "x"
      *    },
      *    "baidu": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "toutiao": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "lark": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "qq": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "kuaishou": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "jd": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    }
      *  },
      *   "web": {
@@ -1343,7 +1082,6 @@ export type GetDeviceInfoResult = {
      *      "unixVer": "x"
      *    },
      *    "harmony": {
-     *      "osVer": "√",
      *      "uniVer": "4.61",
      *      "unixVer": "4.61",
      *      "unixVaporVer": "5.0"
@@ -1351,44 +1089,30 @@ export type GetDeviceInfoResult = {
      *  },
      *  "mp": {
      *    "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
      *        "unixVer": "x"
      *    },
      *    "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
      *        "unixVer": "x"
      *    },
      *    "baidu": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "toutiao": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "lark": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "qq": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "kuaishou": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "jd": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    }
      *  },
      *   "web": {
@@ -1420,44 +1144,30 @@ export type GetDeviceInfoResult = {
      * 	},
      *  "mp": {
      *    "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
      *        "unixVer": "x"
      *    },
      *    "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
      *        "unixVer": "x"
      *    },
      *    "baidu": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "toutiao": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "lark": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "qq": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "kuaishou": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "jd": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    }
      *  },
      *   "web": {
@@ -1489,44 +1199,30 @@ export type GetDeviceInfoResult = {
      * 	},
      *  "mp": {
      *    "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
      *        "unixVer": "x"
      *    },
      *    "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "x",
      *        "unixVer": "x"
      *    },
      *    "baidu": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "toutiao": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "lark": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "qq": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "kuaishou": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    },
      *    "jd": {
-     *        "hostVer": "√",
-     *        "uniVer": "x",
-     *        "unixVer": "x"
+     *        "uniVer": "x"
      *    }
      *  },
      *   "web": {
@@ -1547,92 +1243,74 @@ export type GetDeviceInfo = (options?: GetDeviceInfoOptions | null) => GetDevice
 
 export interface Uni {
     /**
-      * GetDeviceInfo(Object object)
-      * @description
-      * 获取设备信息
-      * @param {GetDeviceInfoOptions} options [options=包含所有字段的过滤对象] 过滤的字段对象, 不传参数默认为获取全部字段。
-      * @return {object}
-      * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/get-device-info.html
-      * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/get-device-info.html
-      * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/system/getDeviceInfo.html
-      * @uniPlatform
-      * {
-      * 	"app": {
-      * 		"android": {
-      * 			"uniVer": "√",
-      * 			"unixVer": "3.9+"
-      * 		},
-      * 		"ios": {
-      * 			"uniVer": "√",
-      * 			"unixVer": "4.11"
-      * 		},
+     * GetDeviceInfo(Object object)
+     * @description
+     * 获取设备信息
+     * @param {GetDeviceInfoOptions} options [options=包含所有字段的过滤对象] 过滤的字段对象, 不传参数默认为获取全部字段。
+     * @return {object}
+     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/get-device-info.html#getdeviceinfo
+     * @uniPlatform
+     * {
+     * 	"app": {
+     * 		"android": {
+     * 			"uniVer": "√",
+     * 			"unixVer": "3.9+"
+     * 		},
+     * 		"ios": {
+     * 			"uniVer": "√",
+     * 			"unixVer": "4.11"
+     * 		},
      *    "harmony": {
      *      "uniVer": "4.23",
      *      "unixVer": "4.61",
      *      "unixVaporVer": "5.0"
      *    }
-      * 	},
+     * 	},
      *  "mp": {
      *    "weixin": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *        "hostVer": "√",
      *        "uniVer": "√",
      *        "unixVer": "5.31"
      *    },
      *    "baidu": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "toutiao": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "lark": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "qq": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "kuaishou": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    },
      *    "jd": {
-     *        "hostVer": "√",
-     *        "uniVer": "√",
-     *        "unixVer": "x"
+     *        "uniVer": "√"
      *    }
      *  },
-    *   "web": {
-    *     "uniVer": "√",
-    *     "unixVer": "4.0"
-    *   }
-      * }
-    * @example
+     *   "web": {
+     *     "uniVer": "√",
+     *     "unixVer": "4.0"
+     *   }
+     * }
+     * @example
        ```typescript
         uni.getDeviceInfo({
           filter:[]
         })
        ```
-      */
+     */
     getDeviceInfo(options?: GetDeviceInfoOptions | null): GetDeviceInfoResult;
 
 	/**
 	 * 判断当前是否是模拟器，Android设备上会采集传感器信息。
-   * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/is-simulator.html
-   * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/is-simulator.html
-	 * @tutorial_uni_app https://uniapp.dcloud.net.cn/tutorial/app-sec-api.html#issimulator
+   * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/is-simulator.html#issimulator
 	 * @uniPlatform
 	 * {
 	 * 	"app": {
@@ -1651,44 +1329,30 @@ export interface Uni {
 	 * 	},
 	 *  "mp": {
 	 *    "weixin": {
-	 *        "hostVer": "√",
 	 *        "uniVer": "x",
 	 *        "unixVer": "x"
 	 *    },
 	 *    "alipay": {
-	 *        "hostVer": "√",
 	 *        "uniVer": "x",
 	 *        "unixVer": "x"
 	 *    },
 	 *    "baidu": {
-	 *        "hostVer": "√",
-	 *        "uniVer": "x",
-	 *        "unixVer": "x"
+	 *        "uniVer": "x"
 	 *    },
 	 *    "toutiao": {
-	 *        "hostVer": "√",
-	 *        "uniVer": "x",
-	 *        "unixVer": "x"
+	 *        "uniVer": "x"
 	 *    },
 	 *    "lark": {
-	 *        "hostVer": "√",
-	 *        "uniVer": "x",
-	 *        "unixVer": "x"
+	 *        "uniVer": "x"
 	 *    },
 	 *    "qq": {
-	 *        "hostVer": "√",
-	 *        "uniVer": "x",
-	 *        "unixVer": "x"
+	 *        "uniVer": "x"
 	 *    },
 	 *    "kuaishou": {
-	 *        "hostVer": "√",
-	 *        "uniVer": "x",
-	 *        "unixVer": "x"
+	 *        "uniVer": "x"
 	 *    },
 	 *    "jd": {
-	 *        "hostVer": "√",
-	 *        "uniVer": "x",
-	 *        "unixVer": "x"
+	 *        "uniVer": "x"
 	 *    }
 	 *  },
 	 *   "web": {

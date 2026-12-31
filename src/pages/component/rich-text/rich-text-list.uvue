@@ -10,11 +10,5 @@
 </template>
 
 <script setup lang="ts">
-
-
 const text = ref("<h2>uni-app x，终极跨平台方案</h2>")
 </script>
-
-<style>
-
-</style>

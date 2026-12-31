@@ -2,8 +2,6 @@ export interface Uni {
 	/**
 		商家转账用户确认模式下，拉起页面请求用户确认收款
 		@tutorial https://doc.dcloud.net.cn/uni-app-x/api/request-merchant-transfer.html
-		@tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/request-merchant-transfer.html
-		@tutorial_uni_app https://uniapp.dcloud.net.cn/api/plugins/request-merchant-transfer.html
 		@uniPlatform {
 			"app": {
 				"android": {
@@ -25,44 +23,36 @@ export interface Uni {
 			},
 			"mp": {
 				"weixin": {
-					"hostVer": "√",
 					"uniVer": "√",
 					"unixVer": "4.41"
 				},
 				"alipay": {
-					"hostVer": "√",
 					"uniVer": "√",
 					"unixVer": "5.31"
 				},
 				"baidu": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"toutiao": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"lark": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"qq": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"kuaishou": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"jd": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				}
 			}
 		}
@@ -95,7 +85,6 @@ export type RequestMerchantTransferOptions = {
 			},
 			"mp": {
 				"weixin": {
-					"hostVer": "√",
 					"uniVer": "√",
 					"unixVer": "4.61"
 				},
@@ -106,33 +95,27 @@ export type RequestMerchantTransferOptions = {
 				},
 				"baidu": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"toutiao": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"lark": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"qq": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"kuaishou": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"jd": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				}
 			}
 		}
@@ -161,7 +144,6 @@ export type RequestMerchantTransferOptions = {
 			},
 			"mp": {
 				"weixin": {
-					"hostVer": "√",
 					"uniVer": "√",
 					"unixVer": "4.61"
 				},
@@ -172,33 +154,27 @@ export type RequestMerchantTransferOptions = {
 				},
 				"baidu": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"toutiao": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"lark": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"qq": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"kuaishou": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"jd": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				}
 			}
 		}
@@ -227,7 +203,6 @@ export type RequestMerchantTransferOptions = {
 			},
 			"mp": {
 				"weixin": {
-					"hostVer": "√",
 					"uniVer": "√",
 					"unixVer": "4.61"
 				},
@@ -238,33 +213,27 @@ export type RequestMerchantTransferOptions = {
 				},
 				"baidu": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"toutiao": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"lark": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"qq": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"kuaishou": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"jd": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				}
 			}
 		}
@@ -293,7 +262,6 @@ export type RequestMerchantTransferOptions = {
 			},
 			"mp": {
 				"weixin": {
-					"hostVer": "√",
 					"uniVer": "√",
 					"unixVer": "4.61"
 				},
@@ -304,33 +272,27 @@ export type RequestMerchantTransferOptions = {
 				},
 				"baidu": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"toutiao": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"lark": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"qq": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"kuaishou": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"jd": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				}
 			}
 		}
@@ -359,7 +321,6 @@ export type RequestMerchantTransferOptions = {
 			},
 			"mp": {
 				"weixin": {
-					"hostVer": "√",
 					"uniVer": "√",
 					"unixVer": "4.61"
 				},
@@ -370,33 +331,27 @@ export type RequestMerchantTransferOptions = {
 				},
 				"baidu": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"toutiao": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"lark": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"qq": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"kuaishou": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"jd": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				}
 			}
 		}
@@ -425,7 +380,6 @@ export type RequestMerchantTransferOptions = {
 			},
 			"mp": {
 				"weixin": {
-					"hostVer": "√",
 					"uniVer": "√",
 					"unixVer": "4.61"
 				},
@@ -436,33 +390,27 @@ export type RequestMerchantTransferOptions = {
 				},
 				"baidu": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"toutiao": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"lark": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"qq": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"kuaishou": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"jd": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				}
 			}
 		}
@@ -491,7 +439,6 @@ export type RequestMerchantTransferOptions = {
 			},
 			"mp": {
 				"weixin": {
-					"hostVer": "√",
 					"uniVer": "√",
 					"unixVer": "4.61"
 				},
@@ -502,33 +449,27 @@ export type RequestMerchantTransferOptions = {
 				},
 				"baidu": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"toutiao": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"lark": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"qq": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"kuaishou": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"jd": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				}
 			}
 		}
@@ -557,7 +498,6 @@ export type RequestMerchantTransferOptions = {
 			},
 			"mp": {
 				"weixin": {
-					"hostVer": "√",
 					"uniVer": "√",
 					"unixVer": "4.61"
 				},
@@ -568,33 +508,27 @@ export type RequestMerchantTransferOptions = {
 				},
 				"baidu": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"toutiao": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"lark": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"qq": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"kuaishou": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"jd": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				}
 			}
 		}
@@ -623,7 +557,6 @@ export type RequestMerchantTransferOptions = {
 			},
 			"mp": {
 				"weixin": {
-					"hostVer": "√",
 					"uniVer": "√",
 					"unixVer": "4.61"
 				},
@@ -634,33 +567,27 @@ export type RequestMerchantTransferOptions = {
 				},
 				"baidu": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"toutiao": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"lark": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"qq": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"kuaishou": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				},
 				"jd": {
 					"hostVer": "x",
-					"uniVer": "x",
-					"unixVer": "x"
+					"uniVer": "x"
 				}
 			}
 		}
@@ -679,5 +606,19 @@ export type RequestMerchantTransferSuccessCallback = (
 	res : RequestMerchantTransferGeneralCallbackResult
 ) => void
 export type RequestMerchantTransferGeneralCallbackResult = {
+	/**
+	 * @uniPlatform {
+	 *   "app": {
+	 *     "android": { "uniVer": "4.61", "unixVer": "4.61" },
+	 *     "ios": { "uniVer": "4.61", "unixVer": "4.61" },
+	 *     "harmony": { "uniVer": "5.22", "unixVer": "5.22" }
+	 *   },
+	 *   "web": { "uniVer": "x", "unixVer": "x" },
+	 *   "mp": {
+	 *     "weixin": { "uniVer": "√", "unixVer": "4.61" },
+	 *     "alipay": { "hostVer": "x", "uniVer": "x", "unixVer": "x" }
+	 *   }
+	 * }
+	 */
 	errMsg : string
 }

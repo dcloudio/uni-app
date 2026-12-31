@@ -33,12 +33,12 @@ uni-sidebar 是轻量受控组件，职责边界如下：
 ```
 
 2. 构造主页面
-- 主列表使用分段吸顶。非MP平台直接使用吸顶组件，MP平台条件编译通过`position: sticky`实现。
+- 主列表使用分段吸顶。全平台优先使用吸顶组件，小程序 5.41 以下版本条件编译通过 `position: sticky` 实现。
 - 监听主列表`list-view`的`@scroll`，判断当前滚动吸顶区域，调用uni-sidebar组件设置索引高亮。不使用相交观察器做滚动高亮，因为分段吸顶不适配相交场景
 
 3. 页面监听uni-sidebar组件的@select，调用主列表 `scroll-into-view` 滚动到相应位置。
 
-小程序下分段吸顶注意：
+小程序 5.41 以下版本分段吸顶注意：
 ```css
 /* uni-app x 给所有 view 默认加了 overflow: hidden，会破坏 position: sticky，
    因此必须把吸顶标题的所有祖先容器改为 overflow: visible */
@@ -98,4 +98,11 @@ const onSelect = (index : number) => {
 
 组件根节点，默认宽度 `90px`、`flex-shrink: 0`。可通过组件上设置样式来覆盖。
 
-item为插槽内容，样式由使用者决定。
+item 为插槽内容，样式由使用者决定。
+
+## 注意事项
+
+- 组件不感知右侧主列表，滚动与滚动高亮需由页面自行编排，避免对主列表结构产生隐式约束。
+- 数据变化后需等新分段渲染完成再测量坐标（`nextTick` + 延时），否则查询会因节点不存在而静默失效。
+- Web 端导航项支持键盘操作：聚焦后 `Enter` / `Space` 触发选中，`ArrowUp` / `ArrowDown` 移动高亮。
+- 示例页面路径：`/pages/uni-ui/sidebar/sidebar.uvue`。

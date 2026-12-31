@@ -34,7 +34,6 @@
         v-if="fullscreenState.fullscreen && useControlsReturn.controlsShow.value"
         ref="titleBarRef"
         class="uni-video-bar_outside uni-video-title-bar_outside"
-        :style="titleBarStyle ?? {}"
         @click="eventWrapper"
       >
         <view class="uni-video-bar_container">
@@ -71,7 +70,15 @@
                 </text>
               </view>
               <!-- 播放 进度条 -->
-              <view v-if="props.showProgress" class="uni-video-progress-container" ref="progressRef" @click="useControlsReturn.clickProgress">
+              <view
+                v-if="props.showProgress"
+                <!-- #ifdef APP-IOS && VUE3-VAPOR -->
+                :key="progressRevision"
+                <!-- #endif -->
+                class="uni-video-progress-container"
+                ref="progressRef"
+                @click="useControlsReturn.clickProgress"
+              >
                 <view
                   ref="progressBarRef"
                   :class="{
@@ -210,8 +217,8 @@
   <!-- #endif -->
 </template>
 
-<script setup lang="uts">
-  import { formatTime as _formatTime } from './utils.uts';
+<script setup lang="ts">
+  import { formatTime as _formatTime } from './utils.ts';
   import {
     UniVideoTimeUpdateEvent,
     UniVideoFullScreenChangeEvent,
@@ -221,14 +228,14 @@
     UniVideoEvent,
     UniVideoErrorEvent,
     UniVideoErrorEventDetail
-  } from './global.uts';
+  } from './global.ts';
   // #ifdef APP-HARMONY && VUE3-VAPOR
   import { AVVolumePanelOptions } from '@/uni_modules/uni-video';
   // #endif
   import Danmaku from './danmaku.uvue';
-  import { DanmakuTask } from './danmakuTypes.uts'
+  import { DanmakuTask } from './danmakuTypes.ts'
   // #ifdef VUE3-VAPOR
-  import { UniVideoRecycleEvent, UniVideoRecycleEventDetail, UniVideoReuseEvent, UniVideoReuseEventDetail } from './global.uts'
+  import { UniVideoRecycleEvent, UniVideoRecycleEventDetail, UniVideoReuseEvent, UniVideoReuseEventDetail } from './global.ts'
   // #endif
   import { Video, ObjectFit, Danmu, BuilderVideoOptions, BuilderVideoParams, AudioManager, Brightness, UniVideoElement, RequestFullScreenOptions } from '@/uni_modules/uni-video';
 
@@ -551,7 +558,7 @@
      */
     vslideGestureInFullscreen?: boolean;
     /**
-     * 是否开启播放手势，即双击切换播放、暂停
+     * 是否开启控制进度的手势
      * @uniPlatform {
        "app": {
          "harmony": {
@@ -905,8 +912,10 @@
     let autoplayStopHandle: (() => void) | null = null;
     let loopStopHandle: (() => void) | null = null;
     let durationStopHandle: (() => void) | null = null;
+    let disposed = false;
     onMounted(() => {
       nextTick(() => {
+        if (disposed) return;
         watchEffect(() => {
           muted.value = props.muted === true;
         });
@@ -986,6 +995,7 @@
       })
     })
     onBeforeUnmount(() => {
+      disposed = true;
       // #ifdef APP-ANDROID || APP-IOS
       httpCacheStopHandle?.();
       headerStopHandle?.();
@@ -1106,6 +1116,9 @@
   }
   const useFullScreenReturn = useFullscreen();
   const fullscreenState = useFullScreenReturn.state;
+  // #ifdef APP-IOS && VUE3-VAPOR
+  const progressRevision = ref(0);
+  // #endif
   // #ifdef APP-IOS
   watch(
     () : boolean => fullscreenState.fullscreen,
@@ -1127,15 +1140,6 @@
     }
   );
   // #endif
-  const titleBarStyle = computed(() : UTSJSONObject | null => {
-    // #ifdef APP-IOS
-    return {
-      top: `${safeTop.value}px`,
-      paddingTop: '0px'
-    };
-    // #endif
-    return null;
-  });
   // #endregion useFullscreen
 
   // #region useVolume
@@ -1565,7 +1569,7 @@
     }
     const onTouchmove = (event: UniTouchEvent) => {
       if (!videoState.start) return;
-
+			
       function stop() {
         if (!fullscreenState.fullscreen) {
           // #ifndef APP-IOS
@@ -1791,7 +1795,16 @@
       time: 0,
       index: -1
     };
-    const danmuList: Danmu[] = Array.isArray(props.danmuList) ? JSON.parseArray<Danmu>(JSON.stringify(props.danmuList)) ?? [] : [];
+    let danmuList: Danmu[] = [];
+    if (Array.isArray(props.danmuList)) {
+      // 保留深拷贝，避免与外部共享弹幕对象；非 Vapor 保留 UTS 强类型解析。
+      // #ifndef VUE3-VAPOR
+      danmuList = JSON.parseArray<Danmu>(JSON.stringify(props.danmuList)) ?? [];
+      // #endif
+      // #ifdef VUE3-VAPOR
+      danmuList = JSON.parse(JSON.stringify(props.danmuList)) as Danmu[];
+      // #endif
+    }
     danmuList.sort(function (a: Danmu, b: Danmu) {
       return (a.time ?? 0) - (b.time ?? 0);
     });
@@ -2038,6 +2051,9 @@
               orientation: options['orientation'] as string,
               success: () => {
 									fullscreenState.fullscreen = true;
+                // #ifdef APP-IOS && VUE3-VAPOR
+                progressRevision.value++;
+                // #endif
               },
               fail: (err) => {
 								if (err.errCode == 106600) {
@@ -2067,6 +2083,9 @@
     page?.exitFullscreen({
       success: () => {
         fullscreenState.fullscreen = false
+        // #ifdef APP-IOS && VUE3-VAPOR
+        progressRevision.value++;
+        // #endif
       }
     })
   };
@@ -2270,10 +2289,8 @@
   }
 
   .uni-video-title-bar_outside {
-    /* #ifndef APP-IOS */
     top: 0;
     padding-top: var(--uni-safe-area-inset-top);
-    /* #endif */
     padding-bottom: 15px;
     background-image: linear-gradient(to top, transparent, rgba(0, 0, 0, 0.5));
   }

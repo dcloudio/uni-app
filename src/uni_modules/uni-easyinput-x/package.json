@@ -6,17 +6,17 @@
 	"isExt": true,
 	"extUrl": "https://ext.dcloud.net.cn/plugin?name=uni-easyinput-x",
 	"keywords": [
-        "uni-ui-x",
-        "uni-app-x",
-        "input",
-        "textarea",
-        "输入框"
-    ],
+				"uni-ui-x",
+				"uni-app-x",
+				"input",
+				"textarea",
+				"输入框"
+		],
 	"repository": "https://gitcode.com/dcloud/uni-ui-x",
 	"engines": {
 		"HBuilderX": "^5.0",
-        "uni-app-x": "^5.0",
-        "uni-app": ""
+				"uni-app-x": "^5.0",
+				"uni-app": ""
 	},
 	"dcloudext": {
 		"type": "component-vue",
@@ -28,9 +28,9 @@
 				"price": "0.00"
 			}
 		},
-        "contact": {
-            "qq": ""
-        },
+				"contact": {
+						"qq": ""
+				},
 		"declaration": {
 			"ads": "无",
 			"data": "无",
@@ -89,33 +89,33 @@
 				"uni-app-x": {
 					"web": {
 						"safari": {
-                            "extVersion": "1.0.2",
-                            "minVersion": ""
-                        },
+														"extVersion": "1.0.2",
+														"minVersion": ""
+												},
 						"chrome": {
-                            "extVersion": "1.0.2",
-                            "minVersion": ""
-                        }
+														"extVersion": "1.0.2",
+														"minVersion": ""
+												}
 					},
 					"app": {
 						"android": {
-                            "extVersion": "1.0.2",
-                            "minVersion": ""
-                        },
+														"extVersion": "1.0.2",
+														"minVersion": ""
+												},
 						"ios": {
-                            "extVersion": "1.0.2",
-                            "minVersion": ""
-                        },
+														"extVersion": "1.0.2",
+														"minVersion": ""
+												},
 						"harmony": {
-                            "extVersion": "1.0.2",
-                            "minVersion": ""
-                        }
+														"extVersion": "1.0.2",
+														"minVersion": ""
+												}
 					},
 					"mp": {
 						"weixin": {
-                            "extVersion": "1.0.2",
-                            "minVersion": ""
-                        }
+														"extVersion": "1.0.2",
+														"minVersion": ""
+												}
 					}
 				}
 			}

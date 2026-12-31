@@ -1,32 +1,32 @@
 <template>
-    <!-- <text>多跟节点继承 $attrs.style 和 $attrs.class</text> -->
-    <view class="multi-root-box" :class="$attrs['class']">
-      <text class="multi-root-text">hasClassAttr</text>
-      <text class="multi-root-text">{{ hasClassAttr }}</text>
-    </view>
-    <view class="multi-root-box" :style="$attrs['style']?? ''">
-      <text class="multi-root-text">hasStyleAttr</text>
-      <text class="multi-root-text">{{ hasStyleAttr }}</text>
-    </view>
+		<!-- <text>多跟节点继承 $attrs.style 和 $attrs.class</text> -->
+		<view class="multi-root-box" :class="$attrs['class']">
+			<text class="multi-root-text">hasClassAttr</text>
+			<text class="multi-root-text">{{ hasClassAttr }}</text>
+		</view>
+		<view class="multi-root-box" :style="$attrs['style']?? ''">
+			<text class="multi-root-text">hasStyleAttr</text>
+			<text class="multi-root-text">{{ hasStyleAttr }}</text>
+		</view>
 </template>
 
 <script setup lang="ts">
 
 defineProps({
-  text: {
-    type: String,
-    required: true
-  }
+	text: {
+		type: String,
+		required: true
+	}
 })
 
 const attrs = useAttrs()
 
 const hasClassAttr = computed(():boolean => {
-  return attrs['class'] != null
+	return attrs['class'] != null
 })
 
 const hasStyleAttr = computed(():boolean=>{
-  return attrs['style'] != null
+	return attrs['style'] != null
 })
 
 </script>

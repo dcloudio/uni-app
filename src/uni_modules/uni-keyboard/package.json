@@ -31,7 +31,9 @@
         "npmurl": ""
     },
     "uni_modules": {
-        "dependencies": [],
+        "dependencies": [
+			"uni-framework"
+		],
         "uni-ext-api": {
             "uni": {
                 "hideKeyboard": {
@@ -54,6 +56,24 @@
 				},
 				"offKeyboardHeightChange": {
 				    "name": "offKeyboardHeightChange",
+				    "app": {
+				        "js": false,
+				        "kotlin": true,
+				        "swift": true,
+				        "arkts": true
+				    }
+				},
+				"onKeyboardAnimationChange": {
+				    "name": "onKeyboardAnimationChange",
+				    "app": {
+				        "js": false,
+				        "kotlin": true,
+				        "swift": true,
+				        "arkts": true
+				    }
+				},
+				"offKeyboardAnimationChange": {
+				    "name": "offKeyboardAnimationChange",
 				    "app": {
 				        "js": false,
 				        "kotlin": true,

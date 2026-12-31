@@ -28,44 +28,30 @@ export type RequestOptions<T> = {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -100,44 +86,30 @@ export type RequestOptions<T> = {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -171,44 +143,30 @@ export type RequestOptions<T> = {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -242,44 +200,30 @@ export type RequestOptions<T> = {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -294,6 +238,7 @@ export type RequestOptions<T> = {
      * @defaultValue 60000
      * @uniPlatform
       {
+     *   "web": { "uniVer": "√", "unixVer": "4.0" },
         "app": {
           "android": {
             "uniVer": "√",
@@ -313,44 +258,30 @@ export type RequestOptions<T> = {
          },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  }
       }
@@ -383,7 +314,6 @@ export type RequestOptions<T> = {
          },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "√"
       *    },
@@ -394,33 +324,27 @@ export type RequestOptions<T> = {
       *    },
       *    "baidu": {
       *        "hostVer": "x",
-      *        "uniVer": "x",
-      *        "unixVer": "x"
+      *        "uniVer": "x"
       *    },
       *    "toutiao": {
       *        "hostVer": "x",
-      *        "uniVer": "x",
-      *        "unixVer": "x"
+      *        "uniVer": "x"
       *    },
       *    "lark": {
       *        "hostVer": "x",
-      *        "uniVer": "x",
-      *        "unixVer": "x"
+      *        "uniVer": "x"
       *    },
       *    "qq": {
       *        "hostVer": "x",
-      *        "uniVer": "x",
-      *        "unixVer": "x"
+      *        "uniVer": "x"
       *    },
       *    "kuaishou": {
       *        "hostVer": "x",
-      *        "uniVer": "x",
-      *        "unixVer": "x"
+      *        "uniVer": "x"
       *    },
       *    "jd": {
       *        "hostVer": "x",
-      *        "uniVer": "x",
-      *        "unixVer": "x"
+      *        "uniVer": "x"
       *    }
       *  },
       *  "web": {
@@ -435,6 +359,11 @@ export type RequestOptions<T> = {
      * @defaultValue "json"
      * @uniPlatform
       {
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" },
         "app": {
           "android": {
             "uniVer": "√",
@@ -459,6 +388,11 @@ export type RequestOptions<T> = {
      * 设置响应的数据类型。
      * @uniPlatform
       {
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" },
         "app": {
           "android": {
             "uniVer": "√",
@@ -483,6 +417,11 @@ export type RequestOptions<T> = {
      * 验证 ssl 证书
      * @uniPlatform
       {
+     *   "mp": {
+     *     "weixin": { "uniVer": "x", "unixVer": "x" },
+     *     "alipay": { "uniVer": "x", "unixVer": "x" }
+     *   },
+     *   "web": { "uniVer": "x", "unixVer": "x" },
         "app": {
           "android": {
             "uniVer": "2.3.3",
@@ -526,44 +465,30 @@ export type RequestOptions<T> = {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -596,44 +521,30 @@ export type RequestOptions<T> = {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -664,48 +575,34 @@ export type RequestOptions<T> = {
      *       "uniUtsPlugin": "4.71",
      *       "unixVer": "4.71",
      *       "unixUtsPlugin": "4.71"
-     *     },
+     *     }
      *   },
      *   "mp": {
      *     "weixin": {
-     *         "hostVer": "√",
      *         "uniVer": "√",
      *         "unixVer": "4.41"
      *     },
      *     "alipay": {
-     *         "hostVer": "√",
      *         "uniVer": "√",
      *         "unixVer": "5.31"
      *     },
      *     "baidu": {
-     *         "hostVer": "√",
-     *         "uniVer": "√",
-     *         "unixVer": "x"
+     *         "uniVer": "√"
      *     },
      *     "toutiao": {
-     *         "hostVer": "√",
-     *         "uniVer": "√",
-     *         "unixVer": "x"
+     *         "uniVer": "√"
      *     },
      *     "lark": {
-     *         "hostVer": "√",
-     *         "uniVer": "√",
-     *         "unixVer": "x"
+     *         "uniVer": "√"
      *     },
      *     "qq": {
-     *         "hostVer": "√",
-     *         "uniVer": "√",
-     *         "unixVer": "x"
+     *         "uniVer": "√"
      *     },
      *     "kuaishou": {
-     *         "hostVer": "√",
-     *         "uniVer": "√",
-     *         "unixVer": "x"
+     *         "uniVer": "√"
      *     },
      *     "jd": {
-     *         "hostVer": "√",
-     *         "uniVer": "√",
-     *         "unixVer": "x"
+     *         "uniVer": "√"
      *     }
      *   },
      *   "web": {
@@ -739,15 +636,13 @@ export type RequestOptions<T> = {
      *   },
      *   "mp": {
      *     "weixin": {
-     *         "hostVer": "√",
      *         "uniVer": "√",
      *         "unixVer": "4.41"
      *     },
      *     "alipay": {
-     *         "hostVer": "√",
      *         "uniVer": "√",
      *         "unixVer": "5.31"
-     *     },
+     *     }
      *   },
      *   "web": {
      *       "uniVer": "√",
@@ -780,15 +675,13 @@ export type RequestOptions<T> = {
      *   },
      *   "mp": {
      *     "weixin": {
-     *         "hostVer": "√",
      *         "uniVer": "√",
      *         "unixVer": "4.41"
      *     },
      *     "alipay": {
-     *         "hostVer": "√",
      *         "uniVer": "√",
      *         "unixVer": "5.31"
-     *     },
+     *     }
      *   },
      *   "web": {
      *       "uniVer": "√",
@@ -821,15 +714,13 @@ export type RequestOptions<T> = {
      *   },
      *   "mp": {
      *     "weixin": {
-     *         "hostVer": "√",
      *         "uniVer": "√",
      *         "unixVer": "4.41"
      *     },
      *     "alipay": {
-     *         "hostVer": "√",
      *         "uniVer": "√",
      *         "unixVer": "5.31"
-     *     },
+     *     }
      *   },
      *   "web": {
      *       "uniVer": "√",
@@ -865,44 +756,30 @@ export type RequestSuccess<T> = {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -935,44 +812,30 @@ export type RequestSuccess<T> = {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -1005,44 +868,30 @@ export type RequestSuccess<T> = {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -1056,6 +905,10 @@ export type RequestSuccess<T> = {
      * 开发者服务器返回的 cookies，格式为字符串数组
      * @uniPlatform
       {
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
         "app": {
           "android": {
             "uniVer": "√",
@@ -1164,6 +1017,20 @@ export type RequestErrorCode =
  * 网络请求失败的错误回调参数
  */
 export interface RequestFail extends IUniError {
+    /**
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "√", "uniUtsPlugin": "3.91", "unixVer": "3.91" },
+     *     "ios": { "uniVer": "√", "uniUtsPlugin": "4.11", "unixVer": "4.11" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
+     */
     errCode: RequestErrorCode
 };
 export type RequestSuccessCallback<T> = (option: RequestSuccess<T>) => void;
@@ -1190,48 +1057,34 @@ export type RequestTaskOnChunkReceivedListenerResult = {
       *       "uniUtsPlugin": "4.71",
       *       "unixVer": "4.71",
       *       "unixUtsPlugin": "4.71"
-      *     },
+      *     }
     *   },
     *   "mp": {
     *     "weixin": {
-    *         "hostVer": "√",
     *         "uniVer": "√",
     *         "unixVer": "4.41"
     *     },
     *     "alipay": {
-    *         "hostVer": "√",
     *         "uniVer": "√",
     *         "unixVer": "5.31"
     *     },
     *     "baidu": {
-    *         "hostVer": "√",
-    *         "uniVer": "√",
-    *         "unixVer": "x"
+    *         "uniVer": "√"
     *     },
     *     "toutiao": {
-    *         "hostVer": "√",
-    *         "uniVer": "√",
-    *         "unixVer": "x"
+    *         "uniVer": "√"
     *     },
     *     "lark": {
-    *         "hostVer": "√",
-    *         "uniVer": "√",
-    *         "unixVer": "x"
+    *         "uniVer": "√"
     *     },
     *     "qq": {
-    *         "hostVer": "√",
-    *         "uniVer": "√",
-    *         "unixVer": "x"
+    *         "uniVer": "√"
     *     },
     *     "kuaishou": {
-    *         "hostVer": "√",
-    *         "uniVer": "√",
-    *         "unixVer": "x"
+    *         "uniVer": "√"
     *     },
     *     "jd": {
-    *         "hostVer": "√",
-    *         "uniVer": "√",
-    *         "unixVer": "x"
+    *         "uniVer": "√"
     *     }
     *   },
     *   "web": {
@@ -1268,48 +1121,34 @@ export type RequestTaskOnHeadersReceivedListenerResult = {
       *       "uniUtsPlugin": "4.71",
       *       "unixVer": "4.71",
       *       "unixUtsPlugin": "4.71"
-      *     },
+      *     }
     *   },
     *   "mp": {
     *     "weixin": {
-    *         "hostVer": "√",
     *         "uniVer": "√",
     *         "unixVer": "4.41"
     *     },
     *     "alipay": {
-    *         "hostVer": "√",
     *         "uniVer": "√",
     *         "unixVer": "5.31"
     *     },
     *     "baidu": {
-    *         "hostVer": "√",
-    *         "uniVer": "√",
-    *         "unixVer": "x"
+    *         "uniVer": "√"
     *     },
     *     "toutiao": {
-    *         "hostVer": "√",
-    *         "uniVer": "√",
-    *         "unixVer": "x"
+    *         "uniVer": "√"
     *     },
     *     "lark": {
-    *         "hostVer": "√",
-    *         "uniVer": "√",
-    *         "unixVer": "x"
+    *         "uniVer": "√"
     *     },
     *     "qq": {
-    *         "hostVer": "√",
-    *         "uniVer": "√",
-    *         "unixVer": "x"
+    *         "uniVer": "√"
     *     },
     *     "kuaishou": {
-    *         "hostVer": "√",
-    *         "uniVer": "√",
-    *         "unixVer": "x"
+    *         "uniVer": "√"
     *     },
     *     "jd": {
-    *         "hostVer": "√",
-    *         "uniVer": "√",
-    *         "unixVer": "x"
+    *         "uniVer": "√"
     *     }
     *   },
     *   "web": {
@@ -1338,48 +1177,34 @@ export type RequestTaskOnHeadersReceivedListenerResult = {
       *       "uniUtsPlugin": "4.71",
       *       "unixVer": "4.71",
       *       "unixUtsPlugin": "4.71"
-      *     },
+      *     }
     *   },
     *   "mp": {
     *     "weixin": {
-    *         "hostVer": "√",
     *         "uniVer": "√",
     *         "unixVer": "4.41"
     *     },
     *     "alipay": {
-    *         "hostVer": "√",
     *         "uniVer": "√",
     *         "unixVer": "5.31"
     *     },
     *     "baidu": {
-    *         "hostVer": "√",
-    *         "uniVer": "√",
-    *         "unixVer": "x"
+    *         "uniVer": "√"
     *     },
     *     "toutiao": {
-    *         "hostVer": "√",
-    *         "uniVer": "√",
-    *         "unixVer": "x"
+    *         "uniVer": "√"
     *     },
     *     "lark": {
-    *         "hostVer": "√",
-    *         "uniVer": "√",
-    *         "unixVer": "x"
+    *         "uniVer": "√"
     *     },
     *     "qq": {
-    *         "hostVer": "√",
-    *         "uniVer": "√",
-    *         "unixVer": "x"
+    *         "uniVer": "√"
     *     },
     *     "kuaishou": {
-    *         "hostVer": "√",
-    *         "uniVer": "√",
-    *         "unixVer": "x"
+    *         "uniVer": "√"
     *     },
     *     "jd": {
-    *         "hostVer": "√",
-    *         "uniVer": "√",
-    *         "unixVer": "x"
+    *         "uniVer": "√"
     *     }
     *   },
     *   "web": {
@@ -1408,48 +1233,34 @@ export type RequestTaskOnHeadersReceivedListenerResult = {
       *       "uniUtsPlugin": "4.71",
       *       "unixVer": "4.71",
       *       "unixUtsPlugin": "4.71"
-      *     },
+      *     }
     *   },
     *   "mp": {
     *     "weixin": {
-    *         "hostVer": "√",
     *         "uniVer": "√",
     *         "unixVer": "4.41"
     *     },
     *     "alipay": {
-    *         "hostVer": "√",
     *         "uniVer": "√",
     *         "unixVer": "5.31"
     *     },
     *     "baidu": {
-    *         "hostVer": "√",
-    *         "uniVer": "√",
-    *         "unixVer": "x"
+    *         "uniVer": "√"
     *     },
     *     "toutiao": {
-    *         "hostVer": "√",
-    *         "uniVer": "√",
-    *         "unixVer": "x"
+    *         "uniVer": "√"
     *     },
     *     "lark": {
-    *         "hostVer": "√",
-    *         "uniVer": "√",
-    *         "unixVer": "x"
+    *         "uniVer": "√"
     *     },
     *     "qq": {
-    *         "hostVer": "√",
-    *         "uniVer": "√",
-    *         "unixVer": "x"
+    *         "uniVer": "√"
     *     },
     *     "kuaishou": {
-    *         "hostVer": "√",
-    *         "uniVer": "√",
-    *         "unixVer": "x"
+    *         "uniVer": "√"
     *     },
     *     "jd": {
-    *         "hostVer": "√",
-    *         "uniVer": "√",
-    *         "unixVer": "x"
+    *         "uniVer": "√"
     *     }
     *   },
     *   "web": {
@@ -1468,9 +1279,8 @@ export type RequestTaskOnHeadersReceivedCallback = (
 export interface RequestTask {
     /**
       * 中断网络请求。
-      * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/request/request.html
-      * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/request.html
-      * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/request.html
+      *
+      * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/request.html#abort
       * @uniPlatform
       {
         "app": {
@@ -1492,44 +1302,30 @@ export interface RequestTask {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -1550,9 +1346,8 @@ export interface RequestTask {
 
     /**
      * 监听 Transfer-Encoding Chunk Received 事件。
-     * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/request/request.html
-     * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/request.html
-     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/request.html
+     *
+     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/request.html#onchunkreceived
      * @uniPlatform
      * {
      *   "app": {
@@ -1571,48 +1366,34 @@ export interface RequestTask {
       *       "uniUtsPlugin": "4.71",
       *       "unixVer": "4.71",
       *       "unixUtsPlugin": "4.71"
-      *     },
+      *     }
      *   },
      *   "mp": {
      *     "weixin": {
-     *         "hostVer": "√",
      *         "uniVer": "√",
      *         "unixVer": "4.41"
      *     },
      *     "alipay": {
-     *         "hostVer": "√",
      *         "uniVer": "√",
      *         "unixVer": "5.31"
      *     },
      *     "baidu": {
-     *         "hostVer": "√",
-     *         "uniVer": "√",
-     *         "unixVer": "x"
+     *         "uniVer": "√"
      *     },
      *     "toutiao": {
-     *         "hostVer": "√",
-     *         "uniVer": "√",
-     *         "unixVer": "x"
+     *         "uniVer": "√"
      *     },
      *     "lark": {
-     *         "hostVer": "√",
-     *         "uniVer": "√",
-     *         "unixVer": "x"
+     *         "uniVer": "√"
      *     },
      *     "qq": {
-     *         "hostVer": "√",
-     *         "uniVer": "√",
-     *         "unixVer": "x"
+     *         "uniVer": "√"
      *     },
      *     "kuaishou": {
-     *         "hostVer": "√",
-     *         "uniVer": "√",
-     *         "unixVer": "x"
+     *         "uniVer": "√"
      *     },
      *     "jd": {
-     *         "hostVer": "√",
-     *         "uniVer": "√",
-     *         "unixVer": "x"
+     *         "uniVer": "√"
      *     }
      *   },
      *   "web": {
@@ -1625,9 +1406,8 @@ export interface RequestTask {
 
     /**
      * 移除 Transfer-Encoding Chunk Received 事件的监听函数。
-     * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/request/request.html
-     * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/request.html
-     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/request.html
+     *
+     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/request.html#offchunkreceived
      * @uniPlatform
      * {
      *   "app": {
@@ -1646,48 +1426,34 @@ export interface RequestTask {
       *       "uniUtsPlugin": "4.71",
       *       "unixVer": "4.71",
       *       "unixUtsPlugin": "4.71"
-      *     },
+      *     }
      *   },
      *   "mp": {
      *     "weixin": {
-     *         "hostVer": "√",
      *         "uniVer": "√",
      *         "unixVer": "4.41"
      *     },
      *     "alipay": {
-     *         "hostVer": "√",
      *         "uniVer": "√",
      *         "unixVer": "5.31"
      *     },
      *     "baidu": {
-     *         "hostVer": "√",
-     *         "uniVer": "√",
-     *         "unixVer": "x"
+     *         "uniVer": "√"
      *     },
      *     "toutiao": {
-     *         "hostVer": "√",
-     *         "uniVer": "√",
-     *         "unixVer": "x"
+     *         "uniVer": "√"
      *     },
      *     "lark": {
-     *         "hostVer": "√",
-     *         "uniVer": "√",
-     *         "unixVer": "x"
+     *         "uniVer": "√"
      *     },
      *     "qq": {
-     *         "hostVer": "√",
-     *         "uniVer": "√",
-     *         "unixVer": "x"
+     *         "uniVer": "√"
      *     },
      *     "kuaishou": {
-     *         "hostVer": "√",
-     *         "uniVer": "√",
-     *         "unixVer": "x"
+     *         "uniVer": "√"
      *     },
      *     "jd": {
-     *         "hostVer": "√",
-     *         "uniVer": "√",
-     *         "unixVer": "x"
+     *         "uniVer": "√"
      *     }
      *   },
       *   "web": {
@@ -1699,9 +1465,8 @@ export interface RequestTask {
     offChunkReceived(listener?: number | RequestTaskOnChunkReceivedCallback | null): void
     /**
      * 监听 HTTP Response Header 事件。
-     * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/request/request.html
-     * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/request.html
-     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/request.html
+     *
+     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/request.html#onheadersreceived
      * @uniPlatform
      * {
      *   "app": {
@@ -1720,48 +1485,34 @@ export interface RequestTask {
       *       "uniUtsPlugin": "4.71",
       *       "unixVer": "4.71",
       *       "unixUtsPlugin": "4.71"
-      *     },
+      *     }
      *   },
      *   "mp": {
      *     "weixin": {
-     *         "hostVer": "√",
      *         "uniVer": "√",
      *         "unixVer": "4.41"
      *     },
      *     "alipay": {
-     *         "hostVer": "√",
      *         "uniVer": "√",
      *         "unixVer": "5.31"
      *     },
      *     "baidu": {
-     *         "hostVer": "√",
-     *         "uniVer": "√",
-     *         "unixVer": "x"
+     *         "uniVer": "√"
      *     },
      *     "toutiao": {
-     *         "hostVer": "√",
-     *         "uniVer": "√",
-     *         "unixVer": "x"
+     *         "uniVer": "√"
      *     },
      *     "lark": {
-     *         "hostVer": "√",
-     *         "uniVer": "√",
-     *         "unixVer": "x"
+     *         "uniVer": "√"
      *     },
      *     "qq": {
-     *         "hostVer": "√",
-     *         "uniVer": "√",
-     *         "unixVer": "x"
+     *         "uniVer": "√"
      *     },
      *     "kuaishou": {
-     *         "hostVer": "√",
-     *         "uniVer": "√",
-     *         "unixVer": "x"
+     *         "uniVer": "√"
      *     },
      *     "jd": {
-     *         "hostVer": "√",
-     *         "uniVer": "√",
-     *         "unixVer": "x"
+     *         "uniVer": "√"
      *     }
      *   },
      *   "web": {
@@ -1774,9 +1525,8 @@ export interface RequestTask {
 
     /**
      * 移除 HTTP Response Header 事件的监听函数。
-     * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/request/request.html
-     * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/request.html
-     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/request.html
+     *
+     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/request.html#offheadersreceived
      * @uniPlatform
      * {
      *   "app": {
@@ -1795,48 +1545,34 @@ export interface RequestTask {
       *       "uniUtsPlugin": "4.71",
       *       "unixVer": "4.71",
       *       "unixUtsPlugin": "4.71"
-      *     },
+      *     }
      *   },
      *   "mp": {
      *     "weixin": {
-     *         "hostVer": "√",
      *         "uniVer": "√",
      *         "unixVer": "4.41"
      *     },
      *     "alipay": {
-     *         "hostVer": "√",
      *         "uniVer": "√",
      *         "unixVer": "5.31"
      *     },
      *     "baidu": {
-     *         "hostVer": "√",
-     *         "uniVer": "√",
-     *         "unixVer": "x"
+     *         "uniVer": "√"
      *     },
      *     "toutiao": {
-     *         "hostVer": "√",
-     *         "uniVer": "√",
-     *         "unixVer": "x"
+     *         "uniVer": "√"
      *     },
      *     "lark": {
-     *         "hostVer": "√",
-     *         "uniVer": "√",
-     *         "unixVer": "x"
+     *         "uniVer": "√"
      *     },
      *     "qq": {
-     *         "hostVer": "√",
-     *         "uniVer": "√",
-     *         "unixVer": "x"
+     *         "uniVer": "√"
      *     },
      *     "kuaishou": {
-     *         "hostVer": "√",
-     *         "uniVer": "√",
-     *         "unixVer": "x"
+     *         "uniVer": "√"
      *     },
      *     "jd": {
-     *         "hostVer": "√",
-     *         "uniVer": "√",
-     *         "unixVer": "x"
+     *         "uniVer": "√"
      *     }
      *   },
      *   "web": {
@@ -1877,44 +1613,30 @@ export type UploadFileOptionFiles = {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -1947,44 +1669,30 @@ export type UploadFileOptionFiles = {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -2016,44 +1724,30 @@ export type UploadFileOptionFiles = {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -2088,44 +1782,30 @@ export type UploadFileSuccess = {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -2158,44 +1838,30 @@ export type UploadFileSuccess = {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -2211,6 +1877,20 @@ export type UploadFileSuccessCallback = (result: UploadFileSuccess) => void;
  * 上传文件失败的错误回调参数
  */
 export interface UploadFileFail extends IUniError {
+    /**
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "√", "uniUtsPlugin": "3.91", "unixVer": "3.91" },
+     *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
+     */
     errCode: RequestErrorCode
 };
 export type UploadFileFailCallback = (result: UploadFileFail) => void;
@@ -2240,44 +1920,30 @@ export type UploadFileOptions = {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -2311,44 +1977,30 @@ export type UploadFileOptions = {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -2382,44 +2034,30 @@ export type UploadFileOptions = {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -2453,44 +2091,30 @@ export type UploadFileOptions = {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -2524,44 +2148,30 @@ export type UploadFileOptions = {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -2595,44 +2205,30 @@ export type UploadFileOptions = {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -2666,44 +2262,30 @@ export type UploadFileOptions = {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -2738,15 +2320,13 @@ export type UploadFileOptions = {
      *   },
      *   "mp": {
      *     "weixin": {
-     *         "hostVer": "√",
      *         "uniVer": "√",
      *         "unixVer": "4.41"
      *     },
      *     "alipay": {
-     *         "hostVer": "√",
      *         "uniVer": "√",
      *         "unixVer": "5.31"
-     *     },
+     *     }
      *   },
      *   "web": {
      *       "uniVer": "√",
@@ -2780,15 +2360,13 @@ export type UploadFileOptions = {
      *   },
      *   "mp": {
      *     "weixin": {
-     *         "hostVer": "√",
      *         "uniVer": "√",
      *         "unixVer": "4.41"
      *     },
      *     "alipay": {
-     *         "hostVer": "√",
      *         "uniVer": "√",
      *         "unixVer": "5.31"
-     *     },
+     *     }
      *   },
      *   "web": {
      *       "uniVer": "√",
@@ -2822,15 +2400,13 @@ export type UploadFileOptions = {
      *   },
      *   "mp": {
      *     "weixin": {
-     *         "hostVer": "√",
      *         "uniVer": "√",
      *         "unixVer": "4.41"
      *     },
      *     "alipay": {
-     *         "hostVer": "√",
      *         "uniVer": "√",
      *         "unixVer": "5.31"
-     *     },
+     *     }
      *   },
      *   "web": {
      *       "uniVer": "√",
@@ -2864,44 +2440,30 @@ export type OnProgressUpdateResult = {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -2934,44 +2496,30 @@ export type OnProgressUpdateResult = {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -3004,44 +2552,30 @@ export type OnProgressUpdateResult = {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -3057,9 +2591,8 @@ export type UploadFileProgressUpdateCallback = (result: OnProgressUpdateResult) 
 export interface UploadTask {
     /**
       * 中断上传任务。
-      * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/request/network-file.html#uploadfile
-      * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/upload-file.html
-      * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/upload-file.html
+      *
+      * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/upload-file.html#abort
       * @uniPlatform
       {
         "app": {
@@ -3081,44 +2614,30 @@ export interface UploadTask {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -3138,9 +2657,8 @@ export interface UploadTask {
     abort(): void,
     /**
       * 监听上传进度变化。
-      * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/request/network-file.html#uploadfile
-      * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/upload-file.html
-      * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/upload-file.html
+      *
+      * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/upload-file.html#onprogressupdate
       * @uniPlatform
       {
         "app": {
@@ -3162,44 +2680,30 @@ export interface UploadTask {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -3246,44 +2750,30 @@ export type DownloadFileSuccess = {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -3316,44 +2806,30 @@ export type DownloadFileSuccess = {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -3369,6 +2845,20 @@ export type DownloadFileSuccessCallback = (result: DownloadFileSuccess) => void;
  * 下载文件失败的错误回调参数
  */
 export interface DownloadFileFail extends IUniError {
+    /**
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "√", "uniUtsPlugin": "3.91", "unixVer": "3.91" },
+     *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.11", "unixUtsPlugin": "4.11" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
+     */
     errCode: RequestErrorCode
 };
 export type DownloadFileFailCallback = (result: DownloadFileFail) => void;
@@ -3398,44 +2888,30 @@ export type DownloadFileOptions = {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -3450,6 +2926,7 @@ export type DownloadFileOptions = {
      * @defaultValue null
      * @uniPlatform
       {
+     *   "web": { "uniVer": "√", "unixVer": "4.0" },
         "app": {
           "android": {
             "uniVer": "√",
@@ -3469,44 +2946,30 @@ export type DownloadFileOptions = {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  }
       }
@@ -3541,44 +3004,30 @@ export type DownloadFileOptions = {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -3612,44 +3061,30 @@ export type DownloadFileOptions = {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -3684,15 +3119,13 @@ export type DownloadFileOptions = {
      *   },
      *   "mp": {
      *     "weixin": {
-     *         "hostVer": "√",
      *         "uniVer": "√",
      *         "unixVer": "4.41"
      *     },
      *     "alipay": {
-     *         "hostVer": "√",
      *         "uniVer": "√",
      *         "unixVer": "5.31"
-     *     },
+     *     }
      *   },
      *   "web": {
      *       "uniVer": "√",
@@ -3726,15 +3159,13 @@ export type DownloadFileOptions = {
      *   },
      *   "mp": {
      *     "weixin": {
-     *         "hostVer": "√",
      *         "uniVer": "√",
      *         "unixVer": "4.41"
      *     },
      *     "alipay": {
-     *         "hostVer": "√",
      *         "uniVer": "√",
      *         "unixVer": "5.31"
-     *     },
+     *     }
      *   },
      *   "web": {
      *       "uniVer": "√",
@@ -3768,15 +3199,13 @@ export type DownloadFileOptions = {
      *   },
      *   "mp": {
      *     "weixin": {
-     *         "hostVer": "√",
      *         "uniVer": "√",
      *         "unixVer": "4.41"
      *     },
      *     "alipay": {
-     *         "hostVer": "√",
      *         "uniVer": "√",
      *         "unixVer": "5.31"
-     *     },
+     *     }
      *   },
      *   "web": {
      *       "uniVer": "√",
@@ -3810,44 +3239,30 @@ export type OnProgressDownloadResult = {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -3880,44 +3295,30 @@ export type OnProgressDownloadResult = {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -3950,44 +3351,30 @@ export type OnProgressDownloadResult = {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -4002,9 +3389,8 @@ export type DownloadFileProgressUpdateCallback = (result: OnProgressDownloadResu
 export interface DownloadTask {
     /**
       * 中断下载任务
-      * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/request/network-file.html#downloadfile
-      * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/download-file.html
-      * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/download-file.html
+      *
+      * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/download-file.html#abort
       * @uniPlatform
         {
           "app": {
@@ -4026,44 +3412,30 @@ export interface DownloadTask {
           },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
           "web": {
@@ -4083,9 +3455,8 @@ export interface DownloadTask {
     abort(): void,
     /**
       * 监听下载进度变化。
-      * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/request/network-file.html#downloadfile
-      * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/download-file.html
-      * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/download-file.html
+      *
+      * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/download-file.html#onprogressupdate
       * @uniPlatform
         {
           "app": {
@@ -4107,44 +3478,30 @@ export interface DownloadTask {
           },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
           "web": {
@@ -4209,7 +3566,6 @@ export type Certificate = {
      * 服务器端证书（客户端需要对服务器端证书做校验时需要配置此项，格式要求请参考下面的证书格式说明，注意 iOS 平台服务器端证书只支持 .cer 类型的证书。HarmonyOS Next 不支持）
      *
      * @uniPlatform {
-      {
         "app": {
           "android": {
             "uniVer": "3.2.7",
@@ -4235,6 +3591,14 @@ export type Certificate = {
 export type ConfigMTLSSuccess = {
     /**
      * 成功返回 0,失败返回相应 code 码
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "3.2.7", "uniUtsPlugin": "x", "unixVer": "x" },
+     *     "ios": { "uniVer": "3.2.7", "uniUtsPlugin": "x", "unixVer": "x" },
+     *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "web": { "uniVer": "x", "unixVer": "x" }
+     * }
      */
     code: number
 };
@@ -4242,6 +3606,14 @@ export type ConfigMTLSSuccessCallback = (result: ConfigMTLSSuccess) => void;
 export type ConfigMTLSFail = {
     /**
      * 成功返回 0,失败返回相应 code 码
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "3.2.7", "uniUtsPlugin": "x", "unixVer": "x" },
+     *     "ios": { "uniVer": "3.2.7", "uniUtsPlugin": "x", "unixVer": "x" },
+     *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "web": { "uniVer": "x", "unixVer": "x" }
+     * }
      */
     code: number
 };
@@ -4251,18 +3623,50 @@ export type ConfigMTLSCompleteCallback = (result: ConfigMTLSComplete) => void;
 export type ConfigMTLSOptions = {
     /**
      * 资源url
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "3.2.7", "uniUtsPlugin": "x", "unixVer": "x" },
+     *     "ios": { "uniVer": "3.2.7", "uniUtsPlugin": "x", "unixVer": "x" },
+     *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "web": { "uniVer": "x", "unixVer": "x" }
+     * }
      */
     certificates: Certificate[],
     /**
      * 成功返回的回调函数
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "3.2.7", "uniUtsPlugin": "x", "unixVer": "x" },
+     *     "ios": { "uniVer": "3.2.7", "uniUtsPlugin": "x", "unixVer": "x" },
+     *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "web": { "uniVer": "x", "unixVer": "x" }
+     * }
      */
     success?: ConfigMTLSSuccessCallback | null,
     /**
      * 失败的回调函数
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "3.2.7", "uniUtsPlugin": "x", "unixVer": "x" },
+     *     "ios": { "uniVer": "3.2.7", "uniUtsPlugin": "x", "unixVer": "x" },
+     *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "web": { "uniVer": "x", "unixVer": "x" }
+     * }
      */
     fail?: ConfigMTLSFailCallback | null,
     /**
      * 结束的回调函数（调用成功、失败都会执行）
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "3.2.7", "uniUtsPlugin": "x", "unixVer": "x" },
+     *     "ios": { "uniVer": "3.2.7", "uniUtsPlugin": "x", "unixVer": "x" },
+     *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "web": { "uniVer": "x", "unixVer": "x" }
+     * }
      */
     complete?: ConfigMTLSCompleteCallback | null
 }
@@ -4301,11 +3705,10 @@ export type ConfigMTLSOptions = {
 export interface Uni {
     /**
       * 发起网络请求。
-      * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/request/request.html
-      * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/request.html
+      *
       * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/request.html
-    * @inline
-    * @reified
+      * @inline
+      * @reified
       * @uniPlatform
       {
         "app": {
@@ -4327,44 +3730,30 @@ export interface Uni {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -4404,8 +3793,7 @@ export interface Uni {
     request<T>(param: RequestOptions<T>): RequestTask;
     /**
       * 将本地资源上传到开发者服务器。
-      * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/request/network-file.html#uploadfile
-      * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/upload-file.html
+      *
       * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/upload-file.html
       * @uniPlatform
       {
@@ -4428,44 +3816,30 @@ export interface Uni {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -4491,8 +3865,7 @@ export interface Uni {
     uploadFile(options: UploadFileOptions): UploadTask;
     /**
       * 下载文件资源到本地，客户端直接发起一个 HTTP GET 请求，返回文件的本地临时路径。
-      * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/request/network-file.html#downloadfile
-      * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/download-file.html
+      *
       * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/download-file.html
       * @uniPlatform
       {
@@ -4515,44 +3888,30 @@ export interface Uni {
         },
       *  "mp": {
       *    "weixin": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "4.41"
       *    },
       *    "alipay": {
-      *        "hostVer": "√",
       *        "uniVer": "√",
       *        "unixVer": "5.31"
       *    },
       *    "baidu": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "toutiao": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "lark": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "qq": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "kuaishou": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    },
       *    "jd": {
-      *        "hostVer": "√",
-      *        "uniVer": "√",
-      *        "unixVer": "x"
+      *        "uniVer": "√"
       *    }
       *  },
         "web": {
@@ -4573,9 +3932,6 @@ export interface Uni {
     downloadFile(options: DownloadFileOptions): DownloadTask;
     /**
      * 配置自签名证书
-     *
-     * @tutorial https://uniapp.dcloud.net.cn/api/request/request.html#configmtls
-     * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/request/request.html#configmtls
      *
      * @uniPlatform
       {

@@ -39,44 +39,36 @@ export interface CanvasContext {
      *  },
      *  "mp":{
      *    "weixin": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "5.31"
      *    },
      *    "baidu": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "toutiao": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "lark": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "qq": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "kuaishou": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "jd": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    }
      *  }
      * }
@@ -109,44 +101,36 @@ export interface CanvasContext {
      *  },
      *  "mp":{
      *    "weixin": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "5.31"
      *    },
      *    "baidu": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "toutiao": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "lark": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "qq": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "kuaishou": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "jd": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    }
      *  }
      * }
@@ -178,44 +162,36 @@ export interface CanvasContext {
      *  },
      *  "mp":{
      *    "weixin": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "5.31"
      *    },
      *    "baidu": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "toutiao": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "lark": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "qq": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "kuaishou": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "jd": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    }
      *  }
      * }
@@ -247,44 +223,36 @@ export interface CanvasContext {
      *  },
      *  "mp":{
      *    "weixin": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "5.31"
      *    },
      *    "baidu": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "toutiao": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "lark": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "qq": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "kuaishou": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "jd": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    }
      *  }
      * }
@@ -316,44 +284,36 @@ export interface CanvasContext {
      *  },
      *  "mp":{
      *    "weixin": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "5.31"
      *    },
      *    "baidu": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "toutiao": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "lark": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "qq": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "kuaishou": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "jd": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    }
      *  }
      * }
@@ -385,44 +345,36 @@ export interface CanvasContext {
      *  },
      *  "mp":{
      *    "weixin": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "5.31"
      *    },
      *    "baidu": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "toutiao": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "lark": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "qq": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "kuaishou": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "jd": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    }
      *  }
      * }
@@ -454,44 +406,36 @@ export interface CanvasContext {
      *   },
      *  "mp":{
      *    "weixin": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "5.31"
      *    },
      *    "baidu": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "toutiao": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "lark": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "qq": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "kuaishou": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "jd": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    }
      *  }
      * }
@@ -523,44 +467,36 @@ export interface CanvasContext {
      *   },
      *  "mp":{
      *    "weixin": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "5.31"
      *    },
      *    "baidu": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "toutiao": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "lark": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "qq": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "kuaishou": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "jd": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    }
      *  }
      * }
@@ -598,44 +534,36 @@ export interface CanvasContext extends JSExport {
    *  },
    *  "mp":{
    *    "weixin": {
-   *      "hostVer": "√",
    *      "uniVer": "√",
    *      "unixVer": "4.41"
    *    },
    *    "alipay": {
-   *      "hostVer": "√",
    *      "uniVer": "√",
    *      "unixVer": "5.31"
    *    },
    *    "baidu": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "toutiao": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "lark": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "qq": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "kuaishou": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "jd": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    }
    *  }
    * }
@@ -667,44 +595,36 @@ export interface CanvasContext extends JSExport {
    *  },
    *  "mp":{
    *    "weixin": {
-   *      "hostVer": "√",
    *      "uniVer": "√",
    *      "unixVer": "4.41"
    *    },
    *    "alipay": {
-   *      "hostVer": "√",
    *      "uniVer": "√",
    *      "unixVer": "5.31"
    *    },
    *    "baidu": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "toutiao": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "lark": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "qq": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "kuaishou": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "jd": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    }
    *  }
    * }
@@ -736,44 +656,36 @@ export interface CanvasContext extends JSExport {
    *  },
    *  "mp":{
    *    "weixin": {
-   *      "hostVer": "√",
    *      "uniVer": "√",
    *      "unixVer": "4.41"
    *    },
    *    "alipay": {
-   *      "hostVer": "√",
    *      "uniVer": "√",
    *      "unixVer": "5.31"
    *    },
    *    "baidu": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "toutiao": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "lark": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "qq": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "kuaishou": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "jd": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    }
    *  }
    * }
@@ -805,44 +717,36 @@ export interface CanvasContext extends JSExport {
    *  },
    *  "mp":{
    *    "weixin": {
-   *      "hostVer": "√",
    *      "uniVer": "√",
    *      "unixVer": "4.41"
    *    },
    *    "alipay": {
-   *      "hostVer": "√",
    *      "uniVer": "√",
    *      "unixVer": "5.31"
    *    },
    *    "baidu": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "toutiao": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "lark": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "qq": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "kuaishou": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "jd": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    }
    *  }
    * }
@@ -874,44 +778,36 @@ export interface CanvasContext extends JSExport {
    *  },
    *  "mp":{
    *    "weixin": {
-   *      "hostVer": "√",
    *      "uniVer": "√",
    *      "unixVer": "4.41"
    *    },
    *    "alipay": {
-   *      "hostVer": "√",
    *      "uniVer": "√",
    *      "unixVer": "5.31"
    *    },
    *    "baidu": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "toutiao": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "lark": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "qq": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "kuaishou": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "jd": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    }
    *  }
    * }
@@ -943,44 +839,36 @@ export interface CanvasContext extends JSExport {
    *   },
    *  "mp":{
    *    "weixin": {
-   *      "hostVer": "√",
    *      "uniVer": "√",
    *      "unixVer": "4.41"
    *    },
    *    "alipay": {
-   *      "hostVer": "√",
    *      "uniVer": "√",
    *      "unixVer": "5.31"
    *    },
    *    "baidu": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "toutiao": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "lark": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "qq": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "kuaishou": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "jd": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    }
    *  }
    * }
@@ -1010,44 +898,36 @@ export interface CanvasContext extends JSExport {
    *   },
    *  "mp":{
    *    "weixin": {
-   *      "hostVer": "√",
    *      "uniVer": "√",
    *      "unixVer": "4.41"
    *    },
    *    "alipay": {
-   *      "hostVer": "√",
    *      "uniVer": "√",
    *      "unixVer": "5.31"
    *    },
    *    "baidu": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "toutiao": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "lark": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "qq": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "kuaishou": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "jd": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    }
    *  }
    * }
@@ -1064,6 +944,7 @@ export type CreateCanvasContextAsyncOptions = {
      * canvas 元素的 id 属性
      * @uniPlatform {
      *  "app": {
+     *     "harmony": { "uniVer": "x", "unixVer": "4.61", "unixVaporVer": "5.0" },
      *    "android": {
      *        "uniVer": "x",
      *        "unixVer": "4.25"
@@ -1080,51 +961,43 @@ export type CreateCanvasContextAsyncOptions = {
 },
     *  "mp": {
     *    "weixin": {
-    *      "hostVer": "√",
     *      "uniVer": "√",
     *      "unixVer": "4.41"
     *
 },
     *    "alipay": {
-    *      "hostVer": "√",
     *      "uniVer": "√",
     *      "unixVer": "5.31"
     *
 },
     *    "baidu": {
     *      "hostVer": "x",
-    *      "uniVer": "x",
-    *      "unixVer": "x"
+    *      "uniVer": "x"
     *
 },
     *    "toutiao": {
     *      "hostVer": "x",
-    *      "uniVer": "x",
-    *      "unixVer": "x"
+    *      "uniVer": "x"
     *
 },
     *    "lark": {
     *      "hostVer": "x",
-    *      "uniVer": "x",
-    *      "unixVer": "x"
+    *      "uniVer": "x"
     *
 },
     *    "qq": {
     *      "hostVer": "x",
-    *      "uniVer": "x",
-    *      "unixVer": "x"
+    *      "uniVer": "x"
     *
 },
     *    "kuaishou": {
     *      "hostVer": "x",
-    *      "uniVer": "x",
-    *      "unixVer": "x"
+    *      "uniVer": "x"
     *
 },
     *    "jd": {
     *      "hostVer": "x",
-    *      "uniVer": "x",
-    *      "unixVer": "x"
+    *      "uniVer": "x"
     *
 }
     *
@@ -1136,6 +1009,7 @@ export type CreateCanvasContextAsyncOptions = {
      * 组件或页面实例，限定在什么范围内查找id
      * @uniPlatform {
      *  "app": {
+     *     "harmony": { "uniVer": "x", "unixVer": "4.61", "unixVaporVer": "5.0" },
      *    "android": {
      *        "uniVer": "x",
      *        "unixVer": "4.25",
@@ -1153,44 +1027,36 @@ export type CreateCanvasContextAsyncOptions = {
      *  },
    *  "mp":{
    *    "weixin": {
-   *      "hostVer": "√",
    *      "uniVer": "√",
    *      "unixVer": "4.41"
    *    },
    *    "alipay": {
-   *      "hostVer": "√",
    *      "uniVer": "√",
    *      "unixVer": "5.31"
    *    },
    *    "baidu": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "toutiao": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "lark": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "qq": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "kuaishou": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "jd": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    }
    *  }
      * }
@@ -1200,6 +1066,7 @@ export type CreateCanvasContextAsyncOptions = {
      * 接口调用成功的回调函数
      * @uniPlatform {
      *  "app": {
+     *     "harmony": { "uniVer": "x", "unixVer": "4.61", "unixVaporVer": "5.0" },
      *    "android": {
      *        "uniVer": "x",
      *        "unixVer": "4.25",
@@ -1217,44 +1084,36 @@ export type CreateCanvasContextAsyncOptions = {
      *  },
    *  "mp":{
    *    "weixin": {
-   *      "hostVer": "√",
    *      "uniVer": "√",
    *      "unixVer": "4.41"
    *    },
    *    "alipay": {
-   *      "hostVer": "√",
    *      "uniVer": "√",
    *      "unixVer": "5.31"
    *    },
    *    "baidu": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "toutiao": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "lark": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "qq": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "kuaishou": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "jd": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    }
    *  }
      * }
@@ -1264,6 +1123,7 @@ export type CreateCanvasContextAsyncOptions = {
      * 接口调用失败的回调函数
      * @uniPlatform {
      *  "app": {
+     *     "harmony": { "uniVer": "x", "unixVer": "4.61", "unixVaporVer": "5.0" },
      *    "android": {
      *        "uniVer": "x",
      *        "unixVer": "4.25",
@@ -1281,44 +1141,36 @@ export type CreateCanvasContextAsyncOptions = {
      *  },
    *  "mp":{
    *    "weixin": {
-   *      "hostVer": "√",
    *      "uniVer": "√",
    *      "unixVer": "4.41"
    *    },
    *    "alipay": {
-   *      "hostVer": "√",
    *      "uniVer": "√",
    *      "unixVer": "5.31"
    *    },
    *    "baidu": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "toutiao": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "lark": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "qq": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "kuaishou": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "jd": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    }
    *  }
      * }
@@ -1328,6 +1180,7 @@ export type CreateCanvasContextAsyncOptions = {
      * 接口调用结束的回调函数（调用成功、失败都会执行）
      * @uniPlatform {
      *  "app": {
+     *     "harmony": { "uniVer": "x", "unixVer": "4.61", "unixVaporVer": "5.0" },
      *    "android": {
      *        "uniVer": "x",
      *        "unixVer": "4.25",
@@ -1345,44 +1198,36 @@ export type CreateCanvasContextAsyncOptions = {
      *  },
    *  "mp":{
    *    "weixin": {
-   *      "hostVer": "√",
    *      "uniVer": "√",
    *      "unixVer": "4.41"
    *    },
    *    "alipay": {
-   *      "hostVer": "√",
    *      "uniVer": "√",
    *      "unixVer": "5.31"
    *    },
    *    "baidu": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "toutiao": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "lark": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "qq": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "kuaishou": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    },
    *    "jd": {
    *      "hostVer": "x",
-   *      "uniVer": "x",
-   *      "unixVer": "x"
+   *      "uniVer": "x"
    *    }
    *  }
      * }
@@ -1421,44 +1266,36 @@ export interface Uni {
      *  },
      *  "mp":{
      *    "weixin": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "5.31"
      *    },
      *    "baidu": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "toutiao": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "lark": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "qq": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "kuaishou": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    },
      *    "jd": {
      *      "hostVer": "x",
-     *      "uniVer": "x",
-     *      "unixVer": "x"
+     *      "uniVer": "x"
      *    }
      *  }
      * }

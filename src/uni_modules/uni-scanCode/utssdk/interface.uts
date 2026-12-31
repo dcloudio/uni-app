@@ -2,7 +2,35 @@
  * uni.scanCode成功回调参数
  */
 export type ScanCodeSuccess = {
+    /**
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.71" },
+     *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.71", "unixUtsPlugin": "4.71" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "x", "unixVer": "x" }
+     * }
+     */
     result: string,
+    /**
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.71" },
+     *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.71", "unixUtsPlugin": "4.71" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "x", "unixVer": "x" }
+     * }
+     */
     scanType: string
 }
 
@@ -45,46 +73,32 @@ export type ScanCodeSupportedTypes =
 	    },
 	    "mp": {
 	      "weixin": {
-	        "hostVer": "√",
 	        "uniVer": "√",
 	        "unixVer": "4.41"
 	      },
 	      "alipay": {
-	        "hostVer": "√",
 	        "uniVer": "√",
 	        "unixVer": "5.31"
 	      },
 	      "baidu": {
-	        "hostVer": "√",
-	        "uniVer": "√",
-	        "unixVer": "x"
+	        "uniVer": "√"
 	      },
 	      "toutiao": {
-	        "hostVer": "√",
-	        "uniVer": "√",
-	        "unixVer": "x"
+	        "uniVer": "√"
 	      },
 	      "lark": {
-	        "hostVer": "√",
-	        "uniVer": "√",
-	        "unixVer": "x"
+	        "uniVer": "√"
 	      },
 	      "qq": {
-	        "hostVer": "√",
-	        "uniVer": "√",
-	        "unixVer": "x"
+	        "uniVer": "√"
 	      },
 	      "kuaishou": {
-	        "hostVer": "√",
-	        "uniVer": "√",
-	        "unixVer": "x"
+	        "uniVer": "√"
 	      },
 	      "jd": {
-	        "hostVer": "√",
-	        "uniVer": "√",
-	        "unixVer": "x"
+	        "uniVer": "√"
 	      }
-	    }
+	    },
 	    "web": {
 	      "uniVer": "x",
 	      "unixVer": "x"
@@ -117,46 +131,32 @@ export type ScanCodeSupportedTypes =
 	    },
 	    "mp": {
 	      "weixin": {
-	        "hostVer": "√",
 	        "uniVer": "√",
 	        "unixVer": "4.41"
 	      },
 	      "alipay": {
-	        "hostVer": "√",
 	        "uniVer": "√",
 	        "unixVer": "5.31"
 	      },
 	      "baidu": {
-	        "hostVer": "√",
-	        "uniVer": "√",
-	        "unixVer": "x"
+	        "uniVer": "√"
 	      },
 	      "toutiao": {
-	        "hostVer": "√",
-	        "uniVer": "√",
-	        "unixVer": "x"
+	        "uniVer": "√"
 	      },
 	      "lark": {
-	        "hostVer": "√",
-	        "uniVer": "√",
-	        "unixVer": "x"
+	        "uniVer": "√"
 	      },
 	      "qq": {
-	        "hostVer": "√",
-	        "uniVer": "√",
-	        "unixVer": "x"
+	        "uniVer": "√"
 	      },
 	      "kuaishou": {
-	        "hostVer": "√",
-	        "uniVer": "√",
-	        "unixVer": "x"
+	        "uniVer": "√"
 	      },
 	      "jd": {
-	        "hostVer": "√",
-	        "uniVer": "√",
-	        "unixVer": "x"
+	        "uniVer": "√"
 	      }
-	    }
+	    },
 	    "web": {
 	      "uniVer": "x",
 	      "unixVer": "x"
@@ -189,46 +189,32 @@ export type ScanCodeSupportedTypes =
 	    },
 	    "mp": {
 	      "weixin": {
-	        "hostVer": "√",
 	        "uniVer": "√",
 	        "unixVer": "4.41"
 	      },
 	      "alipay": {
-	        "hostVer": "√",
 	        "uniVer": "√",
 	        "unixVer": "5.31"
 	      },
 	      "baidu": {
-	        "hostVer": "√",
-	        "uniVer": "√",
-	        "unixVer": "x"
+	        "uniVer": "√"
 	      },
 	      "toutiao": {
-	        "hostVer": "√",
-	        "uniVer": "√",
-	        "unixVer": "x"
+	        "uniVer": "√"
 	      },
 	      "lark": {
-	        "hostVer": "√",
-	        "uniVer": "√",
-	        "unixVer": "x"
+	        "uniVer": "√"
 	      },
 	      "qq": {
-	        "hostVer": "√",
-	        "uniVer": "√",
-	        "unixVer": "x"
+	        "uniVer": "√"
 	      },
 	      "kuaishou": {
-	        "hostVer": "√",
-	        "uniVer": "√",
-	        "unixVer": "x"
+	        "uniVer": "√"
 	      },
 	      "jd": {
-	        "hostVer": "√",
-	        "uniVer": "√",
-	        "unixVer": "x"
+	        "uniVer": "√"
 	      }
-	    }
+	    },
 	    "web": {
 	      "uniVer": "x",
 	      "unixVer": "x"
@@ -261,46 +247,32 @@ export type ScanCodeSupportedTypes =
 	    },
 	    "mp": {
 	      "weixin": {
-	        "hostVer": "√",
 	        "uniVer": "√",
 	        "unixVer": "4.41"
 	      },
 	      "alipay": {
-	        "hostVer": "√",
 	        "uniVer": "√",
 	        "unixVer": "5.31"
 	      },
 	      "baidu": {
-	        "hostVer": "√",
-	        "uniVer": "√",
-	        "unixVer": "x"
+	        "uniVer": "√"
 	      },
 	      "toutiao": {
-	        "hostVer": "√",
-	        "uniVer": "√",
-	        "unixVer": "x"
+	        "uniVer": "√"
 	      },
 	      "lark": {
-	        "hostVer": "√",
-	        "uniVer": "√",
-	        "unixVer": "x"
+	        "uniVer": "√"
 	      },
 	      "qq": {
-	        "hostVer": "√",
-	        "uniVer": "√",
-	        "unixVer": "x"
+	        "uniVer": "√"
 	      },
 	      "kuaishou": {
-	        "hostVer": "√",
-	        "uniVer": "√",
-	        "unixVer": "x"
+	        "uniVer": "√"
 	      },
 	      "jd": {
-	        "hostVer": "√",
-	        "uniVer": "√",
-	        "unixVer": "x"
+	        "uniVer": "√"
 	      }
-	    }
+	    },
 	    "web": {
 	      "uniVer": "x",
 	      "unixVer": "x"
@@ -316,22 +288,82 @@ export type ScanCodeSupportedTypes =
 export type ScanCodeOptions = {
     /**
      * 是否只能从相机扫码，不允许从相册选择图片
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.71" },
+     *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.71", "unixUtsPlugin": "4.71" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "x", "unixVer": "x" }
+     * }
      */
     onlyFromCamera?: boolean | null,
     /**
      * 扫码类型
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.71" },
+     *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.71", "unixUtsPlugin": "4.71" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "x", "unixVer": "x" }
+     * }
      */
     scanType?: ScanCodeSupportedTypes[] | null,
     /**
      * 接口调用成功的回调函数
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.71" },
+     *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.71", "unixUtsPlugin": "4.71" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "x", "unixVer": "x" }
+     * }
      */
     success?: ScanCodeSuccessCallback | null,
     /**
      * 接口调用失败的回调函数
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.71" },
+     *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.71", "unixUtsPlugin": "4.71" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "x", "unixVer": "x" }
+     * }
      */
     fail?: ScanCodeFailCallback | null,
     /**
      * 接口调用结束的回调函数（调用成功、失败都会执行）
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.71" },
+     *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.71", "unixUtsPlugin": "4.71" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "x", "unixVer": "x" }
+     * }
      */
     complete?: ScanCodeCompleteCallback | null
 }
@@ -341,8 +373,6 @@ export interface Uni {
   /**
    * 扫码（包括一维码和二维码）
    * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/scan-code.html
-   * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/scan-code.html
-   * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/system/barcode.html#scancode
    * @uniPlatform
     {
       "app": {
@@ -365,46 +395,32 @@ export interface Uni {
       },
       "mp": {
         "weixin": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "4.41"
         },
         "alipay": {
-          "hostVer": "√",
           "uniVer": "√",
           "unixVer": "5.31"
         },
         "baidu": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "toutiao": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "lark": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "qq": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "kuaishou": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         },
         "jd": {
-          "hostVer": "√",
-          "uniVer": "√",
-          "unixVer": "x"
+          "uniVer": "√"
         }
-      }
+      },
       "web": {
         "uniVer": "x",
         "unixVer": "x"

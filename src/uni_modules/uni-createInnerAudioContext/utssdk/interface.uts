@@ -22,49 +22,35 @@ export interface Uni {
             },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
         },
         "mp": {
             "weixin": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "4.41"
             },
             "alipay": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "5.31"
             },
             "baidu": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "toutiao": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "lark": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "qq": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "kuaishou": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "jd": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             }
         },
         "web": {
@@ -92,49 +78,35 @@ export interface Uni {
 	        },
 	        "harmony": {
 	            "uniVer": "x",
-	            "unixVer": "x",
+	            "unixVer": "x"
 	        }
 	    },
 	    "mp": {
 	        "weixin": {
-	            "hostVer": "√",
 	            "uniVer": "√",
 	            "unixVer": "4.41"
 	        },
 	        "alipay": {
-	            "hostVer": "√",
 	            "uniVer": "√",
 	            "unixVer": "5.31"
 	        },
 	        "baidu": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "toutiao": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "lark": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "qq": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "kuaishou": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "jd": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        }
 	    },
 	    "web": {
@@ -173,51 +145,36 @@ export type SetInnerAudioOptionOptions = {
 	            "unixUtsPlugin": "4.81"
 	        },
 	        "harmony": {
-	            "osVer": "5.0.0(12)",
 	            "uniVer": "4.85",
-	            "unixVer": "4.85",
+	            "unixVer": "4.85"
 	        }
 	    },
 	    "mp": {
 	        "weixin": {
-	            "hostVer": "√",
 	            "uniVer": "√",
 	            "unixVer": "4.41"
 	        },
 	        "alipay": {
-	            "hostVer": "√",
 	            "uniVer": "√",
 	            "unixVer": "5.31"
 	        },
 	        "baidu": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "toutiao": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "lark": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "qq": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "kuaishou": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "jd": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        }
 	    },
 	    "web": {
@@ -245,51 +202,36 @@ export type SetInnerAudioOptionOptions = {
 	            "unixUtsPlugin": "5.0"
 	        },
 	        "harmony": {
-	            "osVer": "5.0.0(12)",
 	            "uniVer": "5.0",
-	            "unixVer": "5.0",
+	            "unixVer": "5.0"
 	        }
 	    },
 	    "mp": {
 	        "weixin": {
-	            "hostVer": "√",
 	            "uniVer": "√",
 	            "unixVer": "4.41"
 	        },
 	        "alipay": {
-	            "hostVer": "√",
 	            "uniVer": "√",
 	            "unixVer": "5.31"
 	        },
 	        "baidu": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "toutiao": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "lark": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "qq": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "kuaishou": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "jd": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        }
 	    },
 	    "web": {
@@ -317,51 +259,36 @@ export type SetInnerAudioOptionOptions = {
 	            "unixUtsPlugin": "5.0"
 	        },
 	        "harmony": {
-	            "osVer": "5.0.0(12)",
 	            "uniVer": "x",
-	            "unixVer": "x",
+	            "unixVer": "x"
 	        }
 	    },
 	    "mp": {
 	        "weixin": {
-	            "hostVer": "√",
 	            "uniVer": "√",
 	            "unixVer": "4.41"
 	        },
 	        "alipay": {
-	            "hostVer": "√",
 	            "uniVer": "√",
 	            "unixVer": "5.31"
 	        },
 	        "baidu": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "toutiao": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "lark": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "qq": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "kuaishou": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "jd": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        }
 	    },
 	    "web": {
@@ -389,49 +316,35 @@ export type SetInnerAudioOptionOptions = {
 	        },
 	        "harmony": {
 	            "uniVer": "x",
-	            "unixVer": "x",
+	            "unixVer": "x"
 	        }
 	    },
 	    "mp": {
 	        "weixin": {
-	            "hostVer": "√",
 	            "uniVer": "√",
 	            "unixVer": "4.41"
 	        },
 	        "alipay": {
-	            "hostVer": "√",
 	            "uniVer": "√",
 	            "unixVer": "5.31"
 	        },
 	        "baidu": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "toutiao": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "lark": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "qq": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "kuaishou": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "jd": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        }
 	    },
 	    "web": {
@@ -459,49 +372,35 @@ export type SetInnerAudioOptionOptions = {
 	        },
 	        "harmony": {
 	            "uniVer": "x",
-	            "unixVer": "x",
+	            "unixVer": "x"
 	        }
 	    },
 	    "mp": {
 	        "weixin": {
-	            "hostVer": "√",
 	            "uniVer": "√",
 	            "unixVer": "4.41"
 	        },
 	        "alipay": {
-	            "hostVer": "√",
 	            "uniVer": "√",
 	            "unixVer": "5.31"
 	        },
 	        "baidu": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "toutiao": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "lark": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "qq": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "kuaishou": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "jd": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        }
 	    },
 	    "web": {
@@ -529,49 +428,35 @@ export type SetInnerAudioOptionOptions = {
 	        },
 	        "harmony": {
 	            "uniVer": "x",
-	            "unixVer": "x",
+	            "unixVer": "x"
 	        }
 	    },
 	    "mp": {
 	        "weixin": {
-	            "hostVer": "√",
 	            "uniVer": "√",
 	            "unixVer": "4.41"
 	        },
 	        "alipay": {
-	            "hostVer": "√",
 	            "uniVer": "√",
 	            "unixVer": "5.31"
 	        },
 	        "baidu": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "toutiao": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "lark": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "qq": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "kuaishou": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "jd": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        }
 	    },
 	    "web": {
@@ -604,49 +489,35 @@ export interface InnerAudioContext {
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
         "mp": {
             "weixin": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "4.41"
             },
             "alipay": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "5.31"
             },
             "baidu": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "toutiao": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "lark": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "qq": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "kuaishou": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "jd": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             }
         },
           "web": {
@@ -674,49 +545,35 @@ export interface InnerAudioContext {
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
         "mp": {
             "weixin": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "4.41"
             },
             "alipay": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "5.31"
             },
             "baidu": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "toutiao": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "lark": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "qq": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "kuaishou": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "jd": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             }
         },
           "web": {
@@ -744,49 +601,35 @@ export interface InnerAudioContext {
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
         "mp": {
             "weixin": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "4.41"
             },
             "alipay": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "5.31"
             },
             "baidu": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "toutiao": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "lark": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "qq": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "kuaishou": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "jd": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             }
         },
           "web": {
@@ -814,49 +657,35 @@ export interface InnerAudioContext {
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
         "mp": {
             "weixin": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "4.41"
             },
             "alipay": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "5.31"
             },
             "baidu": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "toutiao": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "lark": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "qq": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "kuaishou": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "jd": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             }
         },
           "web": {
@@ -884,49 +713,35 @@ export interface InnerAudioContext {
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
         "mp": {
             "weixin": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "4.41"
             },
             "alipay": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "5.31"
             },
             "baidu": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "toutiao": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "lark": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "qq": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "kuaishou": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "jd": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             }
         },
           "web": {
@@ -954,49 +769,35 @@ export interface InnerAudioContext {
               },
             "harmony": {
                 "uniVer": "x",
-                "unixVer": "x",
+                "unixVer": "x"
             }
           },
         "mp": {
             "weixin": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "4.41"
             },
             "alipay": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "5.31"
             },
             "baidu": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "toutiao": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "lark": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "qq": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "kuaishou": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "jd": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             }
         },
           "web": {
@@ -1025,49 +826,35 @@ export interface InnerAudioContext {
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
         "mp": {
             "weixin": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "4.41"
             },
             "alipay": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "5.31"
             },
             "baidu": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "toutiao": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "lark": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "qq": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "kuaishou": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "jd": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             }
         },
           "web": {
@@ -1096,49 +883,35 @@ export interface InnerAudioContext {
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
         "mp": {
             "weixin": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "4.41"
             },
             "alipay": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "5.31"
             },
             "baidu": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "toutiao": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "lark": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "qq": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "kuaishou": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "jd": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             }
         },
           "web": {
@@ -1166,49 +939,35 @@ export interface InnerAudioContext {
               },
             "harmony": {
                 "uniVer": "x",
-                "unixVer": "x",
+                "unixVer": "x"
             }
           },
         "mp": {
             "weixin": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "4.41"
             },
             "alipay": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "5.31"
             },
             "baidu": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "toutiao": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "lark": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "qq": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "kuaishou": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "jd": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             }
         },
           "web": {
@@ -1236,49 +995,35 @@ export interface InnerAudioContext {
              },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
          },
         "mp": {
             "weixin": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "4.41"
             },
             "alipay": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "5.31"
             },
             "baidu": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "toutiao": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "lark": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "qq": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "kuaishou": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "jd": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             }
         },
          "web": {
@@ -1289,7 +1034,7 @@ export interface InnerAudioContext {
      */
     volume: number;
     /**
-     * 播放的倍率。可取值： 0.5/0.8/1.0/1.25/1.5/2.0，默认值为1.0。（仅 App 支持）
+     * 播放的倍率。可取值： 0.5/0.8/1.0/1.25/1.5/2.0，默认值为1.0。
      * @defaultValue 1.0
      * @uniPlatform
      {
@@ -1307,49 +1052,35 @@ export interface InnerAudioContext {
              },
             "harmony": {
                 "uniVer": "x",
-                "unixVer": "x",
+                "unixVer": "x"
             }
          },
         "mp": {
             "weixin": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "4.41"
             },
             "alipay": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "5.31"
             },
             "baidu": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "toutiao": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "lark": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "qq": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "kuaishou": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "jd": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             }
         },
          "web": {
@@ -1377,49 +1108,35 @@ export interface InnerAudioContext {
 	          },
 	        "harmony": {
 	            "uniVer": "x",
-	            "unixVer": "x",
+	            "unixVer": "x"
 	        }
 	      },
 	    "mp": {
 	        "weixin": {
-	            "hostVer": "√",
 	            "uniVer": "√",
 	            "unixVer": "4.41"
 	        },
 	        "alipay": {
-	            "hostVer": "√",
 	            "uniVer": "√",
 	            "unixVer": "5.31"
 	        },
 	        "baidu": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "toutiao": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "lark": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "qq": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "kuaishou": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        },
 	        "jd": {
-	            "hostVer": "√",
-	            "uniVer": "√",
-	            "unixVer": "x"
+	            "uniVer": "√"
 	        }
 	    },
 	      "web": {
@@ -1449,49 +1166,35 @@ export interface InnerAudioContext {
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
         "mp": {
             "weixin": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "4.41"
             },
             "alipay": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "5.31"
             },
             "baidu": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "toutiao": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "lark": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "qq": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "kuaishou": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "jd": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             }
         },
           "web": {
@@ -1519,49 +1222,35 @@ export interface InnerAudioContext {
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
         "mp": {
             "weixin": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "4.41"
             },
             "alipay": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "5.31"
             },
             "baidu": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "toutiao": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "lark": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "qq": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "kuaishou": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "jd": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             }
         },
           "web": {
@@ -1589,49 +1278,35 @@ export interface InnerAudioContext {
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
         "mp": {
             "weixin": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "4.41"
             },
             "alipay": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "5.31"
             },
             "baidu": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "toutiao": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "lark": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "qq": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "kuaishou": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "jd": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             }
         },
           "web": {
@@ -1659,49 +1334,35 @@ export interface InnerAudioContext {
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
         "mp": {
             "weixin": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "4.41"
             },
             "alipay": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "5.31"
             },
             "baidu": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "toutiao": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "lark": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "qq": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "kuaishou": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "jd": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             }
         },
           "web": {
@@ -1729,7 +1390,7 @@ export interface InnerAudioContext {
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
           "web": {
@@ -1757,49 +1418,35 @@ export interface InnerAudioContext {
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
         "mp": {
             "weixin": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "4.41"
             },
             "alipay": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "5.31"
             },
             "baidu": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "toutiao": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "lark": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "qq": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "kuaishou": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "jd": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             }
         },
           "web": {
@@ -1827,7 +1474,7 @@ export interface InnerAudioContext {
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
           "web": {
@@ -1835,7 +1482,6 @@ export interface InnerAudioContext {
               "unixVer": "4.0"
           }
       }
-     * }
      */
     onPlay(callback: (result: any) => void): void;
     /**
@@ -1856,49 +1502,35 @@ export interface InnerAudioContext {
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
         "mp": {
             "weixin": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "4.41"
             },
             "alipay": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "5.31"
             },
             "baidu": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "toutiao": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "lark": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "qq": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "kuaishou": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "jd": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             }
         },
           "web": {
@@ -1906,7 +1538,6 @@ export interface InnerAudioContext {
               "unixVer": "4.0"
           }
       }
-     * }
      */
     onPause(callback: (result: any) => void): void;
     /**
@@ -1927,49 +1558,35 @@ export interface InnerAudioContext {
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
         "mp": {
             "weixin": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "4.41"
             },
             "alipay": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "5.31"
             },
             "baidu": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "toutiao": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "lark": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "qq": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "kuaishou": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "jd": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             }
         },
           "web": {
@@ -1997,49 +1614,35 @@ export interface InnerAudioContext {
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
         "mp": {
             "weixin": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "4.41"
             },
             "alipay": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "5.31"
             },
             "baidu": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "toutiao": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "lark": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "qq": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "kuaishou": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "jd": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             }
         },
           "web": {
@@ -2067,49 +1670,35 @@ export interface InnerAudioContext {
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
         "mp": {
             "weixin": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "4.41"
             },
             "alipay": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "5.31"
             },
             "baidu": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "toutiao": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "lark": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "qq": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "kuaishou": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "jd": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             }
         },
           "web": {
@@ -2137,49 +1726,35 @@ export interface InnerAudioContext {
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
         "mp": {
             "weixin": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "4.41"
             },
             "alipay": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "5.31"
             },
             "baidu": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "toutiao": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "lark": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "qq": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "kuaishou": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "jd": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             }
         },
           "web": {
@@ -2207,49 +1782,35 @@ export interface InnerAudioContext {
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
         "mp": {
             "weixin": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "4.41"
             },
             "alipay": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "5.31"
             },
             "baidu": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "toutiao": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "lark": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "qq": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "kuaishou": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "jd": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             }
         },
           "web": {
@@ -2277,49 +1838,35 @@ export interface InnerAudioContext {
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
         "mp": {
             "weixin": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "4.41"
             },
             "alipay": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "5.31"
             },
             "baidu": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "toutiao": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "lark": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "qq": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "kuaishou": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "jd": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             }
         },
           "web": {
@@ -2347,49 +1894,35 @@ export interface InnerAudioContext {
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
         "mp": {
             "weixin": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "4.41"
             },
             "alipay": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "5.31"
             },
             "baidu": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "toutiao": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "lark": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "qq": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "kuaishou": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "jd": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             }
         },
           "web": {
@@ -2417,49 +1950,35 @@ export interface InnerAudioContext {
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
         "mp": {
             "weixin": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "4.41"
             },
             "alipay": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "5.31"
             },
             "baidu": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "toutiao": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "lark": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "qq": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "kuaishou": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "jd": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             }
         },
           "web": {
@@ -2487,49 +2006,35 @@ export interface InnerAudioContext {
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
         "mp": {
             "weixin": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "4.41"
             },
             "alipay": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "5.31"
             },
             "baidu": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "toutiao": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "lark": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "qq": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "kuaishou": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "jd": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             }
         },
           "web": {
@@ -2557,49 +2062,35 @@ export interface InnerAudioContext {
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
         "mp": {
             "weixin": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "4.41"
             },
             "alipay": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "5.31"
             },
             "baidu": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "toutiao": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "lark": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "qq": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "kuaishou": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "jd": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             }
         },
           "web": {
@@ -2627,49 +2118,35 @@ export interface InnerAudioContext {
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
         "mp": {
             "weixin": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "4.41"
             },
             "alipay": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "5.31"
             },
             "baidu": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "toutiao": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "lark": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "qq": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "kuaishou": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "jd": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             }
         },
           "web": {
@@ -2697,49 +2174,35 @@ export interface InnerAudioContext {
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
         "mp": {
             "weixin": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "4.41"
             },
             "alipay": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "5.31"
             },
             "baidu": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "toutiao": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "lark": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "qq": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "kuaishou": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "jd": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             }
         },
           "web": {
@@ -2767,49 +2230,35 @@ export interface InnerAudioContext {
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
         "mp": {
             "weixin": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "4.41"
             },
             "alipay": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "5.31"
             },
             "baidu": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "toutiao": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "lark": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "qq": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "kuaishou": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "jd": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             }
         },
           "web": {
@@ -2837,49 +2286,35 @@ export interface InnerAudioContext {
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
         "mp": {
             "weixin": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "4.41"
             },
             "alipay": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "5.31"
             },
             "baidu": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "toutiao": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "lark": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "qq": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "kuaishou": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "jd": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             }
         },
           "web": {
@@ -2907,7 +2342,7 @@ export interface InnerAudioContext {
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
           "web": {
@@ -2935,49 +2370,35 @@ export interface InnerAudioContext {
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
         "mp": {
             "weixin": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "4.41"
             },
             "alipay": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "5.31"
             },
             "baidu": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "toutiao": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "lark": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "qq": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "kuaishou": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "jd": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             }
         },
           "web": {
@@ -3005,49 +2426,35 @@ export interface InnerAudioContext {
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
         "mp": {
             "weixin": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "4.41"
             },
             "alipay": {
-                "hostVer": "√",
                 "uniVer": "√",
                 "unixVer": "5.31"
             },
             "baidu": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "toutiao": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "lark": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "qq": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "kuaishou": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             },
             "jd": {
-                "hostVer": "√",
-                "uniVer": "√",
-                "unixVer": "x"
+                "uniVer": "√"
             }
         },
           "web": {
@@ -3080,7 +2487,7 @@ export type CreateInnerAudioContextErrorCode =
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
           "web": {
@@ -3107,7 +2514,7 @@ export type CreateInnerAudioContextErrorCode =
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
           "web": {
@@ -3134,7 +2541,7 @@ export type CreateInnerAudioContextErrorCode =
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
           "web": {
@@ -3161,7 +2568,7 @@ export type CreateInnerAudioContextErrorCode =
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
           "web": {
@@ -3188,7 +2595,7 @@ export type CreateInnerAudioContextErrorCode =
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
           "web": {
@@ -3215,7 +2622,7 @@ export type CreateInnerAudioContextErrorCode =
               },
             "harmony": {
                 "uniVer": "4.23",
-                "unixVer": "4.61",
+                "unixVer": "4.61"
             }
           },
           "web": {
@@ -3227,5 +2634,19 @@ export type CreateInnerAudioContextErrorCode =
     1107609;
 
 export interface ICreateInnerAudioContextFail extends IUniError {
+    /**
+     * @uniPlatform {
+     *   "app": {
+     *     "android": { "uniVer": "√", "uniUtsPlugin": "4.33", "unixVer": "4.33" },
+     *     "ios": { "uniVer": "√", "uniUtsPlugin": "x", "unixVer": "4.41", "unixUtsPlugin": "4.41" },
+     *     "harmony": { "uniVer": "4.23", "unixVer": "4.61" }
+     *   },
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "√", "unixVer": "4.0" }
+     * }
+     */
     errCode: CreateInnerAudioContextErrorCode
 };

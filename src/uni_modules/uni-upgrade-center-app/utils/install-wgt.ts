@@ -1,4 +1,4 @@
-// #ifdef VUE3-VAPOR && APP && !APP-HARMONY
+// #ifdef VUE3-VAPOR && APP && (!APP-HARMONY || APP-HARMONY-JSVM)
 /**
  * uni-app x vapor 应用的 wgt 安装：SHA256 完整性校验 + 安装 + 安装后收尾
  * 供升级弹窗路径（pages/uni-app-x/upgrade-popup.uvue）与静默更新路径（utils/check-update.ts）复用。
@@ -10,7 +10,8 @@
  * 注意：uni.installWgt 自身不接收、不计算也不校验 SHA256，完整性校验由本模块负责；
  * uni.installWgt 内置版本号、appId、字节码版本校验，客户端无需重复比对版本。
  *
- * TODO vapor-harmony 支持热更新后，移除各调用处（check-update、upgrade-popup）的 !APP-HARMONY 条件即可启用
+ * Harmony JSVM 已支持热更新；普通 Harmony 仍保留平台组件/应用商店分支。
+ * 条件编译必须保留普通 Harmony 的排除，避免把 uni.installWgt 流程编入非 JSVM 目标。
  */
 import { UniUpgradeCenterResult } from './call-check-version'
 

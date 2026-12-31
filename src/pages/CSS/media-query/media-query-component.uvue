@@ -1,0 +1,16 @@
+<template>
+	<view class="condition">
+		<text class="label">组件已添加 · 视口宽度 ≥ 600px</text>
+		<text class="status matched component-width">条件满足</text>
+		<text class="status unmatched component-width-unmatched">条件不满足</text>
+	</view>
+</template>
+
+<style>
+	@import './media-conditions.css';
+
+	@media (min-width: 600px) {
+		.component-width { display: flex; }
+		.component-width-unmatched { display: none; }
+	}
+</style>

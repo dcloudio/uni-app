@@ -5,6 +5,10 @@
       :class="textClass"
       :style="style1"
       @tap.stop="onTextTap(currentIndex)"
+      <!-- #ifdef WEB -->
+      tabindex="0"
+      @keydown="onTextKeydown($event, currentIndex)"
+      <!-- #endif -->
     >{{ currentText }}</text>
     <text
       class="uni-data-vertical-marquee__text uni-data-vertical-marquee__text--next"
@@ -12,6 +16,10 @@
       :style="style2"
       @transitionend="onTransitionEnd"
       @tap.stop="onTextTap(nextIndex)"
+      <!-- #ifdef WEB -->
+      tabindex="0"
+      @keydown="onTextKeydown($event, nextIndex)"
+      <!-- #endif -->
     >{{ nextText }}</text>
   </view>
 </template>
@@ -22,25 +30,28 @@
  * @description 绑定数组数据，上下轮播；用于公告、搜索框推荐词等场景
  * @uniPlatform {
  *   "app": {
- *     "android": { "unixVaporVer": "5.33" },
- *     "ios": { "unixVaporVer": "5.33" },
- *     "harmony": { "unixVaporVer": "5.33" }
+ *     "android": {"unixVaporVer": "5.33"},
+ *     "ios": {"unixVaporVer": "5.33"},
+ *     "harmony": {"unixVaporVer": "5.33"}
  *   },
  *   "mp": {
- *     "weixin": { "unixVer": "5.33" },
- *     "alipay": { "unixVer": "5.33" }
+ *     "weixin": {"unixVer": "5.33"},
+ *     "alipay": {"unixVer": "5.33"}
  *   },
- *   "web": { "unixVer": "5.33","unixVaporVer": "5.41" }
+ *   "web": {"unixVer": "5.33"}
  * }
  * @property {Array} localdata 本地数据，支持对象数组 [{ text, value }] 或字符串数组 ["公告1", "公告2"]，默认值 []
  * @property {String} collection uniCloud 数据库集合名称；设置后且未提供 localdata 时使用云端数据，默认值为空字符串
  * @property {Number} interval 滚动间隔毫秒数，默认值 3000
+ * @property {String} field 云端查询字段，多个字段用 `,` 分割，默认值为空字符串
+ * @property {String} orderby 云端排序字段及正序倒序设置，默认值为空字符串
+ * @property {String|Object} where 云端查询条件，默认值为空字符串
+ * @property {Number} pageSize 云端每页数据数量，默认值 20
  * @property {String} text-class 文字 external class，默认值为空字符串
  * @event {Function} click 点击文字时触发，参数为 { index, data }
  * @event {Function} change 轮播切到新的一条时触发，参数为 { index, data }
  */
 defineOptions({
-  name: 'UniDataVerticalMarquee',
   externalClasses: ['text-class']
 })
 
@@ -90,11 +101,13 @@ const props = defineProps({
 
 const emit = defineEmits<{
   /**
-   * @description 点击文字时触发；参数为 { index, data }
+   * @description 点击文字时触发
+   * @param {Object} event 事件对象；event.index 为数据索引，event.data 为原始数据
    */
   click: [event: any],
   /**
-   * @description 轮播切到新的一条时触发；参数为 { index, data }，仅回传索引与原始数据以降低高频开销
+   * @description 轮播切到新的一条时触发；仅回传索引与原始数据以降低高频开销
+   * @param {Object} event 事件对象；event.index 为数据索引，event.data 为原始数据
    */
   change: [event: any]
 }>()
@@ -264,23 +277,41 @@ function onTextTap(index: number) : void {
   emit('click', { index: index, data: toRaw(source.value[index]['_data']) })
 }
 
+// #ifdef WEB
+function onTextKeydown(event : KeyboardEvent, index : number) : void {
+  if (event.ctrlKey || event.altKey || event.shiftKey || event.metaKey) return
+  const key = event.key as string
+  if (key == 'Enter' || key == ' ') {
+    event.preventDefault()
+    onTextTap(index)
+  }
+}
+// #endif
+
 function emitChange(index: number) : void {
   if (index < 0 || index >= source.value.length) return
   emit('change', { index: index, data: toRaw(source.value[index]['_data']) })
 }
 
 function getObserverScope() : any {
-  // 传 null 使用页面作用域。H5 端若传入自定义组件实例，框架会把它当成 options 参数做
-  // extend 枚举（触发 “Avoid app logic that relies on enumerating keys...” 警告），且组件监听
-  // 的目标节点本就在页面中，页面作用域即可。
+  // #ifdef WEB
+  // Web 端相交 API 以「当前页面实例的 $el」为查找根；若传入自定义组件实例，框架会把它当成
+  // options 参数做 extend 枚举（触发 “Avoid app logic that relies on enumerating keys...” 告警），
+  // 且监听目标节点本就在页面中，页面作用域即可。
   return null
+  // #endif
+  // #ifndef WEB
+  // App 端需要传入组件实例作为作用域，否则命中不到自定义组件内部的节点。
+  return getCurrentInstance()!.proxy
+  // #endif
 }
 
 function setupObserver() : void {
-  // 相交观察器仅在 Web 端启用：
-  // - 小程序端组件自身节点位于自定义组件内部，页面作用域的选择器取不到该节点，会报
-  //   “Node ... is not found”；而组件作用域又会触发 Vue “枚举组件实例”的开发告警。
-  // - Web 端相交 API 以「当前页面实例的 $el」为查找根，若页面为多根节点会抛错，用 try/catch 降级。
+  // 相交观察器用于把定时器限制在组件可见时才运行，不可见时停掉以省电。
+  // - App 端需以组件实例为作用域；Web 端则固定使用页面作用域（见 getObserverScope）。
+  // - 小程序端组件节点位于自定义组件内部，页面作用域选择器取不到该节点，会报
+  //   “Node ... is not found”；而组件作用域又会触发 Vue “枚举组件实例”的开发告警，故暂不启用。
+  // - 各平台能力/作用域差异可能导致创建或监听抛错，统一 try/catch 降级为“始终视为可见”。
   try {
     observer = uni.createIntersectionObserver(getObserverScope(), { thresholds: [0] })
     observer.relativeToViewport().observe('#' + marqueeId, (res : ObserveResult) => {
@@ -299,7 +330,7 @@ function setupObserver() : void {
 const shouldUseDatacom = props.localdata.length === 0 && props.collection !== ''
 const canUseDatacom = shouldUseDatacom && typeof uniCloud.useDatacom === 'function'
 
-// H5 等运行时未提供 uniCloud.useDatacom / datacomProps（runtime 只暴露 mixinDatacom），
+// HBuilder 5.36以前，WEB和小程序运行时未提供 uniCloud.useDatacom / datacomProps（runtime 只暴露 mixinDatacom），
 // 这里用 uniCloud.database() 兜底实现等价查询，保证组件在各平台都能加载云端数据。
 const fallbackDatacom: any = reactive({
   loading: false,
@@ -326,9 +357,9 @@ function runFallbackQuery() : void {
   let db: any = hasJQL
     ? uniCloud.databaseForJQL().collection(props.collection)
     : uniCloud.database().collection(props.collection)
-  if (props.field !== '') db = db.field(props.field)
   const whereValue: any = props.where
   if (whereValue !== '' && whereValue != null) db = db.where(whereValue)
+  if (props.field !== '') db = db.field(props.field)
   if (props.orderby !== '') db = db.orderBy(props.orderby)
   db.limit(props.pageSize).get().then((res : any) => {
     fallbackDatacom.loading = false
@@ -354,8 +385,7 @@ if (shouldUseDatacom) {
   datacom.easyGet()
 }
 onMounted(() => {
-	// TODO 目前相交检测API还无法全平台正常使用
-  // #ifdef WEB
+  // #ifdef WEB || APP
   setupObserver()
   // #endif
   updateTimer()
@@ -374,7 +404,7 @@ onPageHide(() => {
 onUnmounted(() => {
   clearTimer()
   clearEndTimer()
-  // #ifdef WEB
+  // #ifdef WEB || APP
   if (observer != null) {
     observer.disconnect()
     observer = null
@@ -447,4 +477,21 @@ defineExpose({
   left: 0;
   top: 0;
 }
+
+/* #ifdef WEB */
+.uni-data-vertical-marquee__text {
+  cursor: pointer;
+  outline: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .uni-data-vertical-marquee__text:hover {
+    opacity: 0.82;
+  }
+}
+
+.uni-data-vertical-marquee__text:focus-visible {
+  text-decoration: underline;
+}
+/* #endif */
 </style>

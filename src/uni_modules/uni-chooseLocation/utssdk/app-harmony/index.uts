@@ -15,16 +15,19 @@ export const chooseLocation : ChooseLocation = function (options : ChooseLocatio
   })
   uni.$on(successEventName, (result : ChooseLocationSuccess) => {
     options?.success?.(result)
+    options?.complete?.(result)
   })
   uni.$on(failEventName, () => {
-    options.fail?.({ errMsg: `chooseLocation:fail cancel`, errCode: 1 } as ChooseLocationFail)
+    options?.fail?.({ errMsg: `chooseLocation:fail cancel`, errCode: 1 } as ChooseLocationFail)
+    options?.complete?.({ errMsg: `chooseLocation:fail cancel`, errCode: 1 } as ChooseLocationFail)
   })
   uni.openDialogPage({
     url: `/uni_modules/uni-chooseLocation/pages/chooseLocation/chooseLocation?readyEventName=${readyEventName}&optionsEventName=${optionsEventName}&successEventName=${successEventName}&failEventName=${failEventName}`,
     animationType: 'none',
     triggerParentHide: true,
     fail(err) {
-      options.fail?.({ errMsg: `chooseLocation:fail`, errCode: 4 } as ChooseLocationFail)
+      options?.fail?.({ errMsg: `chooseLocation:fail`, errCode: 4 } as ChooseLocationFail)
+      options?.complete?.({ errMsg: `chooseLocation:fail`, errCode: 4 } as ChooseLocationFail)
       uni.$off(readyEventName)
       uni.$off(successEventName)
       uni.$off(failEventName)

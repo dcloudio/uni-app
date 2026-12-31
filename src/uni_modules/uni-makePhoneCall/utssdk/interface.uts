@@ -1,9 +1,8 @@
 export interface Uni {
     /**
      * 拨打电话
-     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/make-phone-call.html#makephonecall
-     * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/make-phone-call.html#makephonecall
-     * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/system/phone.html#makephonecall
+     *
+     * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/make-phone-call.html
      * @uniPlatform {
        *  "app": {
        *    "android": {
@@ -24,44 +23,30 @@ export interface Uni {
        *  },
        *  "mp": {
        *    "weixin": {
-       *      "hostVer": "√",
        *      "uniVer": "√",
        *      "unixVer": "4.41"
        *    },
        *    "alipay": {
-       *      "hostVer": "√",
        *      "uniVer": "√",
        *      "unixVer": "5.31"
        *    },
        *    "baidu": {
-       *      "hostVer": "√",
-       *      "uniVer": "√",
-       *      "unixVer": "x"
+       *      "uniVer": "√"
        *    },
        *    "toutiao": {
-       *      "hostVer": "√",
-       *      "uniVer": "√",
-       *      "unixVer": "x"
+       *      "uniVer": "√"
        *    },
        *    "lark": {
-       *      "hostVer": "√",
-       *      "uniVer": "√",
-       *      "unixVer": "√"
+       *      "uniVer": "√"
        *    },
        *    "qq": {
-       *      "hostVer": "√",
-       *      "uniVer": "√",
-       *      "unixVer": "x"
+       *      "uniVer": "√"
        *    },
        *    "kuaishou": {
-       *      "hostVer": "√",
-       *      "uniVer": "√",
-       *      "unixVer": "x"
+       *      "uniVer": "√"
        *    },
        *    "jd": {
-       *      "hostVer": "√",
-       *      "uniVer": "√",
-       *      "unixVer": "x"
+       *      "uniVer": "√"
        *    }
        *  },
        *  "web": {
@@ -90,6 +75,20 @@ export type MakePhoneCallErrorCode =
 	 */
 	1500603;
 export interface IMakePhoneCallError extends IUniError {
+	/**
+	 * @uniPlatform {
+	 *   "app": {
+	 *     "android": { "uniVer": "√", "unixVer": "4.63" },
+	 *     "ios": { "uniVer": "√", "unixVer": "4.63", "unixUtsPlugin": "4.63" },
+	 *     "harmony": { "uniVer": "4.23", "unixVer": "4.61", "unixVaporVer": "5.0", "unixUtsPlugin": "4.61" }
+	 *   },
+	 *   "mp": {
+	 *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+	 *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+	 *   },
+	 *   "web": { "uniVer": "√", "unixVer": "4.0" }
+	 * }
+	 */
 	errCode : MakePhoneCallErrorCode;
 }
 export type MakePhoneCallFail = IMakePhoneCallError;
@@ -119,44 +118,30 @@ export type MakePhoneCallOptions = {
      *  },
      *  "mp": {
      *    "weixin": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "4.41"
      *    },
      *    "alipay": {
-     *      "hostVer": "√",
      *      "uniVer": "√",
      *      "unixVer": "5.31"
      *    },
      *    "baidu": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "toutiao": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "lark": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "√"
+     *      "uniVer": "√"
      *    },
      *    "qq": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "kuaishou": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    },
      *    "jd": {
-     *      "hostVer": "√",
-     *      "uniVer": "√",
-     *      "unixVer": "x"
+     *      "uniVer": "√"
      *    }
      *  },
      *  "web": {
@@ -188,44 +173,30 @@ export type MakePhoneCallOptions = {
 	 *  },
 	 *  "mp": {
 	 *    "weixin": {
-	 *      "hostVer": "√",
 	 *      "uniVer": "√",
 	 *      "unixVer": "4.41"
 	 *    },
 	 *    "alipay": {
-	 *      "hostVer": "√",
 	 *      "uniVer": "√",
 	 *      "unixVer": "5.31"
 	 *    },
 	 *    "baidu": {
-	 *      "hostVer": "√",
-	 *      "uniVer": "√",
-	 *      "unixVer": "x"
+	 *      "uniVer": "√"
 	 *    },
 	 *    "toutiao": {
-	 *      "hostVer": "√",
-	 *      "uniVer": "√",
-	 *      "unixVer": "x"
+	 *      "uniVer": "√"
 	 *    },
 	 *    "lark": {
-	 *      "hostVer": "√",
-	 *      "uniVer": "√",
-	 *      "unixVer": "√"
+	 *      "uniVer": "√"
 	 *    },
 	 *    "qq": {
-	 *      "hostVer": "√",
-	 *      "uniVer": "√",
-	 *      "unixVer": "x"
+	 *      "uniVer": "√"
 	 *    },
 	 *    "kuaishou": {
-	 *      "hostVer": "√",
-	 *      "uniVer": "√",
-	 *      "unixVer": "x"
+	 *      "uniVer": "√"
 	 *    },
 	 *    "jd": {
-	 *      "hostVer": "√",
-	 *      "uniVer": "√",
-	 *      "unixVer": "x"
+	 *      "uniVer": "√"
 	 *    }
 	 *  },
 	 *  "web": {
@@ -257,44 +228,30 @@ export type MakePhoneCallOptions = {
 	 *  },
 	 *  "mp": {
 	 *    "weixin": {
-	 *      "hostVer": "√",
 	 *      "uniVer": "√",
 	 *      "unixVer": "4.41"
 	 *    },
 	 *    "alipay": {
-	 *      "hostVer": "√",
 	 *      "uniVer": "√",
 	 *      "unixVer": "5.31"
 	 *    },
 	 *    "baidu": {
-	 *      "hostVer": "√",
-	 *      "uniVer": "√",
-	 *      "unixVer": "x"
+	 *      "uniVer": "√"
 	 *    },
 	 *    "toutiao": {
-	 *      "hostVer": "√",
-	 *      "uniVer": "√",
-	 *      "unixVer": "x"
+	 *      "uniVer": "√"
 	 *    },
 	 *    "lark": {
-	 *      "hostVer": "√",
-	 *      "uniVer": "√",
-	 *      "unixVer": "√"
+	 *      "uniVer": "√"
 	 *    },
 	 *    "qq": {
-	 *      "hostVer": "√",
-	 *      "uniVer": "√",
-	 *      "unixVer": "x"
+	 *      "uniVer": "√"
 	 *    },
 	 *    "kuaishou": {
-	 *      "hostVer": "√",
-	 *      "uniVer": "√",
-	 *      "unixVer": "x"
+	 *      "uniVer": "√"
 	 *    },
 	 *    "jd": {
-	 *      "hostVer": "√",
-	 *      "uniVer": "√",
-	 *      "unixVer": "x"
+	 *      "uniVer": "√"
 	 *    }
 	 *  },
 	 *  "web": {
@@ -319,51 +276,37 @@ export type MakePhoneCallOptions = {
 	 *    },
 	 *    "harmony": {
 	 *      "uniVer": "4.23",
-	 *      "unixVer": "4.61",,
+	 *      "unixVer": "4.61",
 	 *      "unixVaporVer": "5.0",
 	 *      "unixUtsPlugin": "4.61"
 	 *    }
 	 *  },
 	 *  "mp": {
 	 *    "weixin": {
-	 *      "hostVer": "√",
 	 *      "uniVer": "√",
 	 *      "unixVer": "4.41"
 	 *    },
 	 *    "alipay": {
-	 *      "hostVer": "√",
 	 *      "uniVer": "√",
 	 *      "unixVer": "5.31"
 	 *    },
 	 *    "baidu": {
-	 *      "hostVer": "√",
-	 *      "uniVer": "√",
-	 *      "unixVer": "x"
+	 *      "uniVer": "√"
 	 *    },
 	 *    "toutiao": {
-	 *      "hostVer": "√",
-	 *      "uniVer": "√",
-	 *      "unixVer": "x"
+	 *      "uniVer": "√"
 	 *    },
 	 *    "lark": {
-	 *      "hostVer": "√",
-	 *      "uniVer": "√",
-	 *      "unixVer": "√"
+	 *      "uniVer": "√"
 	 *    },
 	 *    "qq": {
-	 *      "hostVer": "√",
-	 *      "uniVer": "√",
-	 *      "unixVer": "x"
+	 *      "uniVer": "√"
 	 *    },
 	 *    "kuaishou": {
-	 *      "hostVer": "√",
-	 *      "uniVer": "√",
-	 *      "unixVer": "x"
+	 *      "uniVer": "√"
 	 *    },
 	 *    "jd": {
-	 *      "hostVer": "√",
-	 *      "uniVer": "√",
-	 *      "unixVer": "x"
+	 *      "uniVer": "√"
 	 *    }
 	 *  },
 	 *  "web": {

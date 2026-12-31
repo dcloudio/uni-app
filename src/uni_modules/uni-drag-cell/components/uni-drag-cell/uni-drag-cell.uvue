@@ -1,25 +1,32 @@
 <template>
 	<view class="drag-cell-host">
-	<view class="drag-cell" :class="containerClass" :style="containerStyle">
+	<view
+		class="drag-cell"
+		<!-- #ifdef WEB -->
+		ref="dragCellRef"
+		<!-- #endif -->
+		:style="containerStyle">
 		<view
 			v-for="(item, index) in innerList"
 			:key="itemIds.length > index ? itemIds[index] : index"
 			class="drag-cell-item"
 			:style="getItemStyle(index)"
 			<!-- #ifdef WEB -->
-			@pointerdown.stop="onItemTouchStart($event, index)"
+			:class="handleModeEnabled ? '' : 'drag-cell-item-draggable'"
+			@pointerdown="onItemTouchStart($event, index)"
 			@pointermove="onItemTouchMove($event, index)"
 			@pointerup="onItemTouchEnd($event, index)"
 			@pointercancel="onItemTouchEnd($event, index)"
+			:tabindex="'0'"
 			<!-- #endif -->
 			<!-- #ifndef WEB -->
-			@touchstart.stop="onItemTouchStart($event, index)"
-			@touchmove="onItemTouchMove($event, index)"
+			@touchstart="onItemTouchStart($event, index)"
+			@touchmove.stop="onItemTouchMove($event, index)"
 			@touchend="onItemTouchEnd($event, index)"
 			@touchcancel="onItemTouchEnd($event, index)"
 			<!-- #endif -->
 			>
-			<view class="drag-cell-item-inner">
+			<view class="drag-cell-item-inner" :style="getInnerStyle(index)">
 				<view class="drag-cell-slot-content">
 					<slot :item="item" :index="index"></slot>
 				</view>
@@ -28,14 +35,14 @@
 					class="drag-cell-handle"
 					:class="getHandleClass(index)"
 					<!-- #ifdef WEB -->
-					@pointerdown.stop="onHandleTouchStart($event, index)"
-					@pointerup.stop="onHandleTouchEnd($event, index)"
-					@pointercancel.stop="onHandleTouchEnd($event, index)"
+					@pointerdown="onHandleTouchStart($event, index)"
+					@pointerup="onHandleTouchEnd($event, index)"
+					@pointercancel="onHandleTouchEnd($event, index)"
 					<!-- #endif -->
 					<!-- #ifndef WEB -->
-					@touchstart.stop="onHandleTouchStart($event, index)"
-					@touchend.stop="onHandleTouchEnd($event, index)"
-					@touchcancel.stop="onHandleTouchEnd($event, index)"
+					@touchstart="onHandleTouchStart($event, index)"
+					@touchend="onHandleTouchEnd($event, index)"
+					@touchcancel="onHandleTouchEnd($event, index)"
 					<!-- #endif -->
 					>
 					<!-- 此处item、index参数除传递参数之外，还会激活编译到小程序的scopedSlot特殊处理逻辑，使外部使用时能正常循环创建插槽内容。需要注意的是使用此插槽是也需要声明参数来激活特殊逻辑 -->
@@ -69,36 +76,15 @@
    * @description 可拖拽单元格组件
    * @uniPlatform {
    *   "app": {
-   *     "android": {
-   *       "uniVer": "x",
-   *       "unixVer": "5.08",
-   *       "unixVaporVer": "5.21"
-   *     },
-   *     "ios": {
-   *       "uniVer": "x",
-   *       "unixVer": "5.07",
-   *       "unixVaporVer": "5.11"
-   *     },
-   *     "harmony": {
-   *       "uniVer": "x",
-   *       "unixVer": "5.07",
-   *       "unixVaporVer": "5.07"
-   *     }
+   *     "android": {"unixVaporVer": "5.21"},
+   *     "ios": {"unixVaporVer": "5.11"},
+   *     "harmony": {"unixVaporVer": "5.07"}
    *   },
    *   "mp": {
-   *     "weixin": {
-   *       "uniVer": "x",
-   *       "unixVer": "5.07"
-   *     },
-   *     "alipay": {
-   *       "uniVer": "x",
-   *       "unixVer": "5.31"
-   *     }
+   *     "weixin": {"unixVer": "5.07"},
+   *     "alipay": {"unixVer": "5.31"}
    *   },
-   *   "web": {
-   *     "uniVer": "x",
-   *     "unixVer": "5.07"
-   *   }
+   *   "web": {"unixVer": "5.07"}
    * }
    */
 	// #ifdef WEB
@@ -145,38 +131,18 @@
 	const props = defineProps({
 		/**
 		 * @description 可拖拽排序的数据源，支持 v-model 双向绑定，内部会在拖拽结束后更新顺序
+		 * @default []
 		 * @uniPlatform {
 		 *   "app": {
-		 *     "android": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.08",
-		 *       "unixVaporVer": "5.21"
-		 *     },
-		 *     "ios": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.07",
-		 *       "unixVaporVer": "5.11"
-		 *     },
-		 *     "harmony": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.07",
-		 *       "unixVaporVer": "5.07"
-		 *     }
+		 *     "android": {"unixVaporVer": "5.21"},
+		 *     "ios": {"unixVaporVer": "5.11"},
+		 *     "harmony": {"unixVaporVer": "5.07"}
 		 *   },
 		 *   "mp": {
-		 *     "weixin": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.07"
-		 *     },
-		 *     "alipay": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.31"
-		 *     }
+		 *     "weixin": {"unixVer": "5.07"},
+		 *     "alipay": {"unixVer": "5.31"}
 		 *   },
-		 *   "web": {
-		 *     "uniVer": "x",
-		 *     "unixVer": "5.07"
-		 *   }
+		 *   "web": {"unixVer": "5.07"}
 		 * }
 		 */
 		modelValue: {
@@ -188,36 +154,15 @@
 		 * @default 0
 		 * @uniPlatform {
 		 *   "app": {
-		 *     "android": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.08",
-		 *       "unixVaporVer": "5.21"
-		 *     },
-		 *     "ios": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.07",
-		 *       "unixVaporVer": "5.11"
-		 *     },
-		 *     "harmony": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.07",
-		 *       "unixVaporVer": "5.07"
-		 *     }
+		 *     "android": {"unixVaporVer": "5.21"},
+		 *     "ios": {"unixVaporVer": "5.11"},
+		 *     "harmony": {"unixVaporVer": "5.07"}
 		 *   },
 		 *   "mp": {
-		 *     "weixin": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.07"
-		 *     },
-		 *     "alipay": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.31"
-		 *     }
+		 *     "weixin": {"unixVer": "5.07"},
+		 *     "alipay": {"unixVer": "5.31"}
 		 *   },
-		 *   "web": {
-		 *     "uniVer": "x",
-		 *     "unixVer": "5.07"
-		 *   }
+		 *   "web": {"unixVer": "5.07"}
 		 * }
 		 */
 		column: {
@@ -229,36 +174,15 @@
 		 * @default false
 		 * @uniPlatform {
 		 *   "app": {
-		 *     "android": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.08",
-		 *       "unixVaporVer": "5.21"
-		 *     },
-		 *     "ios": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.07",
-		 *       "unixVaporVer": "5.11"
-		 *     },
-		 *     "harmony": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.07",
-		 *       "unixVaporVer": "5.07"
-		 *     }
+		 *     "android": {"unixVaporVer": "5.21"},
+		 *     "ios": {"unixVaporVer": "5.11"},
+		 *     "harmony": {"unixVaporVer": "5.07"}
 		 *   },
 		 *   "mp": {
-		 *     "weixin": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.07"
-		 *     },
-		 *     "alipay": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.31"
-		 *     }
+		 *     "weixin": {"unixVer": "5.07"},
+		 *     "alipay": {"unixVer": "5.31"}
 		 *   },
-		 *   "web": {
-		 *     "uniVer": "x",
-		 *     "unixVer": "5.07"
-		 *   }
+		 *   "web": {"unixVer": "5.07"}
 		 * }
 		 */
 		showClose: {
@@ -270,36 +194,15 @@
 		 * @default true
 		 * @uniPlatform {
 		 *   "app": {
-		 *     "android": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.08",
-		 *       "unixVaporVer": "5.21"
-		 *     },
-		 *     "ios": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.07",
-		 *       "unixVaporVer": "5.11"
-		 *     },
-		 *     "harmony": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.07",
-		 *       "unixVaporVer": "5.07"
-		 *     }
+		 *     "android": {"unixVaporVer": "5.21"},
+		 *     "ios": {"unixVaporVer": "5.11"},
+		 *     "harmony": {"unixVaporVer": "5.07"}
 		 *   },
 		 *   "mp": {
-		 *     "weixin": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.07"
-		 *     },
-		 *     "alipay": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.31"
-		 *     }
+		 *     "weixin": {"unixVer": "5.07"},
+		 *     "alipay": {"unixVer": "5.31"}
 		 *   },
-		 *   "web": {
-		 *     "uniVer": "x",
-		 *     "unixVer": "5.07"
-		 *   }
+		 *   "web": {"unixVer": "5.07"}
 		 * }
 		 */
 		showAppend: {
@@ -311,36 +214,15 @@
 		 * @default false
 		 * @uniPlatform {
 		 *   "app": {
-		 *     "android": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.08",
-		 *       "unixVaporVer": "5.21"
-		 *     },
-		 *     "ios": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.07",
-		 *       "unixVaporVer": "5.11"
-		 *     },
-		 *     "harmony": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.07",
-		 *       "unixVaporVer": "5.07"
-		 *     }
+		 *     "android": {"unixVaporVer": "5.21"},
+		 *     "ios": {"unixVaporVer": "5.11"},
+		 *     "harmony": {"unixVaporVer": "5.07"}
 		 *   },
 		 *   "mp": {
-		 *     "weixin": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.07"
-		 *     },
-		 *     "alipay": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.31"
-		 *     }
+		 *     "weixin": {"unixVer": "5.07"},
+		 *     "alipay": {"unixVer": "5.31"}
 		 *   },
-		 *   "web": {
-		 *     "uniVer": "x",
-		 *     "unixVer": "5.07"
-		 *   }
+		 *   "web": {"unixVer": "5.07"}
 		 * }
 		 */
 		handleMode: {
@@ -354,36 +236,15 @@
 		 * @description v-model 绑定值变化事件，参数为最新数组，类型为数组
 		 * @uniPlatform {
 		 *   "app": {
-		 *     "android": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.08",
-		 *       "unixVaporVer": "5.21"
-		 *     },
-		 *     "ios": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.07",
-		 *       "unixVaporVer": "5.11"
-		 *     },
-		 *     "harmony": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.07",
-		 *       "unixVaporVer": "5.07"
-		 *     }
+		 *     "android": {"unixVaporVer": "5.21"},
+		 *     "ios": {"unixVaporVer": "5.11"},
+		 *     "harmony": {"unixVaporVer": "5.07"}
 		 *   },
 		 *   "mp": {
-		 *     "weixin": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.07"
-		 *     },
-		 *     "alipay": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.31"
-		 *     }
+		 *     "weixin": {"unixVer": "5.07"},
+		 *     "alipay": {"unixVer": "5.31"}
 		 *   },
-		 *   "web": {
-		 *     "uniVer": "x",
-		 *     "unixVer": "5.07"
-		 *   }
+		 *   "web": {"unixVer": "5.07"}
 		 * }
 		 */
 		'update:modelValue': [value: any[]]
@@ -391,41 +252,25 @@
 		 * @description 排序完成后、删除完成后触发，参数为最新数组，类型为数组
 		 * @uniPlatform {
 		 *   "app": {
-		 *     "android": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.08",
-		 *       "unixVaporVer": "5.21"
-		 *     },
-		 *     "ios": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.07",
-		 *       "unixVaporVer": "5.11"
-		 *     },
-		 *     "harmony": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.07",
-		 *       "unixVaporVer": "5.07"
-		 *     }
+		 *     "android": {"unixVaporVer": "5.21"},
+		 *     "ios": {"unixVaporVer": "5.11"},
+		 *     "harmony": {"unixVaporVer": "5.07"}
 		 *   },
 		 *   "mp": {
-		 *     "weixin": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.07"
-		 *     },
-		 *     "alipay": {
-		 *       "uniVer": "x",
-		 *       "unixVer": "5.31"
-		 *     }
+		 *     "weixin": {"unixVer": "5.07"},
+		 *     "alipay": {"unixVer": "5.31"}
 		 *   },
-		 *   "web": {
-		 *     "uniVer": "x",
-		 *     "unixVer": "5.07"
-		 *   }
+		 *   "web": {"unixVer": "5.07"}
 		 * }
 		 */
 		change: [value: any[]]
 	}>()
+	// #ifndef WEB
 	const instance = getCurrentInstance()
+	// #endif
+	// #ifdef WEB
+	const dragCellRef = ref<UniElement | null>(null)
+	// #endif
 	const slots = useSlots()
 
 	const innerList = ref(props.modelValue != null ? props.modelValue.slice() : [])
@@ -434,8 +279,8 @@
 	const gridColumnCenters = ref<number[]>([])
 	const gridRowCenters = ref<number[]>([])
 	const previewItemIds = ref<number[]>([])
-	const settling = ref(false)
 	const dragging = ref(false)
+	const releasing = ref(false)
 	// TODO XXXIndex存的太多了，后续优化
 	const activeIndex = ref(-1)
 	const hoverIndex = ref(-1)
@@ -450,11 +295,13 @@
 	const activeViewTop = ref(0)
 	const dragCoordOffsetX = ref(0)
 	const dragCoordOffsetY = ref(0)
-	const nextItemId = ref(0)
+	let nextItemId = 0
 	let longPressTimer = 0
-	const longPressDuration = 350
+	let releaseTimer = 0
+	const longPressDuration = 200
 	const pressCancelDistance = 10
 	const dragActiveScale = 1.12
+	const releaseAnimationDuration = 100
 	const deleteBarHeight = 56
 
 	let touchVersion = 0
@@ -474,10 +321,6 @@
 			return 0
 		}
 		return Math.floor(currentColumn)
-	})
-
-	const containerClass = computed(() : string => {
-		return columnCount.value > 0 ? 'drag-cell-grid' : 'drag-cell-row'
 	})
 
 	const showClose = computed(() : boolean => props.showClose == true)
@@ -510,7 +353,7 @@
 		return `position: fixed; left: ${activeViewLeft.value}px; top: ${activeViewTop.value}px; width: ${sourceLayout.width}px; height: ${sourceLayout.height}px; z-index: 30; transform: translateX(${dragOffsetX.value}px) translateY(${dragOffsetY.value}px) scale(${activeDragScale.value});`
 	}
 	const getFixedActiveItemStyle = (sourceLayout : ItemLayout) : string => {
-		return `position: fixed; left: ${activeViewLeft.value}px; top: ${activeViewTop.value}px; width: ${sourceLayout.width}px; height: ${sourceLayout.height}px; z-index: 30; transition-duration: 0ms; transform: translateX(${dragOffsetX.value}px) translateY(${dragOffsetY.value}px) scale(${activeDragScale.value});`
+		return `position: fixed; left: ${activeViewLeft.value}px; top: ${activeViewTop.value}px; width: ${sourceLayout.width}px; height: ${sourceLayout.height}px; z-index: 30; transition-duration: 0ms; transform: translateX(${dragOffsetX.value}px) translateY(${dragOffsetY.value}px);`
 	}
 	const getDeletePlaceholderStyle = (baseLeft : number, baseTop : number, sourceLayout : ItemLayout) : string => {
 		return `position: absolute; left: ${baseLeft}px; top: ${baseTop}px; width: ${sourceLayout.width}px; height: ${sourceLayout.height}px; z-index: 0; transition-duration: 0ms; opacity: 0; transform: translateX(0px) translateY(0px);`
@@ -590,8 +433,8 @@
 	const buildIdList = (length : number) : number[] => {
 		const ids : number[] = []
 		for (let i = 0; i < length; i++) {
-			ids.push(nextItemId.value)
-			nextItemId.value = nextItemId.value + 1
+			ids.push(nextItemId)
+			nextItemId++
 		}
 		return ids
 	}
@@ -605,6 +448,11 @@
 
 	const resetDragState = () => {
 		clearLongPressTimer()
+		if (releaseTimer != 0) {
+			clearTimeout(releaseTimer)
+			releaseTimer = 0
+		}
+		releasing.value = false
 		dragging.value = false
 		activeIndex.value = -1
 		hoverIndex.value = -1
@@ -616,7 +464,6 @@
 		dragCoordOffsetY.value = 0
 		dragOffsetX.value = 0
 		dragOffsetY.value = 0
-		applyPreviewOrder(createIdentityOrder(innerList.value.length))
 	}
 
 	const getItemLayout = (index : number) : ItemLayout | null => {
@@ -662,6 +509,49 @@
 
 
 	function measureLayouts() : Promise<void> {
+		// #ifdef WEB
+		const dragCellElement = dragCellRef.value
+		if (dragCellElement == null) {
+			return Promise.resolve()
+		}
+		const containerRect = dragCellElement.getBoundingClientRect()
+		const height = containerRect.height
+		let top = containerRect.top
+		if (top == 0 && containerRect.bottom != null) {
+			top = containerRect.bottom - height
+		}
+		containerLayout.value = {
+			left: containerRect.left,
+			pageTop: top,
+			width: containerRect.width,
+			height
+		}
+		const nextLayouts : ItemLayout[] = []
+		const itemElements = dragCellElement.querySelectorAll('.drag-cell-item')
+		if (itemElements != null) {
+			for (let i = 0; i < itemElements.length; i++) {
+				const rect = itemElements[i].getBoundingClientRect()
+				const left = rect.left
+				const itemHeight = rect.height
+				let itemTop = rect.top
+				if (itemTop == 0 && rect.bottom != null) {
+					itemTop = rect.bottom - itemHeight
+				}
+				nextLayouts.push({
+					left,
+					pageTop: itemTop,
+					width: rect.width,
+					height: itemHeight,
+					centerX: left + rect.width / 2,
+					centerY: itemTop + itemHeight / 2
+				})
+			}
+		}
+		layouts.value = nextLayouts
+		rebuildGridAxisCache(nextLayouts)
+		return Promise.resolve()
+		// #endif
+		// #ifndef WEB
 		if (instance == null || instance.proxy == null) {
 			return Promise.resolve()
 		}
@@ -713,6 +603,7 @@
 				resolve()
 			})
 		})
+		// #endif
 	}
 
 	const syncFromModel = () => {
@@ -729,26 +620,12 @@
 		emit('change', innerList.value)
 	}
 
-	const resetItemIdsByListOrder = () => {
-		itemIds.value = createIdentityOrder(innerList.value.length)
-		applyPreviewOrder(createIdentityOrder(innerList.value.length))
-	}
-
 	watch(() : number => {
 		const list = props.modelValue
 		return list != null ? list.length : -1
 	}, (_newLength : number) => {
 		syncFromModel()
 	})
-
-	const getWebWindowTopOffset = () : number => {
-		// #ifdef WEB
-		return uni.getWindowInfo().windowTop
-		// #endif
-		// #ifndef WEB
-		return 0
-		// #endif
-	}
 
 	const buildPreviewOrder = (length : number, from : number, to : number) : number[] => {
 		const order = createIdentityOrder(length)
@@ -831,6 +708,7 @@
 	const cancelPendingPress = () => {
 		clearLongPressTimer()
 		pendingIndex.value = -1
+		touchVersion++
 	}
 
 	const setDragContext = (index : number, clientX : number, clientY : number) => {
@@ -838,7 +716,7 @@
 		startTouchY.value = clientY
 		const rect = getCurrentTargetRect(index)
 		activeViewLeft.value = rect != null ? rect.left : 0
-		activeViewTop.value = rect != null ? (rect.top + getWebWindowTopOffset()) : 0
+		activeViewTop.value = rect != null ? rect.top : 0
 	}
 
 	const getScaledDragRect = (baseLeft : number, baseTop : number, width : number, height : number, scale : number) : QueryRect => {
@@ -879,7 +757,6 @@
 		dragOffsetY.value = 0
 		dragCoordOffsetX.value = layouts.value[index].left - activeViewLeft.value
 		dragCoordOffsetY.value = layouts.value[index].pageTop - activeViewTop.value
-		settling.value = false
 		dragging.value = true
 		activeIndex.value = index
 		hoverIndex.value = index
@@ -907,10 +784,9 @@
 		const contentLeft = dragRect.left
 		const contentRight = dragRect.right != null ? dragRect.right : (dragRect.left + dragRect.width)
 		const contentBottom = dragRect.bottom != null ? dragRect.bottom : (dragRect.top + dragRect.height)
-		const normalizedContentBottom = contentBottom - getWebWindowTopOffset()
 		const windowInfo = uni.getWindowInfo()
 		const barTop = windowInfo.windowHeight - deleteBarHeight
-		const isInside = normalizedContentBottom >= barTop
+		const isInside = contentBottom >= barTop
 		if (isInside != overDeleteBar.value) {
 			overDeleteBar.value = isInside
 			if (isInside) {
@@ -918,6 +794,16 @@
 				applyPreviewOrder(createIdentityOrder(innerList.value.length))
 			}
 		}
+	}
+
+	const startDrag = (context : TouchContext, clientX : number, clientY : number) => {
+		measureLayouts().then(() => {
+			if (touchVersion !== context.version) {
+				return
+			}
+			setDragContext(context.index, clientX, clientY)
+			beginDrag(context.index, clientX, clientY)
+		})
 	}
 
 	const scheduleLongPress = (context : TouchContext, clientX : number, clientY : number) => {
@@ -928,13 +814,7 @@
 		startTouchY.value = clientY
 		longPressTimer = setTimeout(() => {
 			longPressTimer = 0
-			measureLayouts().then(() => {
-				if (touchVersion !== context.version) {
-					return
-				}
-				setDragContext(context.index, clientX, clientY)
-				beginDrag(context.index, clientX, clientY)
-			})
+			startDrag(context, clientX, clientY)
 		}, longPressDuration)
 	}
 
@@ -958,11 +838,7 @@
 		}
 	}
 
-	const finishDrag = () => {
-		if (pendingIndex.value >= 0) {
-			cancelPendingPress()
-			return
-		}
+	const completeDrag = () => {
 		if (dragging.value != true || activeIndex.value < 0) {
 			return
 		}
@@ -973,14 +849,10 @@
 		if (showClose.value == true && overDeleteBar.value == true) {
 			const nextList = innerList.value.slice()
 			nextList.splice(currentActiveIndex, 1)
-			settling.value = true
 			resetDragState()
 			innerList.value = nextList
-			resetItemIdsByListOrder()
+			itemIds.value.splice(currentActiveIndex, 1)
 			emitChange()
-			nextTick(() => {
-				settling.value = false
-			})
 			return
 		}
 		const targetIndex = hoverIndex.value
@@ -993,14 +865,31 @@
 		const movedItem = nextList.splice(currentActiveIndex, 1)[0]
 		nextList.splice(targetIndex, 0, movedItem)
 
-		settling.value = true
 		resetDragState()
 		innerList.value = nextList
-		resetItemIdsByListOrder()
 		emitChange()
-		nextTick(() => {
-			settling.value = false
-		})
+	}
+
+	const finishDrag = () => {
+		if (pendingIndex.value >= 0) {
+			cancelPendingPress()
+			return
+		}
+		if (dragging.value != true || activeIndex.value < 0 || releasing.value == true) {
+			return
+		}
+		if (activeDragScale.value == 1 || showDeleteProxy.value == true) {
+			completeDrag()
+			return
+		}
+		releasing.value = true
+		if (releaseTimer != 0) {
+			clearTimeout(releaseTimer)
+		}
+		releaseTimer = setTimeout(() => {
+			releaseTimer = 0
+			completeDrag()
+		}, releaseAnimationDuration)
 	}
 
 	const getDragPoint = (event : DragInputEvent) => {
@@ -1013,13 +902,22 @@
 	}
 
 	// #ifdef WEB
+	let pointerCaptured = false
 	const capturePointer = (event : PointerEvent) : boolean => {
-		if (event.isPrimary != true || event.button != 0) {
+		if (event.isPrimary != true) {
 			return false
 		}
 		const target = event.currentTarget as HTMLElement
 		target.setPointerCapture(event.pointerId)
-		event.preventDefault()
+		return true
+	}
+
+	const releasePointer = (event : PointerEvent) : boolean => {
+		if (event.isPrimary != true) {
+			return false
+		}
+		const target = event.currentTarget as HTMLElement
+		target.releasePointerCapture(event.pointerId)
 		return true
 	}
 	// #endif
@@ -1032,23 +930,40 @@
 		if (dragging.value == true) {
 			return
 		}
-		// #ifdef WEB
-		if (capturePointer(event) != true) {
-			return
-		}
-		// #endif
 		currentTouchContext = new TouchContext(index)
 		const touch = getDragPoint(event)
-		scheduleLongPress(currentTouchContext!, touch.clientX, touch.clientY)
+		let isMouse = false
+		// #ifdef WEB
+		// 笔也和touch走一样的等待长按逻辑
+		if (event.pointerType === 'mouse') {
+			isMouse = true
+		}
+		// #endif
+		if (isMouse) {
+			startDrag(currentTouchContext!, touch.clientX, touch.clientY)
+		} else {
+			scheduleLongPress(currentTouchContext!, touch.clientX, touch.clientY)
+		}
 	}
 
 	const onItemTouchMove = (event : DragInputEvent, index : number) => {
 		const touch = getDragPoint(event)
 		if (dragging.value == true) {
+			if (releasing.value == true) {
+				return
+			}
+			// #ifdef WEB
+			if (!pointerCaptured && capturePointer(event) != true) {
+				pointerCaptured = true
+				return
+			}
+			// #endif
 			event.preventDefault()
 			if (index != activeIndex.value) {
 				return
 			}
+			moveDrag(touch.clientX, touch.clientY)
+		} else if (pendingIndex.value == index) {
 			moveDrag(touch.clientX, touch.clientY)
 		}
 	}
@@ -1061,6 +976,12 @@
 		if (index != activeIndex.value) {
 			return
 		}
+		// #ifdef WEB
+		if (releasePointer(event) != true) {
+			pointerCaptured = false
+			return
+		}
+		// #endif
 		if (dragging.value == true) {
 			finishDrag()
 		}
@@ -1115,10 +1036,6 @@
 		transitionStyle = 'transition-duration: 0ms;'
 		// #endif
 
-		if (settling.value == true) {
-			transitionStyle = 'transition-duration: 0ms;'
-		}
-
 		const currentContainerLayout = containerLayout.value
 		if (dragging.value == true && index < layouts.value.length && currentContainerLayout != null) {
 			const sourceLayout = layouts.value[index]
@@ -1135,7 +1052,7 @@
 					return `${widthStyle}${getFixedActiveItemStyle(sourceLayout)}`
 				}
 				zIndexStyle = 'z-index: 30;'
-				transformStyle = `translateX(${dragOffsetX.value}px) translateY(${dragOffsetY.value}px) scale(${activeDragScale.value})`
+				transformStyle = `translateX(${dragOffsetX.value}px) translateY(${dragOffsetY.value}px)`
 			} else {
 				positionStyle = `position: absolute; left: ${baseLeft}px; top: ${baseTop}px; width: ${sourceLayout.width}px; height: ${sourceLayout.height}px;`
 				if (index < itemIds.value.length) {
@@ -1155,6 +1072,15 @@
 
 		return `${widthStyle}${positionStyle}${zIndexStyle}${transitionStyle}transform: ${transformStyle};`
 	}
+	const getInnerStyle = (index : number) : string => {
+		if (dragging.value == true && activeIndex.value == index) {
+			if (releasing.value == true) {
+				return `transition-duration: ${releaseAnimationDuration}ms; transform: scale(1);`
+			}
+			return `transform: scale(${activeDragScale.value});`
+		}
+		return 'transform: scale(1);'
+	}
 	const getAppendStyle = () : string => {
 		if (columnCount.value > 0) {
 			return `width: ${100 / columnCount.value}%;`
@@ -1166,6 +1092,14 @@
 	onMounted(() => {
 		itemIds.value = buildIdList(innerList.value.length)
 		applyPreviewOrder(createIdentityOrder(innerList.value.length))
+	})
+
+	onUnmounted(() => {
+		clearLongPressTimer()
+		if (releaseTimer != 0) {
+			clearTimeout(releaseTimer)
+			releaseTimer = 0
+		}
 	})
 </script>
 
@@ -1184,13 +1118,6 @@
 		width: 100%;
 		position: relative;
 		overflow: visible;
-	}
-
-	.drag-cell-row {
-		justify-content: flex-start;
-	}
-
-	.drag-cell-grid {
 		justify-content: flex-start;
 	}
 
@@ -1203,11 +1130,16 @@
 		transform-origin: center center;
 		overflow: visible;
 		/* #ifdef WEB */
-		cursor: grab;
 		touch-action: none;
 		user-select: none;
 		/* #endif */
 	}
+
+	/* #ifdef WEB */
+	.drag-cell-item-draggable {
+		cursor: grab;
+	}
+	/* #endif */
 
 	.drag-cell-append {
 		position: relative;
@@ -1223,6 +1155,7 @@
 		width: 100%;
 		height: 100%;
 		transition-property: transform;
+		transition-duration: 100ms;
 		transition-timing-function: ease;
 		transform-origin: center center;
 	}
@@ -1264,7 +1197,7 @@
 		bottom: 0;
 		height: 56px;
 		border-radius: 0px;
-		background-color: rgba(255, 59, 48, 0.92);
+		background-color: var(--uni-danger-bg, #cf5148);
 		display: flex;
 		flex-direction: row;
 		align-items: center;
@@ -1274,7 +1207,6 @@
 	}
 
 	.drag-cell-delete-bar-active {
-		background-color: rgba(209, 33, 23, 0.96);
 		transform: scale(1.02);
 	}
 

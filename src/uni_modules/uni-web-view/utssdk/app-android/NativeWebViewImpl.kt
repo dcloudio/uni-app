@@ -31,6 +31,7 @@ import android.webkit.GeolocationPermissions
 import android.webkit.JavascriptInterface
 import android.webkit.MimeTypeMap
 import android.webkit.PermissionRequest
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.SslErrorHandler
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
@@ -42,6 +43,7 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.FrameLayout
 import android.widget.Toast
+import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.FileProvider
@@ -150,6 +152,8 @@ class NativeWebViewImpl @JvmOverloads constructor(
     /** 调试模式 */
     private var mDebug = false
 
+    private var mDestroyed = false
+
     init {
         initWebView()
         addView(mWebView, LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
@@ -174,6 +178,8 @@ class NativeWebViewImpl @JvmOverloads constructor(
         mWebView.loadUrl(
             if (url.isEmpty() || url == "about:blank") {
                 "about:blank"
+            } else if (url.startsWith("javascript:")) {
+                url
             } else if (url.startsWith("https://") || url.startsWith("http://")) { // 网络网页
                 url
             } else { // 本地网页
@@ -267,10 +273,18 @@ class NativeWebViewImpl @JvmOverloads constructor(
     }
 
     fun destroy() {
+        destroyInternal(false)
+    }
+
+    private fun destroyInternal(processExit: Boolean) {
+        if (mDestroyed) return
+        mDestroyed = true
         if (mCustomViewShow) {
             (mCustomView?.parent as? ViewGroup)?.removeView(mCustomView)
             mCustomView = null
-            mCustomViewCallback?.onCustomViewHidden()
+            if (!processExit) {
+                mCustomViewCallback?.onCustomViewHidden()
+            }
             mCustomViewCallback = null
             mCustomViewShow = false
             setSystemBarsVisible(true)
@@ -279,7 +293,7 @@ class NativeWebViewImpl @JvmOverloads constructor(
         if (mAppThemeChangedListenerId != 0) {
             UTSAndroid.offAppThemeChanged(mAppThemeChangedListenerId)
         }
-        if (showProgress()) {
+        if (processExit || showProgress()) {
             (mWebViewProgressBar.parent as? ViewGroup)?.removeView(mWebViewProgressBar)
             mWebViewProgressBar.destroy()
         }
@@ -424,6 +438,14 @@ class NativeWebViewImpl @JvmOverloads constructor(
                 override fun onScaleChanged(view: WebView?, oldScale: Float, newScale: Float) {
                     super.onScaleChanged(view, oldScale, newScale)
                     mWebView.mScale = newScale
+                }
+                
+                @RequiresApi(Build.VERSION_CODES.O)
+                override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
+                    if (view != mWebView) return false
+                    mEventCallback?.onRenderProcessExit()
+                    destroyInternal(true)
+                    return true
                 }
             }
             webChromeClient = object : WebChromeClient() {
@@ -903,38 +925,60 @@ class UniInternalWebView @JvmOverloads constructor(
         }
         when (event.action) {
             MotionEvent.ACTION_DOWN -> {
+                downX = event.x
+                downY = event.y
                 lastX = event.x
                 lastY = event.y
                 parent?.requestDisallowInterceptTouchEvent(true)
             }
             MotionEvent.ACTION_MOVE -> {
-                val deltaX = abs(event.x - lastX)
-                val deltaY = abs(event.y - lastY)
-                when (mNestedScrollType) {
-                    "all" -> {
-                        if (scrollY <= 0 && event.y > lastY && deltaY > deltaX * 2
-                            || scrollY + height + NativeWebViewImpl.REACH_BOTTOM_THRESHOLD >= contentHeight * mScale && event.y < lastY && deltaY > deltaX * 2
-                            || scrollX <= 0 && event.x > lastX && deltaX > deltaY * 2
-                            || scrollX + width + NativeWebViewImpl.REACH_BOTTOM_THRESHOLD >= mContentWidth * mScale && event.x < lastX && deltaX > deltaY * 2) {
-                            parent?.requestDisallowInterceptTouchEvent(false)
-                        }
+                lastX = event.x
+                lastY = event.y
+            }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                downX = lastX
+                downY = lastY
+            }
+        }
+        return super.dispatchTouchEvent(event)
+    }
+
+    override fun overScrollBy(
+        deltaX: Int, deltaY: Int, scrollX: Int, scrollY: Int,
+        scrollRangeX: Int, scrollRangeY: Int, maxOverScrollX: Int, maxOverScrollY: Int,
+        isTouchEvent: Boolean
+    ): Boolean {
+        val clamped = super.overScrollBy(
+            deltaX, deltaY, scrollX, scrollY, scrollRangeX, scrollRangeY,
+            maxOverScrollX, maxOverScrollY, isTouchEvent
+        )
+        if (mAssociativeContainer != "nested-scroll-view") {
+            val totalScrollX = abs(lastX - downX)
+            val totalScrollY = abs(lastY - downY)
+            when (mNestedScrollType) {
+                "all" -> {
+                    if (deltaY > 0 && lastY < downY && scrollY + deltaY > scrollRangeY && totalScrollY > totalScrollX * 2
+                        || deltaY < 0 && lastY > downY && scrollY + deltaY < 0 && totalScrollY > totalScrollX * 2
+                        || deltaX > 0 && lastX < downX && scrollX + deltaX > scrollRangeX && totalScrollX > totalScrollY * 2
+                        || deltaX < 0 && lastX > downX && scrollX + deltaX < 0 && totalScrollX > totalScrollY * 2) {
+                        parent?.requestDisallowInterceptTouchEvent(false)
                     }
-                    "horizontal" -> {
-                        if (scrollX <= 0 && event.x > lastX && deltaX > deltaY * 2
-                            || scrollX + width + NativeWebViewImpl.REACH_BOTTOM_THRESHOLD >= mContentWidth * mScale && event.x < lastX && deltaX > deltaY * 2) {
-                            parent?.requestDisallowInterceptTouchEvent(false)
-                        }
+                }
+                "horizontal" -> {
+                    if (deltaX > 0 && lastX < downX && scrollX + deltaX > scrollRangeX && totalScrollX > totalScrollY * 2
+                        || deltaX < 0 && lastX > downX && scrollX + deltaX < 0 && totalScrollX > totalScrollY * 2) {
+                        parent?.requestDisallowInterceptTouchEvent(false)
                     }
-                    "vertical" -> {
-                        if (scrollY <= 0 && event.y > lastY && deltaY > deltaX * 2
-                            || scrollY + height + NativeWebViewImpl.REACH_BOTTOM_THRESHOLD >= contentHeight * mScale && event.y < lastY && deltaY > deltaX * 2) {
-                            parent?.requestDisallowInterceptTouchEvent(false)
-                        }
+                }
+                "vertical" -> {
+                    if (deltaY > 0 && lastY < downY && scrollY + deltaY > scrollRangeY && totalScrollY > totalScrollX * 2
+                        || deltaY < 0 && lastY > downY && scrollY + deltaY < 0 && totalScrollY > totalScrollX * 2) {
+                        parent?.requestDisallowInterceptTouchEvent(false)
                     }
                 }
             }
         }
-        return super.dispatchTouchEvent(event)
+        return clamped
     }
 
     fun registerContentHeightObserver() {
@@ -996,6 +1040,7 @@ interface EventCallback {
     fun onMessage(params: String, type: Number)
     fun onContentHeightChange(height: Number)
     fun onConsoleMessage(message: String, lineNumber: Number, sourceId: String)
+    fun onRenderProcessExit()
 }
 
 private class DisableMenuCallback() : ActionMode.Callback {

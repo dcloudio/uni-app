@@ -6,9 +6,9 @@
 			<text class="summary-target">current target: {{ currentTargetLabel }}</text>
 		</view>
 		<scroll-view class="toolbar-panel" direction="horizontal" :show-scrollbar="false">
-      <button class="toolbar-button" @click="scrollToItem('item-12')">滚动到 item-12</button>
-      <button class="toolbar-button" @click="scrollToItem('item-36')">滚动到 item-36</button>
-      <button class="toolbar-button" @click="resetScrollPosition">回到顶部</button>
+			<button class="toolbar-button" @click="scrollToItem('item-12')">滚动到 item-12</button>
+			<button class="toolbar-button" @click="scrollToItem('item-36')">滚动到 item-36</button>
+			<button class="toolbar-button" @click="resetScrollPosition">回到顶部</button>
 		</scroll-view>
 		<list-view
 			id="scroll-into-item-list"

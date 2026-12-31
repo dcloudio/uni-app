@@ -3,6 +3,9 @@
 完整的升级中心配置、云函数和管理后台说明请参阅
 [uni-upgrade-center](https://uniapp.dcloud.net.cn/uniCloud/upgrade-center.html)。
 
+WGT 的客户端使用方式、查版规则、差量匹配、安装流程和注意事项见
+[WGT 升级使用与规则](./wgt-upgrade-rules.md)。
+
 ## UpdateManager
 
 `UpdateManager` 统一管理检查更新、打开升级弹窗、安装完成通知、重启生效和失败事件。推荐在应用入口和业务页面复用同一个管理器实例：
@@ -23,7 +26,7 @@ if (result.hasUpdate && result.packageInfo != null) {
 
 - uni-app x 使用 `uni.openDialogPage` 打开内置升级页，打开失败时会清理临时存储。
 - 传统 App 使用 `uni.navigateTo` 打开升级页，打开失败时同样会清理临时存储。
-- HarmonyOS Next 需要传入平台升级组件作为第二个参数：`showUpdate(packageInfo, component)`。
+- 普通 HarmonyOS Next 需要传入平台升级组件作为第二个参数：`showUpdate(packageInfo, component)`；Harmony JSVM 使用 uni-app x 内置升级弹窗，不需要该组件。
 - `cloud://` 下载地址会先解析为临时 URL；解析失败时 `showUpdate` 会 reject，不会继续打开无效地址。
 - Vapor wgt 安装完成后不会自动重启，业务可调用 `applyUpdate()`，或使用 `notifyUpdateReady` 的提示策略。
 

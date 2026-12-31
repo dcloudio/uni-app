@@ -8,16 +8,25 @@
 
 	<!-- 自定义样式（单选） -->
 	<text class="uni-h4">自定义样式（单选）</text>
-	<text class="uni-info">通过 externalClass 定制单选外观：input-class 触发区、pop-class 弹层、mask-class 遮罩、cancel-class 关闭按钮、day-class
-		日期、day-selected-class 选中态。</text>
+	<text class="uni-info">通过 externalClass 定制单选外观：field-class 触发区、result-text-class 结果文字、placeholder-class 占位文字、arrow-class
+		右侧箭头、pop-class 弹层、mask-class 遮罩、cancel-class 关闭按钮、day-class 日期、day-selected-class 选中态。</text>
 	<uni-calendar-picker v-model="data.styleDate" placeholder="自定义样式" title="自定义样式"
-		input-class="custom-input" pop-class="custom-pop" mask-class="custom-mask" cancel-class="custom-cancel"
+		field-class="custom-field" result-text-class="custom-result-text" placeholder-class="custom-placeholder"
+		arrow-class="custom-picker-arrow" pop-class="custom-pop" mask-class="custom-mask" cancel-class="custom-cancel"
 		day-class="custom-day" day-selected-class="custom-selected" @change="onSingleChange" />
 	<text class="uni-log">单选值：{{ data.styleDate.length > 0 ? data.styleDate : '未选择' }}</text>
 
+	<!-- 时间戳返回值 -->
+	<text class="uni-h4">时间戳返回值</text>
+	<text class="uni-info">returnType 为 timestamp 时，v-model、update 事件与 change 事件的日期值均为毫秒时间戳；传入值同时支持 YYYY-MM-DD
+		字符串和毫秒时间戳。</text>
+	<uni-calendar-picker v-model="data.timestampDate" returnType="timestamp" placeholder="请选择日期" title="选择日期"
+		@change="onTimestampChange" />
+	<text class="uni-log">时间戳：{{ data.timestampDate > 0 ? data.timestampDate.toString() : '未选择' }}</text>
+
 	<!-- 范围选择 -->
 	<text class="uni-h4">范围选择</text>
-	<text class="uni-info">开启 range 后弹层内上下排列两个日历，共享同一份区间数据，可在一个日历中依次选择首尾，也可分别在两个日历中选择。开始和结束日期都选中后自动关闭并触发
+	<text class="uni-info">开启 range 后弹层按可用空间横排或上下排列两个日历，共享同一份区间数据，可在一个日历中依次选择首尾，也可分别在两个日历中选择。开始和结束日期都选中后自动关闭并触发
 		change；range-start-label、range-end-label 为首尾日期上方的标签文案；本示例不使用任何外部样式类。</text>
 	<uni-calendar-picker range v-model:range-start="data.rangeStart" v-model:range-end="data.rangeEnd"
 		placeholder="请选择入住和离店日期" title="选择日期范围" range-start-label="入住" range-end-label="离店"
@@ -27,10 +36,12 @@
 	<!-- 自定义样式（范围） -->
 	<text class="uni-h4">自定义样式（范围）</text>
 	<text class="uni-info">范围模式下可继续使用 year-month-class 年月标题、year-month-arrow-class 翻月箭头、week-class 星期行、week-item-class
-		星期项、range-class 区间中段、range-label-class 首尾标签、day-selected-class 首尾选中态等外部样式类；首尾选中态铺满整个单元格且不设圆角，由组件内置的首尾单侧圆角与区间中段连成整条。</text>
+		星期项、range-class 区间中段、range-label-class 首尾标签、day-selected-class 首尾选中态等外部样式类；首尾选中态铺满整个单元格且不设圆角，由组件内置的首尾单侧圆角与区间中段连成整条。range-separator
+		自定义触发区首尾日期之间的分隔文字，range-separator-class 定制其样式。</text>
 	<uni-calendar-picker range v-model:range-start="data.styledRangeStart" v-model:range-end="data.styledRangeEnd"
 		placeholder="请选择入住和离店日期" title="自定义范围样式" range-start-label="入住" range-end-label="离店"
-		year-month-class="custom-year-month" year-month-arrow-class="custom-arrow" week-class="custom-week"
+		range-separator="至" range-separator-class="custom-range-separator"
+		year-month-class="custom-year-month" year-month-arrow-class="custom-year-arrow" week-class="custom-week"
 		week-item-class="custom-week-item" range-class="custom-range" range-label-class="custom-range-label"
 		day-class="custom-day" day-selected-class="custom-range-selected" @change="onRangeChange" />
 	<text class="uni-log">范围：{{ rangeText(data.styledRangeStart, data.styledRangeEnd) }}</text>
@@ -164,6 +175,7 @@
 	type Data = {
 		basicDate : string
 		styleDate : string
+		timestampDate : number
 		rangeStart : string
 		rangeEnd : string
 		styledRangeStart : string
@@ -229,6 +241,7 @@
 	const data = reactive<Data>({
 		basicDate: '',
 		styleDate: '',
+		timestampDate: 0,
 		rangeStart: '',
 		rangeEnd: '',
 		styledRangeStart: '',
@@ -268,6 +281,10 @@
 
 	function onSingleChange(value : any) {
 		logEvent(`change：${value as string}`)
+	}
+
+	function onTimestampChange(value : any) {
+		logEvent(`change：${value as number}`)
 	}
 
 	function onRangeChange(value : any) {
@@ -343,21 +360,25 @@
 </script>
 
 <style>
+  @import '../../../common/uni-ui-common.css';
 	.button-row {
 		flex-direction: row;
 		flex-wrap: wrap;
-		margin-bottom: 8px;
+		margin: 8px 0;
+		/* #ifdef WEB */
+		overflow: visible;
+		/* #endif */
 	}
 
 	.demo-btn {
-		margin-right: 8px;
-		margin-bottom: 8px;
-		font-size: 12px;
+		align-self: flex-start;
+		margin: 0 8px 6px 0;
 	}
 
 	/* 快捷选择标题插槽：横向滚动 */
 	.quick-scroll {
 		flex: 1;
+		min-width: 0;
 		flex-direction: row;
 		overflow: hidden;
 	}
@@ -371,12 +392,12 @@
 
 	.quick-item {
 		flex-shrink: 0;
+		color: var(--uni-text, #000000);
 		margin-right: 8px;
-		padding: 4px 10px;
-		border-radius: 12px;
-		font-size: 12px;
-		color: var(--text-color, #333333);
-		background-color: var(--active-background-color, #f2f3f5);
+		padding: 6px 12px;
+		border-radius: var(--uni-field-border-radius, 5px);
+		font-size: 14px;
+		background-color: var(--uni-button-fill, #f8f8f8);
 	}
 
 	/* #ifdef WEB */
@@ -412,136 +433,151 @@
 		flex-direction: row;
 		align-items: center;
 		justify-content: space-between;
-		padding: 10px 12px;
+		min-height: var(--uni-field-min-height, 32px);
+		padding: 0px var(--uni-field-padding-left, 8px);
+		box-sizing: border-box;
 		border-width: 1px;
 		border-style: solid;
-		border-color: #7c3aed;
-		border-radius: 6px;
-		background-color: #f3e8ff;
+		border-color: var(--uni-primary-color, #007aff);
+		border-radius: var(--uni-field-border-radius, 5px);
+		background-color: var(--uni-secondary-bg, #f2f2f7);
 	}
 
 	.custom-trigger-label {
-		font-size: 13px;
-		color: #7c3aed;
+		font-size: 14px;
+		color: var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
 	}
 
 	.custom-trigger-text {
+		flex: 1;
+		min-width: 0;
+		margin-left: 8px;
+		text-align: right;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
 		font-size: 14px;
-		color: #7c3aed;
+		color: var(--uni-primary-color, #007aff);
 		font-weight: bold;
 	}
 
 	/* externalClass 自定义样式（范围） */
 	.custom-year-month {
-		color: #7c3aed;
+		color: var(--uni-primary-color, #007aff);
 		font-weight: bold;
 	}
 
-	.custom-arrow {
-		color: #7c3aed;
+	.custom-year-arrow {
+		color: var(--uni-primary-color, #007aff);
+	}
+
+	.custom-range-separator {
+		color: var(--uni-primary-color, #007aff);
+		font-weight: bold;
 	}
 
 	.custom-week {
-		border-radius: 6px;
-		background-color: #f3e8ff;
+		border-radius: var(--uni-field-border-radius, 5px);
+		background-color: var(--uni-secondary-bg, #f2f2f7);
 	}
 
 	.custom-week-item {
-		color: #7c3aed;
-		opacity: 1;
+		color: var(--uni-primary-color, #007aff);
 	}
 
 	.custom-range {
-		background-color: rgba(124, 58, 237, 0.16);
+		background-color: rgba(0, 122, 255, 0.16);
 	}
 
 	/* 范围首尾选中态：整格铺满、不加圆角，交给组件内置的首尾单侧圆角，与 range-class 连成整条 */
 	.custom-range-selected {
-		background-color: #7c3aed;
+		background-color: var(--uni-primary-color, #007aff);
 	}
 
 	.custom-range-label {
-		color: #7c3aed;
+		color: var(--uni-primary-color, #007aff);
 		font-weight: bold;
 	}
 
 	/* 确认模式预览区自定义样式 */
 	.custom-preview {
-		padding: 6px 10px;
-		border-radius: 8px;
-		background-color: #f3e8ff;
+		background-color: var(--uni-modal-secondary-bg, #f2f2f7);
+		border-top-color: var(--uni-separator, #e7e7e8);
 	}
 
 	.custom-preview-text {
-		color: #7c3aed;
+		color: var(--uni-primary-color, #007aff);
 		font-weight: bold;
 	}
 
 	/* externalClass 自定义样式（单选） */
-	.custom-input {
-		border-color: #7c3aed;
-		border-radius: 16px;
+	.custom-field {
+		border-color: var(--uni-primary-color, #007aff);
+		border-radius: var(--uni-field-border-radius, 5px);
+	}
+
+	.custom-result-text {
+		color: var(--uni-primary-color, #007aff);
+		font-weight: bold;
+	}
+
+	.custom-placeholder {
+		color: var(--uni-placeholder-text, rgba(60, 60, 67, 0.3));
+	}
+
+	.custom-picker-arrow {
+		color: var(--uni-primary-color, #007aff);
 	}
 
 	.custom-pop {
-		border-top-left-radius: 20px;
-		border-top-right-radius: 20px;
+		border-color: var(--uni-primary-color, #007aff);
 	}
 
 	.custom-mask {
-		background-color: rgba(0, 0, 0, 0.55);
+		background-color: var(--uni-sheet-overlay, rgba(0, 0, 0, 0.55));
 	}
 
 	.custom-cancel {
-		background-color: rgba(124, 58, 237, 0.1);
+		padding-left: 12px;
+		padding-right: 12px;
 	}
 
 	.custom-selected {
-		background-color: #7c3aed;
-		border-radius: 30px;
+		background-color: var(--uni-primary-color, #007aff);
+		border-radius: var(--uni-field-border-radius, 5px);
 	}
 
 	.custom-day {
 		font-weight: 500;
 	}
 
-	@media (prefers-color-scheme: dark) {
-		.custom-trigger {
-			background-color: rgba(124, 58, 237, 0.18);
-			border-color: #a78bfa;
-		}
-
-		.custom-trigger-label {
-			color: #a78bfa;
-		}
-
-		.custom-trigger-text {
-			color: #a78bfa;
-		}
-
-		.quick-item {
-			color: #ffffff;
-			background-color: #3b3b3b;
-		}
-
-		.custom-week {
-			background-color: #3b2a55;
-		}
-
-		.custom-week-item {
-			color: #a78bfa;
-		}
-
-		.custom-range {
-			background-color: rgba(124, 58, 237, 0.4);
-		}
-
-		.custom-preview {
-			background-color: #3b2a55;
-		}
-
-		.custom-preview-text {
-			color: #a78bfa;
+	/* #ifdef WEB */
+	@media (hover: hover) and (pointer: fine) {
+		.quick-item:hover {
+			background-color: var(--uni-hover-bg, rgba(0, 0, 0, 0.04));
 		}
 	}
+	/* #endif */
+	@media (prefers-color-scheme: dark) {
+		.custom-range {
+			background-color: rgba(64, 156, 255, 0.36);
+		}
+
+		.quick-item { color: var(--uni-text, #e5e5e5); }
+		.quick-item { background-color: var(--uni-button-fill, #343434); }
+		.custom-trigger, .custom-field, .custom-pop { border-color: var(--uni-primary-color, #409cff); }
+		.custom-trigger, .custom-week { background-color: var(--uni-secondary-bg, #222222); }
+		.custom-trigger-label { color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6)); }
+		.custom-trigger-text, .custom-year-month, .custom-year-arrow, .custom-range-separator, .custom-week-item, .custom-range-label, .custom-preview-text, .custom-result-text, .custom-picker-arrow { color: var(--uni-primary-color, #409cff); }
+		.custom-range-selected, .custom-selected { background-color: var(--uni-primary-color, #409cff); }
+		.custom-preview { background-color: var(--uni-modal-secondary-bg, #333333); }
+		.custom-preview { border-top-color: var(--uni-separator, #38383b); }
+		.custom-placeholder { color: var(--uni-placeholder-text, rgba(255, 255, 255, 0.35)); }
+		/* #ifdef WEB */
+		@media (hover: hover) and (pointer: fine) {
+			.quick-item:hover { background-color: var(--uni-hover-bg, rgba(255, 255, 255, 0.06)); }
+		}
+		/* #endif */
+	}
+
 </style>

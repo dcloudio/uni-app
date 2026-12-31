@@ -1,6 +1,7 @@
 export const platform_iOS : string = 'iOS';
 export const platform_Android : string = 'Android';
 export const platform_Harmony : string = 'Harmony';
+export { supportsVaporWgt, isHarmonyJSVM } from './platform-capabilities'
 
 /**
  * 对比版本号，如需要，请自行修改判断规则
@@ -46,10 +47,10 @@ export function compare(v_1 : string = '0', v_2 : string = '0') {
 }
 
 /**
- * 重启应用使新版本生效（getApp().restart 仅 Vapor Android/iOS 支持，其他模式下为空操作）
+ * 重启应用使新版本生效（Vapor Android/iOS 和 Harmony JSVM 支持，其他模式下为空操作）
  */
 export function restart() : void {
-  // #ifdef VUE3-VAPOR && APP && !APP-HARMONY
+  // #ifdef VUE3-VAPOR && APP && (!APP-HARMONY || APP-HARMONY-JSVM)
   getApp().restart()
   // #endif
   // #ifndef UNI-APP-X

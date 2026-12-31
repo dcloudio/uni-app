@@ -7,11 +7,11 @@
 global['__wxRoute'] = 'vant/info/index'
 import { VantComponent } from '../common/component';
 VantComponent({
-    props: {
-        dot: Boolean,
-        info: null,
-        customStyle: String
-    }
+		props: {
+				dot: Boolean,
+				info: null,
+				customStyle: String
+		}
 });
 export default global['__wxComponents']['vant/info/index']
 </script>

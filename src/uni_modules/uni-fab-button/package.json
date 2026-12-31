@@ -4,18 +4,18 @@
 	"version": "1.0.0",
 	"description": "uni-fab-button",
 	"isExt": true,
-  "extUrl": "https://ext.dcloud.net.cn/plugin?id=27846",
+	"extUrl": "https://ext.dcloud.net.cn/plugin?id=27846",
 	"keywords": [
-        "uni-fab-button",
-        "uni-app-x",
-        "ui",
-        "组件"
-    ],
+		"uni-fab-button",
+		"uni-app-x",
+		"ui",
+		"组件"
+],
 	"repository": "https://gitcode.com/dcloud/uni-ui-x",
 	"engines": {
 		"HBuilderX": "^5.07",
-        "uni-app-x": "^5.07",
-        "uni-app": ""
+		"uni-app-x": "^5.07",
+		"uni-app": ""
 	},
 	"directories": {
 		"example": "../../temps/example_temps"
@@ -40,8 +40,9 @@
 		},
 		"darkmode": "x",
 		"i18n": "x",
-        "widescreen": "x",
-        "npmurl": ""
+		"widescreen": "x",
+		"npmurl": "",
+		"vapor": "√"
 	},
 	"uni_modules": {
 		"dependencies": [],
@@ -64,7 +65,8 @@
 						"harmony": "√"
 					},
 					"mp": {
-						"weixin": "√"
+						"weixin": "√",
+						"alipay": "√"
 					}
 				}
 			}

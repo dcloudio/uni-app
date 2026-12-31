@@ -30,7 +30,6 @@ public:
   void updateAutoFocus(bool auto_focus);
   void updateFontSize(const std::string &value);
   void updateColor(const std::string &value);
-  void updateLineHeight(const std::string &value);
   void updateLetterSpacing(const std::string &value);
   void updateFontWeight(const std::string &value);
   void updateFontStyle(const std::string &value);
@@ -38,6 +37,7 @@ public:
   void updateTextAlign(const std::string &value);
   void updateDirection(const std::string &value);
   void updateCursorColor(const std::string &value);
+  void updateSelectionColor(const std::string &value);
   void updateHoldKeyboard(bool hold_keyboard);
   void handlePageTouchEndFocus(int touch_end_version);
   void updateFocus(bool focus);
@@ -49,6 +49,7 @@ public:
 
 private:
   void ensureInputNode();
+  void updateInteraction();
   void setStringAttribute(ArkUI_NodeAttributeType type, const std::string &value);
   void setBoolAttribute(ArkUI_NodeAttributeType type, bool value);
   void setIntAttribute(ArkUI_NodeAttributeType type, int32_t value);
@@ -93,7 +94,6 @@ private:
   float font_size_ = 16.0f;
   std::string font_size_value_;
   std::string color_;
-  std::string line_height_;
   std::string letter_spacing_;
   std::string font_weight_;
   std::string font_style_;
@@ -101,6 +101,7 @@ private:
   std::string text_align_;
   std::string direction_;
   std::string cursor_color_;
+  std::string selection_color_;
 };
 
 } // namespace uniappx::form

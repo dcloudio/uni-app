@@ -7,8 +7,8 @@
   </view>
 </template>
 
-<script lang="uts" setup>
-  import { UniProgressElement } from './global.uts'
+<script lang="ts" setup>
+  import { UniProgressElement } from './global.ts'
 
   type ActiveModeType = 'backwards' | 'forwards'
 
@@ -192,7 +192,7 @@
     activeMode: 'backwards',
     backgroundColor: '#ebebeb',
     strokeWidth: 3,
-    activeColor: '#007aff',
+    activeColor: '',
     showInfo: false,
     borderRadius: 0,
     fontSize: 12,
@@ -206,23 +206,15 @@
     }
   })
 
-  // #ifdef WEB
-  class UniCustomEvent<T> {
-    detail: T
-    constructor(type: string, detail: T) {
-      // this.type = type
-      this.detail = detail
-    }
-  }
-  // #endif
-
   type UniProgressActiveendEventDetail = {
     curPercent: number
   }
 
   class UniProgressActiveendEvent extends UniCustomEvent<UniProgressActiveendEventDetail> {
     constructor(type: string, curPercent: number) {
-      super(type, { curPercent } as UniProgressActiveendEventDetail)
+      super(type, {
+        detail: { curPercent } as UniProgressActiveendEventDetail
+      } as UniCustomEventOptions<UniProgressActiveendEventDetail>)
     }
   }
 
@@ -244,24 +236,25 @@
 
   const percentText = ref('0%')
 
-  const backgroundStyle = computed<Map<string, string>>(() => {
-    return new Map<string, string>([
-      ['background-color', props.backgroundColor],
-      ['height', props.strokeWidth + 'px'],
-      ['border-radius', props.borderRadius + 'px']
-    ])
+  const backgroundStyle = computed(() => {
+    return {
+      'background-color': props.backgroundColor,
+      'height': props.strokeWidth + 'px',
+      'border-radius': props.borderRadius + 'px'
+    }
   })
 
-  const foregroundStyle = computed<Map<string, string>>(() => {
-    return new Map<string, string>([
-      ['background-color', props.activeColor]
-    ])
+  const foregroundStyle = computed(() => {
+    if (props.activeColor) {
+      return { 'background-color': props.activeColor }
+    }
+    return {}
   })
 
-  const fontStyle = computed<Map<string, string>>(() => {
-    return new Map<string, string>([
-      ['font-size', props.fontSize + 'px']
-    ])
+  const fontStyle = computed(() => {
+    return {
+      'font-size': props.fontSize + 'px'
+    }
   })
 
   watch(() => props.percent, () => {
@@ -359,6 +352,7 @@
   }
 
   .uni-progress-fill {
+    background-color: var(--uni-primary-color);
     width: 100%;
     height: 100%;
     transform: scaleX(0);
@@ -369,7 +363,7 @@
   }
 
   .uni-progress-value {
-    color: #000000;
+    color: var(--uni-secondary-text);
     margin-left: 10px;
     text-align: right;
   }

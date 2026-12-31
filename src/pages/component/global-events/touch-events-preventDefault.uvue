@@ -1,25 +1,25 @@
 <template>
-  <view style="flex: 1;">
-    <page-head title="横向滑动时阻止默认事件，即阻止页面滚动"></page-head>
-    <view class="uni-padding-wrap uni-common-mt" style="height: 40px; align-items: center;">
-      <text>手势方向：{{direction}}</text>
-    </view>
-    <scroll-view style="flex: 1;" @scroll="onScroll">
-    	<view v-for="item in 120" :key="item" class="box" @touchstart="touchstart" @touchmove="touchmove" @touchend="touchend">
-    		{{item}}
-    	</view>
-    </scroll-view>
-  </view>
+	<view style="flex: 1;">
+		<page-head title="横向滑动时阻止默认事件，即阻止页面滚动"></page-head>
+		<view class="uni-padding-wrap uni-common-mt" style="height: 40px; align-items: center;">
+			<text>手势方向：{{direction}}</text>
+		</view>
+		<scroll-view style="flex: 1;" @scroll="onScroll">
+			<view v-for="item in 120" :key="item" class="box" @touchstart="touchstart" @touchmove="touchmove" @touchend="touchend">
+				{{item}}
+			</view>
+		</scroll-view>
+	</view>
 </template>
 
 <script setup lang="ts">
-  const scrollTop = reactive({
-    value: 0
-  })
+	const scrollTop = reactive({
+		value: 0
+	})
 
-  defineExpose({
-    scrollTop
-  })
+	defineExpose({
+		scrollTop
+	})
 
 	function getDirection(x : number, y : number) {
 		if (x > y && x > 10) {

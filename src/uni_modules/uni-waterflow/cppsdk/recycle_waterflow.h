@@ -1,5 +1,6 @@
 #pragma once
 
+#include <atomic>
 #include <cstdint>
 #include <functional>
 #include <tuple>
@@ -18,6 +19,7 @@
 #include "util/helper.h"
 #include "interface/UniCSSProperty.h"
 #include "interface/UniCSSTransform.h"
+#include "recycle_lifecycle.h"
 
 namespace recycle_waterflow {
     using namespace uniappx;
@@ -52,9 +54,11 @@ namespace recycle_waterflow {
         virtual float getItemSize(const std::string key) { return -1.0; };
 
         virtual float getItemCrossAxisSize() { return -1.0; };
-        // Lock ownership while cross-thread cleanup is pending.
-        // 异步注销期间，读取方通过 lock() 保持列表项存活。
-        std::unordered_map<std::string, std::weak_ptr<IRecycleFlowItem>> itemInstanceMap;
+        // 即使业务数据的 key 唯一，flow-item 实例 A 入池后仍保留原 key，实例 B 也可能绑定到这个 key。
+        // 如果 B 的登记覆盖了 A，B 换 key 或销毁时就会删掉这个 key 唯一的登记。
+        // A 再次显示时自身的 key 没变，因而不会触发 updateKey 重新登记，后续重排也无法向 A 下发坐标和列宽。
+        // 同一 key 下保留各实例的弱引用。同一实例只登记一次，换 key 或异步析构清理时只移除自己的记录。
+        std::unordered_multimap<std::string, std::weak_ptr<IRecycleFlowItem>> itemInstanceMap;
     };
     // common end
 
@@ -66,17 +70,18 @@ namespace recycle_waterflow {
     private:
         float offsetX = -1.0f;
         float offsetY = -1.0f;
-        uniappx::UniViewElement *viewElement = nullptr;
+        friend struct recycle::ItemBinding;
+        recycle::ItemBinding viewBinding;
         UniResizeObserver *resizeObserver = nullptr;
 
-        void setInstance(std::string key);
+        void setInstance(const std::string &key);
 
-        void removeInstance(std::string key);
+        void removeInstance(const std::string &key);
 
         std::shared_ptr<IRecycleWaterflow> getRecycleWaterflow();
 
-        void startObserve();
-
+        void clearViewElement();
+        uniappx::UniViewElement *getBoundElement() const;
         bool isCurrentElementAttached();
 
         void initSize();
@@ -100,7 +105,7 @@ namespace recycle_waterflow {
 
         void setElement(Element *element);
 
-        void updateKey(std::string key);
+        void updateKey(const std::string &key);
 
         void updateItemSize();
 
@@ -121,10 +126,9 @@ namespace recycle_waterflow {
             public UniVueComponent,
             public IRecycleWaterflow {
     private:
-        uniappx::UniScrollViewElement *scrollElement = nullptr;
-        uniappx::UniViewElement *placeholderElement = nullptr;
-        std::shared_ptr<EventListener> scrollListener = nullptr;
-        std::shared_ptr<EventListener> scrollEndListener = nullptr;
+        friend struct recycle::ScrollBinding;
+        recycle::ScrollBinding scrollBinding;
+        recycle::ViewBinding placeholder;
         UniResizeObserver *resizeObserver = nullptr;
         // Keys for items
         std::vector<std::string> keyList;
@@ -158,8 +162,9 @@ namespace recycle_waterflow {
         float containerCrossAxisSize = 0.0f;
         float itemCrossAxisSize = 0.0f;
 
-        float size = 600.0f;
-        float defaultItemSize = 150.0f;
+        float size = 0.0f;
+        float defaultItemSize = 100.0f;
+        float maxItemSize = 100.0f;
         float realScrollOffset = 0.0f;
         float scrollOffset = 0.0f;
         float lastScrollOffset = 0.0f;
@@ -167,7 +172,7 @@ namespace recycle_waterflow {
         float lastScrollOffsetForFastScrollRender = 0.0f;
         uint64_t lastScrollTimestampForFastScroll = 0;
         float minRenderOffset = 0.0f;
-        float maxRenderOffset = 600.0f;
+        float maxRenderOffset = 0.0f;
         float placeholderSize = 0.0f;
         float lastPlaceholderSize = -1.0f;
         // float cachedSize = 200.0f;
@@ -236,14 +241,6 @@ namespace recycle_waterflow {
     
         void setDestroyed(bool destroyed);
 
-        void startRootObserve();
-
-        void stopRootObserve();
-
-        void addScrollListener();
-
-        void removeScrollListener();
-
         void onScroll(const UniScrollEvent &event);
 
         void onScrollEnd();
@@ -278,7 +275,21 @@ namespace recycle_waterflow {
 
         void setScrollIntoViewKey(const std::string key);
 
+        void updateCachedSize() {
+            this->originalCachedSize = this->maxItemSize * 2;
+            if (this->cachedSizeStart > 0.0f) {
+                this->cachedSizeStart = this->originalCachedSize;
+            }
+            if (this->cachedSizeEnd > 0.0f) {
+                this->cachedSizeEnd = this->originalCachedSize;
+            }
+        }
+
     private:
+        uniappx::UniScrollViewElement *getScrollElement() const;
+
+        void clearScrollElement();
+
         // helpers
         inline float realItemSize(float size) const {
             return size < 0 ? defaultItemSize : size;

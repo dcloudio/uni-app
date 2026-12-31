@@ -1,46 +1,40 @@
 <template>
-	<!-- #ifdef APP -->
-	<scroll-view style="flex: 1;padding: 6px;">
-	<!-- #endif -->
-		<text class="uni-h2">罗盘 API</text>
-		<text class="notice">演示 `uni.startCompass`、`uni.stopCompass`、`uni.onCompassChange`、`uni.offCompassChange` 的完整流程。靠近强磁场或金属物体时数据可能抖动，可做“8”字校准。Web平台需使用https</text>
-		<text class="margin-v">先绑定监听，再启动采集，更容易观察回调是否生效。</text>
+	<text class="uni-h2">罗盘 API</text>
+	<text class="notice">演示 `uni.startCompass`、`uni.stopCompass`、`uni.onCompassChange`、`uni.offCompassChange` 的完整流程。靠近强磁场或金属物体时数据可能抖动，可做“8”字校准。Web平台需使用https</text>
+	<text class="margin-v">先绑定监听，再启动采集，更容易观察回调是否生效。</text>
 
-		<text class="uni-h3">实时信息</text>
-		<view class="panel-list">
-			<text class="panel-item" v-for="item in infoItems" :key="item.label">{{ item.label }}：{{ item.value }}</text>
-		</view>
+	<text class="uni-h3">实时信息</text>
+	<view class="panel-list">
+		<text class="panel-item" v-for="item in infoItems" :key="item.label">{{ item.label }}：{{ item.value }}</text>
+	</view>
 
-		<text class="uni-h3">当前方位</text>
-		<view class="compass-card">
-			<view class="bg-compass-line"></view>
-			<image class="bg-compass" src="/static/compass.png" :style="compassStyle" />
-			<view class="direction-center">
-				<text class="direction-value">{{ directionText }}</text>
-				<text class="direction-degree">{{ degreeText }}</text>
-			</view>
+	<text class="uni-h3">当前方位</text>
+	<view class="compass-card">
+		<view class="bg-compass-line"></view>
+		<image class="bg-compass" src="/static/compass.png" :style="compassStyle" />
+		<view class="direction-center">
+			<text class="direction-value">{{ directionText }}</text>
+			<text class="direction-degree">{{ degreeText }}</text>
 		</view>
+	</view>
 
-		<view class="uni-row">
-			<button id="btn-bind-primary-listener" class="margin-v" @tap="bindPrimaryListener">注册罗盘Change</button>
-			<button id="btn-remove-primary-listener" class="margin-v" style="margin-left: 3px;" @tap="removePrimaryListener">注销罗盘Change</button>
-		</view>
-		<view class="uni-row">
-			<button id="btn-start-compass" class="margin-v" type="primary" @tap="startCompassListen">uni.startCompass</button>
-			<button id="btn-stop-compass" class="margin-v" style="margin-left: 3px;" @tap="stopCompassListen">uni.stopCompass</button>
-		</view>
-		<text>重复绑定测试</text>
-		<view class="uni-row">
-			<button id="btn-bind-secondary-listener" class="margin-v" @tap="bindSecondaryListener">注册罗盘Change2</button>
-			<button id="btn-remove-secondary-listener" class="margin-v" style="margin-left: 3px;" @tap="removeSecondaryListener">注销罗盘Change2</button>
-		</view>
-		<text class="uni-h3">监听日志</text>
-		<view class="panel-list">
-			<text class="panel-item" v-for="item in logItems" :key="item.id">{{ item.text }}</text>
-		</view>
-	<!-- #ifdef APP -->
-	</scroll-view>
-	<!-- #endif -->
+	<view class="uni-row">
+		<button id="btn-bind-primary-listener" class="margin-v" @tap="bindPrimaryListener">注册罗盘Change</button>
+		<button id="btn-remove-primary-listener" class="margin-v" style="margin-left: 3px;" @tap="removePrimaryListener">注销罗盘Change</button>
+	</view>
+	<view class="uni-row">
+		<button id="btn-start-compass" class="margin-v" type="primary" @tap="startCompassListen">uni.startCompass</button>
+		<button id="btn-stop-compass" class="margin-v" style="margin-left: 3px;" @tap="stopCompassListen">uni.stopCompass</button>
+	</view>
+	<text>重复绑定测试</text>
+	<view class="uni-row">
+		<button id="btn-bind-secondary-listener" class="margin-v" @tap="bindSecondaryListener">注册罗盘Change2</button>
+		<button id="btn-remove-secondary-listener" class="margin-v" style="margin-left: 3px;" @tap="removeSecondaryListener">注销罗盘Change2</button>
+	</view>
+	<text class="uni-h3">监听日志</text>
+	<view class="panel-list">
+		<text class="panel-item" v-for="item in logItems" :key="item.id">{{ item.text }}</text>
+	</view>
 </template>
 
 <script setup lang="ts">
@@ -231,6 +225,10 @@
 </script>
 
 <style>
+	page {
+		padding: 6px;
+	}
+
 	.margin-v {
 		margin: 5px 0;
 	}

@@ -1,18 +1,78 @@
 <template>
 	<view
-		class="uni-easyinput"
+		class="uni-field-default"
 		:class="[
-			isFocused ? 'uni-easyinput--focused' : '',
+			fieldClass ?? '',
+			showEyeIcon || showClearIcon ? 'uni-easyinput--with-actions' : '',
 			disabled ? 'uni-easyinput--disabled' : '',
-			type == 'textarea' ? 'uni-easyinput--textarea' : ''
+			type == 'textarea' ? 'uni-easyinput--textarea' : 'uni-easyinput--input'
 		]"
 	>
 		<slot name="left"></slot>
 
+		<!-- #ifdef WEB -->
+		<view
+			class="uni-easyinput__field"
+			:class="[
+				inputClass ?? '',
+				valueClass ?? '',
+				disabled ? 'uni-value-disabled' : '',
+				type == 'textarea' ? 'uni-easyinput__textarea' : 'uni-easyinput__input',
+				type == 'textarea' && autoHeight ? 'uni-easyinput__value-auto' : '',
+				pointerFocus ? 'uni-easyinput__field--pointer-focus' : ''
+			]"
+			@pointerdown="pointerFocus = !disabled"
+			@pointercancel="pointerFocus = false"
+			@focusout="pointerFocus = false"
+		>
+			<textarea
+				v-if="type == 'textarea'"
+				class="uni-easyinput__editor uni-easyinput__editor--textarea"
+				:name="nameValue"
+				:value="currentValue"
+				:placeholder="placeholderValue"
+				:placeholder-class="placeholderClassValue"
+				:disabled="disabled == true"
+				:maxlength="maxlengthValue"
+				:focus="inputFocus"
+				:auto-height="autoHeight == true"
+				:cursor-spacing="cursorSpacingValue"
+				:adjust-position="adjustPosition == true"
+				:confirm-type="textareaConfirmType"
+				@input="onInput"
+				@focus="onFocus"
+				@blur="onBlur"
+				@confirm="onConfirm"
+				@keyboardheightchange="onKeyboardHeightChange"
+			></textarea>
+			<input
+				v-else
+				class="uni-easyinput__editor uni-easyinput__editor--input"
+				:name="nameValue"
+				:value="currentValue"
+				:type="inputType"
+				:password="type == 'password' && !passwordVisible"
+				:placeholder="placeholderValue"
+				:placeholder-class="placeholderClassValue"
+				:disabled="disabled == true"
+				:maxlength="maxlengthValue"
+				:focus="inputFocus"
+				:confirm-type="inputConfirmType"
+				:cursor-spacing="cursorSpacingValue"
+				:adjust-position="adjustPosition == true"
+				@input="onInput"
+				@focus="onFocus"
+				@blur="onBlur"
+				@confirm="onConfirm"
+				@keyboardheightchange="onKeyboardHeightChange"
+			/>
+		</view>
+		<!-- #endif -->
+		<!-- #ifndef WEB -->
 		<textarea
 			v-if="type == 'textarea'"
 			class="uni-easyinput__field uni-easyinput__textarea"
-			:class="[inputClass ?? '', disabled ? 'uni-easyinput__field--disabled' : '']"
+			:class="[inputClass ?? '', valueClass ?? '', disabled ? 'uni-value-disabled' : '']"
 			:name="nameValue"
 			:value="currentValue"
 			:placeholder="placeholderValue"
@@ -33,7 +93,7 @@
 		<input
 			v-else
 			class="uni-easyinput__field uni-easyinput__input"
-			:class="[inputClass ?? '', disabled ? 'uni-easyinput__field--disabled' : '']"
+			:class="[inputClass ?? '', valueClass ?? '', disabled ? 'uni-value-disabled' : '']"
 			:name="nameValue"
 			:value="currentValue"
 			:type="inputType"
@@ -44,6 +104,9 @@
 			:maxlength="maxlengthValue"
 			:focus="inputFocus"
 			:confirm-type="inputConfirmType"
+			<!-- #ifdef APP -->
+			:hold-keyboard="clearTouchActive"
+			<!-- #endif -->
 			:cursor-spacing="cursorSpacingValue"
 			:adjust-position="adjustPosition == true"
 			@input="onInput"
@@ -53,11 +116,13 @@
 			@keyboardheightchange="onKeyboardHeightChange"
 		/>
 
+		<!-- #endif -->
+
 		<!-- #ifndef MP-WEIXIN -->
 		<uni-icons
 			v-if="showEyeIcon"
-			class="uni-easyinput__icon"
-			:class="iconActionClass"
+			class="uni-easyinput__icon uni-easyinput__eye"
+			:class="iconClass"
 			:type="passwordVisible ? 'eye-slash-filled' : 'eye-filled'"
 			@click="onEyes"
 			<!-- #ifdef WEB -->
@@ -68,11 +133,19 @@
 		<uni-icons
 			v-if="showClearIcon"
 			class="uni-easyinput__icon"
-			:class="iconActionClass"
+			:class="iconClass"
 			type="clear"
+			<!-- #ifdef APP -->
+			@touchstart="clearTouchActive = true"
+			@touchend="releaseClearTouch"
+			@touchcancel="releaseClearTouch"
+			<!-- #endif -->
 			@click="onClear"
 			<!-- #ifdef WEB -->
 			:tabindex="disabled ? '-1' : '0'"
+			@pointerdown="pointerFocus = true"
+			@pointercancel="pointerFocus = false"
+			@mousedown.prevent
 			@keydown="onClearKeydown"
 			<!-- #endif -->
 		></uni-icons>
@@ -81,8 +154,8 @@
 		<!-- #ifdef MP-WEIXIN -->
 		<view
 			v-if="showEyeIcon"
-			class="uni-easyinput__icon uni-easyinput__icon-action"
-			:class="iconActionClass"
+			class="uni-easyinput__icon uni-easyinput__icon-action uni-easyinput__eye"
+			:class="iconClass"
 			@click="onEyes"
 		>
 			<uni-icons
@@ -92,7 +165,7 @@
 		<view
 			v-if="showClearIcon"
 			class="uni-easyinput__icon uni-easyinput__icon-action"
-			:class="iconActionClass"
+			:class="iconClass"
 			@click="onClear"
 		>
 			<uni-icons type="clear"></uni-icons>
@@ -133,7 +206,9 @@
 	 * @property {Boolean} autoHeight 多行输入框是否自动增高，仅 type 为 textarea 时生效，默认值 false
 	 * @property {Boolean} clearable 是否显示清空图标，仅对单行输入框生效，默认值 false
 	 * @property {Boolean} passwordIcon 是否显示密码显隐图标，仅 type 为 password 时生效，默认值 false
-	 * @property {String} inputClass input 或 textarea 的自定义样式类，默认值为空字符串
+	 * @property {String} fieldClass 输入框容器的自定义样式类，默认值为空字符串
+	 * @property {String} valueClass input 或 textarea 的自定义样式类，默认值为空字符串
+	 * @property {String} inputClass valueClass 的兼容样式类，推荐使用 valueClass
 	 * @property {String} placeholderClass 占位文字的自定义样式类，默认值为空字符串
 	 * @property {String} iconClass 清空和密码显隐图标的自定义样式类，默认值为空字符串
 	 * @event {Function} update:modelValue 输入内容更新时触发，参数为当前字符串值
@@ -150,6 +225,8 @@
 
 	defineOptions({
 		externalClasses: [
+			'field-class',
+			'value-class',
 			'input-class',
 			'placeholder-class',
 			'icon-class'
@@ -353,6 +430,20 @@
 	const isFocused = ref<boolean>(false)
 	const passwordVisible = ref<boolean>(false)
 	const lastChangeValue = ref<string | null>(null)
+	// #ifdef WEB
+	// 文本输入在鼠标点击后也会匹配 :focus-visible，外框只用于键盘置焦。
+	const pointerFocus = ref(false)
+	// #endif
+	// 清空可能先于原生 blur 到达，不能让随后携带旧值的 blur 撤销清空。
+	let clearPendingBlur = false
+	// #ifdef APP
+	let keyboardHidden = false
+	const clearTouchActive = ref(false)
+	function releaseClearTouch() {
+		// 页面触摸结束的默认失焦处理完成后，再恢复点击外部收键盘。
+		setTimeout(() => { clearTouchActive.value = false }, 0)
+	}
+	// #endif
 
 	const nameValue = computed((): string => props.name ?? '')
 	const placeholderValue = computed((): string => props.placeholder ?? '')
@@ -361,7 +452,7 @@
 	const inputType = computed((): string => props.type == 'password' ? 'text' : (props.type ?? 'text'))
 	const inputConfirmType = computed((): string => props.confirmType ?? 'done')
 	const placeholderClassValue = computed((): string.ClassString => {
-		return (props.placeholderClass ?? '') as string.ClassString
+		return ('uni-easyinput__placeholder ' + (props.placeholderClass ?? '')) as string.ClassString
 	})
 	const textareaConfirmType = computed((): string => {
 		const confirmType = props.confirmType
@@ -374,11 +465,6 @@
 
 	const showEyeIcon = computed((): boolean => {
 		return props.type == 'password' && props.passwordIcon == true && props.disabled != true && currentValue.value != ''
-	})
-
-	const iconActionClass = computed((): string.ClassString => {
-		const className = isFocused.value ? 'uni-easyinput__icon--focused' : ''
-		return (className == '' ? (props.iconClass ?? '') : className + ' ' + (props.iconClass ?? '')) as string.ClassString
 	})
 
 	function applyInput(value : string) {
@@ -406,13 +492,18 @@
 		if (props.disabled == true) {
 			return currentValue.value
 		}
+		clearPendingBlur = false
 		const value = event.detail.value
 		applyInput(value)
 		return value
 	}
 
 	function onFocus(event : UniInputFocusEvent | UniTextareaFocusEvent) {
+		clearPendingBlur = false
 		isFocused.value = true
+		// #ifdef APP
+		keyboardHidden = false
+		// #endif
 		lastChangeValue.value = null
 		emit('focus', event)
 	}
@@ -420,6 +511,10 @@
 	function onBlur(event : UniInputBlurEvent | UniTextareaBlurEvent) {
 		isFocused.value = false
 		inputFocus.value = false
+		if (clearPendingBlur) {
+			event.detail.value = currentValue.value
+			clearPendingBlur = false
+		}
 		const value = syncValue(event.detail.value)
 		emit('blur', event)
 		emitChange(value)
@@ -438,9 +533,17 @@
 		if (props.disabled == true) {
 			return
 		}
+		clearPendingBlur = isFocused.value
 		applyInput('')
 		lastChangeValue.value = ''
 		emit('clear')
+		if (!isFocused.value
+			// #ifdef APP
+			|| keyboardHidden
+			// #endif
+		) {
+			focusInput()
+		}
 	}
 
 	function onEyes() {
@@ -453,6 +556,7 @@
 
 	// #ifdef WEB
 	function onEyeKeydown(event : KeyboardEvent) {
+		if (event.ctrlKey || event.altKey || event.shiftKey || event.metaKey) return
 		const key = event.key as string
 		if (key == 'Enter' || key == ' ') {
 			event.preventDefault()
@@ -461,6 +565,7 @@
 	}
 
 	function onClearKeydown(event : KeyboardEvent) {
+		if (event.ctrlKey || event.altKey || event.shiftKey || event.metaKey) return
 		const key = event.key as string
 		if (key == 'Enter' || key == ' ') {
 			event.preventDefault()
@@ -470,6 +575,10 @@
 	// #endif
 
 	function onKeyboardHeightChange(event : UniInputKeyboardHeightChangeEvent) {
+		// #ifdef APP
+		// 返回键收起键盘时输入框仍可能保留焦点。
+		keyboardHidden = event.detail.height == 0
+		// #endif
 		emit('keyboardheightchange', event)
 	}
 
@@ -569,68 +678,72 @@
 </script>
 
 <style>
-	.uni-easyinput {
-		width: 100%;
-		min-width: 0;
-		min-height: 36px;
-		flex: 1;
+	.uni-field-default {
+		box-sizing: border-box;
 		flex-direction: row;
 		align-items: center;
-		box-sizing: border-box;
-		background-color: var(--list-background-color, #ffffff);
-		border-width: 1px;
-		border-style: solid;
-		border-color: var(--input-border-color, #dcdfe6);
-		border-radius: 5px;
+		min-height: var(--uni-field-min-height, 32px);
+		padding-left: var(--uni-field-padding-left, 8px);
+		padding-right: var(--uni-field-padding-left, 8px);
+		border-radius: var(--uni-field-border-radius, 5px);
+		border: 1px solid var(--uni-border,#e5e5e5);
+		background-color: var(--uni-field-fill, #ffffff);
+		/* #ifdef WEB */
 		transition-property: border-color;
 		transition-duration: 0.2s;
+		/* #endif */
 	}
 
-	.uni-easyinput--focused {
-		border-color: #496bec;
-	}
-
-	.uni-easyinput--disabled {
-		background-color: var(--active-background-color, #f7f6f6);
+	/* 单行外框包含边框共32px；内层保留原有32px输入高度，避免改变Android输入文字度量。 */
+	.uni-easyinput--input {
+		height: var(--uni-field-min-height, 32px);
 	}
 
 	.uni-easyinput--textarea {
 		align-items: flex-start;
 	}
 
-	.uni-easyinput__field {
-		position: relative;
-		flex: 1;
-		min-width: 0;
-		width: auto;
-		color: var(--text-color, #333333);
-		background-color: transparent;
-		font-size: 14px;
-		box-sizing: border-box;
+	.uni-easyinput--with-actions {
+		padding-right: 0;
 	}
 
-	.uni-easyinput__field--disabled {
-		color: var(--active-color, #d5d5d5);
+	.uni-easyinput__field {
+		font-size: 14px;
+		color: var(--uni-text, #000000);
+		flex: 1;
+		min-width: 0;
 	}
 
 	.uni-easyinput__input {
-		height: 34px;
-		padding: 0 10px;
+		height: 32px; /* TODO 其实不应该设这个值,但是目前安卓平台有bug,值小了,字的高度会往上偏 */
+	}
+
+	.uni-value-disabled {
+		color: var(--uni-disabled-text, rgba(60, 60, 67, 0.3));
+	}
+
+	.uni-easyinput__placeholder {
+		color: var(--uni-placeholder-text, rgba(60, 60, 67, 0.3));
 	}
 
 	.uni-easyinput__textarea {
 		height: 80px;
 		min-height: 80px;
 		margin: 6px 0;
-		padding: 0 10px;
-		line-height: 21px;
 	}
 
 	.uni-easyinput__icon {
-		padding: 6px 5px;
-		color: var(--arrow-color, #c0c4cc);
-		background-color: transparent;
-		font-size: 22px;
+		width: var(--uni-field-icon-size, 30px);
+		height: var(--uni-field-icon-size, 30px);
+		line-height: var(--uni-field-icon-size, 30px);
+		text-align: center;
+		flex-shrink: 0;
+		color: var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
+		font-size: 20px;
+	}
+
+	.uni-easyinput__eye {
+		font-size: 24px;
 	}
 
 	/* #ifdef MP-WEIXIN */
@@ -643,18 +756,70 @@
 	/* #endif */
 
 	/* #ifdef WEB */
+	.uni-field-default:not(.uni-bare):not(.uni-easyinput--disabled):has(.uni-easyinput__field:not(.uni-easyinput__field--pointer-focus) .uni-easyinput__editor :focus-visible) {
+		box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
+	}
+	.uni-field-default .uni-easyinput__editor:has(:focus-visible) { box-shadow: none; }
+	.uni-field-default:has(.uni-easyinput__icon:focus-visible) { overflow: visible; }
+	.uni-easyinput__icon:focus-visible { z-index: 1; }
+	.uni-easyinput__field { box-sizing: border-box; }
+	.uni-easyinput__editor {
+	    width: 100%;
+	    height: 100%;
+	    min-width: 0;
+	    min-height: 0;
+	    padding: 0;
+	    border-width: 0;
+	    background-color: transparent;
+	    font-size: inherit;
+	    color: inherit;
+	    line-height: inherit;
+	    text-align: inherit;
+	}
+	.uni-easyinput__textarea { line-height: 20px; }
+	.uni-easyinput__field.uni-easyinput__value-auto { height: auto; }
+	.uni-easyinput__value-auto .uni-easyinput__editor--textarea { height: auto; min-height: 80px; }
+	.uni-easyinput__field.uni-value-disabled { color: var(--uni-disabled-text, rgba(60, 60, 67, 0.3)); }
 	.uni-easyinput__icon {
 		cursor: pointer;
 		outline: none;
 	}
-
+	.uni-easyinput--disabled .uni-easyinput__field,
+	.uni-easyinput--disabled .uni-easyinput__icon {
+		cursor: default;
+	}
+	.uni-easyinput__icon { border-radius: 4px; }
 	.uni-easyinput__icon:focus-visible {
-		outline: 2px solid #496bec;
-		outline-offset: 1px;
+		box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
 	}
 	/* #endif */
+	.uni-field-default.uni-bare {
+		background-color: transparent;
+		border-width: 0;
+	}
 
-	.uni-easyinput__icon--focused {
-		color: #496bec;
+	@media (prefers-color-scheme: dark) {
+		.uni-field-default {
+			background-color: var(--uni-field-fill, #232323);
+			border-color: var(--uni-border, #383838);
+		}
+		.uni-easyinput__field {
+			color: var(--uni-text, rgba(255, 255, 255, 0.8));
+		}
+		.uni-value-disabled {
+			color: var(--uni-disabled-text, rgba(255, 255, 255, 0.4));
+		}
+		.uni-easyinput__placeholder {
+			color: var(--uni-placeholder-text, rgba(255, 255, 255, 0.35));
+		}
+		.uni-easyinput__icon {
+			color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6));
+		}
+	    /* #ifdef WEB */
+	    .uni-easyinput__field.uni-value-disabled { color: var(--uni-disabled-text, rgba(255, 255, 255, 0.4)); }
+		.uni-easyinput__icon:focus-visible {
+			box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
+		}
+		/* #endif */
 	}
 </style>

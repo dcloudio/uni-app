@@ -1,9 +1,7 @@
 export interface Uni {
     /**
       * 获取 APP 授权设置。
-      * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/get-app-authorize-setting.html
-      * @tutorial_uni_app_x https://doc.dcloud.net.cn/uni-app-x/api/get-app-authorize-setting.html
-      * @tutorial_uni_app https://uniapp.dcloud.net.cn/api/system/getappauthorizesetting.html
+      * @tutorial https://doc.dcloud.net.cn/uni-app-x/api/get-app-authorize-setting.html#getappauthorizesetting
       * @uniPlatform
       * {
       * 	"app": {
@@ -23,44 +21,30 @@ export interface Uni {
       * 	},
        *  "mp": {
        *    "weixin": {
-       *        "hostVer": "√",
        *        "uniVer": "√",
        *        "unixVer": "4.41"
        *    },
        *    "alipay": {
-       *        "hostVer": "√",
        *        "uniVer": "√",
        *        "unixVer": "5.31"
        *    },
        *    "baidu": {
-       *        "hostVer": "√",
-       *        "uniVer": "√",
-       *        "unixVer": "x"
+       *        "uniVer": "√"
        *    },
        *    "toutiao": {
-       *        "hostVer": "√",
-       *        "uniVer": "√",
-       *        "unixVer": "x"
+       *        "uniVer": "√"
        *    },
        *    "lark": {
-       *        "hostVer": "√",
-       *        "uniVer": "√",
-       *        "unixVer": "x"
+       *        "uniVer": "√"
        *    },
        *    "qq": {
-       *        "hostVer": "√",
-       *        "uniVer": "√",
-       *        "unixVer": "x"
+       *        "uniVer": "√"
        *    },
        *    "kuaishou": {
-       *        "hostVer": "√",
-       *        "uniVer": "√",
-       *        "unixVer": "x"
+       *        "uniVer": "√"
        *    },
        *    "jd": {
-       *        "hostVer": "√",
-       *        "uniVer": "√",
-       *        "unixVer": "x"
+       *        "uniVer": "√"
        *    }
        *  },
       *   "web": {
@@ -84,7 +68,9 @@ export type GetAppAuthorizeSettingResult = {
      *
      * @uniPlatform
      * {
+     *   "web": { "uniVer": "x", "unixVer": "x" },
      * 	"app": {
+     *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" },
      * 		"android": {
      * 			"uniVer": "x",
      * 			"unixVer": "4.25"
@@ -96,12 +82,10 @@ export type GetAppAuthorizeSettingResult = {
      * 	},
      * 	"mp": {
      * 		"weixin": {
-     * 			"hostVer": "√",
      * 			"uniVer": "√",
      * 			"unixVer": "4.41"
      * 		},
      * 		"alipay": {
-     * 			"hostVer": "√",
      * 			"uniVer": "√",
      * 			"unixVer": "5.31"
      * 		}
@@ -122,7 +106,7 @@ export type GetAppAuthorizeSettingResult = {
      */
     'not determined' |
     /**
-     * Android平台：表示没有配置[相册相关权限](https://doc.dcloud.net.cn/uni-app-x/native/permission/android_permission_adapter.html)，[权限配置详情](https://uniapp.dcloud.net.cn/tutorial/app-nativeresource-android.html#permissions)；iOS平台：当前应用没有配置相册权限描述
+     * Android平台：表示没有配置[相册相关权限](https://doc.dcloud.net.cn/uni-app-x/native/permission/android_permission_adapter.html)，[权限配置详情](https://doc.dcloud.net.cn/uni-app-x/collocation/manifest-android.html#permissions)；iOS平台：当前应用没有配置相册权限描述
      */
     'config error',
     /**
@@ -130,7 +114,9 @@ export type GetAppAuthorizeSettingResult = {
      *
      * @uniPlatform
      * {
+     *   "web": { "uniVer": "x", "unixVer": "x" },
      * 	"app": {
+     *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" },
      * 		"android": {
      * 			"uniVer": "x",
      * 			"unixVer": "4.25"
@@ -142,12 +128,10 @@ export type GetAppAuthorizeSettingResult = {
      * 	},
      * 	"mp": {
      * 		"weixin": {
-     * 			"hostVer": "√",
      * 			"uniVer": "√",
      * 			"unixVer": "4.41"
      * 		},
      * 		"alipay": {
-     * 			"hostVer": "√",
      * 			"uniVer": "√",
      * 			"unixVer": "5.31"
      * 		}
@@ -168,7 +152,7 @@ export type GetAppAuthorizeSettingResult = {
      */
     'not determined' |
     /**
-     * Android平台：表示没有配置[蓝牙相关权限](https://doc.dcloud.net.cn/uni-app-x/native/permission/android_permission_adapter.html)，[权限配置详情](https://uniapp.dcloud.net.cn/tutorial/app-nativeresource-android.html#permissions)；iOS平台：当前应用没有配置蓝牙权限描述
+     * Android平台：表示没有配置[蓝牙相关权限](https://doc.dcloud.net.cn/uni-app-x/native/permission/android_permission_adapter.html)，[权限配置详情](https://doc.dcloud.net.cn/uni-app-x/collocation/manifest-android.html#permissions)；iOS平台：当前应用没有配置蓝牙权限描述
      */
     'config error',
     /**
@@ -176,7 +160,9 @@ export type GetAppAuthorizeSettingResult = {
      *
      * @uniPlatform
      * {
+     *   "web": { "uniVer": "x", "unixVer": "x" },
      * 	"app": {
+     *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" },
      * 		"android": {
      * 			"uniVer": "√",
      * 			"unixVer": "3.9"
@@ -188,12 +174,10 @@ export type GetAppAuthorizeSettingResult = {
      * 	},
      * 	"mp": {
      * 		"weixin": {
-     * 			"hostVer": "√",
      * 			"uniVer": "√",
      * 			"unixVer": "4.41"
      * 		},
      * 		"alipay": {
-     * 			"hostVer": "√",
      * 			"uniVer": "√",
      * 			"unixVer": "5.31"
      * 		}
@@ -214,7 +198,7 @@ export type GetAppAuthorizeSettingResult = {
      */
     'not determined' |
     /**
-     * Android平台：表示没有配置 `android.permission.CAMERA` 权限，[权限配置详情](https://uniapp.dcloud.net.cn/tutorial/app-nativeresource-android.html#permissions)；iOS平台：当前应用没有配置相机权限描述
+     * Android平台：表示没有配置 `android.permission.CAMERA` 权限，[权限配置详情](https://doc.dcloud.net.cn/uni-app-x/collocation/manifest-android.html#permissions)；iOS平台：当前应用没有配置相机权限描述
      */
     'config error',
     /**
@@ -222,7 +206,9 @@ export type GetAppAuthorizeSettingResult = {
      *
      * @uniPlatform
      * {
+     *   "web": { "uniVer": "x", "unixVer": "x" },
      * 	"app": {
+     *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" },
      * 		"android": {
      * 			"uniVer": "√",
      * 			"unixVer": "3.9"
@@ -234,12 +220,10 @@ export type GetAppAuthorizeSettingResult = {
      * 	},
      * 	"mp": {
      * 		"weixin": {
-     * 			"hostVer": "√",
      * 			"uniVer": "√",
      * 			"unixVer": "4.41"
      * 		},
      * 		"alipay": {
-     * 			"hostVer": "√",
      * 			"uniVer": "√",
      * 			"unixVer": "5.31"
      * 		}
@@ -260,7 +244,7 @@ export type GetAppAuthorizeSettingResult = {
      */
     'not determined' |
     /**
-     * Android平台：表示没有配置 `android.permission.ACCESS_COARSE_LOCATION` 权限，[权限配置详情](https://uniapp.dcloud.net.cn/tutorial/app-nativeresource-android.html#permissions)；iOS平台：当前应用没有配置定位权限描述
+     * Android平台：表示没有配置 `android.permission.ACCESS_COARSE_LOCATION` 权限，[权限配置详情](https://doc.dcloud.net.cn/uni-app-x/collocation/manifest-android.html#permissions)；iOS平台：当前应用没有配置定位权限描述
      */
     'config error',
     /**
@@ -268,7 +252,13 @@ export type GetAppAuthorizeSettingResult = {
      *
      * @uniPlatform
      * {
+     *   "mp": {
+     *     "weixin": { "uniVer": "√", "unixVer": "4.41" },
+     *     "alipay": { "uniVer": "√", "unixVer": "5.31" }
+     *   },
+     *   "web": { "uniVer": "x", "unixVer": "x" },
      * 	"app": {
+     *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" },
      * 		"android": {
      * 			"uniVer": "√",
      * 			"unixVer": "3.9"
@@ -298,7 +288,9 @@ export type GetAppAuthorizeSettingResult = {
      * @type boolean
      * @uniPlatform
      * {
+     *   "web": { "uniVer": "x", "unixVer": "x" },
      * 	"app": {
+     *     "harmony": { "uniVer": "x", "unixVer": "x", "unixVaporVer": "x" },
      * 		"android": {
      * 			"uniVer": "x",
      * 			"unixVer": "x"
@@ -310,12 +302,10 @@ export type GetAppAuthorizeSettingResult = {
      * 	},
      * 	"mp": {
      * 		"weixin": {
-     * 			"hostVer": "√",
      * 			"uniVer": "√",
      * 			"unixVer": "4.41"
      * 		},
      * 		"alipay": {
-     * 			"hostVer": "√",
      * 			"uniVer": "√",
      * 			"unixVer": "5.31"
      * 		}
@@ -328,7 +318,9 @@ export type GetAppAuthorizeSettingResult = {
      *
      * @uniPlatform
      * {
+     *   "web": { "uniVer": "x", "unixVer": "x" },
      * 	"app": {
+     *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" },
      * 		"android": {
      * 			"uniVer": "√",
      * 			"unixVer": "3.9"
@@ -340,12 +332,10 @@ export type GetAppAuthorizeSettingResult = {
      * 	},
      * 	"mp": {
      * 		"weixin": {
-     * 			"hostVer": "√",
      * 			"uniVer": "√",
      * 			"unixVer": "4.41"
      * 		},
      * 		"alipay": {
-     * 			"hostVer": "√",
      * 			"uniVer": "√",
      * 			"unixVer": "5.31"
      * 		}
@@ -366,7 +356,7 @@ export type GetAppAuthorizeSettingResult = {
      */
     'not determined' |
     /**
-     * Android平台：表示没有配置 `android.permission.RECORD_AUDIO` 权限，[权限配置详情](https://uniapp.dcloud.net.cn/tutorial/app-nativeresource-android.html#permissions)；iOS平台：当前应用没有配置麦克风权限描述
+     * Android平台：表示没有配置 `android.permission.RECORD_AUDIO` 权限，[权限配置详情](https://doc.dcloud.net.cn/uni-app-x/collocation/manifest-android.html#permissions)；iOS平台：当前应用没有配置麦克风权限描述
      */
     'config error',
     /**
@@ -374,7 +364,9 @@ export type GetAppAuthorizeSettingResult = {
      *
      * @uniPlatform
      * {
+     *   "web": { "uniVer": "x", "unixVer": "x" },
      * 	"app": {
+     *     "harmony": { "uniVer": "4.31", "unixVer": "4.61", "unixVaporVer": "5.0" },
      * 		"android": {
      * 			"uniVer": "√",
      * 			"unixVer": "3.9"
@@ -386,12 +378,10 @@ export type GetAppAuthorizeSettingResult = {
      * 	},
      * 	"mp": {
      * 		"weixin": {
-     * 			"hostVer": "√",
      * 			"uniVer": "√",
      * 			"unixVer": "4.41"
      * 		},
      * 		"alipay": {
-     * 			"hostVer": "√",
      * 			"uniVer": "√",
      * 			"unixVer": "5.31"
      * 		}
@@ -420,7 +410,9 @@ export type GetAppAuthorizeSettingResult = {
      *
      * @uniPlatform
      * {
+     *   "web": { "uniVer": "x", "unixVer": "x" },
      * 	"app": {
+     *     "harmony": { "uniVer": "x", "unixVer": "x", "unixVaporVer": "x" },
      * 		"android": {
      * 			"uniVer": "x",
      * 			"unixVer": "x"
@@ -432,12 +424,10 @@ export type GetAppAuthorizeSettingResult = {
      * 	},
      * 	"mp": {
      * 		"weixin": {
-     * 			"hostVer": "√",
      * 			"uniVer": "√",
      * 			"unixVer": "4.41"
      * 		},
      * 		"alipay": {
-     * 			"hostVer": "√",
      * 			"uniVer": "√",
      * 			"unixVer": "5.31"
      * 		}
@@ -466,7 +456,9 @@ export type GetAppAuthorizeSettingResult = {
      *
      * @uniPlatform
      * {
+     *   "web": { "uniVer": "x", "unixVer": "x" },
      * 	"app": {
+     *     "harmony": { "uniVer": "x", "unixVer": "x", "unixVaporVer": "x" },
      * 		"android": {
      * 			"uniVer": "x",
      * 			"unixVer": "x"
@@ -478,12 +470,10 @@ export type GetAppAuthorizeSettingResult = {
      * 	},
      * 	"mp": {
      * 		"weixin": {
-     * 			"hostVer": "√",
      * 			"uniVer": "√",
      * 			"unixVer": "4.41"
      * 		},
      * 		"alipay": {
-     * 			"hostVer": "√",
      * 			"uniVer": "√",
      * 			"unixVer": "5.31"
      * 		}
@@ -512,7 +502,9 @@ export type GetAppAuthorizeSettingResult = {
      *
      * @uniPlatform
      * {
+     *   "web": { "uniVer": "x", "unixVer": "x" },
      * 	"app": {
+     *     "harmony": { "uniVer": "x", "unixVer": "x", "unixVaporVer": "x" },
      * 		"android": {
      * 			"uniVer": "x",
      * 			"unixVer": "x"
@@ -524,12 +516,10 @@ export type GetAppAuthorizeSettingResult = {
      * 	},
      * 	"mp": {
      * 		"weixin": {
-     * 			"hostVer": "√",
      * 			"uniVer": "√",
      * 			"unixVer": "4.41"
      * 		},
      * 		"alipay": {
-     * 			"hostVer": "√",
      * 			"uniVer": "√",
      * 			"unixVer": "5.31"
      * 		}
@@ -558,6 +548,7 @@ export type GetAppAuthorizeSettingResult = {
      *
      * @uniPlatform
      * {
+     *   "web": { "uniVer": "x", "unixVer": "x" },
      * 	"app": {
      * 		"android": {
      * 			"uniVer": "x",
@@ -574,12 +565,10 @@ export type GetAppAuthorizeSettingResult = {
      * 	},
      * 	"mp": {
      * 		"weixin": {
-     * 			"hostVer": "√",
      * 			"uniVer": "√",
      * 			"unixVer": "4.41"
      * 		},
      * 		"alipay": {
-     * 			"hostVer": "√",
      * 			"uniVer": "√",
      * 			"unixVer": "5.31"
      * 		}
@@ -608,6 +597,11 @@ export type GetAppAuthorizeSettingResult = {
      *
      * @uniPlatform
      * {
+     *   "mp": {
+     *     "weixin": { "uniVer": "x", "unixVer": "x" },
+     *     "alipay": { "uniVer": "x", "unixVer": "x" }
+     *   },
+     *   "web": { "uniVer": "x", "unixVer": "x" },
      * 	"app": {
      * 		"android": {
      * 			"uniVer": "x",
@@ -647,6 +641,11 @@ export type GetAppAuthorizeSettingResult = {
      *
      * @uniPlatform
      * {
+     *   "mp": {
+     *     "weixin": { "uniVer": "x", "unixVer": "x" },
+     *     "alipay": { "uniVer": "x", "unixVer": "x" }
+     *   },
+     *   "web": { "uniVer": "x", "unixVer": "x" },
      * 	"app": {
      * 		"android": {
      * 			"uniVer": "x",
@@ -682,6 +681,11 @@ export type GetAppAuthorizeSettingResult = {
      *
      * @uniPlatform
      * {
+     *   "mp": {
+     *     "weixin": { "uniVer": "x", "unixVer": "x" },
+     *     "alipay": { "uniVer": "x", "unixVer": "x" }
+     *   },
+     *   "web": { "uniVer": "x", "unixVer": "x" },
      * 	"app": {
      * 		"android": {
      * 			"uniVer": "x",

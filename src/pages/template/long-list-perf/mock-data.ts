@@ -62,8 +62,8 @@ function generateData(): ListItemData[] {
 
 let _mockListData: ListItemData[] | null = null
 export function generateMockList() {
-  if (_mockListData == null) {
-    _mockListData = generateData()
-  }
-  return _mockListData!
+	if (_mockListData == null) {
+		_mockListData = generateData()
+	}
+	return _mockListData!
 }

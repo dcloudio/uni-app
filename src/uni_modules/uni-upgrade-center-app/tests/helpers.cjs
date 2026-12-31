@@ -25,8 +25,17 @@ const modes = {
   uni1: ['APP', 'APP-ANDROID', 'APP-PLUS'],
   nvue: ['APP', 'APP-ANDROID', 'APP-PLUS', 'APP-NVUE'],
   harmony: ['APP', 'APP-HARMONY'],
-  'x-harmony': ['APP', 'APP-HARMONY', 'UNI-APP-X', 'VUE3-VAPOR']
+  'x-harmony': ['APP', 'APP-HARMONY', 'UNI-APP-X', 'VUE3-VAPOR'],
+  'x-harmony-jsvm': ['APP', 'APP-HARMONY', 'APP-HARMONY-JSVM', 'UNI-APP-X', 'VUE3-VAPOR']
 };
+
+function platformCapabilities(flags) {
+  return {
+    supportsVaporWgt: flags.has('VUE3-VAPOR') && flags.has('APP') &&
+      (!flags.has('APP-HARMONY') || flags.has('APP-HARMONY-JSVM')),
+    isHarmonyJSVM: flags.has('APP-HARMONY-JSVM')
+  };
+}
 
 function preprocess(source, flags) {
   const stack = [];
@@ -98,6 +107,7 @@ function packageInfo(overrides = {}) {
 function createHarness(mode, options = {}) {
   assert.ok(modes[mode], '未知 mode: ' + mode);
   const flags = new Set(modes[mode]);
+  const capabilities = platformCapabilities(flags);
   const state = {
     downloads: [], dialogs: [], navigation: [], storage: [], removed: [], storageData: new Map(),
     modals: [], installs: [], verifies: [], failed: [], checked: [], wgtInstalls: [], ready: [],
@@ -125,6 +135,8 @@ function createHarness(mode, options = {}) {
   };
   const modules = {
     './call-check-version': { default: check, isWgtPackage: info => info != null && info.type === 'wgt' },
+    './wgt-log': { logWgtInstall() {} },
+    './platform-capabilities': capabilities,
     './': { restart }, './verify-package': { verifyPackageSha256: verify },
     './download': { probeFileSize() {}, createUpgradeDownloadTask: download }, './install-wgt': wgt,
     '@/uni_modules/uts-progressNotification': {
@@ -192,7 +204,7 @@ function createHarness(mode, options = {}) {
       '../../utils/call-check-version': modules['./call-check-version'],
       '../../utils/update-manager': managerExports, '../utils/update-manager': managerExports,
       '../../utils/verify-package': modules['./verify-package'], '../../utils/install-wgt': wgt,
-      '../../utils': { platform_iOS: 'iOS', platform_Android: 'Android', platform_Harmony: 'Harmony', restart, probeFileSize() {} },
+       '../../utils': { platform_iOS: 'iOS', platform_Android: 'Android', platform_Harmony: 'Harmony', restart, probeFileSize() {}, ...capabilities },
       '../utils': { platform_iOS: 'iOS', platform_Android: 'Android', platform_Harmony: 'Harmony', compare: (a, b) => a === b ? 0 : -1, createUpgradeDownloadTask: download }
     };
     if (flags.has('UNI-APP-X')) {

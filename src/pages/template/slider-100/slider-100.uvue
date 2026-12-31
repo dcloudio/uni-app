@@ -1,12 +1,12 @@
 <template>
-    <!-- #ifndef MP -->
-    <fps v-if="autoData.showFps" />
-    <!-- #endif -->
-    <page-head :title="title"></page-head>
-    <view class="grid-view">
-      <slider ref="sliderRef" class="slider" v-for="(_, index) in 100" :key="index" @changing="sliderChanging"
-        @change="sliderChange" :value="sliderValue" thumb-class="thumbclass"/>
-    </view>
+		<!-- #ifndef MP -->
+		<fps v-if="autoData.showFps" />
+		<!-- #endif -->
+		<page-head :title="title"></page-head>
+		<view class="grid-view">
+			<slider ref="sliderRef" class="slider" v-for="(_, index) in 100" :key="index" @changing="sliderChanging"
+				@change="sliderChange" :value="sliderValue" thumb-class="thumbclass"/>
+		</view>
 </template>
 
 <script setup lang="ts">
@@ -17,47 +17,47 @@ const sliderRef = ref<UniSliderElement[]>([])
 
 
 function updateSliderValue(value: number) {
-  // #ifndef MP
-  // NOTE 跳过vue框架，直接修改原生组件
-  sliderRef.value.forEach((item) => {
-    item.value = value
-  })
-  // #endif
+	// #ifndef MP
+	// NOTE 跳过vue框架，直接修改原生组件
+	sliderRef.value.forEach((item) => {
+		item.value = value
+	})
+	// #endif
 
-  // #ifdef MP
-  sliderValue.value = value
-  // #endif
+	// #ifdef MP
+	sliderValue.value = value
+	// #endif
 }
 
 function sliderChange(e: UniSliderChangeEvent) {
-  updateSliderValue(e.detail.value)
+	updateSliderValue(e.detail.value)
 }
 
 function sliderChanging(e: UniSliderChangeEvent) {
-  updateSliderValue(e.detail.value)
+	updateSliderValue(e.detail.value)
 }
 
 // 自动化测试
 const updateSliderValueTest = (value : number) => {
-  sliderValue.value = value
+	sliderValue.value = value
 }
 defineExpose({updateSliderValueTest, autoData})
 </script>
 
 <style>
-  .grid-view {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
+	.grid-view {
+		flex-direction: row;
+		flex-wrap: wrap;
+	}
 
-  .slider {
-    width: 25%;
-    margin: 1px 0px;
-  }
+	.slider {
+		width: 25%;
+		margin: 1px 0px;
+	}
 
-  .thumbclass {
-  	width: 16px;
-  	height: 16px;
-  	border-radius: 8px;
-  }
+	.thumbclass {
+		width: 16px;
+		height: 16px;
+		border-radius: 8px;
+	}
 </style>

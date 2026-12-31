@@ -260,6 +260,14 @@ test('Harmony 组件 show 保留 true/pkg 原参数，新增第 3 个可选 cont
   assert.equal(received.pkg, info);
 });
 
+test('Harmony JSVM WGT 使用 uni-app x dialog page，不要求 Harmony 组件', async () => {
+  const { manager, state } = createHarness('x-harmony-jsvm');
+  const info = packageInfo({ type: 'wgt', platform: ['Harmony'], is_update_prompt: false, is_silently: false });
+  await manager.showUpdate(info);
+  assert.equal(state.dialogs.length, 1);
+  assert.equal(state.navigation.length, 0);
+});
+
 for (const mode of ['vdom', 'uni1']) {
   test(mode + ': popup 打开失败清理本次 key 并发 prompt 失败事件', async () => {
     const { manager, state } = createHarness(mode, { openFails: true });

@@ -1,0 +1,108 @@
+<template>
+	<text class="uni-title-text">caret-color</text>
+	<text class="uni-comment uni-theme-text">设置文本插入光标的颜色。切换 caret-color 的值后，点击 input、textarea 或 editor 输入框，观察插入光标颜色。</text>
+
+	<enum-data-checkbox :items="caretColorItems" :model-value="data.caretColorIndex" title="caret-color 取值"
+		:compact="true" :show-toast="false" @change="onCaretColorChange"></enum-data-checkbox>
+	<text class="current-value">当前值：{{data.caretColor}}</text>
+
+	<view class="demo-item">
+		<text class="demo-title">input（caret-color: {{data.caretColor}}）</text>
+		<input id="caret-color-input" class="caret-input" :style="{ caretColor: data.caretColor }"
+			value="点击查看插入光标" />
+	</view>
+
+	<view class="demo-item">
+		<text class="demo-title">textarea（caret-color: {{data.caretColor}}）</text>
+		<textarea id="caret-color-textarea" class="caret-textarea" :style="{ caretColor: data.caretColor }"
+			value="点击查看插入光标，可以输入多行文字。" />
+	</view>
+
+	<view class="demo-item">
+		<text class="demo-title">editor（caret-color: {{data.caretColor}}）</text>
+		<editor id="caret-color-editor" class="caret-editor" :style="{ caretColor: data.caretColor }"
+			placeholder="点击查看插入光标" />
+	</view>
+</template>
+
+<script setup lang="ts">
+	import { ItemType } from '@/components/enum-data-checkbox/enum-data-checkbox-types'
+
+	const caretColorItems: ItemType[] = [
+		{ value: 0, name: 'auto' },
+		{ value: 1, name: '#e64340' }
+	]
+
+	const data = reactive({
+		caretColor: 'auto',
+		caretColorIndex: 0
+	})
+
+	const onCaretColorChange = (index: number) => {
+		const selectedItem = caretColorItems.find((item): boolean => item.value === index)
+		if (selectedItem != null) {
+			data.caretColor = selectedItem.name
+			data.caretColorIndex = index
+		}
+	}
+
+	defineExpose({
+		data,
+		onCaretColorChange
+	})
+</script>
+
+<style>
+	page{
+		padding: 0 15px;
+		margin-top: 15px;
+		margin-bottom: 15px;
+	}
+
+	.current-value {
+		margin: 0 12px;
+		font-size: 14px;
+		color: var(--text-color, #333333);
+	}
+
+	.demo-item {
+		margin-top: 16px;
+		padding: 12px;
+		border-radius: 8px;
+		background-color: var(--list-background-color, #ffffff);
+	}
+
+	.demo-title {
+		margin-bottom: 8px;
+		font-size: 15px;
+		color: var(--text-color, #333333);
+	}
+
+	.caret-input,
+	.caret-textarea,
+	.caret-editor {
+		box-sizing: border-box;
+		width: 100%;
+		padding: 10px;
+		border-width: 1px;
+		border-style: solid;
+		border-color: var(--border-color, #e5e5e5);
+		border-radius: 4px;
+		background-color: var(--background-color, #ffffff);
+		color: var(--text-color, #333333);
+		font-size: 16px;
+	}
+
+	.caret-input {
+		height: 44px;
+	}
+
+	.caret-textarea {
+		height: 100px;
+	}
+
+	.caret-editor {
+		height: 120px;
+		min-height: 0px;
+	}
+</style>

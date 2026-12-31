@@ -1,0 +1,297 @@
+<template>
+	<scroll-view class="page" :scroll-top="scrollTop" :show-scrollbar="false">
+		<view class="content">
+			<view class="summary">
+				<text class="summary-title">当前视口 {{ viewportWidth }} × {{ viewportHeight }} px</text>
+				<text class="description">旋转设备或调整窗口，观察 CSS 媒体查询结果。绿色表示满足，灰色表示不满足。</text>
+				<text class="description">App 按页面内容区域计算，Web 按浏览器布局视口计算，小程序按宿主提供的显示区域计算。</text>
+			</view>
+
+			<view v-if="showGroup('orientation')" class="group group-orientation">
+				<text class="section-title">视口方向</text>
+				<view class="condition">
+					<text class="label">纵向 · 高 ≥ 宽</text>
+					<text class="status matched portrait">条件满足</text>
+					<text class="status unmatched portrait-unmatched">条件不满足</text>
+				</view>
+				<view class="condition">
+					<text class="label">横向 · 宽 &gt; 高</text>
+					<text class="status matched landscape">条件满足</text>
+					<text class="status unmatched landscape-unmatched">条件不满足</text>
+				</view>
+				<view class="condition">
+					<text class="label">方向特征存在</text>
+					<text class="status matched orientation-boolean">条件满足</text>
+					<text class="status unmatched orientation-boolean-unmatched">条件不满足</text>
+				</view>
+				<view class="condition">
+					<text class="label">非纵向</text>
+					<text class="status matched not-portrait">条件满足</text>
+					<text class="status unmatched not-portrait-unmatched">条件不满足</text>
+				</view>
+				<view class="condition">
+					<text class="label">横向且宽 ≥ 600px</text>
+					<text class="status matched landscape-width">条件满足</text>
+					<text class="status unmatched landscape-width-unmatched">条件不满足</text>
+				</view>
+			</view>
+
+			<view v-if="showGroup('aspect-ratio')" class="group group-aspect-ratio">
+				<text class="section-title">视口宽高比</text>
+				<view class="condition">
+					<text class="label">宽高比 = 1/1</text>
+					<text class="status matched aspect-ratio">条件满足</text>
+					<text class="status unmatched aspect-ratio-unmatched">条件不满足</text>
+				</view>
+				<view class="condition">
+					<text class="label">宽高比 ≥ 1/1</text>
+					<text class="status matched min-aspect-ratio">条件满足</text>
+					<text class="status unmatched min-aspect-ratio-unmatched">条件不满足</text>
+				</view>
+				<view class="condition">
+					<text class="label">宽高比 ≤ 1/1</text>
+					<text class="status matched max-aspect-ratio">条件满足</text>
+					<text class="status unmatched max-aspect-ratio-unmatched">条件不满足</text>
+				</view>
+				<view class="condition">
+					<text class="label">1/1 &lt; 宽高比 ≤ 16/9</text>
+					<text class="status matched range-aspect-ratio">条件满足</text>
+					<text class="status unmatched range-aspect-ratio-unmatched">条件不满足</text>
+				</view>
+				<view class="condition">
+					<text class="label">宽高比特征存在</text>
+					<text class="status matched aspect-ratio-boolean">条件满足</text>
+					<text class="status unmatched aspect-ratio-boolean-unmatched">条件不满足</text>
+				</view>
+			</view>
+
+			<view v-if="showGroup('layout')" class="group group-layout">
+				<text class="section-title">宽屏布局 · 宽 ≥ 600px 时并排</text>
+				<view class="columns">
+					<view class="card"><text class="card-title">区域 A</text></view>
+					<view class="card"><text class="card-title">区域 B</text></view>
+				</view>
+			</view>
+
+			<view v-if="showGroup('width')" class="group group-width">
+				<text class="section-title">宽度条件</text>
+				<view class="condition">
+					<text class="label">宽度 ≥ 600px</text>
+					<text class="status matched min-width">条件满足</text>
+					<text class="status unmatched min-width-unmatched">条件不满足</text>
+				</view>
+				<view class="condition">
+					<text class="label">宽度 ≤ 600px</text>
+					<text class="status matched max-width">条件满足</text>
+					<text class="status unmatched max-width-unmatched">条件不满足</text>
+				</view>
+				<view class="condition">
+					<text class="label">600px ≤ 宽度 &lt; 1000px</text>
+					<text class="status matched range-width">条件满足</text>
+					<text class="status unmatched range-width-unmatched">条件不满足</text>
+				</view>
+			</view>
+
+			<view v-if="showGroup('height')" class="group group-height">
+				<text class="section-title">高度条件</text>
+				<view class="condition">
+					<text class="label">高度 ≥ 500px</text>
+					<text class="status matched min-height">条件满足</text>
+					<text class="status unmatched min-height-unmatched">条件不满足</text>
+				</view>
+				<view class="condition">
+					<text class="label">高度 ≤ 500px</text>
+					<text class="status matched max-height">条件满足</text>
+					<text class="status unmatched max-height-unmatched">条件不满足</text>
+				</view>
+				<view class="condition">
+					<text class="label">500px ≤ 高度 ≤ 1000px</text>
+					<text class="status matched range-height-wide">条件满足</text>
+					<text class="status unmatched range-height-wide-unmatched">条件不满足</text>
+				</view>
+				<view v-if="activeGroup" class="condition">
+					<text class="label">500px ≤ 高度 ≤ 800px</text>
+					<text class="status matched range-height">条件满足</text>
+					<text class="status unmatched range-height-unmatched">条件不满足</text>
+				</view>
+			</view>
+
+			<view v-if="showGroup('combination')" class="group group-combination">
+				<text class="section-title">组合条件 · 单位 px</text>
+				<view class="condition">
+					<text class="label">宽和高均大于 0</text>
+					<text class="status matched boolean">条件满足</text>
+					<text class="status unmatched boolean-unmatched">条件不满足</text>
+				</view>
+				<view class="condition">
+					<text class="label">宽 ≥ 600 且高 ≥ 500</text>
+					<text class="status matched and">条件满足</text>
+					<text class="status unmatched and-unmatched">条件不满足</text>
+				</view>
+				<view class="condition">
+					<text class="label">宽 ≥ 600 或高 ≥ 500</text>
+					<text class="status matched or">条件满足</text>
+					<text class="status unmatched or-unmatched">条件不满足</text>
+				</view>
+				<view class="condition">
+					<text class="label">宽 ≥ 600 且 (高 ≥ 500 或 ≤ 400)</text>
+					<text class="status matched nested">条件满足</text>
+					<text class="status unmatched nested-unmatched">条件不满足</text>
+				</view>
+				<view class="condition">
+					<text class="label">非 (宽 ≥ 600)</text>
+					<text class="status matched not">条件满足</text>
+					<text class="status unmatched not-unmatched">条件不满足</text>
+				</view>
+			</view>
+
+			<!-- 同一设备的页面内容高度和浏览器视口高度可能跨过 800px，单独验证此边界。 -->
+			<view v-if="!activeGroup" class="group">
+				<text class="section-title">视口高度边界</text>
+				<view class="condition">
+					<text class="label">500px ≤ 高度 ≤ 800px</text>
+					<text class="status matched range-height">条件满足</text>
+					<text class="status unmatched range-height-unmatched">条件不满足</text>
+				</view>
+			</view>
+		</view>
+	</scroll-view>
+</template>
+
+<script setup lang="ts">
+	import { getMediaViewport } from './viewport.uts'
+
+	const viewportWidth = ref(0)
+	const viewportHeight = ref(0)
+	const activeGroup = ref('')
+
+	onLoad((options : OnLoadOptions) => {
+		activeGroup.value = options.group ?? ''
+	})
+
+	function showGroup(name : string) {
+		return !activeGroup.value || activeGroup.value == name
+	}
+
+	function setMediaGroup(name : string) {
+		activeGroup.value = name
+	}
+
+	function updateViewport() {
+		const viewport = getMediaViewport()
+		viewportWidth.value = viewport.width
+		viewportHeight.value = viewport.height
+	}
+
+	onReady(updateViewport)
+	onResize(updateViewport)
+
+	const scrollTop = ref(0)
+
+	// 自动化截图分段滚动，避免依赖各端不同的元素滚动接口。
+	function setScrollTop(value : number) {
+		scrollTop.value = value
+	}
+
+	defineExpose({ setScrollTop, setMediaGroup, getMediaViewport })
+</script>
+
+<style>
+	@import './media-page.css';
+	@import './media-conditions.css';
+
+	.columns { flex-direction: column; padding: 0 8px 8px; }
+	.card { height: 44px; margin: 4px; border-radius: 6px; background-color: var(--tips-background-color, #dbeafe); justify-content: center; align-items: center; }
+	.card-title { font-size: 14px; line-height: 20px; color: var(--tips-color, #1e40af); }
+
+	@media (500px <= height <= 1000px) {
+		.range-height-wide { display: flex; }
+		.range-height-wide-unmatched { display: none; }
+	}
+	@media (min-width: 600px) {
+		.columns { flex-direction: row; }
+		.card { flex: 1; }
+		.min-width { display: flex; }
+		.min-width-unmatched { display: none; }
+	}
+	@media (max-width: 600px) {
+		.max-width { display: flex; }
+		.max-width-unmatched { display: none; }
+	}
+	@media (600px <= width < 1000px) {
+		.range-width { display: flex; }
+		.range-width-unmatched { display: none; }
+	}
+	@media (min-height: 500px) {
+		.min-height { display: flex; }
+		.min-height-unmatched { display: none; }
+	}
+	@media (max-height: 500px) {
+		.max-height { display: flex; }
+		.max-height-unmatched { display: none; }
+	}
+	@media (500px <= height <= 800px) {
+		.range-height { display: flex; }
+		.range-height-unmatched { display: none; }
+	}
+	@media (width) and (height) {
+		.boolean { display: flex; }
+		.boolean-unmatched { display: none; }
+	}
+	@media (min-width: 600px) and (min-height: 500px) {
+		.and { display: flex; }
+		.and-unmatched { display: none; }
+	}
+	@media (min-width: 600px) or (min-height: 500px) {
+		.or { display: flex; }
+		.or-unmatched { display: none; }
+	}
+	@media ((min-width: 600px) and ((min-height: 500px) or (max-height: 400px))) {
+		.nested { display: flex; }
+		.nested-unmatched { display: none; }
+	}
+	@media not (min-width: 600px) {
+		.not { display: flex; }
+		.not-unmatched { display: none; }
+	}
+	@media (orientation: portrait) {
+		.portrait { display: flex; }
+		.portrait-unmatched { display: none; }
+	}
+	@media (orientation: landscape) {
+		.landscape { display: flex; }
+		.landscape-unmatched { display: none; }
+	}
+	@media (orientation) {
+		.orientation-boolean { display: flex; }
+		.orientation-boolean-unmatched { display: none; }
+	}
+	@media not (orientation: portrait) {
+		.not-portrait { display: flex; }
+		.not-portrait-unmatched { display: none; }
+	}
+	@media (orientation: landscape) and (min-width: 600px) {
+		.landscape-width { display: flex; }
+		.landscape-width-unmatched { display: none; }
+	}
+	@media (aspect-ratio: 1/1) {
+		.aspect-ratio { display: flex; }
+		.aspect-ratio-unmatched { display: none; }
+	}
+	@media (min-aspect-ratio: 1/1) {
+		.min-aspect-ratio { display: flex; }
+		.min-aspect-ratio-unmatched { display: none; }
+	}
+	@media (max-aspect-ratio: 1/1) {
+		.max-aspect-ratio { display: flex; }
+		.max-aspect-ratio-unmatched { display: none; }
+	}
+	@media (1/1 < aspect-ratio <= 16/9) {
+		.range-aspect-ratio { display: flex; }
+		.range-aspect-ratio-unmatched { display: none; }
+	}
+	@media (aspect-ratio) {
+		.aspect-ratio-boolean { display: flex; }
+		.aspect-ratio-boolean-unmatched { display: none; }
+	}
+</style>
