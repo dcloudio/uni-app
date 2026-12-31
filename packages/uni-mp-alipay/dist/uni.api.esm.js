@@ -1525,6 +1525,16 @@ function createSelectorQuery() {
             return this;
         };
     }
+    else {
+        const oldIn = query.in;
+        query.in = function (component) {
+            // 支付宝原生 in 只支持自定义组件实例，不支持页面实例
+            if ((component === null || component === void 0 ? void 0 : component.$mpType) === 'page') {
+                return this;
+            }
+            return oldIn.call(this, component);
+        };
+    }
     return query;
 }
 function createIntersectionObserver(component, options) {

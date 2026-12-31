@@ -677,6 +677,7 @@
 
   .uni-button-text {
     text-align: center;
+    align-content: center;
     padding: 0 14px;
   }
 
