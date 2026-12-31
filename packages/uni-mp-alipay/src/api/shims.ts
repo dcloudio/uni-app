@@ -119,6 +119,15 @@ export function createSelectorQuery() {
     ;(query as any).in = function () {
       return this
     }
+  } else {
+    const oldIn = (query as any).in
+    ;(query as any).in = function (component: any) {
+      // 支付宝原生 in 只支持自定义组件实例，不支持页面实例
+      if (component?.$mpType === 'page') {
+        return this
+      }
+      return oldIn.call(this, component)
+    }
   }
   return query
 }
