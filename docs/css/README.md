@@ -266,7 +266,6 @@ app平台由于暂不支持::before、::after伪元素，字体图标需使用un
 | border-right-color | #000000 | currentcolor | currentcolor |
 | border-top-color | #000000 | currentcolor | currentcolor |
 | box-sizing | border-box | border-box | content-box |
-| color | #000000 | canvastext | canvastext |
 | display | flex | flex | inline |
 | flex | none | none | initial |
 | flex-direction | column | column | row |
