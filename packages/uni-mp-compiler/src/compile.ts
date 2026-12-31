@@ -26,6 +26,7 @@ import { transformText } from './transforms/vText'
 import { transformAttr } from './transforms/transformAttr'
 import { transformVBindAttrs } from './transforms/transformVBindAttrs'
 import { FILTER_MODULE_NAME } from './transforms/utils'
+import { transformHitSlop } from './transforms/transformHitSlop'
 
 export type TransformPreset = [
   NodeTransform[],
@@ -54,6 +55,7 @@ export function getBaseTransformPreset({
   if (!skipTransformIdentifier) {
     nodeTransforms.push(transformIdentifier)
   }
+  nodeTransforms.push(transformHitSlop)
   nodeTransforms.push(transformElement)
   nodeTransforms.push(transformComponent)
   if (prefixIdentifiers) {

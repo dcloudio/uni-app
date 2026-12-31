@@ -18,8 +18,8 @@ import type { VBindAttrsEventDirectiveNode } from './vOn'
 const V_BIND_ATTRS = '$attrs'
 
 export const transformVBindAttrs: NodeTransform = (node, context) => {
-  // 仅在 uni-app-x 微信/支付宝小程序下兜底处理原生节点的 v-bind="$attrs"，
-  // 这样可以避免误伤 uni-app 以及 uni-app-x 的其他平台。
+  // 仅在 uni-app-x 微信/支付宝小程序下兜底处理原生节点的 v-bind="$attrs"。
+  // MP 原生节点不支持通用 v-bind="obj"，hit-slop 也不在这里单独扩展，避免形成半套属性透传规则。
   if (!supportVBindAttrs(context) || !isPlainElementNode(node)) {
     return
   }

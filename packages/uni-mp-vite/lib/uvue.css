@@ -340,3 +340,21 @@ radio .wx-radio-wrapper {
   /* 使用overflow: clip避免其拥有滚动机制，阻止sticky-header吸顶 */
   overflow: clip;
 }
+/* #ifdef MP-WEIXIN || MP-ALIPAY */
+/*
+ * hit-slop 使用伪元素扩展命中区域。自身需要建立定位上下文并放开
+ * overflow，否则绝对定位的伪元素无法覆盖自身边界。自身被裁剪的子内容
+ * 可能溢出，父元素的 overflow 规则仍然生效。position:relative 也会让
+ * 自身成为绝对子元素的定位参考系。
+ */
+.uni-hit-slop {
+  position: relative;
+  overflow: visible;
+}
+
+.uni-hit-slop::before {
+  content: '';
+  position: absolute;
+  inset: var(--uni-hit-slop-inset);
+}
+/* #endif */

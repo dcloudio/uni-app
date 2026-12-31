@@ -120,6 +120,30 @@ function sR (newValue, oldValue, _ownerInstance, instance) {
   instance.setDOMProperty(properties)
 }
 
+function hs (value) {
+  var top = 0
+  var right = 0
+  var bottom = 0
+  var left = 0
+  if (typeof value === 'number' && isFinite(value)) {
+    top = right = bottom = left = value
+  } else if (typeof value === 'string' && value !== '') {
+    var number = Number(value)
+    if (isFinite(number)) top = right = bottom = left = number
+  } else if (value && typeof value === 'object') {
+    top = hitSlopValue(value.top)
+    right = hitSlopValue(value.right)
+    bottom = hitSlopValue(value.bottom)
+    left = hitSlopValue(value.left)
+  }
+  if (top === 0 && right === 0 && bottom === 0 && left === 0) return ''
+  return '--uni-hit-slop-inset:' + (-top) + 'px ' + (-right) + 'px ' + (-bottom) + 'px ' + (-left) + 'px'
+}
+
+function hitSlopValue (value) {
+  return typeof value === 'number' && isFinite(value) ? value : 0
+}
+
 var CLASS_MASK_APP = 1
 var CLASS_MASK_PAGE = 1 << 1
 var CLASS_MASK_COMPONENT = 1 << 2
@@ -210,6 +234,7 @@ export default {
   sS,
   sA,
   sR,
+  hs,
   c: cls,
   h: hoverClass,
 }
