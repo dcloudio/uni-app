@@ -14,9 +14,7 @@
 | 4.0 | 4.41 | 5.31 | 5.08 | 5.08 | 4.61 |
 
 
-picker组件其实是基于[picker-view组件](picker-view.md)封装了一个弹出形态。
-
-5.08版本以前的Android/iOS平台可改用[picker-view组件](picker-view.md)、或[uni.showActionSheet](../api/action-sheet.md)。
+在web和App平台，picker组件其实是dialogPage里放了一个[picker-view组件](picker-view.md)。
 
 如需选择省、市、区等多级数据，可使用级联选择组件 [uni-data-picker-x](https://ext.dcloud.net.cn/plugin?id=30451)。该插件适用于 uni-app x 5.33 及以上版本，支持蒸汽模式。
 
