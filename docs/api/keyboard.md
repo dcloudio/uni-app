@@ -116,7 +116,7 @@
 
 ## uni.onKeyboardAnimationChange(callback) @onkeyboardanimationchange
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.device.keyboard.onKeyboardAnimationChange>)
+[issues](<https://issues.dcloud.net.cn/?mid=api.device.keyboard.onKeyboardAnimationChange>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-keyboard>)
 
 
 监听键盘弹出或收起时动画的进度变化事件
@@ -158,7 +158,7 @@
 
 ## uni.offKeyboardAnimationChange(callback?) @offkeyboardanimationchange
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.device.keyboard.offKeyboardAnimationChange>)
+[issues](<https://issues.dcloud.net.cn/?mid=api.device.keyboard.offKeyboardAnimationChange>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-keyboard>)
 
 
 移除键盘动画进度变化事件的监听函数

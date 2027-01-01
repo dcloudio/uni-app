@@ -1,6 +1,6 @@
 ## uni.openLocation(options) @openlocation
 
-[issues](<https://issues.dcloud.net.cn/?mid=api.location.openLocation>) | [源码](<https://github.com/dcloudio/uni-app/tree/uni-app-x-alpha/src/uni_modules/uni-openLocation>)
+[issues](<https://issues.dcloud.net.cn/?mid=api.location.openLocation>)
 
 
 ::: warning 注意
