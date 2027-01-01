@@ -16,7 +16,6 @@
 			@pointermove="onItemTouchMove($event, index)"
 			@pointerup="onItemTouchEnd($event, index)"
 			@pointercancel="onItemTouchEnd($event, index)"
-			:tabindex="'0'"
 			<!-- #endif -->
 			<!-- #ifndef WEB -->
 			@touchstart="onItemTouchStart($event, index)"
@@ -45,28 +44,21 @@
 				<slot name="handle" :item="item" :index="index"></slot>
 			</view>
 			<!-- #ifdef WEB -->
-			<view
-				v-if="showClose && dragging != true"
-				class="drag-cell-remove"
-				@pointerdown.stop="noop"
-				@click.stop="onRemoveItem(index)"
-				>
-				<uni-icons type="closeempty" class="drag-cell-remove-icon"></uni-icons>
-			</view>
+			<text v-if="showClose && dragging != true" @pointerdown.stop="noop" @click.stop="onRemoveItem(index)"
+			class="uni-drag-cell-close-icon" :class="closeIconClass" hover-class="uni-drag-cell-close-icon-hover" >{{'\uE650'}}</text>
 			<!-- #endif -->
 		</view>
 		<view v-if="showAppendSlot && dragging != true" class="drag-cell-append" :style="getAppendStyle()">
 			<slot name="append"></slot>
 		</view>
-		<view v-if="showDeleteBar" class="drag-cell-delete-bar" :class="overDeleteBar ? 'drag-cell-delete-bar-active' : ''">
-			<text class="drag-cell-delete-text">{{ deleteBarText }}</text>
-		</view>
+		<text v-if="showCloseBar" class="uni-drag-cell-close-bar-text" :class="closeBarClass"
+		>{{ closeBarText }}</text>
 		<!-- #ifdef (APP-ANDROID || APP-IOS) && !VUE3-VAPOR || APP && VUE3-VAPOR -->
 		<view
-			v-if="showDeleteProxy"
-			class="drag-cell-delete-proxy"
+			v-if="showCloseBarProxy"
+			class="uni-drag-cell-close-proxy"
 			:style="getDeleteProxyStyle()">
-			<view class="drag-cell-delete-proxy-inner">
+			<view class="uni-drag-cell-close-proxy-inner">
 				<slot :item="innerList[activeIndex]" :index="activeIndex"></slot>
 			</view>
 		</view>
@@ -131,6 +123,10 @@
 		width: number,
 		height: number
 	}
+
+	defineOptions({
+		externalClasses: ['close-icon-class', 'close-bar-class']
+	})
 
 	const props = defineProps({
 		/**
@@ -233,6 +229,46 @@
 		handleMode: {
 			type: Boolean,
 			default: false
+		},
+		/**
+		 * @description PC 平台鼠标悬停在 item 上时右上角删除图标（close-icon）的 externalClass，仅 Web 平台生效
+		 * @default ""
+		 * @uniPlatform {
+		 *   "app": {
+		 *     "android": {"unixVaporVer": "5.21"},
+		 *     "ios": {"unixVaporVer": "5.11"},
+		 *     "harmony": {"unixVaporVer": "5.07"}
+		 *   },
+		 *   "mp": {
+		 *     "weixin": {"unixVer": "5.07"},
+		 *     "alipay": {"unixVer": "5.31"}
+		 *   },
+		 *   "web": {"unixVer": "5.07"}
+		 * }
+		 */
+		closeIconClass: {
+			type: String,
+			default: ''
+		},
+		/**
+		 * @description 触屏下拖动到底部删除时底部删除条（close-bar）的 externalClass
+		 * @default ""
+		 * @uniPlatform {
+		 *   "app": {
+		 *     "android": {"unixVaporVer": "5.21"},
+		 *     "ios": {"unixVaporVer": "5.11"},
+		 *     "harmony": {"unixVaporVer": "5.07"}
+		 *   },
+		 *   "mp": {
+		 *     "weixin": {"unixVer": "5.07"},
+		 *     "alipay": {"unixVer": "5.31"}
+		 *   },
+		 *   "web": {"unixVer": "5.07"}
+		 * }
+		 */
+		closeBarClass: {
+			type: String,
+			default: ''
 		}
 	})
 
@@ -295,7 +331,7 @@
 	const startTouchX = ref(0)
 	const startTouchY = ref(0)
 	const pendingIndex = ref(-1)
-	const overDeleteBar = ref(false)
+	const overCloseBar = ref(false)
 	const containerLayout = ref<ContainerLayout | null>(null)
 	const activeViewLeft = ref(0)
 	const activeViewTop = ref(0)
@@ -334,7 +370,7 @@
 	const showClose = computed(() : boolean => props.showClose == true)
 	const showAppendSlot = computed(() : boolean => props.showAppend == true && slots['append'] != null)
 	const handleModeEnabled = computed(() : boolean => props.handleMode == true && slots['handle'] != null)
-	const showDeleteBar = computed(() : boolean => showClose.value && dragging.value && isMouseDrag.value != true)
+	const showCloseBar = computed(() : boolean => showClose.value && dragging.value && isMouseDrag.value != true)
 	const activeDragScale = computed(() : number => {
 		return handleModeEnabled.value ? 1 : dragActiveScale
 	})
@@ -343,8 +379,8 @@
 	// 安卓平台非蒸汽模式切换为fixed时会触发touchcancel。蒸汽模式scroll-view内的元素由fixed切换为非fixed无法回到原位置（Bug待修复）。iOS平台切换为fixed后无法通过preventDefault阻止滚动。
 	useDeleteProxyForDeleteDrag = true
 	// #endif
-	const showDeleteProxy = computed(() : boolean => {
-		return useDeleteProxyForDeleteDrag && showDeleteBar.value == true && activeIndex.value >= 0 && activeIndex.value < innerList.value.length
+	const showCloseBarProxy = computed(() : boolean => {
+		return useDeleteProxyForDeleteDrag && showCloseBar.value == true && activeIndex.value >= 0 && activeIndex.value < innerList.value.length
 	})
 	const containerStyle = computed(() : string => {
 		const currentContainerLayout = containerLayout.value
@@ -354,7 +390,7 @@
 		return ''
 	})
 	const getDeleteProxyStyle = () : string => {
-		if (showDeleteProxy.value != true || activeIndex.value < 0 || activeIndex.value >= layouts.value.length) {
+		if (showCloseBarProxy.value != true || activeIndex.value < 0 || activeIndex.value >= layouts.value.length) {
 			return 'display: none;'
 		}
 		const sourceLayout = layouts.value[activeIndex.value]
@@ -406,8 +442,8 @@
 	}
 
 	const deleteBarLocale = getDeleteBarLocale()
-	const deleteBarText = computed(() : string => {
-		return overDeleteBar.value ? deleteBarLocale.active : deleteBarLocale.idle
+	const closeBarText = computed(() : string => {
+		return overCloseBar.value ? deleteBarLocale.active : deleteBarLocale.idle
 	})
 
 	const createIdentityOrder = (length : number) : number[] => {
@@ -466,7 +502,7 @@
 		activeIndex.value = -1
 		hoverIndex.value = -1
 		pendingIndex.value = -1
-		overDeleteBar.value = false
+		overCloseBar.value = false
 		activeViewLeft.value = 0
 		activeViewTop.value = 0
 		dragCoordOffsetX.value = 0
@@ -771,7 +807,7 @@
 		dragging.value = true
 		activeIndex.value = index
 		hoverIndex.value = index
-		overDeleteBar.value = false
+		overCloseBar.value = false
 		applyPreviewOrder(createIdentityOrder(innerList.value.length))
 	}
 
@@ -786,8 +822,8 @@
 	}
 
 	const updateDeleteBarState = () => {
-		if (showDeleteBar.value != true || activeIndex.value < 0 || activeIndex.value >= layouts.value.length) {
-			overDeleteBar.value = false
+		if (showCloseBar.value != true || activeIndex.value < 0 || activeIndex.value >= layouts.value.length) {
+			overCloseBar.value = false
 			return
 		}
 		const sourceLayout = layouts.value[activeIndex.value]
@@ -795,11 +831,18 @@
 		const contentLeft = dragRect.left
 		const contentRight = dragRect.right != null ? dragRect.right : (dragRect.left + dragRect.width)
 		const contentBottom = dragRect.bottom != null ? dragRect.bottom : (dragRect.top + dragRect.height)
-		const windowInfo = uni.getWindowInfo()
-		const barTop = windowInfo.windowHeight - deleteBarHeight
+		let windowHeight = 0
+		// #ifdef WEB
+		// getBoundingClientRect 与 fixed 定位的删除条均使用浏览器视口坐标，uni.getWindowInfo().windowHeight 会扣除顶部导航栏高度
+		windowHeight = window.innerHeight
+		// #endif
+		// #ifndef WEB
+		windowHeight = uni.getWindowInfo().windowHeight
+		// #endif
+		const barTop = windowHeight - deleteBarHeight
 		const isInside = contentBottom >= barTop
-		if (isInside != overDeleteBar.value) {
-			overDeleteBar.value = isInside
+		if (isInside != overCloseBar.value) {
+			overCloseBar.value = isInside
 			if (isInside) {
 				hoverIndex.value = activeIndex.value
 				applyPreviewOrder(createIdentityOrder(innerList.value.length))
@@ -834,7 +877,7 @@
 			dragOffsetX.value = clientX - startTouchX.value
 			dragOffsetY.value = clientY - startTouchY.value
 			updateDeleteBarState()
-			if (overDeleteBar.value != true) {
+			if (overCloseBar.value != true) {
 				updateHoverIndex()
 			}
 			return
@@ -857,7 +900,7 @@
 		if (showClose.value == true) {
 			updateDeleteBarState()
 		}
-		if (showClose.value == true && overDeleteBar.value == true) {
+		if (showClose.value == true && overCloseBar.value == true) {
 			const nextList = innerList.value.slice()
 			nextList.splice(currentActiveIndex, 1)
 			resetDragState()
@@ -889,7 +932,7 @@
 		if (dragging.value != true || activeIndex.value < 0 || releasing.value == true) {
 			return
 		}
-		if (activeDragScale.value == 1 || showDeleteProxy.value == true) {
+		if (activeDragScale.value == 1 || showCloseBarProxy.value == true) {
 			completeDrag()
 			return
 		}
@@ -1173,7 +1216,7 @@
 		cursor: grab;
 	}
 
-	.drag-cell-remove {
+	/* .drag-cell-remove {
 		position: absolute;
 		right: 4px;
 		top: 4px;
@@ -1195,13 +1238,45 @@
 		line-height: 12px;
 		font-size: 12px;
 		text-align: center;
-		color: #ffffff;
+	} */
+
+	.uni-drag-cell-close-icon {
+		font-family: uni-icon;
+		font-size: 10px;
+		font-weight: bold;
+		position: absolute;
+		right: 0px;
+		top: 0px;
+		display: none;
+		padding: 3px;
+		border-radius: 50%;
+		/* background-color: rgba(60, 60, 67, 0.6); */
+		/* background-color: var(--uni-hover-bg); */
+		background: rgba(0, 0, 0, 0.55);
+		color: #eee;
+		border: 0.5px solid rgba(255, 255, 255, 0.25);
+		/* box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25); */
+		/* z-index: 3; */
+		/* transition: background-color 0.15s ease, transform 0.10s ease, border-color 0.15s ease; */
+		cursor: pointer;
 	}
 
 	@media (hover: hover) and (pointer: fine) {
-		.drag-cell-item:hover .drag-cell-remove {
+		.drag-cell-item:hover .uni-drag-cell-close-icon {
 			display: flex;
 		}
+	}
+	/* 鼠标移上去 */
+	.uni-drag-cell-close-icon:hover {
+		/* background-color: var(--uni-hover-bg); */
+		/* background: rgba(0, 0, 0, 0.75);*/
+		transform: scale(1.04);
+		/* border-color: rgba(0, 0, 0, 0.45); */
+		color: #fff;
+	}
+	/* 鼠标键盘按下 */
+	.uni-drag-cell-close-icon-hover{
+		background: rgba(0, 0, 0, 0.75);
 	}
 	/* #endif */
 
@@ -1234,41 +1309,29 @@
 		transform: scale(1.08);
 	}
 
-
-	.drag-cell-delete-bar {
+	.uni-drag-cell-close-bar-text {
 		position: fixed;
 		left: 0;
 		right: 0;
 		bottom: 0;
 		height: 56px;
-		border-radius: 0px;
-		background-color: var(--uni-danger-bg, #cf5148);
-		display: flex;
-		flex-direction: row;
-		align-items: center;
-		justify-content: center;
+		background-color: var(--uni-danger-bg, #fa6363);
+		/* background-color: #fa6363; */
 		transform: translateY(0px);
 		z-index: 20;
-	}
-
-	.drag-cell-delete-bar-active {
-		transform: scale(1.02);
-	}
-
-	.drag-cell-delete-text {
-		font-size: 16px;
 		font-weight: bold;
-		color: #ffffff;
+		color: var(--uni-text-on-primary,#fff);
 		text-align: center;
+		align-content: center;
 	}
 
-	.drag-cell-delete-proxy {
+	.uni-drag-cell-close-proxy {
 		position: fixed;
 		z-index: 30;
 		overflow: visible;
 	}
 
-	.drag-cell-delete-proxy-inner {
+	.uni-drag-cell-close-proxy-inner {
 		display: flex;
 		flex-direction: column;
 		width: 100%;
@@ -1285,10 +1348,3 @@
 		z-index: 25;
 	}
 </style>
-
-
-
-
-
-
-

@@ -1,6 +1,6 @@
 <template>
 	<text class="uni-h4">示例 1：标签拖拽排序</text>
-	<text class="uni-info">长按标签后可拖拽排序，点击标签可拿到 item 和 index</text>
+	<text class="uni-info">触屏下长按标签后可拖拽排序，非触屏鼠标可直接拖动。点击标签可拿到 item 和 index</text>
 	<uni-drag-cell v-model="data.tagList" style="gap: 10px;" @change="onTagChange">
 		<template #default="{ item, index }">
 			<view class="tag-item" @click="clickItem(item as string, index as number)">
@@ -11,7 +11,7 @@
 	<text class="uni-log">当前顺序：{{ data.tagList.join(', ') }}</text>
 
 	<text class="uni-h4">示例 2：宫格拖拽排序（3 列）</text>
-	<text class="uni-info">通过样式设置 display: grid 与 grid-template-columns 实现 3 列宫格，长按宫格项后可拖拽排序</text>
+	<text class="uni-info">通过样式设置 display: grid 与 grid-template-columns 实现 3 列宫格，触屏下需长按宫格项后可拖拽排序</text>
 	<uni-drag-cell v-model="data.gridList3" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;" @change="onGridChange">
 		<template #default="{ item }">
 			<view class="grid-item">
@@ -22,7 +22,7 @@
 	<text class="uni-log">当前顺序：{{ getGridNames(data.gridList3) }}</text>
 
 	<text class="uni-h4">示例 3：列表拖拽排序（1 列）</text>
-	<text class="uni-info">通过样式设置 display: grid 与单列 grid-template-columns 实现列表布局，长按列表项后可拖拽排序</text>
+	<text class="uni-info">通过样式设置 display: grid 与单列 grid-template-columns 实现列表布局，触屏下需长按列表项后可拖拽排序</text>
 	<uni-drag-cell v-model="data.gridList4" style="display: grid; grid-template-columns: 1fr; gap: 8px;" @change="onGridChange">
 		<template #default="{ item }">
 			<view class="grid-item-small">
@@ -33,7 +33,7 @@
 	<text class="uni-log">当前顺序：{{ getGridNames(data.gridList4) }}</text>
 
 	<text class="uni-h4">示例 4：可新增并删除的标签</text>
-	<text class="uni-info">长按标签可排序，拖到底部可删除，点击 + 可输入并新增标签</text>
+	<text class="uni-info">触屏下需长按标签可排序，拖到底部可删除；鼠标环境直接拖动，右上角悬浮删除图标；点击 + 可输入并新增标签</text>
 	<uni-drag-cell v-model="data.deleteList" :show-close="true" :show-append="true" style="gap: 10px;" @change="onDeleteChange">
 		<template #default="{ item }">
 			<view class="tag-item-delete">
@@ -50,7 +50,7 @@
 	<text class="uni-log">剩余：{{ data.deleteList.length }} 项</text>
 
 	<text class="uni-h4">示例 5：带删除功能的图标宫格</text>
-	<text class="uni-info">长按后可拖动图标宫格项，并支持拖到底部删除</text>
+	<text class="uni-info">触屏下长按后可拖动图标宫格项，拖到底部可删除，鼠标环境直接拖动，右上角悬浮删除图标</text>
 	<uni-drag-cell v-model="data.iconGridList" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;" :show-close="true" @change="onIconGridChange">
 		<template #default="{ item }">
 			<view class="icon-grid-item">
@@ -64,7 +64,7 @@
 	<text class="uni-log">当前顺序：{{ getIconNames(data.iconGridList) }}</text>
 
 	<text class="uni-h4">示例 6：九宫格图片选择</text>
-	<text class="uni-info">点击 + 选择图片，支持拖拽排序，也支持拖到底部删除</text>
+	<text class="uni-info">点击 + 选择图片，支持拖拽排序，触屏下拖到底部可删除，鼠标环境右上角悬浮删除图标</text>
 	<uni-drag-cell v-model="data.imageList" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;" :show-close="true"
 		:show-append="data.imageList.length < maxImageCount" @change="onImageChange">
 		<template #default="{ item, index }">
@@ -81,7 +81,7 @@
 	<text class="uni-log">已选择：{{ data.imageList.length }}/{{ maxImageCount }}</text>
 
 	<text class="uni-h4">示例 7：手柄拖拽排序</text>
-	<text class="uni-info">开启手柄模式后，不需要长按，只能拖动右侧手柄进行排序</text>
+	<text class="uni-info">开启手柄模式后，触屏下也无需长按，直接拖动右侧手柄进行排序</text>
 	<uni-drag-cell v-model="data.handleList" style="display: grid; grid-template-columns: 1fr; gap: 8px;" :handle-mode="true" @change="onHandleListChange">
 		<template #default="{ item, index }">
 			<view class="handle-demo-item">
@@ -108,6 +108,18 @@
 	</uni-drag-cell>
 	<text class="uni-log">update:modelValue 次数：{{ data.updateModelCount }}</text>
 
+	<text class="uni-h4">示例 9：自定义删除图标与删除条样式</text>
+	<text id="drag-cell-custom-class-anchor" class="uni-info">通过 close-icon-class 自定义鼠标悬停删除图标样式（仅 Web 平台），通过 close-bar-class 自定义触屏拖动到底部时删除条样式</text>
+	<uni-drag-cell id="drag-cell-custom-class" v-model="data.customClassList" style="gap: 10px;" :show-close="true"
+		close-icon-class="custom-close-icon" close-bar-class="custom-close-bar" @change="onCustomClassChange">
+		<template #default="{ item }">
+			<view class="tag-item-delete custom-class-item">
+				<text class="tag-text">{{ item as string }}</text>
+			</view>
+		</template>
+	</uni-drag-cell>
+	<text class="uni-log">当前顺序：{{ data.customClassList.join(', ') }}</text>
+
 	<view style="height: 50px;"></view>
 </template>
 
@@ -125,7 +137,8 @@
 		imageList: string[],
 		handleList: string[],
 		updateModelList: string[],
-		updateModelCount: number
+		updateModelCount: number,
+		customClassList: string[]
 	}
 
 	const data = reactive<Data>({
@@ -162,7 +175,8 @@
 		imageList: [],
 		handleList: ['微信支付', '支付宝', 'Apple Pay'],
 		updateModelList: ['苹果', '香蕉', '橙子'],
-		updateModelCount: 0
+		updateModelCount: 0,
+		customClassList: ['样式A', '样式B', '样式C', '样式D']
 	})
 
 	const clickItem = (item : string, index : number) => {
@@ -201,6 +215,10 @@
 	const onUpdateModelValue = (list : string[]) => {
 		data.updateModelCount += 1
 		console.log('update:modelValue:', list)
+	}
+
+	const onCustomClassChange = (list : string[]) => {
+		console.log('custom class list changed:', list)
 	}
 
 	const promptAddDeleteTag = () => {
@@ -319,8 +337,8 @@
 <style>
   @import '../../../common/uni-ui-common.css';
 	.tag-item {
-		display: flex;
 		flex-direction: column;
+		justify-content: center;
 		background-color: var(--uni-primary-color, #007aff);
 		border-radius: 4px;
 		padding: 8px 16px;
@@ -329,6 +347,7 @@
 	.tag-text {
 		color: #ffffff;
 		font-size: 14px;
+		align-content: center;
 	}
 
 	.tag-item-delete {
@@ -506,6 +525,17 @@
 		color: var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
 		font-size: 24px;
 		font-weight: bold;
+	}
+
+	.custom-close-icon {
+		background-color: #007aff;
+	}
+
+	.custom-close-bar {
+		background-color: #2b6cb0;
+		color: #ffffff;
+		font-size: 15px;
+		border-radius: 12px 12px 0 0;
 	}
 
 	@media (prefers-color-scheme: dark) {

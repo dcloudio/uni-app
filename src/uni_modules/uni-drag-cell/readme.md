@@ -12,7 +12,12 @@
 
 组件通过 v-model 绑定了一个数组，通过插槽渲染绑定数组的内容，通过拖拽调整数组项的顺序。
 
-组件提供了show-close属性，用于开启删除能力：触屏操作时显示底部删除条，拖到删除条即可删除；Web 端使用鼠标操作时，鼠标悬停在 item 上会出现右上角删除按钮，点击即可删除，且鼠标拖拽过程中不显示底部删除条。
+- 在触屏上，非手柄模式需要长按item激活拖动能力，可拖动到底部删除条删除。
+- 在鼠标环境下，可直接拖动，鼠标悬浮到item上后右上角有删除图标。
+
+组件提供了show-close属性，用于开启删除能力：触屏操作时显示底部删除条，拖到删除条即可删除；Web 端使用鼠标操作时，鼠标悬停在 item 上会出现右上角删除按钮，点击即可删除。
+
+删除相关的样式可通过 externalClass 自定义：`close-icon-class` 用于 Web 端鼠标悬停时的右上角删除图标，`close-bar-class` 用于触屏拖动到底部时显示的删除条，使用示例见下方“带删除条的拖拽”。
 
 组件提供了show-append属性，显示尾部的添加插槽。该插槽不参与拖拽排序，始终在最后一个。（添加数组项的逻辑需自行实现）
 
@@ -97,8 +102,11 @@
 说明：
 - 默认使用长按触发拖拽
 - 当前长按触发时间为 `350ms`
+- item之间如需设间隔，可在组件根上设置css的gap属性（需HBuilder5.41+）
 
 ### 2. 宫格排序
+
+grid布局，app平台需要 HBuilder 5.41+
 
 ```vue
 <uni-drag-cell
@@ -124,7 +132,11 @@
 ### 3. 带删除条的拖拽
 
 ```vue
-<uni-drag-cell v-model="list" :show-close="true">
+<uni-drag-cell
+  v-model="list"
+  :show-close="true"
+  close-icon-class="my-close-icon"
+  close-bar-class="my-close-bar">
   <template #default="{ item }">
     <view class="cell-item">
       <text>{{ item }}</text>
@@ -137,6 +149,10 @@
 - 长按进入拖拽
 - 拖到屏幕底部删除条
 - 删除条高亮后松手即删除
+
+样式自定义：
+- `close-icon-class`：Web 端鼠标悬停在 item 上时右上角删除图标的样式类
+- `close-bar-class`：触屏拖动到底部时删除条的样式类
 
 ### 4. 尾部追加一个固定入口
 
