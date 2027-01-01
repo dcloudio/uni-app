@@ -128,12 +128,16 @@ App平台为ttf格式，App包内置字体不涉及网络传输，使用ttf有�
 </div>
 
 注意：App内置图标中，如下图标已不再推荐使用，后续会移除
-- forward、down，改用`back`图标旋转即可
+- forward、down，改用`back`图标旋转即可。down是back上设rotate(-90deg)，此时需注意，由于文字line-height的存在，字体渲染高度大于宽度，rotate 90度后变成了横长高窄的长方形，需显式设置width、height相同值来避免这个问题。
 - circle，改用view圆角即可
 - success，改用设置border-radius和背景色的`success_no_circle`
 - success circle，改用设置border-radius和边框色的`success_no_circle`
 - cancel circle，改用设置border-radius和边框色的`close`
 - clear，改用设置border-radius和背景色的`close`
+
+可以把close图标旋转45度变成+号。但需要注意：
+如果给图标设矩形或圆角矩形背景、边框，且旋转角度是45°，那么旋转时背景和边框也会跟随旋转变成菱形。
+除非设成纯圆的圆角，或者外面再套一层，由外层设置圆角和边框。
 
 ### Tips
 - `字体路径`支持**网络**和**本地**，本地字体请注意放在项目或uni_modules的static目录下。
