@@ -265,7 +265,7 @@ uni相关的异步api在web端不传回调时会返回promise（详情参考：[
 
 ## 运行与发行@dev-and-build
 
-VDOM 模式和蒸汽模式在运行与发行时的最低浏览器版本，见首页 FAQ 中的[最低版本要求](../readme.md#minimum-version)。
+VDOM 模式和蒸汽模式在运行与发行时的最低浏览器版本，见首页 FAQ 中的[最低版本要求](../README.md#minimum-version)。
 
 Web 蒸汽模式的基础布局样式使用 CSS [`:where()`](https://developer.mozilla.org/zh-CN/docs/Web/CSS/Reference/Selectors/:where) 选择器，运行和发行时均需浏览器原生支持。
 

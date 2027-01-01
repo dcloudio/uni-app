@@ -462,7 +462,7 @@ uni-app x 保证了关键组件的性能更好，排版系统更快，同时也�
 
 另外提醒开发者，uni-app x 不要自行封装 view、text 的替代组件，这2个太高频了。
 
-本章节主要是围绕性能的FAQ。整个 uni-app x 的FAQ，另见[概述](./readme.md#FAQ)
+本章节主要是围绕性能的FAQ。整个 uni-app x 的FAQ，另见[概述](./README.md#FAQ)
 
 注意：部分开发者在AI上询问 uni-app x 蒸汽模式为什么这么快，除了上面公开的这几点，AI输出的其他观点都是瞎猜。uni-app x 的技术路线是首创的，不存在于AI熟悉的现有技术栈中。
 
