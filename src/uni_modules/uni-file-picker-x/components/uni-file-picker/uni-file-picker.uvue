@@ -1,17 +1,17 @@
 <template>
   <view class="uni-file-picker">
     <view v-if="title != ''" class="uni-file-picker__header">
-      <text class="file-title" :class="titleClass ?? ''">{{ title }}</text>
-      <text class="file-count" :class="countClass ?? ''">{{ filesList.length }}/{{ limitLength }}</text>
+      <text class="file-title" :class="[titleClass ?? '', disabled ? 'uni-file-picker__text-disabled' : '']">{{ title }}</text>
+      <text class="file-count" :class="[countClass ?? '', disabled ? 'uni-file-picker__text-disabled' : '']">{{ filesList.length }}/{{ limitLength }}</text>
     </view>
 
     <!-- 宫格模式，支持拖拽排序 -->
 		<uni-drag-cell
 			v-if="useGrid"
+			style="display: grid; grid-template-columns: repeat(3, 1fr);"
 			:model-value="filesList"
-			:column="3"
 			:show-append="filesList.length < limitLength"
-			:show-close="!hasMouse"
+			:show-close="!hasMouse && !disabled"
 			@update:modelValue="onReorder"
 		>
       <template #default="{ item, index }">
@@ -32,7 +32,7 @@
               />
             </view>
             <view
-              v-if="(item.errMsg ?? '') != ''"
+              v-if="(item.errMsg ?? '') != '' && !disabled"
               class="file-picker__mask"
               :class="errorClass ?? ''"
               @click="retryUpload(item)"
@@ -40,6 +40,7 @@
               <text class="file-picker__mask-text">{{ i18n.retry }}</text>
             </view>
 						<view
+							v-if="!disabled"
 							class="icon-del-box"
 							:class="delIconClass ?? ''"
 							@click.stop="delFile(index)"
@@ -53,6 +54,16 @@
 							<view flatten class="icon-del"></view>
 							<view flatten class="icon-del rotate"></view>
 						</view>
+						<view
+							v-if="disabled"
+							class="file-picker__disabled-mask"
+							<!-- #ifdef WEB -->
+							@pointerdown.stop="noop"
+							<!-- #endif -->
+							<!-- #ifndef WEB -->
+							@touchstart.stop="noop"
+							<!-- #endif -->
+						></view>
           </view>
         </view>
       </template>
@@ -60,16 +71,16 @@
         <view class="file-picker__box" :class="imageClass ?? ''">
           <view
             class="file-picker__box-content is-add"
-            :class="placeholderClass ?? ''"
+            :class="[placeholderClass ?? '', disabled ? 'file-picker__add-disabled' : '']"
             @click="choose"
             <!-- #ifdef WEB -->
-            :tabindex="0"
+            :tabindex="disabled ? '-1' : '0'"
             @keydown="onTriggerKeydown"
             <!-- #endif -->
           >
             <slot>
-              <view flatten class="icon-add"></view>
-              <view flatten class="icon-add rotate"></view>
+              <view flatten class="icon-add" :class="disabled ? 'icon-add-disabled' : ''"></view>
+              <view flatten class="icon-add rotate" :class="disabled ? 'icon-add-disabled' : ''"></view>
             </slot>
           </view>
         </view>
@@ -80,33 +91,33 @@
     <view v-else class="uni-file-picker__files">
       <view
         class="files-button"
-        :class="placeholderClass ?? ''"
+        :class="[placeholderClass ?? '', disabled ? 'files-button-disabled' : '']"
         @click="choose"
         <!-- #ifdef WEB -->
-        :tabindex="0"
+        :tabindex="disabled ? '-1' : '0'"
         @keydown="onTriggerKeydown"
         <!-- #endif -->
       >
         <slot>
-          <button type="primary" size="mini">{{ i18n.chooseFile }}</button>
+          <button type="primary" size="mini" :disabled="disabled">{{ i18n.chooseFile }}</button>
         </slot>
       </view>
 			<uni-drag-cell
 				v-if="filesList.length > 0"
 				class="uni-file-picker__lists is-text-box"
 				:class="listClass ?? ''"
+				style="display: grid; grid-template-columns: 1fr;"
 				:model-value="filesList"
-				:column="1"
 				:show-append="false"
-				:show-close="!hasMouse"
+				:show-close="!hasMouse && !disabled"
 				@update:modelValue="onReorder"
 			>
         <template #default="{ item, index }">
           <view class="uni-file-picker__lists-box" :class="index != 0 ? 'files-border' : ''">
             <view class="uni-file-picker__item" :class="itemClass ?? ''">
-							<text class="files__name">{{ item.name }}</text>
+							<text class="files__name" :class="disabled ? 'uni-file-picker__text-disabled' : ''">{{ item.name }}</text>
               <view
-                v-if="(item.errMsg ?? '') != ''"
+                v-if="(item.errMsg ?? '') != '' && !disabled"
                 class="file-picker__mask file-picker__mask-list"
                 :class="errorClass ?? ''"
                 @click="retryUpload(item)"
@@ -114,6 +125,7 @@
                 <text class="file-picker__mask-text">{{ i18n.retry }}</text>
               </view>
 							<view
+								v-if="!disabled"
 								class="icon-del-box-list"
 								:class="delIconClass ?? ''"
 								@click.stop="delFile(index)"
@@ -136,6 +148,16 @@
                 :backgroundColor="(item.errMsg ?? '') != '' ? '#ff5a5f' : '#EBEBEB'"
               />
             </view>
+            <view
+              v-if="disabled"
+              class="file-picker__disabled-mask"
+              <!-- #ifdef WEB -->
+              @pointerdown.stop="noop"
+              <!-- #endif -->
+              <!-- #ifndef WEB -->
+              @touchstart.stop="noop"
+              <!-- #endif -->
+            ></view>
           </view>
         </template>
       </uni-drag-cell>
@@ -163,6 +185,7 @@
    * @property {Array|Object} value 不使用 v-model 时传入的组件数据，格式由 return-type 决定，默认值为空数组
    * @property {String} returnType 限制 value 格式，array 时返回数组，object 时只能单选且会覆盖，默认值 array
    * @property {Boolean} autoUpload 是否自动上传，false 时仅选择不触发上传，默认值 false
+   * @property {Boolean} disabled 是否禁用，禁用后不能选择、删除、拖拽排序、重试上传和图片预览，已选文件仍正常展示，默认值 false
    * @property {Number|String} limit 最大选择个数，默认值 9
    * @property {String} mode 选择图片后的文件列表样式，grid 宫格显示，list 列表显示，默认值 grid
    * @property {String} fileMediatype 选择文件类型，image 只选图片，video 只选视频，all 选择任意文件，mix 同时选择图片和视频（仅 App），默认值 image
@@ -243,6 +266,11 @@
      * @default false
      */
     autoUpload ?: boolean,
+    /**
+     * @description 是否禁用，禁用后不能选择、删除、拖拽排序、重试上传和图片预览，已选文件仍正常展示
+     * @default false
+     */
+    disabled ?: boolean,
     /**
      * @description 最大选择个数
      * @default 9
@@ -368,6 +396,7 @@
   const props = withDefaults(defineProps<Props>(), {
     returnType: 'array',
     autoUpload: false,
+    disabled: false,
     limit: 9,
     mode: 'grid',
     fileMediatype: 'image',
@@ -753,7 +782,7 @@
    * @param value 排序后的文件列表
    */
   function onReorder(value : any[]) {
-    if (value == null) {
+    if (props.disabled || value == null) {
       return
     }
     const newList = value as UniFilePickerFile[]
@@ -931,6 +960,9 @@
   }
 
   function choose() {
+    if (props.disabled) {
+      return
+    }
     if (files.value.length >= limitLength.value && !useGrid.value && props.returnType == 'array') {
       uni.showToast({
         title: i18n.limit(limitLength.value),
@@ -943,6 +975,7 @@
 
   // #ifdef WEB
   function onTriggerKeydown(event : KeyboardEvent) {
+    if (props.disabled) return
 	if (event.ctrlKey || event.altKey || event.shiftKey || event.metaKey) return
     const key = event.key as string
     if (key == 'Enter' || key == ' ') {
@@ -966,6 +999,9 @@
   }
 
   function retryUpload(item : UniFilePickerFile) {
+    if (props.disabled) {
+      return
+    }
     uploadFiles([item])
   }
 
@@ -973,6 +1009,9 @@
   }
 
   function delFile(index : number) {
+    if (props.disabled) {
+      return
+    }
     const file = files.value[index]
     emit('delete', {
       index: index,
@@ -1100,12 +1139,17 @@
     color: var(--uni-secondary-text, rgba(60, 60, 67, 0.8));
   }
 
+  .uni-file-picker__text-disabled {
+    color: var(--uni-disabled-text, rgba(60, 60, 67, 0.3));
+  }
+
   .file-picker__box {
     position: relative;
     width: 100%;
     height: 0;
     padding-top: 100%;
     box-sizing: border-box;
+    overflow: visible;
   }
 
   .file-picker__box-content {
@@ -1114,7 +1158,7 @@
     right: 0;
     bottom: 0;
     left: 0;
-    margin: 5px;
+    /* margin: 5px; */
     border-width: 1px;
     border-style: solid;
     border-color: var(--uni-border, #e5e5e5);
@@ -1132,6 +1176,15 @@
 
   .file-picker__progress-item {
     width: 100%;
+  }
+
+  .file-picker__disabled-mask {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 4;
   }
 
   .file-picker__mask {
@@ -1202,9 +1255,14 @@
     border-radius: 2px;
   }
 
+  .icon-add-disabled {
+    background-color: var(--uni-disabled-text, rgba(60, 60, 67, 0.3));
+  }
+
   .uni-file-picker__files {
     flex-direction: column;
     justify-content: flex-start;
+    overflow: visible;
   }
 
   .uni-file-picker__lists {
@@ -1262,6 +1320,10 @@
   }
 
   /* #ifdef WEB */
+  .uni-file-picker:has(:focus-visible) {
+    overflow: visible;
+  }
+
   .is-add,
   .files-button {
     outline: none;
@@ -1276,8 +1338,14 @@
     cursor: pointer;
   }
 
-  .is-add:focus-visible,
-  .files-button:focus-visible {
+  .file-picker__add-disabled,
+  .files-button-disabled {
+    cursor: default;
+    pointer-events: none;
+  }
+
+  .is-add:not(.file-picker__add-disabled):focus-visible,
+  .files-button:not(.files-button-disabled):focus-visible {
     box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
   }
 
@@ -1309,13 +1377,21 @@
       background-color: var(--uni-secondary-text, rgba(255, 255, 255, 0.6));
     }
 
+    .icon-add-disabled {
+      background-color: var(--uni-disabled-text, rgba(255, 255, 255, 0.4));
+    }
+
+    .uni-file-picker__text-disabled {
+      color: var(--uni-disabled-text, rgba(255, 255, 255, 0.4));
+    }
+
     .icon-del-list {
       background-color: var(--uni-text, #e5e5e5);
     }
 
     /* #ifdef WEB */
-    .is-add:focus-visible,
-    .files-button:focus-visible {
+    .is-add:not(.file-picker__add-disabled):focus-visible,
+    .files-button:not(.files-button-disabled):focus-visible {
       box-shadow: 0 0 0 1px var(--uni-primary-focus, #007aff);
     }
     /* #endif */

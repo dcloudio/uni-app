@@ -38,6 +38,7 @@
 			@pointercancel="pointerFocus = false"
 			@focus="onFocus"
 			@blur="onBlur"
+			@keydown="onInputKeydown"
 		/>
 		<!-- #endif -->
 		<!-- #ifndef WEB -->
@@ -555,6 +556,19 @@ const onPlus = () : void => {
 }
 
 // #ifdef WEB
+// 输入框方向键由组件按 step 和 min/max 步进，避免原生 number 输入框步进越界或产生非法文本
+const onInputKeydown = (event : KeyboardEvent) : void => {
+	const key = event.key as string
+	if (key != 'ArrowDown' && key != 'ArrowUp') return
+	event.preventDefault()
+	if (event.ctrlKey || event.altKey || event.shiftKey || event.metaKey) return
+	if (key == 'ArrowDown') {
+		onMinus()
+	} else {
+		onPlus()
+	}
+}
+
 // 减号按钮键盘操作，支持 Enter / Space 触发
 const onMinusKeydown = (event : KeyboardEvent) : void => {
 	if (event.ctrlKey || event.altKey || event.shiftKey || event.metaKey) return

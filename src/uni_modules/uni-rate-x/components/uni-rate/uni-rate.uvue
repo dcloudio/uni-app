@@ -57,7 +57,7 @@ import { loadUniRateIconFont } from './uni-rate-font.ts'
  * @property {Boolean} editable 是否可交互评分，为 true 时显示 5 个星格并响应触摸、鼠标与键盘操作
  * @property {Boolean} showBackStar 只读模式下是否显示背景灰星，仅 editable 为 false 时生效；为 false 时只显示亮星，性能更高但不支持小数
  * @property {Boolean} backStarPlain 未选中星/背景星是否使用镂空样式（☆），选中星始终使用实心样式（★）
- * @property {Boolean} disable 是否禁用交互，仅 editable 为 true 时生效
+ * @property {Boolean} disabled 是否禁用交互，仅 editable 为 true 时生效
  * @property {String} starBackClass 未选中星/背景灰星的自定义样式类
  * @property {String} starActiveClass 选中星/前景亮星的自定义样式类
  * @property {Number} value 当前评分（已废弃，请使用 modelValue），取值范围 0~5
@@ -168,7 +168,7 @@ const props = defineProps<{
    *   "web": {"unixVer": "5.07"}
    * }
    */
-  disable?: boolean,
+  disabled?: boolean,
   /**
    * @description 未选中星/背景灰星的自定义样式类
    * @default ""
@@ -301,7 +301,7 @@ const starChars = '★★★★★'
 const starIconChar = '\ue68f'
 
 const containerRef = ref<UniElement | null>(null)
-const isInteractive = computed<boolean>(() => props.editable == true && props.disable != true)
+const isInteractive = computed<boolean>(() => props.editable == true && props.disabled != true)
 const isPointerFine = ref<boolean>(false)
 const iconFontReady = ref<boolean>(false)
 const backStarPlainValue = computed<boolean>(() => props.backStarPlain == true || props.plain == true)
@@ -412,7 +412,7 @@ watch((): number | null => props.modelValue ?? props.value ?? null, (value : num
   previewValue.value = null
 }, { immediate: true })
 
-watch([() => props.editable, () => props.disable], () => {
+watch([() => props.editable, () => props.disabled], () => {
   previewValue.value = null
   touchActive = false
   pendingTouchEnd = false
