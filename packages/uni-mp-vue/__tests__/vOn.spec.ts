@@ -135,6 +135,20 @@ describe('uni-mp-vue: vOn', () => {
     })
   })
 
+  it.each([
+    ['2026/01/02', '2026-01-02'],
+    ['2026/01', '2026-01'],
+    ['12:01', '12:01'],
+    [0, 0],
+  ])('normalizes Alipay picker change %s', (raw, value) => {
+    global.__X__ = true
+    const { scope } = mockCurrentInstance('mp-alipay')
+    const handler = (e: any) => e.detail.value
+    const name = o([handler, handler], undefined, 0, true)
+    const event = { ...createMPEvent('change'), detail: { value: raw } }
+    expect(scope[name](event)).toEqual([value, value])
+  })
+
   it.each(['changing', 'change'])(
     'updates the model before user handler arrays on %s',
     (event) => {
