@@ -108,7 +108,7 @@ uts这门语言，有2个用途：
 
 本文是 uts 的基本语法介绍。
 - 想了解 uni-app 下如何开发 uts插件，另见文档[https://doc.dcloud.net.cn/uni-app-x/plugin/uts-plugin.html](../plugin/uts-plugin.md)
-- 想了解 uni-app x，另见文档[https://doc.dcloud.net.cn/uni-app-x/](../readme.md)
+- 想了解 uni-app x，另见文档[https://doc.dcloud.net.cn/uni-app-x/](../README.md)
 
 
 ## 类型声明
